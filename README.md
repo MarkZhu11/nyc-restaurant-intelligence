@@ -1,0 +1,305 @@
+# NYC Restaurant Inspection Data Pipeline
+
+本项目在两周内建立一条可重复运行、可验证的数据处理流水线，将 NYC Restaurant Inspection Results 转换为可查询的 DuckDB 业务表，为后续统计分析、地理分析和 Dashboard 提供可靠数据。
+
+## 当前进度
+
+| 阶段 | 状态 | 主要产出 |
+|---|---|---|
+| 01 · Define | 完成 | 本 README 中的范围、架构和验收标准 |
+| 02 · Setup | 完成 | Git、`.venv`、依赖、目录、配置、测试和 pre-commit |
+| 03 · Understand | 完成 | 数据字典、业务语义、限制、地理覆盖和数据陷阱 |
+| 04 · Sample | 完成 | API 客户端、100/5,000 行样本、类型分析和分页验证 |
+| 05 · Extract | 完成 | 不可变 CSV 全量快照、重试、校验、Hash 和元数据 |
+| 06 · Profile | 完成 | 全量字段画像、cross-field checks、14 条人工样例和处置原则 |
+| 07 · Model | 完成 | ERD、字段类型、candidate/surrogate keys、关系约束与可执行 DuckDB DDL |
+| 08 · Transform | 完成 | Typed Staging、三张 clean Parquet、lineage、quality issues、quarantine 与 reconciliation |
+| 09 · Load | 完成 | Manifest fail-closed validation、transactional DuckDB Load、幂等重跑、完整性检查与示例 SQL |
+| 10 · Validate | 完成 | 37 项独立 checks、Raw-to-clean 对账、6 个真实餐厅 lineage 人工复核与重复结果验证 |
+| 11 · Deliver | 完成 | 统一 Pipeline、自动 Data Quality Report、clean-room 全量复跑、演示与下一阶段计划 |
+
+前三阶段检查结果见 [reports/stages_01_03_completion_report.md](reports/stages_01_03_completion_report.md)。
+阶段 04 检查结果见 [reports/stage04_completion_report.md](reports/stage04_completion_report.md)。
+阶段 05 检查结果见 [reports/stage05_completion_report.md](reports/stage05_completion_report.md)。
+阶段 06 检查结果见 [reports/stage06_completion_report.md](reports/stage06_completion_report.md)，完整数据画像见 [reports/raw_profile.md](reports/raw_profile.md)。
+Week 1 Technical Audit 见 [docs/WEEK1_TECHNICAL_AUDIT.md](docs/WEEK1_TECHNICAL_AUDIT.md)，五项优先改进的验收结果见 [reports/week1_audit_improvements_completion_report.md](reports/week1_audit_improvements_completion_report.md)。
+
+## 当前范围
+
+Week 1–2 只处理一个官方数据源：
+
+- 数据集：DOHMH New York City Restaurant Inspection Results
+- 数据集 ID：`43nn-pn8j`
+- 管理机构：NYC Department of Health and Mental Hygiene（DOHMH）
+- 官方页面：<https://data.cityofnewyork.us/Health/DOHMH-New-York-City-Restaurant-Inspection-Results/43nn-pn8j>
+- API 资源：<https://data.cityofnewyork.us/resource/43nn-pn8j.json>
+
+本阶段不开发 Dashboard、预测模型、完整选址评分，也不引入 Census 或社区边界等外部数据。地理字段只做保留和质量检查。
+
+## 数据层
+
+| 数据层 | 位置 | 粒度与用途 |
+|---|---|---|
+| Raw | `data/raw/YYYY-MM-DD/` | 不可变的官方快照和获取元数据；源数据一行通常是一条 violation citation |
+| Staging | `data/staging/` | 标准化列名、类型和特殊值后的源粒度数据 |
+| Mart | DuckDB 与 `data/processed/` | 可查询的 `restaurants`、`inspections`、`violations` 三张核心业务表 |
+
+Raw 数据中的一行不等于一家餐厅，也不一定等于一场检查。一场检查可能因多条违规产生多行；无违规检查也可能保留一行。
+
+## 目标业务表
+
+| 表 | 目标粒度 |
+|---|---|
+| `restaurants` | 每个当前快照中的 `CAMIS` 一行 |
+| `inspections` | 每个经验证的检查事件一行 |
+| `violations` | 每条违规引用一行，并关联到检查 |
+
+全量数据已验证 `CAMIS + INSPECTION DATE + INSPECTION TYPE` 可作为当前
+Snapshot 的 Inspection candidate key；`CAMIS + INSPECTION DATE` 仍不被假设为唯一键。
+
+## 最低 SQL 分析能力
+
+最终数据库至少支持以下查询：
+
+- 独立餐厅数量，整体及按 Borough 分组
+- 检查次数，整体及按年份或检查类型分组
+- 违规次数，整体及按违规代码分组
+- 按菜系统计独立餐厅数
+
+餐厅数必须基于独立 `CAMIS`，检查数必须基于经验证的检查键，不能直接使用 Raw 表的 `COUNT(*)`。
+
+## 技术栈
+
+- Python 3.12
+- requests
+- pandas
+- DuckDB
+- pytest
+- ruff
+- pre-commit
+
+## 成功标准
+
+- 从空目录可获取一份完整、带元数据的 NYC 官方快照。
+- Raw 快照不可被覆盖，每条业务数据可追溯到来源快照。
+- 生成粒度正确的 `restaurants`、`inspections`、`violations`。
+- 主键、外键、异常数据和无违规检查均得到正确处理。
+- SQL 查询不会重复计算餐厅、检查或违规。
+- 同一快照重复运行不会产生重复数据。
+- 自动测试和质量报告可复核。
+- README 能指导他人在新环境中复现 Pipeline。
+
+## 关键数据规则
+
+- `CAMIS` 是餐厅许可证对应的标识符，始终按字符串处理。
+- `DBA` 是可变的餐厅名称，不能替代 `CAMIS`。
+- `INSPECTION DATE = 1900-01-01` 表示尚未检查，不是真实检查事件。
+- `VIOLATION CODE` 为空可能表示无违规检查，不能直接删行。
+- 未知枚举、冲突记录和异常值应保留或隔离并报告，不能为了方便直接删除。
+
+详细字段说明见 [docs/data_dictionary.md](docs/data_dictionary.md)，字段关系、特殊记录和数据限制见 [docs/data_semantics.md](docs/data_semantics.md)。CAMIS 类型决策见 [ADR 0001](docs/decisions/0001-camis-as-string.md)。
+
+关系模型与键决策见 [docs/schema.md](docs/schema.md)，特殊记录、lineage 和数量对账规则见 [docs/transform_rules.md](docs/transform_rules.md)。
+Stage 07 验收见 [reports/stage07_completion_report.md](reports/stage07_completion_report.md)，DuckDB DDL 见 [sql/001_create_core_schema.sql](sql/001_create_core_schema.sql)。
+Stage 08 实现说明见 [docs/transform.md](docs/transform.md)，验收与对账见 [reports/stage08_completion_report.md](reports/stage08_completion_report.md) 和 [reports/stage08_reconciliation.json](reports/stage08_reconciliation.json)。
+Stage 09 加载设计见 [docs/load.md](docs/load.md)，验收与机器可读结果见 [reports/stage09_completion_report.md](reports/stage09_completion_report.md) 和 [reports/stage09_load_report.json](reports/stage09_load_report.json)。
+Stage 10 独立验证设计见 [docs/validate.md](docs/validate.md)，验收、机器可读结果和 lineage 证据见 [reports/stage10_completion_report.md](reports/stage10_completion_report.md)、[reports/stage10_validation_report.json](reports/stage10_validation_report.json) 和 [reports/stage10_lineage_review.md](reports/stage10_lineage_review.md)。
+Stage 11 集成说明见 [docs/pipeline.md](docs/pipeline.md)，最终验收与自动质量报告见 [reports/stage11_completion_report.md](reports/stage11_completion_report.md) 和 [reports/data_quality_report.md](reports/data_quality_report.md)。Clean-room 证据见 [docs/clean_environment_verification.md](docs/clean_environment_verification.md)。
+
+## 本地设置
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install --upgrade pip
+python -m pip install -r requirements-dev.txt
+cp .env.example .env
+pre-commit install
+```
+
+`NYC_OPEN_DATA_APP_TOKEN` 当前是可选项。不要提交真实 token。
+
+`requirements-dev.txt` 使用兼容范围安装依赖。若需要复现 2026-11-04 已验证的精确环境，改用：
+
+```bash
+python -m pip install -r requirements-lock.txt
+```
+
+## 最终交付快速开始
+
+从仓库中最新的完整 Raw Snapshot 执行 Profile → Transform → Load → Validate → Report：
+
+```bash
+python -m src.pipeline --snapshot latest
+```
+
+或使用 Make target：
+
+```bash
+make pipeline
+```
+
+需要先从 NYC Open Data 下载一个新 immutable Snapshot 时：
+
+```bash
+python -m src.pipeline --extract
+```
+
+正式执行会生成/更新 `reports/data_quality_report.md`、
+`reports/data_quality_report.json` 和 `reports/pipeline_run_report.json`。相同 Snapshot
+重复运行时，Transform 只有在 manifest、hash、row count 和 reconciliation 全部重新验证后
+才会复用；Load 不重复插入。
+
+## 验证环境
+
+```bash
+python -m src.smoke_test
+pytest
+ruff check .
+ruff format --check .
+```
+
+也可以运行统一质量门禁：
+
+```bash
+make verify
+```
+
+在非默认虚拟环境中使用 `make verify PYTHON=/path/to/venv/bin/python`。
+
+## API 样本实验
+
+```bash
+python -m src.sample_api \
+  --limit 100 \
+  --output data/raw/samples/restaurant_inspections_100.json
+
+python -m src.sample_api \
+  --limit 5000 \
+  --output data/raw/samples/restaurant_inspections_5000.json
+
+python -m src.profile_sample \
+  --sample-100 data/raw/samples/restaurant_inspections_100.json \
+  --sample-5000 data/raw/samples/restaurant_inspections_5000.json \
+  --metadata docs/reference/43nn-pn8j_metadata_2026-11-04.json \
+  --output reports/stage04_sample_report.md
+```
+
+样本文件和 sidecar 位于被 Git 忽略的 `data/raw/samples/`。分页行为和排序风险见 [docs/api_sampling.md](docs/api_sampling.md)。
+
+## 全量 Raw Snapshot
+
+```bash
+python -m src.extract
+```
+
+正式抽取使用官方 CSV 全量导出。下载、结构校验、source revision 和 metadata 先在隐藏 `.incomplete` 目录完成，再原子发布不可覆盖的 UTC timestamp 目录。每个 complete snapshot 包含 `restaurant_inspections.csv` 和 `snapshot_metadata.json`。策略与完整性规则见 [docs/extract_strategy.md](docs/extract_strategy.md)。
+
+## 全量 Raw Profile
+
+```bash
+python -m src.profile
+```
+
+命令默认读取 `data/raw/` 下最新 complete snapshot，并对 metadata、Hash、size、row count 和 27 列源契约 fail closed。输出 `reports/raw_profile.md`、`reports/raw_profile.json` 和 `reports/model_key_conflicts.md`。也可使用 `--snapshot`、`--output-md`、`--output-json` 和 `--model-report` 显式指定路径。
+
+## Transform
+
+```bash
+python -m src.transform
+```
+
+命令从最新 complete Raw Snapshot 生成 snapshot-scoped Parquet 产物：标准化源行、
+`restaurants`、`inspections`、`violations`、quality issues、quarantine、manifest 和
+reconciliation。输出先在隐藏 `.incomplete` 目录构建，通过后原子发布。
+
+## DuckDB Load
+
+```bash
+python -m src.load
+```
+
+命令先 fail-closed 验证 Transform manifest、artifact Hash/行数和 reconciliation gate，
+再以一个 transaction 初始化 Schema、加载三张业务表、验证完整性并写入
+load marker。对同一 Snapshot 重复执行时不会重复插入。
+
+## Independent Validation
+
+```bash
+python -m src.validate
+```
+
+命令以 read-only 模式打开正式 DuckDB，直接从匹配的不可变 Raw CSV 重建 required
+fields、enum/date、PK/FK、业务语义、Raw-to-clean reconciliation 和 deterministic IDs。
+默认保存 6 个不同真实餐厅的逐源行 lineage 证据，并以两次 deterministic fingerprint
+验证重复结果一致性。它不使用 Stage 08 reconciliation 作为期望答案。
+
+## Integrated Pipeline
+
+最终入口为：
+
+```bash
+python -m src.pipeline --snapshot latest
+```
+
+该入口按 Raw integrity → Profile → Transform → Load → Validate → Data Quality Report
+执行。`--extract` 可在最前面增加官方全量抽取。各阶段仍可独立运行，统一入口负责路径传递、
+幂等复用、跨阶段报告和最终非零失败状态。完整参数与恢复语义见
+[docs/pipeline.md](docs/pipeline.md)。
+
+正式 Snapshot 的最新结果：
+
+| Metric | Result |
+|---|---:|
+| Raw rows | 294,707 |
+| Restaurants | 31,422 |
+| Inspections | 92,767 |
+| Violations | 287,430 |
+| ERROR / quarantined rows | 0 / 0 |
+| Independent Validation | 37/37 PASS |
+| Lineage review | 6 real Restaurants |
+
+## 最终交付材料
+
+- 自动 Data Quality：[reports/data_quality_report.md](reports/data_quality_report.md)
+- Pipeline run manifest：[reports/pipeline_run_report.json](reports/pipeline_run_report.json)
+- 3 分钟演示：[docs/stage11_demo.md](docs/stage11_demo.md)
+- 下一阶段计划：[docs/next_stage.md](docs/next_stage.md)
+- Clean-room 复现：[docs/clean_environment_verification.md](docs/clean_environment_verification.md)
+
+## 项目结构
+
+```text
+.
+├── README.md
+├── requirements.txt
+├── requirements-dev.txt
+├── requirements-lock.txt
+├── src/
+├── sql/
+├── tests/
+├── docs/
+├── data/
+│   ├── raw/
+│   ├── staging/
+│   └── processed/
+└── reports/
+```
+
+`data/raw/`、`data/staging/` 和 `data/processed/` 中的大文件是可重建或不可变的本地产物，
+不进入 Git；代码、SQL、测试、文档和小型 evidence reports 进入版本控制。
+
+## 当前默认决策
+
+- Repository：当前工作目录中的本地 Git 仓库。
+- 运行环境：本地 Python 3.12 虚拟环境 `.venv`。
+- 数据存储：项目内 `data/` 目录；大文件不进入 Git。
+- 数据库位置：`data/processed/nyc_restaurant_inspections.duckdb`，不进入 Git。
+- 密钥管理：只从环境变量或本地 `.env` 读取，`.env` 不进入 Git。
+- 团队标准：目前未提供额外标准，先采用本 README 和配置文件中的约定。
+
+## 里程碑
+
+- Week 1 终点（2026-11-06）：完整 Raw Snapshot、数据结构说明、第一份 Raw Profile。
+- Week 2 终点（2026-11-13）：完整 ETL、DuckDB 三表、测试、质量报告和文档。
+- Stage 11 交付（2026-11-04 验证）：统一 Pipeline 与 clean-room Raw-to-DuckDB release gate。

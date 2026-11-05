@@ -1,0 +1,19 @@
+{
+  "snapshot_id": "20261104T160158Z",
+  "database_path": "data/processed/nyc_restaurant_inspections.duckdb",
+  "transform_fingerprint": "801e54c04ce88e6fc9072f97db2c14ce5e242e1b757b0943da3df99c9ed1cc85",
+  "already_loaded": true,
+  "restaurants_rows": 31422,
+  "inspections_rows": 92767,
+  "violations_rows": 287430,
+  "integrity": {
+    "restaurant_primary_key_duplicates": 0,
+    "inspection_primary_key_duplicates": 0,
+    "inspection_candidate_key_duplicates": 0,
+    "violation_primary_key_duplicates": 0,
+    "violation_candidate_key_duplicates": 0,
+    "orphan_inspections": 0,
+    "orphan_violations": 0
+  },
+  "loaded_at_utc": "2026-11-04T22:40:20.376636"
+}

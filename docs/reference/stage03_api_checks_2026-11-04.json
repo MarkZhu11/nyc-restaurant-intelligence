@@ -1,0 +1,111 @@
+{
+  "dataset_id": "43nn-pn8j",
+  "queried_on": "2026-11-04",
+  "endpoint": "https://data.cityofnewyork.us/resource/43nn-pn8j.json",
+  "record_date_range": {
+    "min": "2026-10-30T06:00:20.000",
+    "max": "2026-10-30T06:00:26.000"
+  },
+  "inspection_date_range_including_placeholder": {
+    "min": "1900-01-01T00:00:00.000",
+    "max": "2026-10-29T00:00:00.000"
+  },
+  "geographic_row_coverage": {
+    "total_rows": 294707,
+    "latitude_non_null": 293056,
+    "longitude_non_null": 293056,
+    "community_board_non_null": 289974,
+    "council_district_non_null": 289988,
+    "census_tract_non_null": 289988,
+    "bin_non_null": 288830,
+    "bbl_non_null": 293056,
+    "nta_non_null": 289974,
+    "location_non_null": 289974
+  },
+  "geographic_restaurant_coverage": {
+    "total_distinct_camis": 31422,
+    "latitude_non_null_distinct_camis": 31059,
+    "longitude_non_null_distinct_camis": 31059,
+    "community_board_non_null_distinct_camis": 30612,
+    "council_district_non_null_distinct_camis": 30612,
+    "census_tract_non_null_distinct_camis": 30612,
+    "bin_non_null_distinct_camis": 30447,
+    "bbl_non_null_distinct_camis": 31059,
+    "nta_non_null_distinct_camis": 30612,
+    "location_non_null_distinct_camis": 30612
+  },
+  "placeholder_date": {
+    "inspection_date": "1900-01-01T00:00:00.000",
+    "row_count": 3977,
+    "distinct_camis": 3977
+  },
+  "null_violation_code_by_action": [
+    {
+      "action": null,
+      "row_count": 3977,
+      "distinct_camis": 3977
+    },
+    {
+      "action": "No violations were recorded at the time of this inspection.",
+      "row_count": 2764,
+      "distinct_camis": 2070
+    },
+    {
+      "action": "Establishment re-opened by DOHMH.",
+      "row_count": 303,
+      "distinct_camis": 294
+    },
+    {
+      "action": "Violations were cited in the following area(s).",
+      "row_count": 5,
+      "distinct_camis": 5
+    },
+    {
+      "action": "Establishment Closed by DOHMH. Violations were cited in the following area(s) and those requiring immediate action were addressed.",
+      "row_count": 2,
+      "distinct_camis": 2
+    },
+    {
+      "action": "Establishment re-closed by DOHMH.",
+      "row_count": 1,
+      "distinct_camis": 1
+    }
+  ],
+  "multi_violation_examples": [
+    {
+      "camis": "50166892",
+      "inspection_date": "2025-05-21T00:00:00.000",
+      "inspection_type": "Pre-permit (Operational) / Initial Inspection",
+      "row_count": 19,
+      "distinct_violation_codes": 19
+    },
+    {
+      "camis": "50162641",
+      "inspection_date": "2026-10-02T00:00:00.000",
+      "inspection_type": "Cycle Inspection / Compliance Inspection",
+      "row_count": 18,
+      "distinct_violation_codes": 18
+    },
+    {
+      "camis": "50121663",
+      "inspection_date": "2026-07-17T00:00:00.000",
+      "inspection_type": "Cycle Inspection / Initial Inspection",
+      "row_count": 18,
+      "distinct_violation_codes": 18
+    },
+    {
+      "camis": "50048350",
+      "inspection_date": "2026-09-18T00:00:00.000",
+      "inspection_type": "Inter-Agency Task Force / Initial Inspection",
+      "row_count": 18,
+      "distinct_violation_codes": 18
+    },
+    {
+      "camis": "50182863",
+      "inspection_date": "2026-04-01T00:00:00.000",
+      "inspection_type": "Pre-permit (Non-operational) / Initial Inspection",
+      "row_count": 18,
+      "distinct_violation_codes": 18
+    }
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "verification_date": "2026-11-04",
+  "timezone": "America/New_York",
+  "temporary_root": "/tmp/nyc-stage11-clean.Y5PmXQ",
+  "python_version": "3.12.10",
+  "lock_file": "requirements-lock.txt",
+  "locked_packages": 26,
+  "quality_gates": {
+    "pip_check": "PASS",
+    "smoke_test": "PASS",
+    "pytest": {
+      "status": "PASS",
+      "passed": 52
+    },
+    "ruff_check": "PASS",
+    "ruff_format_check": {
+      "status": "PASS",
+      "files": 61
+    }
+  },
+  "fresh_pipeline": {
+    "status": "PASS",
+    "run_id": "20261105T033432Z_existing_raw_snapshot",
+    "elapsed_seconds": 16.039566,
+    "transform_reused": false,
+    "load_already_committed": false,
+    "duckdb_size_bytes": 115355648,
+    "counts": {
+      "raw_rows": 294707,
+      "restaurants": 31422,
+      "inspections": 92767,
+      "violations": 287430
+    },
+    "validation_checks_passed": 37,
+    "validation_checks_total": 37,
+    "lineage_samples": 6,
+    "error_issues": 0,
+    "quarantined_source_rows": 0,
+    "content_artifacts_compared": 7,
+    "content_artifacts_sha256_matched": 7,
+    "validation_fingerprint": "72f2832ff8c85e63c835827c9df8d54455c824057d40e37ddd0616d11a4783e6"
+  },
+  "idempotent_rerun": {
+    "status": "PASS",
+    "run_id": "20261105T033503Z_existing_raw_snapshot",
+    "elapsed_seconds": 11.238693,
+    "transform_reused": true,
+    "load_already_committed": true,
+    "counts_unchanged": true,
+    "validation_fingerprint_unchanged": true
+  },
+  "overall_pass": true
+}

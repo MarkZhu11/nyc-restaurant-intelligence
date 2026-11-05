@@ -1,0 +1,967 @@
+{
+  "generated_at_utc": "2026-11-05T03:33:37.845396+00:00",
+  "profile_elapsed_seconds": 2.5409847910050303,
+  "snapshot": {
+    "path": "data/raw/2026-11-04/20261104T160158Z/restaurant_inspections.csv",
+    "metadata_path": "data/raw/2026-11-04/20261104T160158Z/snapshot_metadata.json",
+    "file_size_bytes": 144626185,
+    "sha256": "8fcbf901a073697adc87fe4802f11537e12ec19f74962df92949c90baa09c493",
+    "metadata_sha256_matches": true,
+    "metadata_size_matches": true,
+    "metadata_row_count_matches": true,
+    "snapshot_id": "20261104T160158Z"
+  },
+  "row_count": 294707,
+  "column_count": 27,
+  "columns": [
+    "CAMIS",
+    "DBA",
+    "BORO",
+    "BUILDING",
+    "STREET",
+    "ZIPCODE",
+    "PHONE",
+    "CUISINE DESCRIPTION",
+    "INSPECTION DATE",
+    "ACTION",
+    "VIOLATION CODE",
+    "VIOLATION DESCRIPTION",
+    "CRITICAL FLAG",
+    "SCORE",
+    "GRADE",
+    "GRADE DATE",
+    "RECORD DATE",
+    "INSPECTION TYPE",
+    "Latitude",
+    "Longitude",
+    "Community Board",
+    "Council District",
+    "Census Tract",
+    "BIN",
+    "BBL",
+    "NTA",
+    "Location"
+  ],
+  "column_profile": [
+    {
+      "column": "CAMIS",
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_non_null": 31422
+    },
+    {
+      "column": "DBA",
+      "null_count": 1,
+      "null_rate": 3.393200704428466e-06,
+      "unique_non_null": 24622
+    },
+    {
+      "column": "BORO",
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_non_null": 6
+    },
+    {
+      "column": "BUILDING",
+      "null_count": 952,
+      "null_rate": 0.0032303270706158997,
+      "unique_non_null": 8558
+    },
+    {
+      "column": "STREET",
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_non_null": 2319
+    },
+    {
+      "column": "ZIPCODE",
+      "null_count": 3142,
+      "null_rate": 0.010661436613314241,
+      "unique_non_null": 253
+    },
+    {
+      "column": "PHONE",
+      "null_count": 110,
+      "null_rate": 0.00037325207748713126,
+      "unique_non_null": 27739
+    },
+    {
+      "column": "CUISINE DESCRIPTION",
+      "null_count": 4057,
+      "null_rate": 0.013766215257866287,
+      "unique_non_null": 90
+    },
+    {
+      "column": "INSPECTION DATE",
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_non_null": 1919
+    },
+    {
+      "column": "ACTION",
+      "null_count": 3977,
+      "null_rate": 0.01349475920151201,
+      "unique_non_null": 5
+    },
+    {
+      "column": "VIOLATION CODE",
+      "null_count": 7052,
+      "null_rate": 0.023928851367629542,
+      "unique_non_null": 147
+    },
+    {
+      "column": "VIOLATION DESCRIPTION",
+      "null_count": 7052,
+      "null_rate": 0.023928851367629542,
+      "unique_non_null": 231
+    },
+    {
+      "column": "CRITICAL FLAG",
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_non_null": 3
+    },
+    {
+      "column": "SCORE",
+      "null_count": 17452,
+      "null_rate": 0.05921813869368559,
+      "unique_non_null": 157
+    },
+    {
+      "column": "GRADE",
+      "null_count": 150400,
+      "null_rate": 0.5103373859460413,
+      "unique_non_null": 6
+    },
+    {
+      "column": "GRADE DATE",
+      "null_count": 160575,
+      "null_rate": 0.5448632031136009,
+      "unique_non_null": 1660
+    },
+    {
+      "column": "RECORD DATE",
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_non_null": 1
+    },
+    {
+      "column": "INSPECTION TYPE",
+      "null_count": 3977,
+      "null_rate": 0.01349475920151201,
+      "unique_non_null": 36
+    },
+    {
+      "column": "Latitude",
+      "null_count": 1651,
+      "null_rate": 0.0056021743630113975,
+      "unique_non_null": 24884
+    },
+    {
+      "column": "Longitude",
+      "null_count": 1651,
+      "null_rate": 0.0056021743630113975,
+      "unique_non_null": 24884
+    },
+    {
+      "column": "Community Board",
+      "null_count": 4733,
+      "null_rate": 0.016060018934059932,
+      "unique_non_null": 69
+    },
+    {
+      "column": "Council District",
+      "null_count": 4719,
+      "null_rate": 0.01601251412419793,
+      "unique_non_null": 51
+    },
+    {
+      "column": "Census Tract",
+      "null_count": 4719,
+      "null_rate": 0.01601251412419793,
+      "unique_non_null": 1179
+    },
+    {
+      "column": "BIN",
+      "null_count": 5877,
+      "null_rate": 0.019941840539926096,
+      "unique_non_null": 21446
+    },
+    {
+      "column": "BBL",
+      "null_count": 1651,
+      "null_rate": 0.0056021743630113975,
+      "unique_non_null": 21038
+    },
+    {
+      "column": "NTA",
+      "null_count": 4733,
+      "null_rate": 0.016060018934059932,
+      "unique_non_null": 193
+    },
+    {
+      "column": "Location",
+      "null_count": 4733,
+      "null_rate": 0.016060018934059932,
+      "unique_non_null": 24883
+    }
+  ],
+  "overview": {
+    "raw_min_inspection_date": "1900-01-01 00:00:00",
+    "max_inspection_date": "2026-10-29 00:00:00",
+    "min_real_inspection_date": "2007-08-10 00:00:00",
+    "min_record_date": "2026-10-30 00:00:00",
+    "max_record_date": "2026-10-30 00:00:00",
+    "invalid_inspection_dates": 0,
+    "invalid_grade_dates": 0,
+    "invalid_record_dates": 0,
+    "placeholder_inspection_dates": 3977,
+    "future_inspection_dates": 0,
+    "future_grade_dates": 0,
+    "other_pre_2000_inspection_dates": 0,
+    "inspection_dates_before_2010": 84,
+    "inspection_dates_over_10_years_old": 295,
+    "distinct_camis": 31422,
+    "null_camis": 0,
+    "min_camis_length": 8,
+    "max_camis_length": 8,
+    "non_digit_camis": 0
+  },
+  "score": {
+    "missing": 17452,
+    "invalid": 0,
+    "negative": 0,
+    "minimum": 0.0,
+    "maximum": 214.0,
+    "mean": 25.68127536022795,
+    "median": 22.0,
+    "p25": 12.0,
+    "p75": 33.0,
+    "score_zero": 2616,
+    "score_1_13": 102999,
+    "score_14_27": 74570,
+    "score_28_plus": 97070
+  },
+  "enum_frequencies": {
+    "grade": [
+      {
+        "value": "<NULL>",
+        "row_count": 150400
+      },
+      {
+        "value": "A",
+        "row_count": 97528
+      },
+      {
+        "value": "B",
+        "row_count": 17743
+      },
+      {
+        "value": "C",
+        "row_count": 12826
+      },
+      {
+        "value": "N",
+        "row_count": 10187
+      },
+      {
+        "value": "Z",
+        "row_count": 5315
+      },
+      {
+        "value": "P",
+        "row_count": 708
+      }
+    ],
+    "boro": [
+      {
+        "value": "Manhattan",
+        "row_count": 108985
+      },
+      {
+        "value": "Brooklyn",
+        "row_count": 74468
+      },
+      {
+        "value": "Queens",
+        "row_count": 74053
+      },
+      {
+        "value": "Bronx",
+        "row_count": 27490
+      },
+      {
+        "value": "Staten Island",
+        "row_count": 9417
+      },
+      {
+        "value": "0",
+        "row_count": 294
+      }
+    ],
+    "critical_flag": [
+      {
+        "value": "Critical",
+        "row_count": 154075
+      },
+      {
+        "value": "Not Critical",
+        "row_count": 131773
+      },
+      {
+        "value": "Not Applicable",
+        "row_count": 8859
+      }
+    ]
+  },
+  "core_field_frequencies": {
+    "action": [
+      {
+        "value": "Violations were cited in the following area(s).",
+        "row_count": 273761
+      },
+      {
+        "value": "Establishment Closed by DOHMH. Violations were cited in the following area(s) and those requiring immediate action were addressed.",
+        "row_count": 11121
+      },
+      {
+        "value": "<NULL>",
+        "row_count": 3977
+      },
+      {
+        "value": "No violations were recorded at the time of this inspection.",
+        "row_count": 2958
+      },
+      {
+        "value": "Establishment re-opened by DOHMH.",
+        "row_count": 1629
+      },
+      {
+        "value": "Establishment re-closed by DOHMH.",
+        "row_count": 1261
+      }
+    ],
+    "violation_code": [
+      {
+        "value": "10F",
+        "row_count": 41057
+      },
+      {
+        "value": "08A",
+        "row_count": 25070
+      },
+      {
+        "value": "06C",
+        "row_count": 19004
+      },
+      {
+        "value": "10B",
+        "row_count": 18919
+      },
+      {
+        "value": "02G",
+        "row_count": 18862
+      },
+      {
+        "value": "06D",
+        "row_count": 18450
+      },
+      {
+        "value": "02B",
+        "row_count": 15360
+      },
+      {
+        "value": "04L",
+        "row_count": 13751
+      },
+      {
+        "value": "04N",
+        "row_count": 11391
+      },
+      {
+        "value": "04A",
+        "row_count": 7672
+      },
+      {
+        "value": "10G",
+        "row_count": 7438
+      },
+      {
+        "value": "<NULL>",
+        "row_count": 7052
+      },
+      {
+        "value": "04H",
+        "row_count": 6238
+      },
+      {
+        "value": "05D",
+        "row_count": 5506
+      },
+      {
+        "value": "06F",
+        "row_count": 5359
+      },
+      {
+        "value": "06E",
+        "row_count": 5132
+      },
+      {
+        "value": "04M",
+        "row_count": 5085
+      },
+      {
+        "value": "08C",
+        "row_count": 5033
+      },
+      {
+        "value": "06A",
+        "row_count": 4940
+      },
+      {
+        "value": "09C",
+        "row_count": 4278
+      }
+    ],
+    "inspection_type": [
+      {
+        "value": "Cycle Inspection / Initial Inspection",
+        "row_count": 157549
+      },
+      {
+        "value": "Cycle Inspection / Re-inspection",
+        "row_count": 56545
+      },
+      {
+        "value": "Pre-permit (Operational) / Initial Inspection",
+        "row_count": 40070
+      },
+      {
+        "value": "Pre-permit (Operational) / Re-inspection",
+        "row_count": 10514
+      },
+      {
+        "value": "Administrative Miscellaneous / Initial Inspection",
+        "row_count": 9616
+      },
+      {
+        "value": "<NULL>",
+        "row_count": 3977
+      },
+      {
+        "value": "Pre-permit (Non-operational) / Initial Inspection",
+        "row_count": 3408
+      },
+      {
+        "value": "Cycle Inspection / Reopening Inspection",
+        "row_count": 2437
+      },
+      {
+        "value": "Cycle Inspection / Compliance Inspection",
+        "row_count": 1778
+      },
+      {
+        "value": "Pre-permit (Operational) / Compliance Inspection",
+        "row_count": 1741
+      },
+      {
+        "value": "Administrative Miscellaneous / Re-inspection",
+        "row_count": 1738
+      },
+      {
+        "value": "Inter-Agency Task Force / Initial Inspection",
+        "row_count": 1396
+      },
+      {
+        "value": "Pre-permit (Operational) / Reopening Inspection",
+        "row_count": 921
+      },
+      {
+        "value": "Smoke-Free Air Act / Initial Inspection",
+        "row_count": 652
+      },
+      {
+        "value": "Pre-permit (Non-operational) / Re-inspection",
+        "row_count": 520
+      },
+      {
+        "value": "Calorie Posting / Initial Inspection",
+        "row_count": 482
+      },
+      {
+        "value": "Trans Fat / Initial Inspection",
+        "row_count": 432
+      },
+      {
+        "value": "Pre-permit (Operational) / Second Compliance Inspection",
+        "row_count": 159
+      },
+      {
+        "value": "Administrative Miscellaneous / Compliance Inspection",
+        "row_count": 143
+      },
+      {
+        "value": "Cycle Inspection / Second Compliance Inspection",
+        "row_count": 90
+      },
+      {
+        "value": "Sodium Warning / Initial Inspection",
+        "row_count": 85
+      },
+      {
+        "value": "Calorie Posting / Re-inspection",
+        "row_count": 83
+      },
+      {
+        "value": "Pre-permit (Non-operational) / Compliance Inspection",
+        "row_count": 69
+      },
+      {
+        "value": "Smoke-Free Air Act / Re-inspection",
+        "row_count": 69
+      },
+      {
+        "value": "Administrative Miscellaneous / Reopening Inspection",
+        "row_count": 68
+      },
+      {
+        "value": "Trans Fat / Re-inspection",
+        "row_count": 65
+      },
+      {
+        "value": "Accelerated Inspection Program / Second Compliance Inspection",
+        "row_count": 20
+      },
+      {
+        "value": "Accelerated Inspection Program / Initial Inspection",
+        "row_count": 19
+      },
+      {
+        "value": "Administrative Miscellaneous / Second Compliance Inspection",
+        "row_count": 16
+      },
+      {
+        "value": "Pre-permit (Non-operational) / Second Compliance Inspection",
+        "row_count": 14
+      },
+      {
+        "value": "Calorie Posting / Compliance Inspection",
+        "row_count": 11
+      },
+      {
+        "value": "Smoke-Free Air Act / Compliance Inspection",
+        "row_count": 6
+      },
+      {
+        "value": "Sodium Warning / Re-inspection",
+        "row_count": 6
+      },
+      {
+        "value": "Accelerated Inspection Program / Reopening Inspection",
+        "row_count": 4
+      },
+      {
+        "value": "Trans Fat / Second Compliance Inspection",
+        "row_count": 2
+      },
+      {
+        "value": "Inter-Agency Task Force / Re-inspection",
+        "row_count": 1
+      },
+      {
+        "value": "Trans Fat / Compliance Inspection",
+        "row_count": 1
+      }
+    ]
+  },
+  "enum_drift": {
+    "action": {
+      "unexpected_values": [],
+      "expected_values_not_observed": []
+    },
+    "grade": {
+      "unexpected_values": [],
+      "expected_values_not_observed": []
+    },
+    "boro": {
+      "unexpected_values": [
+        "0"
+      ],
+      "expected_values_not_observed": []
+    },
+    "critical_flag": {
+      "unexpected_values": [],
+      "expected_values_not_observed": []
+    },
+    "inspection_type": {
+      "observed_value_count": 36,
+      "values_not_in_2018_dictionary": [
+        "Accelerated Inspection Program / Initial Inspection",
+        "Accelerated Inspection Program / Reopening Inspection",
+        "Accelerated Inspection Program / Second Compliance Inspection",
+        "Administrative Miscellaneous / Compliance Inspection",
+        "Administrative Miscellaneous / Initial Inspection",
+        "Administrative Miscellaneous / Re-inspection",
+        "Administrative Miscellaneous / Reopening Inspection",
+        "Administrative Miscellaneous / Second Compliance Inspection",
+        "Sodium Warning / Initial Inspection",
+        "Sodium Warning / Re-inspection"
+      ]
+    }
+  },
+  "duplicates": {
+    "exact_duplicate_groups": 225,
+    "rows_in_exact_duplicate_groups": 450,
+    "exact_duplicate_surplus_rows": 225,
+    "max_exact_duplicate_group_size": 2,
+    "repeated_camis": 26898,
+    "rows_with_repeated_camis": 290183,
+    "max_rows_per_camis": 92,
+    "repeated_candidate_inspection_groups": 73097,
+    "rows_in_repeated_candidate_groups": 271060,
+    "max_rows_per_candidate_group": 24,
+    "groups_with_multiple_violation_codes": 73093
+  },
+  "geography": {
+    "missing_latitude": 1651,
+    "missing_longitude": 1651,
+    "one_coordinate_missing": 0,
+    "invalid_latitude": 0,
+    "invalid_longitude": 0,
+    "zero_zero_coordinates": 3082,
+    "outside_global_bounds": 0,
+    "outside_nyc_qa_bounds": 3082,
+    "missing_location": 4733,
+    "missing_zipcode": 3142,
+    "invalid_zipcode_format": 0,
+    "outside_nyc_zip_numeric_range": 129,
+    "distinct_valid_zipcodes": 253,
+    "nyc_latitude_bounds": [
+      40.4,
+      41.0
+    ],
+    "nyc_longitude_bounds": [
+      -74.3,
+      -73.6
+    ],
+    "nyc_zip_numeric_bounds": [
+      10000,
+      11699
+    ]
+  },
+  "modeling": {
+    "inspection_key": {
+      "candidate_inspections": 92767,
+      "multirow_candidate_inspections": 73097,
+      "inspections_with_coded_violations": 89692,
+      "inspections_with_null_code": 3075,
+      "inspections_with_mixed_code_presence": 0,
+      "coded_source_rows": 287655,
+      "null_code_source_rows": 3075,
+      "distinct_inspection_violation_codes": 287430,
+      "multiple_nonnull_action_conflicts": 0,
+      "action_null_state_conflicts": 0,
+      "multiple_nonnull_score_conflicts": 0,
+      "score_null_state_conflicts": 0,
+      "multiple_nonnull_grade_conflicts": 0,
+      "grade_null_state_conflicts": 0,
+      "multiple_nonnull_grade_date_conflicts": 0,
+      "grade_date_null_state_conflicts": 0,
+      "candidate_key_fields": [
+        "CAMIS",
+        "INSPECTION DATE",
+        "INSPECTION TYPE"
+      ]
+    },
+    "restaurant_attribute_consistency": {
+      "restaurants": 31422,
+      "dba_conflicts": 0,
+      "boro_conflicts": 0,
+      "building_conflicts": 0,
+      "street_conflicts": 0,
+      "zipcode_conflicts": 0,
+      "phone_conflicts": 0,
+      "cuisine_conflicts": 0,
+      "latitude_conflicts": 0,
+      "longitude_conflicts": 0
+    },
+    "duplicate_violation_codes": {
+      "duplicate_code_groups": 225,
+      "rows_in_duplicate_code_groups": 450,
+      "duplicate_code_surplus_rows": 225,
+      "max_rows_per_code_group": 2,
+      "non_exact_duplicate_code_groups": 0,
+      "non_exact_duplicate_surplus_rows": 0,
+      "exact_duplicate_surplus_rows_in_code_groups": 225
+    },
+    "conflict_examples": {
+      "inspection": [],
+      "restaurant": [],
+      "violation": []
+    }
+  },
+  "cross_field": {
+    "score_edges": {
+      "rows_score_over_100": 2046,
+      "candidate_inspections_score_over_100": 185,
+      "fractional_score_rows": 0,
+      "zero_score_with_violation_rows": 577,
+      "missing_score_with_violation_rows": 12439
+    },
+    "violation_fields": {
+      "code_description_presence_mismatches": 0,
+      "null_code_non_na_critical_flag": 0,
+      "coded_rows_with_na_critical_flag": 1807
+    },
+    "location_consistency": {
+      "nonnull_location": 289974,
+      "unparsed_location": 0,
+      "coordinate_mismatches": 0,
+      "missing_location_with_usable_coordinates": 0
+    },
+    "null_violation_by_action": [
+      {
+        "action": "<NULL>",
+        "row_count": 3977,
+        "distinct_camis": 3977
+      },
+      {
+        "action": "No violations were recorded at the time of this inspection.",
+        "row_count": 2764,
+        "distinct_camis": 2070
+      },
+      {
+        "action": "Establishment re-opened by DOHMH.",
+        "row_count": 303,
+        "distinct_camis": 294
+      },
+      {
+        "action": "Violations were cited in the following area(s).",
+        "row_count": 5,
+        "distinct_camis": 5
+      },
+      {
+        "action": "Establishment Closed by DOHMH. Violations were cited in the following area(s) and those requiring immediate action were addressed.",
+        "row_count": 2,
+        "distinct_camis": 2
+      },
+      {
+        "action": "Establishment re-closed by DOHMH.",
+        "row_count": 1,
+        "distinct_camis": 1
+      }
+    ]
+  },
+  "anomaly_examples": [
+    {
+      "reason": "placeholder_date",
+      "CAMIS": "40355985",
+      "DBA": "FRANK RIDOLFI",
+      "BORO": "Manhattan",
+      "ZIPCODE": "10014",
+      "INSPECTION DATE": "01/01/1900",
+      "INSPECTION TYPE": null,
+      "ACTION": null,
+      "VIOLATION CODE": null,
+      "SCORE": null,
+      "GRADE": null,
+      "Latitude": "40.732048319911",
+      "Longitude": "-74.003453047588"
+    },
+    {
+      "reason": "placeholder_date",
+      "CAMIS": "40356022",
+      "DBA": "PARK AVENUE SANDWICH SHOPPE.INC.",
+      "BORO": "Manhattan",
+      "ZIPCODE": "10022",
+      "INSPECTION DATE": "01/01/1900",
+      "INSPECTION TYPE": null,
+      "ACTION": null,
+      "VIOLATION CODE": null,
+      "SCORE": null,
+      "GRADE": null,
+      "Latitude": "40.760634504797",
+      "Longitude": "-73.972457570937"
+    },
+    {
+      "reason": "old_inspection_date",
+      "CAMIS": "41036106",
+      "DBA": "SEATTLE CAFE",
+      "BORO": "Manhattan",
+      "ZIPCODE": "10029",
+      "INSPECTION DATE": "01/03/2008",
+      "INSPECTION TYPE": "Trans Fat / Re-inspection",
+      "ACTION": "No violations were recorded at the time of this inspection.",
+      "VIOLATION CODE": null,
+      "SCORE": null,
+      "GRADE": null,
+      "Latitude": "40.788259795547",
+      "Longitude": "-73.953389487013"
+    },
+    {
+      "reason": "old_inspection_date",
+      "CAMIS": "41036106",
+      "DBA": "SEATTLE CAFE",
+      "BORO": "Manhattan",
+      "ZIPCODE": "10029",
+      "INSPECTION DATE": "02/22/2008",
+      "INSPECTION TYPE": "Accelerated Inspection Program / Initial Inspection",
+      "ACTION": "Violations were cited in the following area(s).",
+      "VIOLATION CODE": "02G",
+      "SCORE": "28",
+      "GRADE": "N",
+      "Latitude": "40.788259795547",
+      "Longitude": "-73.953389487013"
+    },
+    {
+      "reason": "high_score",
+      "CAMIS": "40402222",
+      "DBA": "RAB'S COUNTRY LANE",
+      "BORO": "Staten Island",
+      "ZIPCODE": "10305",
+      "INSPECTION DATE": "08/24/2023",
+      "INSPECTION TYPE": "Cycle Inspection / Initial Inspection",
+      "ACTION": "Establishment Closed by DOHMH. Violations were cited in the following area(s) and those requiring immediate action were addressed.",
+      "VIOLATION CODE": "03E",
+      "SCORE": "120",
+      "GRADE": null,
+      "Latitude": "40.589507305947",
+      "Longitude": "-74.089442859147"
+    },
+    {
+      "reason": "high_score",
+      "CAMIS": "40402222",
+      "DBA": "RAB'S COUNTRY LANE",
+      "BORO": "Staten Island",
+      "ZIPCODE": "10305",
+      "INSPECTION DATE": "08/24/2023",
+      "INSPECTION TYPE": "Cycle Inspection / Initial Inspection",
+      "ACTION": "Establishment Closed by DOHMH. Violations were cited in the following area(s) and those requiring immediate action were addressed.",
+      "VIOLATION CODE": "05A",
+      "SCORE": "120",
+      "GRADE": null,
+      "Latitude": "40.589507305947",
+      "Longitude": "-74.089442859147"
+    },
+    {
+      "reason": "no_violation",
+      "CAMIS": "40365789",
+      "DBA": "PATSY'S ITALIAN RESTAURANT",
+      "BORO": "Manhattan",
+      "ZIPCODE": "10019",
+      "INSPECTION DATE": "04/07/2026",
+      "INSPECTION TYPE": "Administrative Miscellaneous / Re-inspection",
+      "ACTION": "No violations were recorded at the time of this inspection.",
+      "VIOLATION CODE": null,
+      "SCORE": null,
+      "GRADE": null,
+      "Latitude": "40.765618195284",
+      "Longitude": "-73.98239751366"
+    },
+    {
+      "reason": "no_violation",
+      "CAMIS": "40365789",
+      "DBA": "PATSY'S ITALIAN RESTAURANT",
+      "BORO": "Manhattan",
+      "ZIPCODE": "10019",
+      "INSPECTION DATE": "08/12/2025",
+      "INSPECTION TYPE": "Cycle Inspection / Initial Inspection",
+      "ACTION": "No violations were recorded at the time of this inspection.",
+      "VIOLATION CODE": null,
+      "SCORE": "0",
+      "GRADE": null,
+      "Latitude": "40.765618195284",
+      "Longitude": "-73.98239751366"
+    },
+    {
+      "reason": "invalid_coordinate",
+      "CAMIS": "40356078",
+      "DBA": "I. & L. DELICACIES,INC.",
+      "BORO": "Manhattan",
+      "ZIPCODE": null,
+      "INSPECTION DATE": "01/01/1900",
+      "INSPECTION TYPE": null,
+      "ACTION": null,
+      "VIOLATION CODE": null,
+      "SCORE": null,
+      "GRADE": null,
+      "Latitude": "0",
+      "Longitude": "0"
+    },
+    {
+      "reason": "invalid_coordinate",
+      "CAMIS": "40361757",
+      "DBA": "POPAL FRIED CHICKEN INC.",
+      "BORO": "Brooklyn",
+      "ZIPCODE": null,
+      "INSPECTION DATE": "01/01/1900",
+      "INSPECTION TYPE": null,
+      "ACTION": null,
+      "VIOLATION CODE": null,
+      "SCORE": null,
+      "GRADE": null,
+      "Latitude": "0",
+      "Longitude": "0"
+    },
+    {
+      "reason": "missing_zipcode",
+      "CAMIS": "40376583",
+      "DBA": "WAR MEMORIAL ICE SKATING RINK",
+      "BORO": "Staten Island",
+      "ZIPCODE": null,
+      "INSPECTION DATE": "12/13/2024",
+      "INSPECTION TYPE": "Cycle Inspection / Initial Inspection",
+      "ACTION": "Violations were cited in the following area(s).",
+      "VIOLATION CODE": "10F",
+      "SCORE": "2",
+      "GRADE": "A",
+      "Latitude": "0",
+      "Longitude": "0"
+    },
+    {
+      "reason": "missing_zipcode",
+      "CAMIS": "40379628",
+      "DBA": "HASAKI",
+      "BORO": "Manhattan",
+      "ZIPCODE": null,
+      "INSPECTION DATE": "06/13/2023",
+      "INSPECTION TYPE": "Cycle Inspection / Initial Inspection",
+      "ACTION": "Violations were cited in the following area(s).",
+      "VIOLATION CODE": "06D",
+      "SCORE": "12",
+      "GRADE": "A",
+      "Latitude": "0",
+      "Longitude": "0"
+    },
+    {
+      "reason": "unexpected_boro",
+      "CAMIS": "41654607",
+      "DBA": "BROOKLYN CRAB",
+      "BORO": "0",
+      "ZIPCODE": "07304",
+      "INSPECTION DATE": "02/18/2026",
+      "INSPECTION TYPE": "Cycle Inspection / Initial Inspection",
+      "ACTION": "Violations were cited in the following area(s).",
+      "VIOLATION CODE": "04H",
+      "SCORE": "24",
+      "GRADE": null,
+      "Latitude": null,
+      "Longitude": null
+    },
+    {
+      "reason": "unexpected_boro",
+      "CAMIS": "41654607",
+      "DBA": "BROOKLYN CRAB",
+      "BORO": "0",
+      "ZIPCODE": "07304",
+      "INSPECTION DATE": "02/18/2026",
+      "INSPECTION TYPE": "Cycle Inspection / Initial Inspection",
+      "ACTION": "Violations were cited in the following area(s).",
+      "VIOLATION CODE": "04L",
+      "SCORE": "24",
+      "GRADE": null,
+      "Latitude": null,
+      "Longitude": null
+    }
+  ]
+}

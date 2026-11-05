@@ -1,0 +1,803 @@
+{
+  "validation_version": 1,
+  "snapshot_id": "20261104T160158Z",
+  "database_path": "data/processed/nyc_restaurant_inspections.duckdb",
+  "raw_snapshot_path": "data/raw/2026-11-04/20261104T160158Z",
+  "source_sha256": "8fcbf901a073697adc87fe4802f11537e12ec19f74962df92949c90baa09c493",
+  "generated_at_utc": "2026-11-05T03:33:45.239092+00:00",
+  "overall_pass": true,
+  "summary": {
+    "total_checks": 37,
+    "passed_checks": 37,
+    "failed_checks": 0,
+    "lineage_samples": 6
+  },
+  "checks": [
+    {
+      "name": "metadata.committed_load_marker",
+      "category": "metadata",
+      "description": "The selected Snapshot has exactly one committed load marker.",
+      "failure_count": 0,
+      "passed": true
+    },
+    {
+      "name": "metadata.source_hash_matches_raw",
+      "category": "metadata",
+      "description": "The committed source hash matches the independently validated Raw CSV.",
+      "failure_count": 0,
+      "passed": true
+    },
+    {
+      "name": "metadata.marker_counts_match_tables",
+      "category": "metadata",
+      "description": "Load-marker entity counts equal counts read directly from the database.",
+      "failure_count": 0,
+      "passed": true
+    },
+    {
+      "name": "required.restaurant_fields",
+      "category": "required",
+      "description": "Restaurant keys, lineage count, and required flags are populated.",
+      "failure_count": 0,
+      "passed": true
+    },
+    {
+      "name": "required.inspection_fields",
+      "category": "required",
+      "description": "Inspection keys, dates, type, status, flags, and lineage count are populated.",
+      "failure_count": 0,
+      "passed": true
+    },
+    {
+      "name": "required.violation_fields",
+      "category": "required",
+      "description": "Violation keys, code, hash, flags, and lineage count are populated.",
+      "failure_count": 0,
+      "passed": true
+    },
+    {
+      "name": "keys.identifier_formats",
+      "category": "keys",
+      "description": "CAMIS and deterministic surrogate identifiers use their contracted formats.",
+      "failure_count": 0,
+      "passed": true
+    },
+    {
+      "name": "keys.source_hash_format",
+      "category": "keys",
+      "description": "Violation source hashes are lowercase 64-character SHA-256 values.",
+      "failure_count": 0,
+      "passed": true
+    },
+    {
+      "name": "keys.uniqueness",
+      "category": "keys",
+      "description": "Physical and candidate keys contain no duplicate groups.",
+      "failure_count": 0,
+      "passed": true
+    },
+    {
+      "name": "relationships.foreign_keys",
+      "category": "relationships",
+      "description": "Every Inspection has a Restaurant and every Violation has an Inspection.",
+      "failure_count": 0,
+      "passed": true
+    },
+    {
+      "name": "enums.restaurant_boro",
+      "category": "enums",
+      "description": "Borough values are one of the five named boroughs or the documented 0 sentinel.",
+      "failure_count": 0,
+      "passed": true
+    },
+    {
+      "name": "enums.inspection_action",
+      "category": "enums",
+      "description": "Every real Inspection has one of the five documented Action values.",
+      "failure_count": 0,
+      "passed": true
+    },
+    {
+      "name": "enums.grade",
+      "category": "enums",
+      "description": "Non-null Grades remain inside the documented source domain.",
+      "failure_count": 0,
+      "passed": true
+    },
+    {
+      "name": "enums.inspection_status",
+      "category": "enums",
+      "description": "Derived Inspection statuses remain inside the controlled clean domain.",
+      "failure_count": 0,
+      "passed": true
+    },
+    {
+      "name": "enums.critical_flag",
+      "category": "enums",
+      "description": "Canonical Violations have a documented criticality value.",
+      "failure_count": 0,
+      "passed": true
+    },
+    {
+      "name": "dates.inspection_and_record_order",
+      "category": "dates",
+      "description": "Real Inspection dates exclude the placeholder and do not follow Record Date.",
+      "failure_count": 0,
+      "passed": true
+    },
+    {
+      "name": "dates.grade_order",
+      "category": "dates",
+      "description": "Grade Date, when present, falls between Inspection Date and Record Date.",
+      "failure_count": 0,
+      "passed": true
+    },
+    {
+      "name": "dates.restaurant_record_date",
+      "category": "dates",
+      "description": "Restaurant Record Date is populated and not later than the Raw extract record date.",
+      "failure_count": 0,
+      "passed": true
+    },
+    {
+      "name": "semantics.restaurant_not_yet_inspected",
+      "category": "semantics",
+      "description": "not_yet_inspected exactly represents the absence of real Inspections.",
+      "failure_count": 0,
+      "passed": true
+    },
+    {
+      "name": "semantics.inspection_violation_flags",
+      "category": "semantics",
+      "description": "has_violations and missing_violation_code agree with child rows and Action.",
+      "failure_count": 0,
+      "passed": true
+    },
+    {
+      "name": "semantics.inspection_status_derivation",
+      "category": "semantics",
+      "description": "Inspection status is reproducible from Action and coded-Violation presence.",
+      "failure_count": 0,
+      "passed": true
+    },
+    {
+      "name": "semantics.exact_duplicate_flag",
+      "category": "semantics",
+      "description": "Exact-duplicate flag exactly represents a lineage count greater than one.",
+      "failure_count": 0,
+      "passed": true
+    },
+    {
+      "name": "raw.required_keys_and_dates",
+      "category": "raw",
+      "description": "Raw rows have CAMIS; dates parse; real rows have Inspection Type.",
+      "failure_count": 0,
+      "passed": true
+    },
+    {
+      "name": "raw.date_and_code_partitions",
+      "category": "raw",
+      "description": "Raw rows partition into placeholder/real dates and coded/null-code real rows.",
+      "failure_count": 0,
+      "passed": true
+    },
+    {
+      "name": "raw.metadata_row_count",
+      "category": "raw",
+      "description": "Independently read Raw row count agrees with immutable Snapshot metadata.",
+      "failure_count": 0,
+      "passed": true
+    },
+    {
+      "name": "raw.restaurant_functional_dependencies",
+      "category": "raw",
+      "description": "Restaurant-level source attributes have no conflicting non-null values per CAMIS.",
+      "failure_count": 0,
+      "passed": true
+    },
+    {
+      "name": "raw.inspection_functional_dependencies",
+      "category": "raw",
+      "description": "Inspection-level Action, Score, Grade, and Grade Date have one state per candidate key.",
+      "failure_count": 0,
+      "passed": true
+    },
+    {
+      "name": "raw.violation_functional_dependencies",
+      "category": "raw",
+      "description": "A candidate Inspection plus code never maps to non-identical source rows.",
+      "failure_count": 0,
+      "passed": true
+    },
+    {
+      "name": "reconciliation.entity_counts",
+      "category": "reconciliation",
+      "description": "Clean entity counts equal Raw-derived distinct business grains.",
+      "failure_count": 0,
+      "passed": true
+    },
+    {
+      "name": "reconciliation.source_row_counts",
+      "category": "reconciliation",
+      "description": "Entity lineage sums independently reconcile to Raw row partitions.",
+      "failure_count": 0,
+      "passed": true
+    },
+    {
+      "name": "reconciliation.restaurant_mapping",
+      "category": "reconciliation",
+      "description": "Every Restaurant key, representative source attributes, and lineage count match Raw.",
+      "failure_count": 0,
+      "passed": true
+    },
+    {
+      "name": "reconciliation.inspection_mapping",
+      "category": "reconciliation",
+      "description": "Every Raw candidate Inspection maps to the deterministic clean ID and lineage count.",
+      "failure_count": 0,
+      "passed": true
+    },
+    {
+      "name": "reconciliation.violation_mapping",
+      "category": "reconciliation",
+      "description": "Every coded Raw group maps to the deterministic clean ID, count, and canonical hash.",
+      "failure_count": 0,
+      "passed": true
+    },
+    {
+      "name": "reconciliation.canonical_violation_equation",
+      "category": "reconciliation",
+      "description": "Canonical Violations equal coded Raw rows minus exact-duplicate surplus.",
+      "failure_count": 0,
+      "passed": true
+    },
+    {
+      "name": "lineage.minimum_real_restaurant_samples",
+      "category": "lineage",
+      "description": "At least 6 distinct Restaurants with real Inspections have saved row-level lineage evidence.",
+      "failure_count": 0,
+      "passed": true
+    },
+    {
+      "name": "lineage.sample_mappings",
+      "category": "lineage",
+      "description": "Every saved manual-review sample passes its lineage mappings.",
+      "failure_count": 0,
+      "passed": true
+    },
+    {
+      "name": "reproducibility.repeated_validation",
+      "category": "reproducibility",
+      "description": "Repeated Validation over the same immutable Raw and database inputs returns the same deterministic fingerprint.",
+      "failure_count": 0,
+      "passed": true
+    }
+  ],
+  "reconciliation": {
+    "raw": {
+      "raw_rows": 294707,
+      "distinct_camis": 31422,
+      "placeholder_rows": 3977,
+      "real_inspection_rows": 290730,
+      "coded_real_rows": 287655,
+      "null_code_real_rows": 3075,
+      "candidate_inspections": 92767,
+      "canonical_violations": 287430,
+      "exact_duplicate_surplus_rows": 225
+    },
+    "clean": {
+      "restaurants": 31422,
+      "inspections": 92767,
+      "violations": 287430,
+      "restaurant_source_rows": 294707,
+      "inspection_source_rows": 290730,
+      "violation_source_rows": 287655,
+      "exact_duplicate_surplus_rows": 225
+    },
+    "equations": [
+      {
+        "name": "raw_date_partition",
+        "left": 294707,
+        "right": 294707,
+        "passed": true
+      },
+      {
+        "name": "real_code_partition",
+        "left": 290730,
+        "right": 290730,
+        "passed": true
+      },
+      {
+        "name": "canonical_violation_equation",
+        "left": 287430,
+        "right": 287430,
+        "passed": true
+      }
+    ]
+  },
+  "lineage_samples": [
+    {
+      "case_type": "exact_duplicate",
+      "camis": "40390409",
+      "dba": "THE FAMOUS JIMBO'S HAMBURGER PALACE",
+      "boro": "Manhattan",
+      "restaurant_raw_row_count": 17,
+      "restaurant_source_row_count": 17,
+      "inspection_id": "insp_a46646f31eed4e7a80c2bd998ce0ceb8",
+      "inspection_date": "2026-02-10",
+      "inspection_type": "Cycle Inspection / Initial Inspection",
+      "inspection_status": "violations_cited",
+      "inspection_source_row_count": 10,
+      "raw_rows": [
+        {
+          "source_row_number": 57297,
+          "source_row_hash": "8ce8e3f6a6f505d62998a48f5685933446b86267a253a5e0d5363c606f311b7c",
+          "action": "Violations were cited in the following area(s).",
+          "violation_code": "09A",
+          "violation_description": "Swollen, leaking, rusted or otherwise damaged canned food to be returned to distributor not segregated from intact product and clearly labeled DO NOT USE",
+          "critical_flag": "Not Critical"
+        },
+        {
+          "source_row_number": 59712,
+          "source_row_hash": "8ce8e3f6a6f505d62998a48f5685933446b86267a253a5e0d5363c606f311b7c",
+          "action": "Violations were cited in the following area(s).",
+          "violation_code": "09A",
+          "violation_description": "Swollen, leaking, rusted or otherwise damaged canned food to be returned to distributor not segregated from intact product and clearly labeled DO NOT USE",
+          "critical_flag": "Not Critical"
+        },
+        {
+          "source_row_number": 107202,
+          "source_row_hash": "02cecaa75f81a393b8cd6677c8df7d0b7c5fcd3293082ff9abb4dcc58e5f64a5",
+          "action": "Violations were cited in the following area(s).",
+          "violation_code": "02G",
+          "violation_description": "Cold TCS food item held above 41 °F; smoked or processed fish held above 38 °F; intact raw eggs held above 45 °F; or reduced oxygen packaged (ROP) TCS foods held above required temperatures except during active necessary preparation.",
+          "critical_flag": "Critical"
+        },
+        {
+          "source_row_number": 109310,
+          "source_row_hash": "02cecaa75f81a393b8cd6677c8df7d0b7c5fcd3293082ff9abb4dcc58e5f64a5",
+          "action": "Violations were cited in the following area(s).",
+          "violation_code": "02G",
+          "violation_description": "Cold TCS food item held above 41 °F; smoked or processed fish held above 38 °F; intact raw eggs held above 45 °F; or reduced oxygen packaged (ROP) TCS foods held above required temperatures except during active necessary preparation.",
+          "critical_flag": "Critical"
+        },
+        {
+          "source_row_number": 178651,
+          "source_row_hash": "edd7aa8107fa0612df0643227dbd0d5928b2545ce0d5dda2114e8470eb227cda",
+          "action": "Violations were cited in the following area(s).",
+          "violation_code": "06B",
+          "violation_description": "Tobacco or electronic cigarette use, eating, or drinking from open container in food preparation, food storage or dishwashing area.",
+          "critical_flag": "Critical"
+        },
+        {
+          "source_row_number": 183045,
+          "source_row_hash": "edd7aa8107fa0612df0643227dbd0d5928b2545ce0d5dda2114e8470eb227cda",
+          "action": "Violations were cited in the following area(s).",
+          "violation_code": "06B",
+          "violation_description": "Tobacco or electronic cigarette use, eating, or drinking from open container in food preparation, food storage or dishwashing area.",
+          "critical_flag": "Critical"
+        },
+        {
+          "source_row_number": 229877,
+          "source_row_hash": "adbe1746be533df29ab0a5a0cb864ab28bb75138cc2496677a1bb39b520cb0fb",
+          "action": "Violations were cited in the following area(s).",
+          "violation_code": "10G",
+          "violation_description": "Dishwashing and ware washing: Cleaning and sanitizing of tableware, including dishes, utensils, and equipment deficient.",
+          "critical_flag": "Not Critical"
+        },
+        {
+          "source_row_number": 233257,
+          "source_row_hash": "adbe1746be533df29ab0a5a0cb864ab28bb75138cc2496677a1bb39b520cb0fb",
+          "action": "Violations were cited in the following area(s).",
+          "violation_code": "10G",
+          "violation_description": "Dishwashing and ware washing: Cleaning and sanitizing of tableware, including dishes, utensils, and equipment deficient.",
+          "critical_flag": "Not Critical"
+        },
+        {
+          "source_row_number": 288839,
+          "source_row_hash": "bbf6514d23f68df92af85bb40a319b553a92612d11466f567c8e8f44e488fd07",
+          "action": "Violations were cited in the following area(s).",
+          "violation_code": "10F",
+          "violation_description": "Non-food contact surface or equipment made of unacceptable material, not kept clean, or not properly sealed, raised, spaced or movable to allow accessibility for cleaning on all sides, above and underneath the unit.",
+          "critical_flag": "Not Critical"
+        },
+        {
+          "source_row_number": 293464,
+          "source_row_hash": "bbf6514d23f68df92af85bb40a319b553a92612d11466f567c8e8f44e488fd07",
+          "action": "Violations were cited in the following area(s).",
+          "violation_code": "10F",
+          "violation_description": "Non-food contact surface or equipment made of unacceptable material, not kept clean, or not properly sealed, raised, spaced or movable to allow accessibility for cleaning on all sides, above and underneath the unit.",
+          "critical_flag": "Not Critical"
+        }
+      ],
+      "clean_violations": [
+        {
+          "violation_id": "viol_d91c79df5a974f4915ace796f15f6fbe",
+          "violation_code": "02G",
+          "source_row_hash": "02cecaa75f81a393b8cd6677c8df7d0b7c5fcd3293082ff9abb4dcc58e5f64a5",
+          "source_row_count": 2,
+          "is_exact_duplicate_group": true
+        },
+        {
+          "violation_id": "viol_95b087d021f54f136869244af4850833",
+          "violation_code": "06B",
+          "source_row_hash": "edd7aa8107fa0612df0643227dbd0d5928b2545ce0d5dda2114e8470eb227cda",
+          "source_row_count": 2,
+          "is_exact_duplicate_group": true
+        },
+        {
+          "violation_id": "viol_3630fb43d9c8a7ac314a00f251dd1d61",
+          "violation_code": "09A",
+          "source_row_hash": "8ce8e3f6a6f505d62998a48f5685933446b86267a253a5e0d5363c606f311b7c",
+          "source_row_count": 2,
+          "is_exact_duplicate_group": true
+        },
+        {
+          "violation_id": "viol_024cdee83e810719ff9c1a603e95102e",
+          "violation_code": "10F",
+          "source_row_hash": "bbf6514d23f68df92af85bb40a319b553a92612d11466f567c8e8f44e488fd07",
+          "source_row_count": 2,
+          "is_exact_duplicate_group": true
+        },
+        {
+          "violation_id": "viol_98e407dbf8f968618a568179494cdd41",
+          "violation_code": "10G",
+          "source_row_hash": "adbe1746be533df29ab0a5a0cb864ab28bb75138cc2496677a1bb39b520cb0fb",
+          "source_row_count": 2,
+          "is_exact_duplicate_group": true
+        }
+      ],
+      "checks": {
+        "restaurant_source_count_matches": true,
+        "inspection_id_matches_candidate_key": true,
+        "inspection_source_count_matches": true,
+        "source_row_numbers_are_unique": true,
+        "violation_mapping_matches": true
+      },
+      "passed": true
+    },
+    {
+      "case_type": "no_violations",
+      "camis": "40365789",
+      "dba": "PATSY'S ITALIAN RESTAURANT",
+      "boro": "Manhattan",
+      "restaurant_raw_row_count": 14,
+      "restaurant_source_row_count": 14,
+      "inspection_id": "insp_f952ce59b5fe9126e28a1425f7b36740",
+      "inspection_date": "2025-08-12",
+      "inspection_type": "Cycle Inspection / Initial Inspection",
+      "inspection_status": "no_violations",
+      "inspection_source_row_count": 1,
+      "raw_rows": [
+        {
+          "source_row_number": 194124,
+          "source_row_hash": "28870e9a01cff641f9ad7c0d8fb5af977b2ba8cc3e748c2e36305c5eae7a952f",
+          "action": "No violations were recorded at the time of this inspection.",
+          "violation_code": null,
+          "violation_description": null,
+          "critical_flag": "Not Applicable"
+        }
+      ],
+      "clean_violations": [],
+      "checks": {
+        "restaurant_source_count_matches": true,
+        "inspection_id_matches_candidate_key": true,
+        "inspection_source_count_matches": true,
+        "source_row_numbers_are_unique": true,
+        "violation_mapping_matches": true
+      },
+      "passed": true
+    },
+    {
+      "case_type": "cited_missing_code",
+      "camis": "40962335",
+      "dba": "THE SOUL SPOT",
+      "boro": "Brooklyn",
+      "restaurant_raw_row_count": 20,
+      "restaurant_source_row_count": 20,
+      "inspection_id": "insp_3c5be69c723e792a060e7111476c3f98",
+      "inspection_date": "2025-10-05",
+      "inspection_type": "Inter-Agency Task Force / Initial Inspection",
+      "inspection_status": "cited_missing_code",
+      "inspection_source_row_count": 1,
+      "raw_rows": [
+        {
+          "source_row_number": 92321,
+          "source_row_hash": "4e212d1a0d72a74af1aea9b4f4d3d0c923c547c6376e3027b5e8e55279ef96a6",
+          "action": "Violations were cited in the following area(s).",
+          "violation_code": null,
+          "violation_description": null,
+          "critical_flag": "Not Applicable"
+        }
+      ],
+      "clean_violations": [],
+      "checks": {
+        "restaurant_source_count_matches": true,
+        "inspection_id_matches_candidate_key": true,
+        "inspection_source_count_matches": true,
+        "source_row_numbers_are_unique": true,
+        "violation_mapping_matches": true
+      },
+      "passed": true
+    },
+    {
+      "case_type": "reopened",
+      "camis": "40365546",
+      "dba": "REBEN LUNCHEONETTE",
+      "boro": "Brooklyn",
+      "restaurant_raw_row_count": 28,
+      "restaurant_source_row_count": 28,
+      "inspection_id": "insp_a87a7b6f0add04e20d3f7176d999ac3e",
+      "inspection_date": "2024-03-05",
+      "inspection_type": "Cycle Inspection / Reopening Inspection",
+      "inspection_status": "reopened",
+      "inspection_source_row_count": 1,
+      "raw_rows": [
+        {
+          "source_row_number": 6227,
+          "source_row_hash": "603599b1f8333c567c9056f97fd96bbe90a1a250019283a30bef5a072353f5ae",
+          "action": "Establishment re-opened by DOHMH.",
+          "violation_code": "10F",
+          "violation_description": "Non-food contact surface or equipment made of unacceptable material, not kept clean, or not properly sealed, raised, spaced or movable to allow accessibility for cleaning on all sides, above and underneath the unit.",
+          "critical_flag": "Not Critical"
+        }
+      ],
+      "clean_violations": [
+        {
+          "violation_id": "viol_313232505e42bba7577b29e4677d981e",
+          "violation_code": "10F",
+          "source_row_hash": "603599b1f8333c567c9056f97fd96bbe90a1a250019283a30bef5a072353f5ae",
+          "source_row_count": 1,
+          "is_exact_duplicate_group": false
+        }
+      ],
+      "checks": {
+        "restaurant_source_count_matches": true,
+        "inspection_id_matches_candidate_key": true,
+        "inspection_source_count_matches": true,
+        "source_row_numbers_are_unique": true,
+        "violation_mapping_matches": true
+      },
+      "passed": true
+    },
+    {
+      "case_type": "closed",
+      "camis": "40365938",
+      "dba": "NANCY'S RESTAURANT",
+      "boro": "Queens",
+      "restaurant_raw_row_count": 15,
+      "restaurant_source_row_count": 15,
+      "inspection_id": "insp_7fed9da5f537ffde605700efb2d3df17",
+      "inspection_date": "2023-01-12",
+      "inspection_type": "Cycle Inspection / Initial Inspection",
+      "inspection_status": "closed",
+      "inspection_source_row_count": 9,
+      "raw_rows": [
+        {
+          "source_row_number": 6969,
+          "source_row_hash": "e1f5aaa0ce6309f26bd9a24c25b12e65c7c9f8bdc12b2270fea5553b235db7dc",
+          "action": "Establishment Closed by DOHMH. Violations were cited in the following area(s) and those requiring immediate action were addressed.",
+          "violation_code": "04M",
+          "violation_description": "Live roaches in facility's food or non-food area.",
+          "critical_flag": "Critical"
+        },
+        {
+          "source_row_number": 10085,
+          "source_row_hash": "44a0da7293b0e2718cebc02748c9f65ba1d287304341195c2de6dc65cbc5248f",
+          "action": "Establishment Closed by DOHMH. Violations were cited in the following area(s) and those requiring immediate action were addressed.",
+          "violation_code": "04H",
+          "violation_description": "Raw, cooked or prepared food is adulterated, contaminated, cross-contaminated, or not discarded in accordance with HACCP plan.",
+          "critical_flag": "Critical"
+        },
+        {
+          "source_row_number": 73367,
+          "source_row_hash": "8250b566ef9c3d1668d14afa98f532e9e903b6f59c30db910c4502e2e11e5c64",
+          "action": "Establishment Closed by DOHMH. Violations were cited in the following area(s) and those requiring immediate action were addressed.",
+          "violation_code": "08A",
+          "violation_description": "Establishment is not free of harborage or conditions conducive to rodents, insects or other pests.",
+          "critical_flag": "Not Critical"
+        },
+        {
+          "source_row_number": 89610,
+          "source_row_hash": "f20fadc1dc67974769754107bbc03e18ed17e8646de88cb834aaa1d575cc9b8b",
+          "action": "Establishment Closed by DOHMH. Violations were cited in the following area(s) and those requiring immediate action were addressed.",
+          "violation_code": "10F",
+          "violation_description": "Non-food contact surface or equipment made of unacceptable material, not kept clean, or not properly sealed, raised, spaced or movable to allow accessibility for cleaning on all sides, above and underneath the unit.",
+          "critical_flag": "Not Critical"
+        },
+        {
+          "source_row_number": 195475,
+          "source_row_hash": "43f7ab442068a5a4573dde1d3bc3ecc37e19bf36d6c3f2bdd62552a0dff38873",
+          "action": "Establishment Closed by DOHMH. Violations were cited in the following area(s) and those requiring immediate action were addressed.",
+          "violation_code": "08C",
+          "violation_description": "Pesticide not properly labeled or used by unlicensed individual. Pesticide, other toxic chemical improperly used/stored. Unprotected, unlocked bait station used.",
+          "critical_flag": "Not Critical"
+        },
+        {
+          "source_row_number": 198907,
+          "source_row_hash": "44c2f0763be5e1706920d195c434ba88064e49dc9fd06cd262f453f1428236fa",
+          "action": "Establishment Closed by DOHMH. Violations were cited in the following area(s) and those requiring immediate action were addressed.",
+          "violation_code": "04L",
+          "violation_description": "Evidence of mice or live mice in establishment's food or non-food areas.",
+          "critical_flag": "Critical"
+        },
+        {
+          "source_row_number": 218910,
+          "source_row_hash": "b9186961cd671f1411e076b96a8a13ed43922fa79796a5562d43be1d3955dd8d",
+          "action": "Establishment Closed by DOHMH. Violations were cited in the following area(s) and those requiring immediate action were addressed.",
+          "violation_code": "10B",
+          "violation_description": "Anti-siphonage or back-flow prevention device not provided where required; equipment or floor not properly drained; sewage disposal system in disrepair or not functioning properly. Condensation or liquid waste improperly disposed of.",
+          "critical_flag": "Not Critical"
+        },
+        {
+          "source_row_number": 256585,
+          "source_row_hash": "6362f793eb10fe20dac47de3d9a8856d5f4431a7b91e1d1dfb0ed8557073b224",
+          "action": "Establishment Closed by DOHMH. Violations were cited in the following area(s) and those requiring immediate action were addressed.",
+          "violation_code": "06D",
+          "violation_description": "Food contact surface not properly washed, rinsed and sanitized after each use and following any activity when contamination may have occurred.",
+          "critical_flag": "Critical"
+        },
+        {
+          "source_row_number": 282514,
+          "source_row_hash": "61fd6d89a4c4bb5f2cf9e62e1fbeb2d595ed980cc3a0206232d12d130ed07fd7",
+          "action": "Establishment Closed by DOHMH. Violations were cited in the following area(s) and those requiring immediate action were addressed.",
+          "violation_code": "02H",
+          "violation_description": "After cooking or removal from hot holding, TCS food not cooled by an approved method whereby the internal temperature is reduced from 140 °F to 70 °F or less within 2 hours, and from 70 °F to 41 °F or less within 4 additional hours.",
+          "critical_flag": "Critical"
+        }
+      ],
+      "clean_violations": [
+        {
+          "violation_id": "viol_42fa1da0c856c5063ac61e7e20dabc9e",
+          "violation_code": "02H",
+          "source_row_hash": "61fd6d89a4c4bb5f2cf9e62e1fbeb2d595ed980cc3a0206232d12d130ed07fd7",
+          "source_row_count": 1,
+          "is_exact_duplicate_group": false
+        },
+        {
+          "violation_id": "viol_fd7bf9d8dbc523b76037236d278fe424",
+          "violation_code": "04H",
+          "source_row_hash": "44a0da7293b0e2718cebc02748c9f65ba1d287304341195c2de6dc65cbc5248f",
+          "source_row_count": 1,
+          "is_exact_duplicate_group": false
+        },
+        {
+          "violation_id": "viol_57a17677f64c3dd317a2b2633d6e82ef",
+          "violation_code": "04L",
+          "source_row_hash": "44c2f0763be5e1706920d195c434ba88064e49dc9fd06cd262f453f1428236fa",
+          "source_row_count": 1,
+          "is_exact_duplicate_group": false
+        },
+        {
+          "violation_id": "viol_e4dcae7173fee76e1c9a968f5dfe3c3f",
+          "violation_code": "04M",
+          "source_row_hash": "e1f5aaa0ce6309f26bd9a24c25b12e65c7c9f8bdc12b2270fea5553b235db7dc",
+          "source_row_count": 1,
+          "is_exact_duplicate_group": false
+        },
+        {
+          "violation_id": "viol_e4c4ad003c6913a35294ede5c334c490",
+          "violation_code": "06D",
+          "source_row_hash": "6362f793eb10fe20dac47de3d9a8856d5f4431a7b91e1d1dfb0ed8557073b224",
+          "source_row_count": 1,
+          "is_exact_duplicate_group": false
+        },
+        {
+          "violation_id": "viol_4e4a19df46c3d554235ef0e94b611afe",
+          "violation_code": "08A",
+          "source_row_hash": "8250b566ef9c3d1668d14afa98f532e9e903b6f59c30db910c4502e2e11e5c64",
+          "source_row_count": 1,
+          "is_exact_duplicate_group": false
+        },
+        {
+          "violation_id": "viol_1495e0e1dc783da2cb19bbb2728646c2",
+          "violation_code": "08C",
+          "source_row_hash": "43f7ab442068a5a4573dde1d3bc3ecc37e19bf36d6c3f2bdd62552a0dff38873",
+          "source_row_count": 1,
+          "is_exact_duplicate_group": false
+        },
+        {
+          "violation_id": "viol_76ed8001a74dc9ed09dff9e8942d40f6",
+          "violation_code": "10B",
+          "source_row_hash": "b9186961cd671f1411e076b96a8a13ed43922fa79796a5562d43be1d3955dd8d",
+          "source_row_count": 1,
+          "is_exact_duplicate_group": false
+        },
+        {
+          "violation_id": "viol_e525490f262bb08140ff537b47bce524",
+          "violation_code": "10F",
+          "source_row_hash": "f20fadc1dc67974769754107bbc03e18ed17e8646de88cb834aaa1d575cc9b8b",
+          "source_row_count": 1,
+          "is_exact_duplicate_group": false
+        }
+      ],
+      "checks": {
+        "restaurant_source_count_matches": true,
+        "inspection_id_matches_candidate_key": true,
+        "inspection_source_count_matches": true,
+        "source_row_numbers_are_unique": true,
+        "violation_mapping_matches": true
+      },
+      "passed": true
+    },
+    {
+      "case_type": "multi_violation",
+      "camis": "30075445",
+      "dba": "MORRIS PARK BAKE SHOP",
+      "boro": "Bronx",
+      "restaurant_raw_row_count": 11,
+      "restaurant_source_row_count": 11,
+      "inspection_id": "insp_82c165f5543cd2782a2215301d68cb77",
+      "inspection_date": "2023-08-01",
+      "inspection_type": "Cycle Inspection / Initial Inspection",
+      "inspection_status": "violations_cited",
+      "inspection_source_row_count": 3,
+      "raw_rows": [
+        {
+          "source_row_number": 180499,
+          "source_row_hash": "da66fb559a8550dffed10638b4fd91619b451e39c683aabc8a76f77c2462492b",
+          "action": "Violations were cited in the following area(s).",
+          "violation_code": "08A",
+          "violation_description": "Establishment is not free of harborage or conditions conducive to rodents, insects or other pests.",
+          "critical_flag": "Not Critical"
+        },
+        {
+          "source_row_number": 198782,
+          "source_row_hash": "2b668a3e796d4f2af5e776d42cbcf25957e3e2c3407f982ac181794d63558a98",
+          "action": "Violations were cited in the following area(s).",
+          "violation_code": "04L",
+          "violation_description": "Evidence of mice or live mice in establishment's food or non-food areas.",
+          "critical_flag": "Critical"
+        },
+        {
+          "source_row_number": 211191,
+          "source_row_hash": "59703a212848bcb9f329e4c1b442e89d9c3e66dc0262a01e947abdd7a349f4a2",
+          "action": "Violations were cited in the following area(s).",
+          "violation_code": "05H",
+          "violation_description": "No approved written standard operating procedure for avoiding contamination by refillable returnable containers.",
+          "critical_flag": "Critical"
+        }
+      ],
+      "clean_violations": [
+        {
+          "violation_id": "viol_9211f15844b33654b2af83d81487ab30",
+          "violation_code": "04L",
+          "source_row_hash": "2b668a3e796d4f2af5e776d42cbcf25957e3e2c3407f982ac181794d63558a98",
+          "source_row_count": 1,
+          "is_exact_duplicate_group": false
+        },
+        {
+          "violation_id": "viol_96fde53c4e2e3746bfffad49e7a8a6ca",
+          "violation_code": "05H",
+          "source_row_hash": "59703a212848bcb9f329e4c1b442e89d9c3e66dc0262a01e947abdd7a349f4a2",
+          "source_row_count": 1,
+          "is_exact_duplicate_group": false
+        },
+        {
+          "violation_id": "viol_7b7ad7d61abcd193b37757c6db82d5ac",
+          "violation_code": "08A",
+          "source_row_hash": "da66fb559a8550dffed10638b4fd91619b451e39c683aabc8a76f77c2462492b",
+          "source_row_count": 1,
+          "is_exact_duplicate_group": false
+        }
+      ],
+      "checks": {
+        "restaurant_source_count_matches": true,
+        "inspection_id_matches_candidate_key": true,
+        "inspection_source_count_matches": true,
+        "source_row_numbers_are_unique": true,
+        "violation_mapping_matches": true
+      },
+      "passed": true
+    }
+  ],
+  "validation_fingerprint": "72f2832ff8c85e63c835827c9df8d54455c824057d40e37ddd0616d11a4783e6",
+  "repeatability": {
+    "runs": 2,
+    "fingerprints": [
+      "72f2832ff8c85e63c835827c9df8d54455c824057d40e37ddd0616d11a4783e6",
+      "72f2832ff8c85e63c835827c9df8d54455c824057d40e37ddd0616d11a4783e6"
+    ],
+    "consistent": true
+  }
+}

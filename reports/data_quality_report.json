@@ -1,0 +1,220 @@
+{
+  "quality_report_version": 1,
+  "pipeline_run_id": "20261105T033334Z_existing_raw_snapshot",
+  "generated_at_utc": "2026-11-05T03:33:45.240704+00:00",
+  "snapshot_id": "20261104T160158Z",
+  "source_sha256": "8fcbf901a073697adc87fe4802f11537e12ec19f74962df92949c90baa09c493",
+  "overall_pass": true,
+  "summary": {
+    "raw_rows": 294707,
+    "restaurants": 31422,
+    "inspections": 92767,
+    "violations": 287430,
+    "quality_issues": 19706,
+    "warning_issues": 12429,
+    "info_issues": 7277,
+    "error_issues": 0,
+    "quarantined_source_rows": 0,
+    "validation_checks": 37,
+    "failed_validation_checks": 0,
+    "lineage_samples": 6
+  },
+  "raw_contract": {
+    "metadata_sha256_matches": true,
+    "metadata_size_matches": true,
+    "metadata_row_count_matches": true,
+    "column_count": 27,
+    "null_camis": 0,
+    "non_digit_camis": 0,
+    "invalid_inspection_dates": 0,
+    "invalid_grade_dates": 0,
+    "invalid_record_dates": 0,
+    "unexpected_boros": [
+      "0"
+    ],
+    "unexpected_actions": [],
+    "unexpected_grades": [],
+    "unexpected_critical_flags": []
+  },
+  "transform": {
+    "load_eligible": true,
+    "checks": {
+      "snapshot_row_count_matches": true,
+      "staging_preserves_all_raw_rows": true,
+      "date_partition_matches": true,
+      "real_code_partition_matches": true,
+      "restaurant_lineage_covers_raw": true,
+      "inspection_lineage_covers_real_rows": true,
+      "violation_lineage_covers_coded_rows": true,
+      "canonical_violation_equation_matches": true,
+      "load_eligible": true
+    },
+    "issues_by_reason": {
+      "ACTION_CODE_CONFLICT": 194,
+      "CODED_NOT_APPLICABLE_CRITICAL_FLAG": 1807,
+      "EXACT_DUPLICATE": 225,
+      "HIGH_SCORE": 2046,
+      "INVALID_OR_MISSING_COORDINATES": 4733,
+      "INVALID_ZIPCODE": 129,
+      "MISSING_ZIPCODE": 3142,
+      "NULL_VIOLATION_CODE": 3075,
+      "OLD_INSPECTION_DATE": 84,
+      "PLACEHOLDER_DATE": 3977,
+      "UNKNOWN_BORO": 294
+    }
+  },
+  "load": {
+    "already_loaded": true,
+    "integrity": {
+      "restaurant_primary_key_duplicates": 0,
+      "inspection_primary_key_duplicates": 0,
+      "inspection_candidate_key_duplicates": 0,
+      "violation_primary_key_duplicates": 0,
+      "violation_candidate_key_duplicates": 0,
+      "orphan_inspections": 0,
+      "orphan_violations": 0
+    },
+    "transform_fingerprint": "801e54c04ce88e6fc9072f97db2c14ce5e242e1b757b0943da3df99c9ed1cc85"
+  },
+  "validation": {
+    "overall_pass": true,
+    "validation_fingerprint": "72f2832ff8c85e63c835827c9df8d54455c824057d40e37ddd0616d11a4783e6",
+    "repeatability": {
+      "runs": 2,
+      "fingerprints": [
+        "72f2832ff8c85e63c835827c9df8d54455c824057d40e37ddd0616d11a4783e6",
+        "72f2832ff8c85e63c835827c9df8d54455c824057d40e37ddd0616d11a4783e6"
+      ],
+      "consistent": true
+    },
+    "checks_by_category": {
+      "dates": 3,
+      "enums": 5,
+      "keys": 3,
+      "lineage": 2,
+      "metadata": 3,
+      "raw": 6,
+      "reconciliation": 6,
+      "relationships": 1,
+      "reproducibility": 1,
+      "required": 3,
+      "semantics": 4
+    },
+    "failed_checks_by_category": {}
+  },
+  "reconciliation": {
+    "raw": {
+      "raw_rows": 294707,
+      "distinct_camis": 31422,
+      "placeholder_rows": 3977,
+      "real_inspection_rows": 290730,
+      "coded_real_rows": 287655,
+      "null_code_real_rows": 3075,
+      "candidate_inspections": 92767,
+      "canonical_violations": 287430,
+      "exact_duplicate_surplus_rows": 225
+    },
+    "clean": {
+      "restaurants": 31422,
+      "inspections": 92767,
+      "violations": 287430,
+      "restaurant_source_rows": 294707,
+      "inspection_source_rows": 290730,
+      "violation_source_rows": 287655,
+      "exact_duplicate_surplus_rows": 225
+    },
+    "equations": [
+      {
+        "name": "raw_date_partition",
+        "left": 294707,
+        "right": 294707,
+        "passed": true
+      },
+      {
+        "name": "real_code_partition",
+        "left": 290730,
+        "right": 290730,
+        "passed": true
+      },
+      {
+        "name": "canonical_violation_equation",
+        "left": 287430,
+        "right": 287430,
+        "passed": true
+      }
+    ]
+  },
+  "known_non_blocking_warnings": {
+    "placeholder_rows": 3977,
+    "null_code_real_rows": 3075,
+    "exact_duplicate_surplus_rows": 225,
+    "missing_zipcode_rows": 3142,
+    "zero_coordinate_rows": 3082,
+    "outside_nyc_coordinate_rows": 3082,
+    "old_inspection_rows": 84,
+    "high_score_rows": 2046,
+    "borough_zero_rows": 294
+  },
+  "lineage_samples": [
+    {
+      "case_type": "exact_duplicate",
+      "camis": "40390409",
+      "dba": "THE FAMOUS JIMBO'S HAMBURGER PALACE",
+      "inspection_id": "insp_a46646f31eed4e7a80c2bd998ce0ceb8",
+      "inspection_date": "2026-02-10",
+      "raw_event_rows": 10,
+      "clean_violations": 5,
+      "passed": true
+    },
+    {
+      "case_type": "no_violations",
+      "camis": "40365789",
+      "dba": "PATSY'S ITALIAN RESTAURANT",
+      "inspection_id": "insp_f952ce59b5fe9126e28a1425f7b36740",
+      "inspection_date": "2025-08-12",
+      "raw_event_rows": 1,
+      "clean_violations": 0,
+      "passed": true
+    },
+    {
+      "case_type": "cited_missing_code",
+      "camis": "40962335",
+      "dba": "THE SOUL SPOT",
+      "inspection_id": "insp_3c5be69c723e792a060e7111476c3f98",
+      "inspection_date": "2025-10-05",
+      "raw_event_rows": 1,
+      "clean_violations": 0,
+      "passed": true
+    },
+    {
+      "case_type": "reopened",
+      "camis": "40365546",
+      "dba": "REBEN LUNCHEONETTE",
+      "inspection_id": "insp_a87a7b6f0add04e20d3f7176d999ac3e",
+      "inspection_date": "2024-03-05",
+      "raw_event_rows": 1,
+      "clean_violations": 1,
+      "passed": true
+    },
+    {
+      "case_type": "closed",
+      "camis": "40365938",
+      "dba": "NANCY'S RESTAURANT",
+      "inspection_id": "insp_7fed9da5f537ffde605700efb2d3df17",
+      "inspection_date": "2023-01-12",
+      "raw_event_rows": 9,
+      "clean_violations": 9,
+      "passed": true
+    },
+    {
+      "case_type": "multi_violation",
+      "camis": "30075445",
+      "dba": "MORRIS PARK BAKE SHOP",
+      "inspection_id": "insp_82c165f5543cd2782a2215301d68cb77",
+      "inspection_date": "2023-08-01",
+      "raw_event_rows": 3,
+      "clean_violations": 3,
+      "passed": true
+    }
+  ]
+}
