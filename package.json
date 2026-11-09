@@ -1,0 +1,10 @@
+{
+  "name": "nyc-restaurant-intelligence-dev-tools",
+  "private": true,
+  "scripts": {
+    "supabase": "supabase"
+  },
+  "devDependencies": {
+    "supabase": "3.1.0"
+  }
+}

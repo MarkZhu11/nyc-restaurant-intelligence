@@ -1,9 +1,9 @@
 # Raw Data Profile
 
-- 生成时间（UTC）：2026-11-05T03:33:37.845396+00:00
+- 生成时间（UTC）：2026-11-09T21:07:34.194470+00:00
 - Snapshot：`data/raw/2026-11-04/20261104T160158Z/restaurant_inspections.csv`
 - Snapshot ID：`20261104T160158Z`
-- Profile 耗时：2.54 秒
+- Profile 耗时：2.56 秒
 - SHA-256：`8fcbf901a073697adc87fe4802f11537e12ec19f74962df92949c90baa09c493`
 - Metadata Hash 一致：True
 

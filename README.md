@@ -77,6 +77,7 @@ Snapshot 的 Inspection candidate key；`CAMIS + INSPECTION DATE` 仍不被假�
 - pytest
 - ruff
 - pre-commit
+- Supabase PostgreSQL（可选发布目标）
 
 ## 成功标准
 
@@ -107,6 +108,25 @@ Stage 10 独立验证设计见 [docs/validate.md](docs/validate.md)，验收、�
 Stage 11 集成说明见 [docs/pipeline.md](docs/pipeline.md)，最终验收与自动质量报告见 [reports/stage11_completion_report.md](reports/stage11_completion_report.md) 和 [reports/data_quality_report.md](reports/data_quality_report.md)。Clean-room 证据见 [docs/clean_environment_verification.md](docs/clean_environment_verification.md)。
 
 ## 本地设置
+
+在当前 macOS ARM64 开发机上可使用固定版本的引导脚本：
+
+```bash
+make bootstrap
+make tool-versions
+```
+
+该命令在被 Git 忽略的 `.tools/` 中安装 GitHub CLI，通过
+`package-lock.json` 安装 Supabase CLI，并创建/更新 Python 虚拟环境。首次使用时再完成
+一次性账户与项目关联：
+
+```bash
+./.tools/bin/gh auth login --hostname github.com --git-protocol https --web
+./node_modules/.bin/supabase login
+./node_modules/.bin/supabase link --project-ref imxisobtuataudxfpuyf
+```
+
+凭据保存在系统钥匙串或 CLI 的本机配置中，不进入 Git。常规的 Python-only 设置仍可手动执行：
 
 ```bash
 python3 -m venv .venv
@@ -222,6 +242,22 @@ python -m src.load
 命令先 fail-closed 验证 Transform manifest、artifact Hash/行数和 reconciliation gate，
 再以一个 transaction 初始化 Schema、加载三张业务表、验证完整性并写入
 load marker。对同一 Snapshot 重复执行时不会重复插入。
+
+## Supabase publication
+
+Supabase 是经过验证的 Mart 发布目标，不替代本地 DuckDB 的转换、验证和 lineage。
+配置本地 `SUPABASE_DB_URL` 后可运行：
+
+```bash
+make check-supabase
+make publish-supabase
+```
+
+该命令重新验证 Transform bundle，并在一个 PostgreSQL transaction 中批量发布
+`restaurants`、`inspections`、`violations` 和 committed load marker。表默认启用 RLS，
+`anon` 与 `authenticated` 没有访问权限。连接、Schema 和安全说明见
+[docs/supabase.md](docs/supabase.md)，版本化基线见
+[`supabase/migrations/`](supabase/migrations/)。
 
 ## Independent Validation
 

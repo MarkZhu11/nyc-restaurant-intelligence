@@ -6,6 +6,8 @@ import os
 from dataclasses import dataclass
 from pathlib import Path
 
+from dotenv import load_dotenv
+
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 
 
@@ -56,8 +58,21 @@ class Settings:
     def app_token(self) -> str | None:
         return os.getenv("NYC_OPEN_DATA_APP_TOKEN") or None
 
+    @property
+    def supabase_project_url(self) -> str | None:
+        return os.getenv("SUPABASE_PROJECT_URL") or None
+
+    @property
+    def supabase_publishable_key(self) -> str | None:
+        return os.getenv("SUPABASE_PUBLISHABLE_KEY") or None
+
+    @property
+    def supabase_db_url(self) -> str | None:
+        return os.getenv("SUPABASE_DB_URL") or None
+
 
 def get_settings() -> Settings:
     """Return the immutable project settings."""
 
+    load_dotenv(PROJECT_ROOT / ".env", override=False)
     return Settings()

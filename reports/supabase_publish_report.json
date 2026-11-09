@@ -1,0 +1,18 @@
+{
+  "snapshot_id": "20261104T160158Z",
+  "transform_fingerprint": "801e54c04ce88e6fc9072f97db2c14ce5e242e1b757b0943da3df99c9ed1cc85",
+  "already_published": true,
+  "restaurants_rows": 31422,
+  "inspections_rows": 92767,
+  "violations_rows": 287430,
+  "integrity": {
+    "restaurant_primary_key_duplicates": 0,
+    "inspection_primary_key_duplicates": 0,
+    "inspection_candidate_key_duplicates": 0,
+    "violation_primary_key_duplicates": 0,
+    "violation_candidate_key_duplicates": 0,
+    "orphan_inspections": 0,
+    "orphan_violations": 0
+  },
+  "loaded_at_utc": "2026-11-09T21:08:24.058089+00:00"
+}

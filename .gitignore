@@ -9,6 +9,9 @@ htmlcov/
 build/
 dist/
 *.egg-info/
+node_modules/
+.tools/
+supabase/.temp/
 
 # Local configuration and secrets
 .env
