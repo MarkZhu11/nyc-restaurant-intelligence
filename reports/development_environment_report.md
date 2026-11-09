@@ -5,9 +5,9 @@ Date: 2026-11-09 (America/New_York)
 ## Status
 
 The Python pipeline, Local-to-Supabase path, and both CLI accounts are
-operational and verified. The Supabase project is linked and its local/remote
-migration history is aligned. The final Git commit and feature-branch push are
-in progress.
+operational and verified. The Supabase project is linked, its local/remote
+migration history is aligned, and the tested integration changes are committed
+and pushed to GitHub.
 
 ## Configuration
 
@@ -44,7 +44,7 @@ candidate secrets.
 | Supabase project health | PASS: `ACTIVE_HEALTHY`; Health Advisor has no findings |
 | GitHub CLI identity/access | PASS: `MarkZhu11`, repository `ADMIN` |
 | Supabase CLI link/migration list | PASS: target project linked; histories aligned |
-| Git commit/push | PENDING final delivery step |
+| Git commit/push | PASS: `codex/supabase-integration`, commit `b0755d7` |
 
 The Security Advisor reports one pre-existing project-level warning:
 `public.rls_auto_enable()` is a `SECURITY DEFINER` function executable by
