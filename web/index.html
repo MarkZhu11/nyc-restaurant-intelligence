@@ -261,8 +261,14 @@
 
           <div class="risk-hero">
             <div id="risk-score-ring" class="risk-score-ring" aria-label="Risk score unavailable">
-              <span id="risk-score-value">—</span>
-              <small>out of 100</small>
+              <svg class="risk-score-chart" viewBox="0 0 42 42" aria-hidden="true">
+                <circle class="risk-score-track" cx="21" cy="21" r="15.9155" pathLength="100"></circle>
+                <circle id="risk-score-arc" class="risk-score-arc" cx="21" cy="21" r="15.9155" pathLength="100" stroke-dasharray="0 100"></circle>
+              </svg>
+              <span class="risk-score-copy">
+                <strong id="risk-score-value">—</strong>
+                <small>out of 100</small>
+              </span>
             </div>
             <div class="risk-summary">
               <div class="risk-summary-badges">

@@ -10,7 +10,6 @@ import {
   scoreTone,
 } from "./lib/metrics.mjs";
 import {
-  componentPercent,
   formatEvidenceConfidence,
   formatRiskBand,
   formatRiskObserved,
@@ -55,6 +54,7 @@ const elements = {
   riskResults: document.querySelector("#risk-results"),
   riskDataVersion: document.querySelector("#risk-data-version"),
   riskScoreRing: document.querySelector("#risk-score-ring"),
+  riskScoreArc: document.querySelector("#risk-score-arc"),
   riskScoreValue: document.querySelector("#risk-score-value"),
   riskBand: document.querySelector("#risk-band"),
   riskConfidence: document.querySelector("#risk-confidence"),
@@ -276,7 +276,7 @@ function renderRestaurantCards(restaurants) {
 
   restaurants.forEach((restaurant, index) => {
     const card = createElement("article", "restaurant-card");
-    card.style.setProperty("--series-color", `var(--series-${index + 1})`);
+    card.classList.add(`series-${index + 1}`);
 
     const top = createElement("div", "restaurant-card-top");
     top.append(
@@ -335,7 +335,7 @@ function renderComparisonTable(table, restaurants, rows) {
   restaurants.forEach((restaurant, index) => {
     const heading = createElement("th");
     heading.scope = "col";
-    heading.style.setProperty("--series-color", `var(--series-${index + 1})`);
+    heading.classList.add(`series-${index + 1}`);
     heading.append(
       createElement("span", "column-marker", index + 1),
       createElement("span", "", restaurant.dba || restaurant.camis),
@@ -424,7 +424,7 @@ function svgElement(tag, attributes = {}) {
 
 function renderTrendChart(restaurant, rows, index) {
   const card = createElement("article", "trend-card");
-  card.style.setProperty("--series-color", `var(--series-${index + 1})`);
+  card.classList.add(`series-${index + 1}`);
   const heading = createElement("div", "trend-card-heading");
   heading.append(
     createElement("span", "column-marker", index + 1),
@@ -527,7 +527,7 @@ function renderViolationPatterns(restaurants, patterns) {
 
   restaurants.forEach((restaurant, index) => {
     const card = createElement("article", "violation-card");
-    card.style.setProperty("--series-color", `var(--series-${index + 1})`);
+    card.classList.add(`series-${index + 1}`);
     const heading = createElement("div", "violation-heading");
     heading.append(
       createElement("span", "column-marker", index + 1),
@@ -818,11 +818,17 @@ function renderRiskComponents(components, profile) {
         component.available ? `${component.points} / ${component.maxPoints}` : `— / ${component.maxPoints}`,
       ),
     );
-    const track = createElement("div", "risk-component-track");
-    track.setAttribute("aria-hidden", "true");
-    const fill = createElement("span", "risk-component-fill");
-    fill.style.width = `${componentPercent(component.points, component.maxPoints, component.available)}%`;
-    track.append(fill);
+    const track = createElement("progress", "risk-component-track");
+    track.max = component.maxPoints;
+    track.value = component.available && Number.isFinite(Number(component.points))
+      ? Number(component.points)
+      : 0;
+    track.setAttribute(
+      "aria-label",
+      component.available
+        ? `${component.label}: ${component.points} of ${component.maxPoints} points`
+        : `${component.label}: evidence unavailable`,
+    );
     card.append(
       heading,
       createElement("p", "risk-observed", formatRiskObserved(component.id, profile)),
@@ -889,7 +895,7 @@ function renderRiskProfile(body) {
 
   renderDataVersion(body.dataVersion, elements.riskDataVersion);
   elements.riskScoreValue.textContent = hasScore ? String(score) : "—";
-  elements.riskScoreRing.style.setProperty("--risk-score", hasScore ? score : 0);
+  elements.riskScoreArc.setAttribute("stroke-dasharray", `${hasScore ? score : 0} 100`);
   elements.riskScoreRing.setAttribute("aria-label", hasScore ? `Risk score ${score} out of 100` : "Risk score unavailable");
   elements.riskBand.className = `risk-band ${tone}`;
   elements.riskBand.textContent = `${band} band`;
