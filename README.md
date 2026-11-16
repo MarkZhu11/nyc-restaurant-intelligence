@@ -294,6 +294,8 @@ partial run 不会伪造人口数据：`fact_acs_tract` 保持为空，KPI 中�
 
 ## Restaurant Comparison frontend
 
+Production: <https://nyc-restaurant-comparison.exoticskink4.chatgpt.site>
+
 本地开发与验证：
 
 ```bash

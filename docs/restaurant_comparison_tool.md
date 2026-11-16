@@ -72,6 +72,9 @@ Missing data remains `null` through the API and is shown as an em dash in the UI
 
 ## Local frontend
 
+The public Sprint 2 deployment is available at
+<https://nyc-restaurant-comparison.exoticskink4.chatgpt.site>.
+
 Run the dependency-free static frontend:
 
 ```bash
