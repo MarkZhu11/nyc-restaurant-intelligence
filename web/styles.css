@@ -199,6 +199,38 @@ footer {
   font-size: 0.82rem;
 }
 
+.tool-switch {
+  display: inline-flex;
+  gap: 0.3rem;
+  margin-bottom: 1rem;
+  padding: 0.3rem;
+  border: 1px solid var(--line);
+  border-radius: 0.85rem;
+  background: rgba(255, 253, 248, 0.82);
+}
+
+.tool-tab {
+  min-height: 2.55rem;
+  padding: 0.55rem 0.9rem;
+  border: 0;
+  border-radius: 0.58rem;
+  color: var(--muted);
+  background: transparent;
+  font-size: 0.8rem;
+  font-weight: 780;
+  cursor: pointer;
+}
+
+.tool-tab:hover {
+  color: var(--forest);
+  background: #edf5f1;
+}
+
+.tool-tab.is-active {
+  color: white;
+  background: var(--forest);
+}
+
 .picker-panel,
 .comparison-results,
 .error-panel {
@@ -917,6 +949,255 @@ footer {
   font-size: 0.7rem;
 }
 
+.risk-tool > .picker-panel {
+  margin-top: 0;
+}
+
+.risk-selected-chip {
+  grid-column: 1 / -1;
+}
+
+.risk-hero {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: clamp(1.4rem, 4vw, 3rem);
+  align-items: center;
+  margin-top: 2rem;
+  padding: clamp(1.25rem, 3vw, 2rem);
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+  background: linear-gradient(135deg, #f3f8f5, #fffaf0);
+}
+
+.risk-score-ring {
+  --risk-score: 0;
+  display: grid;
+  width: clamp(8.5rem, 18vw, 11rem);
+  aspect-ratio: 1;
+  place-content: center;
+  border-radius: 999px;
+  background:
+    radial-gradient(circle, var(--surface) 0 58%, transparent 59%),
+    conic-gradient(var(--forest) calc(var(--risk-score) * 1%), #dfe6e1 0);
+  box-shadow: inset 0 0 0 1px rgba(12, 81, 63, 0.08);
+  text-align: center;
+}
+
+.risk-score-ring span {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(2.4rem, 6vw, 4rem);
+  line-height: 0.9;
+}
+
+.risk-score-ring small {
+  margin-top: 0.45rem;
+  color: var(--muted);
+  font-size: 0.68rem;
+  font-weight: 750;
+  text-transform: uppercase;
+}
+
+.risk-summary-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.risk-band,
+.confidence-badge {
+  display: inline-flex;
+  padding: 0.35rem 0.65rem;
+  border-radius: 999px;
+  font-size: 0.7rem;
+  font-weight: 850;
+}
+
+.risk-band.positive {
+  color: #07523d;
+  background: var(--mint);
+}
+
+.risk-band.watch {
+  color: #6d5205;
+  background: #f5edc9;
+}
+
+.risk-band.warning {
+  color: #7f4507;
+  background: var(--amber-soft);
+}
+
+.risk-band.negative {
+  color: #7e2d26;
+  background: var(--red-soft);
+}
+
+.risk-band.neutral,
+.confidence-badge {
+  color: #3d565f;
+  background: #e8eff2;
+}
+
+.risk-summary h3 {
+  margin: 0.8rem 0 0.25rem;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(1.6rem, 3vw, 2.5rem);
+  font-weight: 500;
+  letter-spacing: -0.025em;
+}
+
+.risk-summary > p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.78rem;
+}
+
+.risk-disclaimer {
+  max-width: 68ch;
+  margin-top: 0.85rem !important;
+  padding-left: 0.8rem;
+  border-left: 3px solid var(--amber);
+}
+
+.risk-components {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.8rem;
+}
+
+.risk-component {
+  min-width: 0;
+  padding: 1rem;
+  border: 1px solid var(--line);
+  border-radius: 0.8rem;
+  background: white;
+}
+
+.risk-component.is-unavailable {
+  background: #f5f6f5;
+}
+
+.risk-component-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.risk-component h4 {
+  margin: 0;
+  font-size: 0.84rem;
+}
+
+.risk-component-points {
+  flex: 0 0 auto;
+  color: var(--forest);
+  font-size: 0.75rem;
+}
+
+.risk-component.is-unavailable .risk-component-points {
+  color: var(--muted);
+}
+
+.risk-observed,
+.risk-rule {
+  margin: 0.55rem 0 0;
+  color: #40504a;
+  font-size: 0.72rem;
+}
+
+.risk-rule {
+  color: var(--muted);
+  font-size: 0.67rem;
+}
+
+.risk-component-track {
+  height: 0.38rem;
+  margin-top: 0.8rem;
+  overflow: hidden;
+  border-radius: 999px;
+  background: #e8ece9;
+}
+
+.risk-component-fill {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--forest);
+}
+
+.risk-component.is-unavailable .risk-component-track {
+  background: repeating-linear-gradient(135deg, #e2e5e3 0 5px, #f0f1f0 5px 10px);
+}
+
+.risk-context {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0;
+  margin: 0;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 0.8rem;
+  background: white;
+}
+
+.risk-context div {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.8rem 1rem;
+  border-bottom: 1px solid #e9edea;
+}
+
+.risk-context div:nth-child(odd) {
+  border-right: 1px solid #e9edea;
+}
+
+.risk-context dt {
+  color: var(--muted);
+  font-size: 0.7rem;
+}
+
+.risk-context dd {
+  margin: 0;
+  text-align: right;
+  font-size: 0.72rem;
+  font-weight: 720;
+}
+
+.risk-pattern-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.risk-pattern-list li {
+  padding: 0.9rem;
+  border: 1px solid var(--line);
+  border-radius: 0.75rem;
+  background: white;
+}
+
+.risk-pattern-list p {
+  margin: 0.45rem 0;
+  color: #40504a;
+  font-size: 0.72rem;
+}
+
+.risk-pattern-list small {
+  color: var(--muted);
+  font-size: 0.65rem;
+}
+
+.risk-pattern-empty {
+  min-height: 6rem;
+  border: 1px dashed var(--line-strong);
+  border-radius: 0.75rem;
+}
+
 .error-panel {
   margin-top: 2rem;
   padding: 1.5rem;
@@ -977,6 +1258,11 @@ footer {
   .violation-grid:has(> :nth-child(4)) {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
+
+  .risk-components,
+  .risk-pattern-list {
+    grid-template-columns: 1fr;
+  }
 }
 
 @media (max-width: 640px) {
@@ -996,6 +1282,28 @@ footer {
 
   .hero h1 {
     font-size: clamp(2.75rem, 15vw, 4.4rem);
+  }
+
+  .tool-switch {
+    display: grid;
+    grid-template-columns: 1fr;
+    width: 100%;
+  }
+
+  .risk-hero {
+    grid-template-columns: 1fr;
+  }
+
+  .risk-score-ring {
+    width: 9rem;
+  }
+
+  .risk-context {
+    grid-template-columns: 1fr;
+  }
+
+  .risk-context div:nth-child(odd) {
+    border-right: 0;
   }
 
   .selected-restaurants,

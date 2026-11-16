@@ -3,6 +3,8 @@
 Sprint 0 and Sprint 1 add a read-only serving contract and a responsive comparison frontend on top
 of the validated core and enrichment snapshots. Sprint 2 adds production packaging, desktop/mobile
 E2E coverage, request observability, CI, hosted delivery, and a bounded inspection-history query.
+Sprint 3 retains this contract and adds the Inspection Risk Analyzer described in
+[`inspection_risk_analyzer.md`](inspection_risk_analyzer.md).
 
 ## Architecture
 
@@ -15,7 +17,7 @@ private RLS tables
 
 The browser never receives a database password or service-role key. The Edge Function reads
 `SUPABASE_URL` and `SUPABASE_SERVICE_ROLE_KEY` from the hosted Supabase runtime and only exposes the
-documented search and comparison response shapes.
+documented search, comparison, and risk response shapes.
 
 Successful and error responses include `Server-Timing` and `X-Request-ID` headers. The function
 also writes one structured request summary to the Supabase function log without recording the
@@ -48,11 +50,12 @@ The deployed function is available at:
 ```text
 GET /functions/v1/restaurant-comparison?action=search&q=<query>&limit=12
 GET /functions/v1/restaurant-comparison?action=compare&camis=<id1>,<id2>[,<id3>,<id4>]
+GET /functions/v1/restaurant-comparison?action=risk&camis=<id>
 ```
 
 Search accepts 2–80 normalized characters. Compare accepts two to four unique eight-digit CAMIS
 identifiers. The function is read-only, applies timeouts and response caching, and does not return
-upstream database error details.
+upstream database error details. Risk accepts exactly one unique eight-digit CAMIS.
 
 ## Metric rules
 

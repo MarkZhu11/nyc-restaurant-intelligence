@@ -8,6 +8,9 @@ OPTIMIZATION_MIGRATION = (
 HISTORY_OPTIMIZATION_MIGRATION = (
     ROOT / "supabase" / "migrations" / "20261116025454_optimize_comparison_history_scope.sql"
 )
+RISK_MIGRATION = (
+    ROOT / "supabase" / "migrations" / "20261116173606_create_inspection_risk_analyzer.sql"
+)
 EDGE_FUNCTION = ROOT / "supabase" / "functions" / "restaurant-comparison" / "index.ts"
 FRONTEND_CONFIG = ROOT / "web" / "config.js"
 
@@ -87,3 +90,47 @@ def test_public_edge_function_keeps_service_credentials_server_side() -> None:
     assert "Every CAMIS must contain exactly eight digits" in source
     assert 'response.headers.set("Server-Timing"' in source
     assert 'response.headers.set("X-Request-ID"' in source
+
+
+def test_risk_profile_is_security_invoker_and_service_role_only() -> None:
+    sql = RISK_MIGRATION.read_text(encoding="utf-8").lower()
+
+    assert "create or replace view public.api_restaurant_risk_profile" in sql
+    assert "with (security_invoker = true)" in sql
+    assert "revoke all on table public.api_restaurant_risk_profile" in sql
+    assert "from public, anon, authenticated" in sql
+    assert "grant select on table public.api_restaurant_risk_profile to service_role" in sql
+
+
+def test_risk_rules_normalize_only_available_evidence_and_remain_non_predictive() -> None:
+    sql = RISK_MIGRATION.read_text(encoding="utf-8").lower()
+
+    assert "when latest_score <= 13 then 0" in sql
+    assert "when recent_score_change > 0 then 10" in sql
+    assert "when critical_inspection_count = 2 then 13" in sql
+    assert "least(repeated_violation_code_count, 3) * 5" in sql
+    assert "round(historical_non_a_rate * 10)::integer" in sql
+    assert "when days_since_last_inspection <= 365 then 2" in sql
+    assert "peer_restaurant_count < 5" in sql
+    assert "round(raw_risk_points * 100.0 / available_weight)" in sql
+    assert "false as is_predictive" in sql
+    assert "'risk_rules_v1_2026_11'::text" in sql
+
+
+def test_risk_peer_group_excludes_the_target_restaurant() -> None:
+    sql = RISK_MIGRATION.read_text(encoding="utf-8").lower()
+
+    assert "peer_restaurant.camis <> comparison.camis" in sql
+    assert "peer_bridge.nta_code = comparison.nta_code" in sql
+    assert "peer_restaurant.cuisine_description = comparison.cuisine_description" in sql
+
+
+def test_edge_function_validates_and_serves_one_risk_profile() -> None:
+    source = EDGE_FUNCTION.read_text(encoding="utf-8")
+
+    assert 'if (action === "risk")' in source
+    assert "camis.length !== 1" in source
+    assert "Risk analysis requires one eight-digit CAMIS" in source
+    assert 'fetchView("api_restaurant_risk_profile"' in source
+    assert 'event: "restaurant_intelligence_request"' in source
+    assert "buildRiskComponents(profile)" in source

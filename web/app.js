@@ -9,6 +9,13 @@ import {
   groupBy,
   scoreTone,
 } from "./lib/metrics.mjs";
+import {
+  componentPercent,
+  formatEvidenceConfidence,
+  formatRiskBand,
+  formatRiskObserved,
+  riskTone,
+} from "./lib/risk.mjs";
 
 const config = window.APP_CONFIG ?? {};
 const functionUrl = config.SUPABASE_URL
@@ -16,6 +23,9 @@ const functionUrl = config.SUPABASE_URL
   : "";
 
 const elements = {
+  toolTabs: [...document.querySelectorAll("[data-tool]")],
+  comparisonTool: document.querySelector("#comparison-tool"),
+  riskTool: document.querySelector("#risk-tool"),
   search: document.querySelector("#restaurant-search"),
   searchResults: document.querySelector("#search-results"),
   searchSpinner: document.querySelector("#search-spinner"),
@@ -36,6 +46,28 @@ const elements = {
   errorPanel: document.querySelector("#error-panel"),
   errorMessage: document.querySelector("#error-message"),
   retryButton: document.querySelector("#retry-button"),
+  riskSearch: document.querySelector("#risk-search"),
+  riskSearchResults: document.querySelector("#risk-search-results"),
+  riskSearchSpinner: document.querySelector("#risk-search-spinner"),
+  riskSelected: document.querySelector("#risk-selected"),
+  riskButton: document.querySelector("#risk-button"),
+  riskPickerMessage: document.querySelector("#risk-picker-message"),
+  riskResults: document.querySelector("#risk-results"),
+  riskDataVersion: document.querySelector("#risk-data-version"),
+  riskScoreRing: document.querySelector("#risk-score-ring"),
+  riskScoreValue: document.querySelector("#risk-score-value"),
+  riskBand: document.querySelector("#risk-band"),
+  riskConfidence: document.querySelector("#risk-confidence"),
+  riskRestaurantName: document.querySelector("#risk-restaurant-name"),
+  riskRestaurantDetail: document.querySelector("#risk-restaurant-detail"),
+  riskComponents: document.querySelector("#risk-components"),
+  riskContext: document.querySelector("#risk-context"),
+  riskPatterns: document.querySelector("#risk-patterns"),
+  riskChangeSelection: document.querySelector("#risk-change-selection"),
+  riskAnnouncement: document.querySelector("#risk-announcement"),
+  riskErrorPanel: document.querySelector("#risk-error-panel"),
+  riskErrorMessage: document.querySelector("#risk-error-message"),
+  riskRetryButton: document.querySelector("#risk-retry-button"),
 };
 
 const state = {
@@ -43,6 +75,14 @@ const state = {
   searchTimer: null,
   searchController: null,
   lastComparedIds: [],
+  hasComparisonResults: false,
+};
+
+const riskState = {
+  selected: null,
+  searchTimer: null,
+  searchController: null,
+  lastAnalyzedId: null,
 };
 
 function createElement(tag, className, text) {
@@ -547,12 +587,12 @@ function renderNeighborhoodContext(restaurants) {
   ]);
 }
 
-function renderDataVersion(version) {
+function renderDataVersion(version, target = elements.dataVersion) {
   if (!version) {
-    elements.dataVersion.textContent = "Data version unavailable";
+    target.textContent = "Data version unavailable";
     return;
   }
-  elements.dataVersion.textContent = [
+  target.textContent = [
     `Data as of ${formatDate(version.data_as_of_date)}`,
     `Core ${version.snapshot_id}`,
     version.enrichment_id ? `Enrichment ${version.enrichment_id}` : null,
@@ -569,6 +609,7 @@ function renderComparison(body) {
   renderNeighborhoodContext(restaurants);
   elements.announcement.textContent = `Comparison loaded for ${restaurants.length} restaurants.`;
   elements.errorPanel.hidden = true;
+  state.hasComparisonResults = true;
   elements.results.hidden = false;
   elements.results.scrollIntoView({ behavior: "smooth", block: "start" });
 }
@@ -626,4 +667,299 @@ elements.changeSelection.addEventListener("click", () => {
   elements.search.focus({ preventScroll: true });
 });
 
+function switchTool(tool) {
+  const showRisk = tool === "risk";
+  elements.comparisonTool.hidden = showRisk;
+  elements.results.hidden = showRisk || !state.hasComparisonResults;
+  elements.errorPanel.hidden = true;
+  elements.riskTool.hidden = !showRisk;
+  elements.toolTabs.forEach((tab) => {
+    const active = tab.dataset.tool === tool;
+    tab.classList.toggle("is-active", active);
+    tab.setAttribute("aria-pressed", String(active));
+  });
+  if (showRisk) elements.riskSearch.focus({ preventScroll: true });
+  else elements.search.focus({ preventScroll: true });
+}
+
+function closeRiskSearchResults() {
+  elements.riskSearchResults.hidden = true;
+  elements.riskSearch.setAttribute("aria-expanded", "false");
+}
+
+function renderRiskSearchResults(restaurants) {
+  elements.riskSearchResults.replaceChildren();
+  const available = restaurants.filter((restaurant) => restaurant.camis !== riskState.selected?.camis);
+  if (available.length === 0) {
+    elements.riskSearchResults.append(
+      createElement("p", "search-empty", "No matching restaurants found in the current snapshot."),
+    );
+  } else {
+    available.forEach((restaurant) => {
+      const button = createElement("button", "search-result");
+      button.type = "button";
+      button.setAttribute("role", "option");
+      const primary = createElement("span", "result-primary");
+      primary.append(
+        createElement("strong", "", restaurant.dba || "Unnamed restaurant"),
+        createElement("span", "result-grade", restaurant.boro || "NYC"),
+      );
+      const detail = [
+        restaurant.cuisine_description,
+        restaurant.boro,
+        restaurant.zipcode,
+        `CAMIS ${restaurant.camis}`,
+      ].filter(Boolean).join(" · ");
+      button.append(primary, createElement("span", "result-detail", detail));
+      button.addEventListener("click", () => selectRiskRestaurant(restaurant));
+      elements.riskSearchResults.append(button);
+    });
+  }
+  elements.riskSearchResults.hidden = false;
+  elements.riskSearch.setAttribute("aria-expanded", "true");
+}
+
+async function runRiskSearch() {
+  const query = elements.riskSearch.value.trim();
+  if (query.length < 2) {
+    closeRiskSearchResults();
+    return;
+  }
+  if (!functionUrl) {
+    showRiskError("The frontend is missing its Supabase project URL.");
+    return;
+  }
+
+  riskState.searchController?.abort();
+  riskState.searchController = new AbortController();
+  elements.riskSearchSpinner.hidden = false;
+  try {
+    const url = new URL(functionUrl);
+    url.searchParams.set("action", "search");
+    url.searchParams.set("q", query);
+    url.searchParams.set("limit", "12");
+    const body = await requestJson(url, { signal: riskState.searchController.signal });
+    renderRiskSearchResults(body.restaurants ?? []);
+  } catch (error) {
+    if (error.name !== "AbortError") {
+      elements.riskSearchResults.replaceChildren(
+        createElement("p", "search-empty", error.message || "Search failed."),
+      );
+      elements.riskSearchResults.hidden = false;
+    }
+  } finally {
+    elements.riskSearchSpinner.hidden = true;
+  }
+}
+
+function selectRiskRestaurant(restaurant) {
+  riskState.selected = restaurant;
+  elements.riskSearch.value = "";
+  elements.riskPickerMessage.textContent = "";
+  closeRiskSearchResults();
+  renderRiskSelection();
+  elements.riskButton.focus();
+}
+
+function renderRiskSelection() {
+  elements.riskSelected.replaceChildren();
+  elements.riskButton.disabled = !riskState.selected;
+  if (!riskState.selected) {
+    elements.riskSelected.append(
+      createElement("p", "selection-placeholder", "Select one restaurant to calculate its profile."),
+    );
+    return;
+  }
+
+  const restaurant = riskState.selected;
+  const chip = createElement("div", "selected-chip risk-selected-chip");
+  const order = createElement("span", "selected-order", "1");
+  const copy = createElement("span", "selected-copy");
+  copy.append(
+    createElement("strong", "", restaurant.dba || "Unnamed restaurant"),
+    createElement(
+      "small",
+      "",
+      [restaurant.boro, restaurant.cuisine_description, `CAMIS ${restaurant.camis}`]
+        .filter(Boolean)
+        .join(" · "),
+    ),
+  );
+  const remove = createElement("button", "remove-selection", "×");
+  remove.type = "button";
+  remove.setAttribute("aria-label", `Remove ${restaurant.dba || restaurant.camis}`);
+  remove.addEventListener("click", () => {
+    riskState.selected = null;
+    renderRiskSelection();
+    elements.riskSearch.focus();
+  });
+  chip.append(order, copy, remove);
+  elements.riskSelected.append(chip);
+}
+
+function setRiskBusy(busy) {
+  elements.riskButton.disabled = busy || !riskState.selected;
+  elements.riskButton.classList.toggle("is-loading", busy);
+  elements.riskButton.firstChild.textContent = busy
+    ? "Analyzing evidence…"
+    : "Analyze inspection risk";
+}
+
+function renderRiskComponents(components, profile) {
+  elements.riskComponents.replaceChildren();
+  components.forEach((component) => {
+    const card = createElement("article", `risk-component ${component.available ? "" : "is-unavailable"}`);
+    const heading = createElement("div", "risk-component-heading");
+    heading.append(
+      createElement("h4", "", component.label),
+      createElement(
+        "strong",
+        "risk-component-points",
+        component.available ? `${component.points} / ${component.maxPoints}` : `— / ${component.maxPoints}`,
+      ),
+    );
+    const track = createElement("div", "risk-component-track");
+    track.setAttribute("aria-hidden", "true");
+    const fill = createElement("span", "risk-component-fill");
+    fill.style.width = `${componentPercent(component.points, component.maxPoints, component.available)}%`;
+    track.append(fill);
+    card.append(
+      heading,
+      createElement("p", "risk-observed", formatRiskObserved(component.id, profile)),
+      track,
+      createElement("p", "risk-rule", component.description),
+    );
+    elements.riskComponents.append(card);
+  });
+}
+
+function renderRiskContext(profile) {
+  elements.riskContext.replaceChildren();
+  const rows = [
+    ["Latest inspection", `${formatDate(profile.latest_inspection_date)} · ${profile.latest_inspection_type || "Type unavailable"}`],
+    ["Inspection events", formatNumber(profile.inspection_count, { integer: true })],
+    ["Critical events", `${formatNumber(profile.critical_inspection_count, { integer: true })} · ${formatPercent(profile.critical_inspection_rate)}`],
+    ["Repeated codes", formatNumber(profile.repeated_violation_code_count, { integer: true })],
+    ["Neighborhood", profile.nta_name || "Not matched"],
+    ["Peer sample", Number(profile.peer_restaurant_count) >= 5 ? `${profile.peer_restaurant_count} other restaurants` : "Below five-restaurant minimum"],
+    ["Available evidence weight", `${profile.available_weight ?? 0} of 100`],
+    ["Methodology", profile.methodology_version || "Unavailable"],
+  ];
+  rows.forEach(([label, value]) => {
+    const row = createElement("div");
+    row.append(createElement("dt", "", label), createElement("dd", "", value));
+    elements.riskContext.append(row);
+  });
+}
+
+function renderRiskPatterns(patterns) {
+  elements.riskPatterns.replaceChildren();
+  if (patterns.length === 0) {
+    elements.riskPatterns.append(
+      createElement("p", "pattern-empty risk-pattern-empty", "No repeated violation codes found."),
+    );
+    return;
+  }
+  const list = createElement("ol", "risk-pattern-list");
+  patterns.forEach((pattern) => {
+    const item = createElement("li");
+    const top = createElement("div", "pattern-top");
+    top.append(
+      createElement("strong", "violation-code", pattern.violation_code),
+      createElement("span", "occurrence-count", `${pattern.inspection_occurrences} inspections`),
+    );
+    item.append(
+      top,
+      createElement("p", "", pattern.violation_description || "Description unavailable"),
+      createElement("small", "", `Last seen ${formatDate(pattern.last_seen_date)}`),
+    );
+    list.append(item);
+  });
+  elements.riskPatterns.append(list);
+}
+
+function renderRiskProfile(body) {
+  const profile = body.profile;
+  const hasScore = profile.risk_score !== null
+    && profile.risk_score !== undefined
+    && Number.isFinite(Number(profile.risk_score));
+  const score = hasScore ? Number(profile.risk_score) : 0;
+  const band = formatRiskBand(profile.risk_band);
+  const tone = riskTone(profile.risk_band);
+
+  renderDataVersion(body.dataVersion, elements.riskDataVersion);
+  elements.riskScoreValue.textContent = hasScore ? String(score) : "—";
+  elements.riskScoreRing.style.setProperty("--risk-score", hasScore ? score : 0);
+  elements.riskScoreRing.setAttribute("aria-label", hasScore ? `Risk score ${score} out of 100` : "Risk score unavailable");
+  elements.riskBand.className = `risk-band ${tone}`;
+  elements.riskBand.textContent = `${band} band`;
+  elements.riskConfidence.textContent = `${formatEvidenceConfidence(profile.evidence_confidence)} evidence confidence`;
+  elements.riskRestaurantName.textContent = profile.dba || "Unnamed restaurant";
+  elements.riskRestaurantDetail.textContent = [
+    profile.cuisine_description,
+    profile.address,
+    profile.boro,
+    profile.zipcode,
+    `CAMIS ${profile.camis}`,
+  ].filter(Boolean).join(" · ");
+  renderRiskComponents(body.components ?? [], profile);
+  renderRiskContext(profile);
+  renderRiskPatterns(body.violationPatterns ?? []);
+  elements.riskErrorPanel.hidden = true;
+  elements.riskResults.hidden = false;
+  elements.riskAnnouncement.textContent = `Risk profile loaded for ${profile.dba || profile.camis}: score ${hasScore ? score : "unavailable"}.`;
+  elements.riskResults.scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
+function showRiskError(message) {
+  elements.riskErrorMessage.textContent = message || "Unexpected error.";
+  elements.riskErrorPanel.hidden = false;
+  elements.riskResults.hidden = true;
+  elements.riskErrorPanel.scrollIntoView({ behavior: "smooth", block: "center" });
+}
+
+async function analyzeRisk() {
+  if (!riskState.selected || !functionUrl) {
+    if (!functionUrl) showRiskError("The frontend is missing its Supabase project URL.");
+    return;
+  }
+  riskState.lastAnalyzedId = riskState.selected.camis;
+  setRiskBusy(true);
+  elements.riskPickerMessage.textContent = "Applying seven transparent rules to the available evidence…";
+  try {
+    const url = new URL(functionUrl);
+    url.searchParams.set("action", "risk");
+    url.searchParams.set("camis", riskState.lastAnalyzedId);
+    const body = await requestJson(url);
+    renderRiskProfile(body);
+    elements.riskPickerMessage.textContent = "";
+  } catch (error) {
+    showRiskError(error.message || "Risk analysis failed.");
+    elements.riskPickerMessage.textContent = "";
+  } finally {
+    setRiskBusy(false);
+  }
+}
+
+elements.toolTabs.forEach((tab) => {
+  tab.addEventListener("click", () => switchTool(tab.dataset.tool));
+});
+elements.riskSearch.addEventListener("input", () => {
+  window.clearTimeout(riskState.searchTimer);
+  riskState.searchTimer = window.setTimeout(runRiskSearch, 280);
+});
+elements.riskSearch.addEventListener("keydown", (event) => {
+  if (event.key === "Escape") closeRiskSearchResults();
+});
+elements.riskButton.addEventListener("click", analyzeRisk);
+elements.riskRetryButton.addEventListener("click", analyzeRisk);
+elements.riskChangeSelection.addEventListener("click", () => {
+  elements.riskSearch.scrollIntoView({ behavior: "smooth", block: "center" });
+  elements.riskSearch.focus({ preventScroll: true });
+});
+document.addEventListener("click", (event) => {
+  if (!event.target.closest("#risk-tool .search-shell")) closeRiskSearchResults();
+});
+
 renderSelectedRestaurants();
+renderRiskSelection();

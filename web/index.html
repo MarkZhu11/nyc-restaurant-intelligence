@@ -11,9 +11,9 @@
     >
     <meta
       name="description"
-      content="Compare NYC restaurant inspection history, violation patterns, outdoor dining status, and neighborhood context."
+      content="Compare NYC restaurants and inspect an explainable current-state inspection risk profile."
     >
-    <title>NYC Restaurant Comparison</title>
+    <title>NYC Restaurant Intelligence Tools</title>
     <link rel="icon" href="./favicon.svg" type="image/svg+xml">
     <link rel="stylesheet" href="./styles.css">
   </head>
@@ -28,18 +28,18 @@
           <small>Inspection & neighborhood data</small>
         </span>
       </a>
-      <span class="release-pill">Comparison Beta</span>
+      <span class="release-pill">Sprint 3 Beta</span>
     </header>
 
     <main>
       <section class="hero" aria-labelledby="page-title">
         <div class="hero-copy">
           <p class="eyebrow">Evidence before assumptions</p>
-          <h1 id="page-title">Compare restaurants on the signals that matter.</h1>
+          <h1 id="page-title">Turn inspection history into decisions.</h1>
           <p class="hero-lede">
-            Put two to four active NYC restaurants side by side. See inspection trends,
-            critical violation patterns, outdoor dining matches, and neighborhood context
-            from the same validated data snapshot.
+            Compare two to four active NYC restaurants, or examine one restaurant through an
+            explainable risk profile. Every result uses the same validated inspection and
+            neighborhood snapshot.
           </p>
         </div>
         <aside class="hero-note" aria-label="How to read the inspection score">
@@ -51,7 +51,16 @@
         </aside>
       </section>
 
-      <section class="picker-panel" aria-labelledby="picker-title">
+      <nav class="tool-switch" aria-label="Restaurant intelligence tools">
+        <button class="tool-tab is-active" type="button" data-tool="comparison" aria-pressed="true">
+          Restaurant comparison
+        </button>
+        <button class="tool-tab" type="button" data-tool="risk" aria-pressed="false">
+          Inspection risk analyzer
+        </button>
+      </nav>
+
+      <section id="comparison-tool" class="picker-panel" aria-labelledby="picker-title">
         <div class="section-heading compact">
           <div>
             <p class="step-label">Step 1</p>
@@ -194,6 +203,131 @@
         <strong>We couldn't load this comparison.</strong>
         <p id="error-message"></p>
         <button id="retry-button" class="secondary-button" type="button">Try again</button>
+      </section>
+
+      <section id="risk-tool" class="risk-tool" hidden>
+        <section class="picker-panel" aria-labelledby="risk-picker-title">
+          <div class="section-heading compact">
+            <div>
+              <p class="step-label">Risk · Step 1</p>
+              <h2 id="risk-picker-title">Choose one restaurant</h2>
+            </div>
+            <span class="selection-count">Rules v1</span>
+          </div>
+
+          <div class="search-shell">
+            <label for="risk-search">Search by restaurant name, 8-digit CAMIS, or ZIP code</label>
+            <div class="search-control">
+              <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20">
+                <path d="m21 21-4.35-4.35m2.35-5.15A7.5 7.5 0 1 1 4 11.5a7.5 7.5 0 0 1 15 0Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+              <input
+                id="risk-search"
+                type="search"
+                autocomplete="off"
+                placeholder="Try “Joe's Pizza” or “50043922”"
+                aria-controls="risk-search-results"
+                aria-expanded="false"
+              >
+              <span id="risk-search-spinner" class="spinner" hidden aria-label="Searching"></span>
+            </div>
+            <div id="risk-search-results" class="search-results" role="listbox" hidden></div>
+          </div>
+
+          <div id="risk-selected" class="selected-restaurants" aria-live="polite">
+            <p class="selection-placeholder">Select one restaurant to calculate its profile.</p>
+          </div>
+
+          <div class="picker-actions">
+            <p id="risk-picker-message" class="helper-text" aria-live="polite"></p>
+            <button id="risk-button" class="primary-button" type="button" disabled>
+              Analyze inspection risk
+              <span aria-hidden="true">→</span>
+            </button>
+          </div>
+        </section>
+
+        <section id="risk-results" class="comparison-results risk-results" aria-labelledby="risk-results-title" hidden>
+          <div class="section-heading results-heading">
+            <div>
+              <p class="step-label">Risk · Step 2</p>
+              <h2 id="risk-results-title">Inspection risk profile</h2>
+              <p id="risk-data-version" class="data-version"></p>
+            </div>
+            <button id="risk-change-selection" class="secondary-button" type="button">Change restaurant</button>
+          </div>
+
+          <div id="risk-announcement" class="sr-only" aria-live="polite"></div>
+
+          <div class="risk-hero">
+            <div id="risk-score-ring" class="risk-score-ring" aria-label="Risk score unavailable">
+              <span id="risk-score-value">—</span>
+              <small>out of 100</small>
+            </div>
+            <div class="risk-summary">
+              <div class="risk-summary-badges">
+                <span id="risk-band" class="risk-band">Unavailable</span>
+                <span id="risk-confidence" class="confidence-badge">Limited evidence</span>
+              </div>
+              <h3 id="risk-restaurant-name">Restaurant</h3>
+              <p id="risk-restaurant-detail"></p>
+              <p class="risk-disclaimer">
+                This is an explainable current-state triage score, not a prediction of the next
+                inspection and not a statement of food safety.
+              </p>
+            </div>
+          </div>
+
+          <section class="result-section" aria-labelledby="risk-components-title">
+            <div class="subsection-heading">
+              <div>
+                <h3 id="risk-components-title">Why this score</h3>
+                <p>Unavailable signals are excluded from the denominator, never converted to zero risk.</p>
+              </div>
+            </div>
+            <div id="risk-components" class="risk-components"></div>
+          </section>
+
+          <section class="result-section risk-context-section" aria-labelledby="risk-context-title">
+            <div class="subsection-heading">
+              <div>
+                <h3 id="risk-context-title">Evidence context</h3>
+                <p>Observed values behind the rule components.</p>
+              </div>
+            </div>
+            <dl id="risk-context" class="risk-context"></dl>
+          </section>
+
+          <section class="result-section" aria-labelledby="risk-patterns-title">
+            <div class="subsection-heading">
+              <div>
+                <h3 id="risk-patterns-title">Repeated violation evidence</h3>
+                <p>Up to five codes cited in two or more distinct inspection events.</p>
+              </div>
+            </div>
+            <div id="risk-patterns" class="risk-patterns"></div>
+          </section>
+
+          <details class="methodology">
+            <summary>Scoring thresholds and limitations</summary>
+            <div class="methodology-grid">
+              <div><strong>Latest score · 30 points</strong><p>0–13: 0; 14–27: 15; 28+: 30.</p></div>
+              <div><strong>Trend · 10 points</strong><p>10 only when the latest comparable score worsened.</p></div>
+              <div><strong>Critical history · 20 points</strong><p>0 / 7 / 13 / 20 for 0 / 1 / 2 / 3+ critical inspections.</p></div>
+              <div><strong>Repeated codes · 15 points</strong><p>Five points per repeated code, capped at three.</p></div>
+              <div><strong>Non-A history · 10 points</strong><p>Proportional to the B/C share among valid A/B/C grades.</p></div>
+              <div><strong>Recency gap · 5 points</strong><p>0 through 180 days; 2 through 365; 5 above 365.</p></div>
+              <div><strong>Peer benchmark · 10 points</strong><p>Same cuisine and NTA; requires at least five other restaurants.</p></div>
+              <div><strong>Use limit</strong><p>Prioritize review and questions; do not treat this as a compliance decision.</p></div>
+            </div>
+          </details>
+        </section>
+
+        <section id="risk-error-panel" class="error-panel" role="alert" hidden>
+          <strong>We couldn't load this risk profile.</strong>
+          <p id="risk-error-message"></p>
+          <button id="risk-retry-button" class="secondary-button" type="button">Try again</button>
+        </section>
       </section>
     </main>
 

@@ -19,8 +19,9 @@
 | 11 · Deliver | 完成 | 统一 Pipeline、自动 Data Quality Report、clean-room 全量复跑、演示与下一阶段计划 |
 | 12 · Enrich | 完成 | 2020 NTA、2024 ACS、空间连接、Dining Out 审计匹配、NTA KPI 与 Supabase 发布 |
 
-Restaurant Comparison 的 Sprint 0–2 也已形成独立产品层：service-role-only serving views、
-公开只读 Edge Function、responsive frontend、桌面/移动 E2E、CI、可观测性与静态生产构建。
+Restaurant Intelligence 的 Sprint 0–3 已形成独立产品层：service-role-only serving views、
+公开只读 Edge Function、responsive frontend、桌面/移动 E2E、CI、可观测性，以及可解释、
+非预测性的 Inspection Risk Analyzer。
 
 前三阶段检查结果见 [reports/stages_01_03_completion_report.md](reports/stages_01_03_completion_report.md)。
 阶段 04 检查结果见 [reports/stage04_completion_report.md](reports/stage04_completion_report.md)。
@@ -292,7 +293,7 @@ partial run 不会伪造人口数据：`fact_acs_tract` 保持为空，KPI 中�
 当前验证结果见 [docs/enrichment_pipeline.md](docs/enrichment_pipeline.md) 与
 [reports/stage12_enrichment_completion_report.md](reports/stage12_enrichment_completion_report.md)。
 
-## Restaurant Comparison frontend
+## Restaurant Intelligence frontend
 
 Production: <https://nyc-restaurant-comparison.exoticskink4.chatgpt.site>
 
@@ -305,10 +306,12 @@ npm run test:e2e
 npm run serve:web
 ```
 
-Playwright 同时覆盖 1440×1000 desktop 与 390×844 mobile，包含成功 comparison、API error
-和 retry 流程。`dist/` 是可部署的静态产物；公开浏览器只连接只读 Edge Function，不包含
-service-role secret。架构、HTTP contract、指标口径与 Sprint 2 性能证据见
-[docs/restaurant_comparison_tool.md](docs/restaurant_comparison_tool.md)。
+Playwright 同时覆盖 1440×1000 desktop 与 390×844 mobile，包含成功 comparison、API error、
+retry 和 inspection risk workflow。`dist/` 是可部署的静态产物；公开浏览器只连接只读
+Edge Function，不包含 service-role secret。Comparison 架构、HTTP contract 与 Sprint 2
+性能证据见 [docs/restaurant_comparison_tool.md](docs/restaurant_comparison_tool.md)；Sprint 3
+风险规则、缺失值归一化与使用限制见
+[docs/inspection_risk_analyzer.md](docs/inspection_risk_analyzer.md)。
 
 ## Independent Validation
 
@@ -398,3 +401,5 @@ python -m src.pipeline --snapshot latest
   [docs/restaurant_comparison_tool.md](docs/restaurant_comparison_tool.md)。
 - Sprint 2（2026-11-15）：Comparison production build、Playwright E2E、GitHub Actions、
   Edge request observability、hosted Site 与 inspection-history latency optimization。
+- Sprint 3（2026-11-16）：Inspection Risk Analyzer rules v1、service-role-only risk view、
+  Edge Function v3、可解释 component UI、desktop/mobile E2E 与 live API validation。

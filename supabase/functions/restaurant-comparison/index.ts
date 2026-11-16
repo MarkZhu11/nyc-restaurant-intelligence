@@ -196,6 +196,108 @@ async function compareRestaurants(
   });
 }
 
+function buildRiskComponents(profile: JsonRecord) {
+  return [
+    {
+      id: "latest_score",
+      label: "Latest inspection score",
+      description: "DOHMH A/B/C score thresholds; lower is better.",
+      points: profile.latest_score_points,
+      maxPoints: 30,
+      available: profile.latest_score_points !== null,
+    },
+    {
+      id: "score_trend",
+      label: "Recent score direction",
+      description: "Worsening only when the two latest scored events use the same inspection program.",
+      points: profile.score_trend_points,
+      maxPoints: 10,
+      available: profile.score_trend_points !== null,
+    },
+    {
+      id: "critical_history",
+      label: "Critical violation history",
+      description: "Inspection events containing at least one critical violation.",
+      points: profile.critical_history_points,
+      maxPoints: 20,
+      available: profile.critical_history_points !== null,
+    },
+    {
+      id: "repeated_violations",
+      label: "Repeated violation codes",
+      description: "Codes cited in two or more distinct inspection events.",
+      points: profile.repeated_violation_points,
+      maxPoints: 15,
+      available: profile.repeated_violation_points !== null,
+    },
+    {
+      id: "non_a_history",
+      label: "Historical non-A share",
+      description: "B or C grades divided by valid A, B, or C grades.",
+      points: profile.non_a_history_points,
+      maxPoints: 10,
+      available: profile.non_a_history_points !== null,
+    },
+    {
+      id: "inspection_recency",
+      label: "Inspection recency gap",
+      description: "A monitoring-gap signal measured from the source data date.",
+      points: profile.inspection_recency_points,
+      maxPoints: 5,
+      available: profile.inspection_recency_points !== null,
+    },
+    {
+      id: "peer_benchmark",
+      label: "Cuisine + neighborhood benchmark",
+      description: "Critical-inspection rate versus other same-cuisine restaurants in the NTA.",
+      points: profile.peer_benchmark_points,
+      maxPoints: 10,
+      available: profile.peer_benchmark_points !== null,
+    },
+  ];
+}
+
+async function analyzeRisk(
+  requestUrl: URL,
+  environment: { projectUrl: string; serviceRoleKey: string },
+): Promise<Response> {
+  const camis = parseCamis(requestUrl.searchParams.get("camis"));
+  if (camis.length !== 1 || !/^\d{8}$/.test(camis[0])) {
+    throw new ApiError(400, "Risk analysis requires one eight-digit CAMIS.");
+  }
+
+  const profileParams = new URLSearchParams({
+    select: "*",
+    camis: `eq.${camis[0]}`,
+    limit: "1",
+  });
+  const patternParams = new URLSearchParams({
+    select: "*",
+    camis: `eq.${camis[0]}`,
+    order: "inspection_occurrences.desc,last_seen_date.desc",
+    limit: "5",
+  });
+  const versionParams = new URLSearchParams({ select: "*", limit: "1" });
+
+  const [profiles, violationPatterns, versions] = await Promise.all([
+    fetchView("api_restaurant_risk_profile", profileParams, environment),
+    fetchView("api_restaurant_violation_patterns", patternParams, environment),
+    fetchView("api_data_version", versionParams, environment),
+  ]);
+
+  const profile = profiles[0];
+  if (!profile) {
+    throw new ApiError(404, "This restaurant is no longer in the current snapshot.");
+  }
+
+  return jsonResponse({
+    dataVersion: versions[0] ?? null,
+    profile,
+    components: buildRiskComponents(profile),
+    violationPatterns,
+  });
+}
+
 Deno.serve(async (request: Request): Promise<Response> => {
   const startedAt = performance.now();
   const requestId = crypto.randomUUID();
@@ -206,7 +308,7 @@ Deno.serve(async (request: Request): Promise<Response> => {
     response.headers.set("Server-Timing", `app;dur=${durationMs}`);
     response.headers.set("X-Request-ID", requestId);
     console.info(JSON.stringify({
-      event: "restaurant_comparison_request",
+      event: "restaurant_intelligence_request",
       requestId,
       method: request.method,
       action,
@@ -235,6 +337,9 @@ Deno.serve(async (request: Request): Promise<Response> => {
     }
     if (action === "compare") {
       return finish(await compareRestaurants(requestUrl, environment));
+    }
+    if (action === "risk") {
+      return finish(await analyzeRisk(requestUrl, environment));
     }
     throw new ApiError(400, "Unknown action.");
   } catch (error) {

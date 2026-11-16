@@ -89,12 +89,64 @@ const comparison = {
   ],
 };
 
+const riskResponse = {
+  dataVersion: comparison.dataVersion,
+  profile: {
+    ...comparison.restaurants[0],
+    latest_action: "Violations were cited in the following area(s).",
+    latest_violation_count: 2,
+    latest_critical_violation_count: 1,
+    scored_inspection_count: 4,
+    critical_inspection_count: 4,
+    graded_inspection_count: 2,
+    non_a_inspection_count: 0,
+    historical_non_a_rate: 0,
+    recent_scored_score: 10,
+    previous_scored_score: 28,
+    recent_score_change: -18,
+    score_trend_comparable: true,
+    peer_restaurant_count: 23,
+    peer_inspection_count: 73,
+    peer_critical_inspection_count: 59,
+    peer_critical_inspection_rate: 0.8082,
+    latest_score_points: 0,
+    score_trend_points: 0,
+    critical_history_points: 20,
+    repeated_violation_points: 10,
+    non_a_history_points: 0,
+    inspection_recency_points: 0,
+    peer_benchmark_points: 10,
+    raw_risk_points: 40,
+    available_weight: 100,
+    risk_score: 40,
+    risk_band: "watch",
+    evidence_confidence: "high",
+    methodology_version: "risk_rules_v1_2026_11",
+    is_predictive: false,
+  },
+  components: [
+    { id: "latest_score", label: "Latest inspection score", description: "DOHMH A/B/C score thresholds; lower is better.", points: 0, maxPoints: 30, available: true },
+    { id: "score_trend", label: "Recent score direction", description: "Two comparable scored events.", points: 0, maxPoints: 10, available: true },
+    { id: "critical_history", label: "Critical violation history", description: "Critical inspection events.", points: 20, maxPoints: 20, available: true },
+    { id: "repeated_violations", label: "Repeated violation codes", description: "Repeated codes.", points: 10, maxPoints: 15, available: true },
+    { id: "non_a_history", label: "Historical non-A share", description: "B or C grade share.", points: 0, maxPoints: 10, available: true },
+    { id: "inspection_recency", label: "Inspection recency gap", description: "Monitoring gap.", points: 0, maxPoints: 5, available: true },
+    { id: "peer_benchmark", label: "Cuisine + neighborhood benchmark", description: "Peer critical rate.", points: 10, maxPoints: 10, available: true },
+  ],
+  violationPatterns: comparison.violationPatterns.slice(0, 1),
+};
+
 async function installApiMock(page, { failFirstComparison = false } = {}) {
   let comparisonCalls = 0;
   await page.route("**/functions/v1/restaurant-comparison**", async (route) => {
     const url = new URL(route.request().url());
     if (url.searchParams.get("action") === "search") {
       await route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({ query: "joe", restaurants: searchResults }) });
+      return;
+    }
+
+    if (url.searchParams.get("action") === "risk") {
+      await route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify(riskResponse) });
       return;
     }
 
@@ -148,4 +200,28 @@ test("surfaces a comparison error and succeeds on retry", async ({ page }) => {
 
   await expect(page.getByRole("heading", { name: "Comparison", exact: true })).toBeVisible();
   await expect(page.getByText("Comparison loaded for 2 restaurants.")).toBeAttached();
+});
+
+test("completes the explainable inspection risk workflow", async ({ page }) => {
+  await installApiMock(page);
+  await page.goto("/");
+  await page.getByRole("button", { name: "Inspection risk analyzer" }).click();
+
+  const search = page.getByRole("searchbox", { name: /search by restaurant name/i });
+  await search.fill("joe");
+  await page.getByRole("option", { name: /JOE & JOHN'S PIZZERIA/i }).click();
+  await page.getByRole("button", { name: "Analyze inspection risk" }).click();
+
+  await expect(page.getByRole("heading", { name: "Inspection risk profile" })).toBeVisible();
+  await expect(page.locator("#risk-score-ring")).toHaveAttribute("aria-label", "Risk score 40 out of 100");
+  await expect(page.getByText("Watch band", { exact: true })).toBeVisible();
+  await expect(page.getByText("High evidence confidence", { exact: true })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Critical violation history" })).toBeVisible();
+  await expect(page.locator(".risk-disclaimer")).toContainText("not a prediction of the next inspection");
+
+  const widths = await page.evaluate(() => ({
+    client: document.documentElement.clientWidth,
+    scroll: document.documentElement.scrollWidth,
+  }));
+  expect(widths.scroll).toBe(widths.client);
 });
