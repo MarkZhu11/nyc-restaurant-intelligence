@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta name="theme-color" content="#0c513f">
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; connect-src 'self' https://imxisobtuataudxfpuyf.supabase.co; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'"
+    >
+    <meta
+      name="description"
+      content="Compare NYC restaurant inspection history, violation patterns, outdoor dining status, and neighborhood context."
+    >
+    <title>NYC Restaurant Comparison</title>
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="./styles.css">
+  </head>
+  <body>
+    <a class="skip-link" href="#comparison-results">Skip to comparison</a>
+
+    <header class="site-header">
+      <a class="brand" href="./" aria-label="NYC Restaurant Intelligence home">
+        <span class="brand-mark" aria-hidden="true">NYC</span>
+        <span>
+          <strong>Restaurant Intelligence</strong>
+          <small>Inspection & neighborhood data</small>
+        </span>
+      </a>
+      <span class="release-pill">Comparison Beta</span>
+    </header>
+
+    <main>
+      <section class="hero" aria-labelledby="page-title">
+        <div class="hero-copy">
+          <p class="eyebrow">Evidence before assumptions</p>
+          <h1 id="page-title">Compare restaurants on the signals that matter.</h1>
+          <p class="hero-lede">
+            Put two to four active NYC restaurants side by side. See inspection trends,
+            critical violation patterns, outdoor dining matches, and neighborhood context
+            from the same validated data snapshot.
+          </p>
+        </div>
+        <aside class="hero-note" aria-label="How to read the inspection score">
+          <span class="note-icon" aria-hidden="true">↓</span>
+          <div>
+            <strong>Lower inspection scores are better.</strong>
+            <p>Missing values stay missing. They are never converted to zero.</p>
+          </div>
+        </aside>
+      </section>
+
+      <section class="picker-panel" aria-labelledby="picker-title">
+        <div class="section-heading compact">
+          <div>
+            <p class="step-label">Step 1</p>
+            <h2 id="picker-title">Choose restaurants</h2>
+          </div>
+          <span id="selection-count" class="selection-count">0 of 4 selected</span>
+        </div>
+
+        <div class="search-shell">
+          <label for="restaurant-search">Search by restaurant name, 8-digit CAMIS, or ZIP code</label>
+          <div class="search-control">
+            <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20">
+              <path d="m21 21-4.35-4.35m2.35-5.15A7.5 7.5 0 1 1 4 11.5a7.5 7.5 0 0 1 15 0Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+            <input
+              id="restaurant-search"
+              type="search"
+              autocomplete="off"
+              placeholder="Try “Joe's Pizza” or “10001”"
+              aria-controls="search-results"
+              aria-expanded="false"
+            >
+            <span id="search-spinner" class="spinner" hidden aria-label="Searching"></span>
+          </div>
+          <div id="search-results" class="search-results" role="listbox" hidden></div>
+        </div>
+
+        <div id="selected-restaurants" class="selected-restaurants" aria-live="polite">
+          <p class="selection-placeholder">Select at least two restaurants to begin.</p>
+        </div>
+
+        <div class="picker-actions">
+          <p id="picker-message" class="helper-text" aria-live="polite"></p>
+          <button id="compare-button" class="primary-button" type="button" disabled>
+            Compare selected restaurants
+            <span aria-hidden="true">→</span>
+          </button>
+        </div>
+      </section>
+
+      <section id="comparison-results" class="comparison-results" aria-labelledby="results-title" hidden>
+        <div class="section-heading results-heading">
+          <div>
+            <p class="step-label">Step 2</p>
+            <h2 id="results-title">Comparison</h2>
+            <p id="data-version" class="data-version"></p>
+          </div>
+          <button id="change-selection" class="secondary-button" type="button">Change selection</button>
+        </div>
+
+        <div id="result-announcement" class="sr-only" aria-live="polite"></div>
+
+        <section aria-labelledby="overview-title">
+          <h3 id="overview-title" class="subsection-title">Restaurant overview</h3>
+          <div id="restaurant-cards" class="restaurant-cards"></div>
+        </section>
+
+        <section class="result-section" aria-labelledby="metrics-title">
+          <div class="subsection-heading">
+            <div>
+              <h3 id="metrics-title">Core inspection metrics</h3>
+              <p>Rates use inspection events as the denominator, not violation rows.</p>
+            </div>
+          </div>
+          <div class="table-scroll">
+            <table id="metrics-table" class="comparison-table">
+              <thead></thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="result-section" aria-labelledby="trend-title">
+          <div class="subsection-heading">
+            <div>
+              <h3 id="trend-title">Recent inspection score trend</h3>
+              <p>Up to five most recent inspections; only inspections with a score are plotted.</p>
+            </div>
+          </div>
+          <div id="trend-grid" class="trend-grid"></div>
+        </section>
+
+        <section class="result-section" aria-labelledby="violations-title">
+          <div class="subsection-heading">
+            <div>
+              <h3 id="violations-title">Repeated violation patterns</h3>
+              <p>A code appears here only when cited in at least two distinct inspections.</p>
+            </div>
+          </div>
+          <div id="violation-grid" class="violation-grid"></div>
+        </section>
+
+        <section class="result-section" aria-labelledby="neighborhood-title">
+          <div class="subsection-heading">
+            <div>
+              <h3 id="neighborhood-title">Neighborhood context</h3>
+              <p>NTA metrics use 2020 geography and additive 2024 ACS measures.</p>
+            </div>
+          </div>
+          <div class="table-scroll">
+            <table id="neighborhood-table" class="comparison-table">
+              <thead></thead>
+              <tbody></tbody>
+            </table>
+          </div>
+          <p class="income-note">
+            Median household income is intentionally not shown: the source is tract-level and
+            tract medians cannot be summed or averaged into a valid NTA median.
+          </p>
+        </section>
+
+        <details class="methodology">
+          <summary>Metric definitions and limitations</summary>
+          <div class="methodology-grid">
+            <div>
+              <strong>Critical inspection rate</strong>
+              <p>Inspections with at least one critical violation divided by all inspections.</p>
+            </div>
+            <div>
+              <strong>Repeated violation code</strong>
+              <p>The same code cited in two or more distinct inspection events.</p>
+            </div>
+            <div>
+              <strong>Outdoor dining</strong>
+              <p>Confirmed means an auto-accepted entity match. No match does not mean ineligible.</p>
+            </div>
+            <div>
+              <strong>Data scope</strong>
+              <p>The DOHMH source covers active establishments and is not an openings/closures dataset.</p>
+            </div>
+            <div>
+              <strong>Inspection trend</strong>
+              <p>Different inspection programs are plotted but are not labeled as improvement or worsening.</p>
+            </div>
+          </div>
+        </details>
+      </section>
+
+      <section id="error-panel" class="error-panel" role="alert" hidden>
+        <strong>We couldn't load this comparison.</strong>
+        <p id="error-message"></p>
+        <button id="retry-button" class="secondary-button" type="button">Try again</button>
+      </section>
+    </main>
+
+    <footer>
+      <p>NYC Restaurant Intelligence · Public administrative data, presented with explicit limits.</p>
+    </footer>
+
+    <script src="./config.js"></script>
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>

@@ -6,6 +6,9 @@ __pycache__/
 .ruff_cache/
 .coverage
 htmlcov/
+artifacts/
+playwright-report/
+test-results/
 build/
 dist/
 *.egg-info/
@@ -25,6 +28,10 @@ data/staging/*
 !data/staging/.gitkeep
 data/processed/*
 !data/processed/.gitkeep
+data/enrichment/raw/*
+!data/enrichment/raw/.gitkeep
+data/enrichment/staging/*
+!data/enrichment/staging/.gitkeep
 *.duckdb
 *.duckdb.wal
 *.db

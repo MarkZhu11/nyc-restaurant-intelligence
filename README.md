@@ -17,6 +17,10 @@
 | 09 · Load | 完成 | Manifest fail-closed validation、transactional DuckDB Load、幂等重跑、完整性检查与示例 SQL |
 | 10 · Validate | 完成 | 37 项独立 checks、Raw-to-clean 对账、6 个真实餐厅 lineage 人工复核与重复结果验证 |
 | 11 · Deliver | 完成 | 统一 Pipeline、自动 Data Quality Report、clean-room 全量复跑、演示与下一阶段计划 |
+| 12 · Enrich | 完成 | 2020 NTA、2024 ACS、空间连接、Dining Out 审计匹配、NTA KPI 与 Supabase 发布 |
+
+Restaurant Comparison 的 Sprint 0–2 也已形成独立产品层：service-role-only serving views、
+公开只读 Edge Function、responsive frontend、桌面/移动 E2E、CI、可观测性与静态生产构建。
 
 前三阶段检查结果见 [reports/stages_01_03_completion_report.md](reports/stages_01_03_completion_report.md)。
 阶段 04 检查结果见 [reports/stage04_completion_report.md](reports/stage04_completion_report.md)。
@@ -24,9 +28,9 @@
 阶段 06 检查结果见 [reports/stage06_completion_report.md](reports/stage06_completion_report.md)，完整数据画像见 [reports/raw_profile.md](reports/raw_profile.md)。
 Week 1 Technical Audit 见 [docs/WEEK1_TECHNICAL_AUDIT.md](docs/WEEK1_TECHNICAL_AUDIT.md)，五项优先改进的验收结果见 [reports/week1_audit_improvements_completion_report.md](reports/week1_audit_improvements_completion_report.md)。
 
-## 当前范围
+## Core pipeline 范围
 
-Week 1–2 只处理一个官方数据源：
+Stage 01–11 的 core pipeline 只处理一个官方数据源：
 
 - 数据集：DOHMH New York City Restaurant Inspection Results
 - 数据集 ID：`43nn-pn8j`
@@ -34,7 +38,8 @@ Week 1–2 只处理一个官方数据源：
 - 官方页面：<https://data.cityofnewyork.us/Health/DOHMH-New-York-City-Restaurant-Inspection-Results/43nn-pn8j>
 - API 资源：<https://data.cityofnewyork.us/resource/43nn-pn8j.json>
 
-本阶段不开发 Dashboard、预测模型、完整选址评分，也不引入 Census 或社区边界等外部数据。地理字段只做保留和质量检查。
+Stage 12 在独立、版本化的 enrichment layer 中加入 NTA、ACS 与 Dining Out；它不改变
+core 三表粒度。当前仍不开发 Dashboard、预测模型或完整选址评分。
 
 ## 数据层
 
@@ -259,6 +264,50 @@ make publish-supabase
 [docs/supabase.md](docs/supabase.md)，版本化基线见
 [`supabase/migrations/`](supabase/migrations/)。
 
+## Geography, demographics, and Dining Out enrichment
+
+Stage 12 在不改变 core entity grain 的前提下增加版本化 enrichment：
+
+- NYC 2020 NTA boundary（`9nt8-h7nd`）和 2020 tract→NTA crosswalk（`hm78-6dwm`）；
+- 2024 ACS 5-year tract estimates 与每个 estimate 对应的 margin of error；
+- Dining Out NYC（`fpeh-f7ci`）及可审计 restaurant entity matching；
+- restaurant→NTA bridge 和 NTA restaurant KPI mart。
+
+完整运行需要在被忽略的 `.env` 中配置 `CENSUS_API_KEY`：
+
+```bash
+make enrichment
+make publish-enrichment
+```
+
+如果 Census key 尚未到位，可显式运行地理/Dining Out 阶段：
+
+```bash
+make enrichment-geography
+make publish-enrichment
+```
+
+partial run 不会伪造人口数据：`fact_acs_tract` 保持为空，KPI 中人口与 demographics
+字段为 null，load marker 标记为 `geography_dining_ready`。完整设计、指标口径、质量门禁和
+当前验证结果见 [docs/enrichment_pipeline.md](docs/enrichment_pipeline.md) 与
+[reports/stage12_enrichment_completion_report.md](reports/stage12_enrichment_completion_report.md)。
+
+## Restaurant Comparison frontend
+
+本地开发与验证：
+
+```bash
+npm run test:web
+npm run build:web
+npm run test:e2e
+npm run serve:web
+```
+
+Playwright 同时覆盖 1440×1000 desktop 与 390×844 mobile，包含成功 comparison、API error
+和 retry 流程。`dist/` 是可部署的静态产物；公开浏览器只连接只读 Edge Function，不包含
+service-role secret。架构、HTTP contract、指标口径与 Sprint 2 性能证据见
+[docs/restaurant_comparison_tool.md](docs/restaurant_comparison_tool.md)。
+
 ## Independent Validation
 
 ```bash
@@ -302,6 +351,7 @@ python -m src.pipeline --snapshot latest
 - 3 分钟演示：[docs/stage11_demo.md](docs/stage11_demo.md)
 - 下一阶段计划：[docs/next_stage.md](docs/next_stage.md)
 - Clean-room 复现：[docs/clean_environment_verification.md](docs/clean_environment_verification.md)
+- Stage 12 enrichment：[reports/stage12_enrichment_completion_report.md](reports/stage12_enrichment_completion_report.md)
 
 ## 项目结构
 
@@ -318,6 +368,7 @@ python -m src.pipeline --snapshot latest
 ├── data/
 │   ├── raw/
 │   ├── staging/
+│   ├── enrichment/
 │   └── processed/
 └── reports/
 ```
@@ -339,3 +390,9 @@ python -m src.pipeline --snapshot latest
 - Week 1 终点（2026-11-06）：完整 Raw Snapshot、数据结构说明、第一份 Raw Profile。
 - Week 2 终点（2026-11-13）：完整 ETL、DuckDB 三表、测试、质量报告和文档。
 - Stage 11 交付（2026-11-04 验证）：统一 Pipeline 与 clean-room Raw-to-DuckDB release gate。
+- Stage 12 交付（2026-11-09 验证）：NTA、2024 ACS、Dining Out 和完整 KPI enrichment 已发布。
+- Sprint 0/1（2026-11-15）：Restaurant Comparison serving contract、只读 Edge Function 和
+  responsive frontend。设计、API 与指标口径见
+  [docs/restaurant_comparison_tool.md](docs/restaurant_comparison_tool.md)。
+- Sprint 2（2026-11-15）：Comparison production build、Playwright E2E、GitHub Actions、
+  Edge request observability、hosted Site 与 inspection-history latency optimization。

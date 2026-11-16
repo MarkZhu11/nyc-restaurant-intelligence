@@ -9,6 +9,10 @@ three validated mart tables:
 - `public.violations`
 - `public.loaded_snapshots` records committed, idempotent publications
 
+Stage 12 adds backend-only enrichment tables for NTA 2020, tract crosswalk,
+ACS, restaurant geography, Dining Out matches, NTA KPIs, and the
+`public.loaded_enrichments` commit marker.
+
 ## Connected project
 
 - Project: `MarkZhu11's Project`
@@ -35,10 +39,11 @@ already supplied by the shell or deployment environment.
 
 ## Schema and security
 
-`sql/030_create_supabase_schema.sql` mirrors the DuckDB business constraints and
-adds PostgreSQL indexes for documented analysis paths. RLS is enabled on every
-table. `anon` and `authenticated` receive no table privileges or policies by
-default, so the publishable key cannot read the dataset yet.
+`sql/030_create_supabase_schema.sql` mirrors the DuckDB business constraints.
+`sql/040_create_enrichment_schema.sql` and `sql/041_harden_enrichment_access_and_indexes.sql`
+add Stage 12 tables, foreign-key indexes, and access hardening. RLS is enabled
+on every table. `anon` and `authenticated` receive no table privileges or
+policies by default, so the publishable key cannot read the dataset yet.
 
 Before exposing data to a browser, add the minimum required grants and explicit
 RLS policies. Never place a service-role or secret key in frontend code.
@@ -86,3 +91,18 @@ The publisher:
 
 The report at `reports/supabase_publish_report.json` contains counts and
 fingerprints only; it never contains the database URL or credentials.
+
+## Publish enrichment
+
+After `make enrichment` or the explicit partial command
+`make enrichment-geography`, publish with:
+
+```bash
+make publish-enrichment
+```
+
+The enrichment publisher validates source/artifact hashes and row counts, copies
+seven tables in foreign-key order, checks four orphan metrics, and writes
+`loaded_enrichments` in the same transaction. An identical second run only
+verifies the committed data. Its credential-safe report is
+`reports/supabase_enrichment_publish_report.json`.

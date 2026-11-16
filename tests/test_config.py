@@ -30,3 +30,10 @@ def test_output_paths_stay_inside_project() -> None:
 def test_camis_is_declared_as_text_identifier() -> None:
     assert CAMIS_PANDAS_DTYPE == "string"
     assert CAMIS_DUCKDB_TYPE == "VARCHAR"
+
+
+def test_census_key_strips_smart_quotes_copied_from_rich_text(monkeypatch) -> None:
+    key = "a" * 40
+    monkeypatch.setenv("CENSUS_API_KEY", f"“{key}“")
+
+    assert get_settings().census_api_key == key
