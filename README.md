@@ -314,6 +314,8 @@ Edge Function，不包含 service-role secret。Comparison 架构、HTTP contrac
 [docs/inspection_risk_analyzer.md](docs/inspection_risk_analyzer.md)；Sprint 4 的报告模板、
 `profile` contract 与打印/PDF 流程见
 [docs/customer_report_generator.md](docs/customer_report_generator.md)。
+Sprint 4 的发布、真实 API、浏览器与 PDF 验收证据见
+[reports/sprint4_completion_report.md](reports/sprint4_completion_report.md)。
 
 ## Independent Validation
 
