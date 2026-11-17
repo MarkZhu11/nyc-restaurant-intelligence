@@ -11,7 +11,7 @@
     >
     <meta
       name="description"
-      content="Compare NYC restaurants and inspect an explainable current-state inspection risk profile."
+      content="Compare NYC restaurants, inspect explainable risk, and generate client-ready reports."
     >
     <title>NYC Restaurant Intelligence Tools</title>
     <link rel="icon" href="./favicon.svg" type="image/svg+xml">
@@ -28,7 +28,7 @@
           <small>Inspection & neighborhood data</small>
         </span>
       </a>
-      <span class="release-pill">Sprint 3 Beta</span>
+      <span class="release-pill">Sprint 4 Beta</span>
     </header>
 
     <main>
@@ -39,7 +39,7 @@
           <p class="hero-lede">
             Compare two to four active NYC restaurants, or examine one restaurant through an
             explainable risk profile. Every result uses the same validated inspection and
-            neighborhood snapshot.
+            neighborhood snapshot, then turn the evidence into a client-ready report.
           </p>
         </div>
         <aside class="hero-note" aria-label="How to read the inspection score">
@@ -57,6 +57,9 @@
         </button>
         <button class="tool-tab" type="button" data-tool="risk" aria-pressed="false">
           Inspection risk analyzer
+        </button>
+        <button class="tool-tab" type="button" data-tool="report" aria-pressed="false">
+          Customer report generator
         </button>
       </nav>
 
@@ -333,6 +336,109 @@
           <strong>We couldn't load this risk profile.</strong>
           <p id="risk-error-message"></p>
           <button id="risk-retry-button" class="secondary-button" type="button">Try again</button>
+        </section>
+      </section>
+
+      <section id="report-tool" class="report-tool" hidden>
+        <section class="picker-panel" aria-labelledby="report-picker-title">
+          <div class="section-heading compact">
+            <div>
+              <p class="step-label">Report · Step 1</p>
+              <h2 id="report-picker-title">Build a client-ready report</h2>
+            </div>
+            <span id="report-selection-count" class="selection-count">0 of 1 selected</span>
+          </div>
+
+          <fieldset class="report-type-fieldset">
+            <legend>Choose a report type</legend>
+            <div class="report-type-grid" role="radiogroup" aria-label="Report type">
+              <button class="report-type-option is-active" type="button" role="radio" aria-checked="true" data-report-type="health">
+                <span class="report-type-number">01</span>
+                <strong>Health & Risk Profile</strong>
+                <small>Inspection history, explainable risk, recurring violations, and local context.</small>
+              </button>
+              <button class="report-type-option" type="button" role="radio" aria-checked="false" data-report-type="competitor">
+                <span class="report-type-number">02</span>
+                <strong>Competitor Comparison</strong>
+                <small>Side-by-side inspection and neighborhood metrics for two to four restaurants.</small>
+              </button>
+              <button class="report-type-option" type="button" role="radio" aria-checked="false" data-report-type="neighborhood">
+                <span class="report-type-number">03</span>
+                <strong>Neighborhood Market Profile</strong>
+                <small>Restaurant density, cuisine concentration, demographics, and local benchmarks.</small>
+              </button>
+            </div>
+          </fieldset>
+
+          <div class="search-shell">
+            <label for="report-search">Search by restaurant name, 8-digit CAMIS, or ZIP code</label>
+            <div class="search-control">
+              <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20">
+                <path d="m21 21-4.35-4.35m2.35-5.15A7.5 7.5 0 1 1 4 11.5a7.5 7.5 0 0 1 15 0Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+              <input
+                id="report-search"
+                type="search"
+                autocomplete="off"
+                placeholder="Select a restaurant to begin"
+                aria-controls="report-search-results"
+                aria-expanded="false"
+              >
+              <span id="report-search-spinner" class="spinner" hidden aria-label="Searching"></span>
+            </div>
+            <div id="report-search-results" class="search-results" role="listbox" hidden></div>
+          </div>
+
+          <div id="report-selected" class="selected-restaurants" aria-live="polite">
+            <p class="selection-placeholder">Select one restaurant for the Health & Risk Profile.</p>
+          </div>
+
+          <div class="picker-actions">
+            <p id="report-picker-message" class="helper-text" aria-live="polite"></p>
+            <button id="report-generate-button" class="primary-button" type="button" disabled>
+              Generate customer report
+              <span aria-hidden="true">→</span>
+            </button>
+          </div>
+        </section>
+
+        <section id="report-output" class="customer-report" aria-labelledby="generated-report-title" hidden>
+          <div class="report-toolbar" data-no-print>
+            <button id="report-change-inputs" class="secondary-button" type="button">Change report inputs</button>
+            <button id="report-print-button" class="primary-button" type="button">Print / Save as PDF</button>
+          </div>
+
+          <article id="report-document" class="report-document">
+            <header class="report-document-header">
+              <div class="report-brand-row">
+                <span class="report-brand-mark">NYC</span>
+                <span>Restaurant Intelligence</span>
+                <span class="report-client-ready">Client report</span>
+              </div>
+              <p id="report-kind-label" class="report-kicker">Restaurant Health and Risk Profile</p>
+              <h2 id="generated-report-title">Customer report</h2>
+              <p id="report-subtitle" class="report-subtitle"></p>
+              <div id="report-meta" class="report-meta"></div>
+            </header>
+
+            <section class="report-section" aria-labelledby="report-summary-title">
+              <h3 id="report-summary-title">Executive summary</h3>
+              <ul id="report-summary" class="report-summary"></ul>
+            </section>
+
+            <div id="report-body"></div>
+
+            <footer class="report-document-footer">
+              <p id="report-limitations"></p>
+              <p>Prepared from NYC public administrative data. Missing values remain missing.</p>
+            </footer>
+          </article>
+        </section>
+
+        <section id="report-error-panel" class="error-panel" role="alert" hidden>
+          <strong>We couldn't generate this report.</strong>
+          <p id="report-error-message"></p>
+          <button id="report-retry-button" class="secondary-button" type="button">Try again</button>
         </section>
       </section>
     </main>

@@ -298,6 +298,63 @@ async function analyzeRisk(
   });
 }
 
+async function getRestaurantProfile(
+  requestUrl: URL,
+  environment: { projectUrl: string; serviceRoleKey: string },
+): Promise<Response> {
+  const camis = parseCamis(requestUrl.searchParams.get("camis"));
+  if (camis.length !== 1 || !/^\d{8}$/.test(camis[0])) {
+    throw new ApiError(400, "Restaurant profile requires one eight-digit CAMIS.");
+  }
+
+  const restaurantParams = new URLSearchParams({
+    select: "*",
+    camis: `eq.${camis[0]}`,
+    limit: "1",
+  });
+  const riskParams = new URLSearchParams({
+    select: "*",
+    camis: `eq.${camis[0]}`,
+    limit: "1",
+  });
+  const historyParams = new URLSearchParams({
+    select: "*",
+    camis: `eq.${camis[0]}`,
+    order: "inspection_date.desc,inspection_id.desc",
+    limit: "5",
+  });
+  const patternParams = new URLSearchParams({
+    select: "*",
+    camis: `eq.${camis[0]}`,
+    order: "inspection_occurrences.desc,last_seen_date.desc",
+    limit: "5",
+  });
+  const versionParams = new URLSearchParams({ select: "*", limit: "1" });
+
+  const [restaurants, riskProfiles, inspections, violationPatterns, versions] = await Promise.all([
+    fetchView("api_restaurant_comparison", restaurantParams, environment),
+    fetchView("api_restaurant_risk_profile", riskParams, environment),
+    fetchView("api_restaurant_inspection_history", historyParams, environment),
+    fetchView("api_restaurant_violation_patterns", patternParams, environment),
+    fetchView("api_data_version", versionParams, environment),
+  ]);
+
+  const restaurant = restaurants[0];
+  const riskProfile = riskProfiles[0];
+  if (!restaurant || !riskProfile) {
+    throw new ApiError(404, "This restaurant is no longer in the current snapshot.");
+  }
+
+  return jsonResponse({
+    dataVersion: versions[0] ?? null,
+    restaurant,
+    riskProfile,
+    components: buildRiskComponents(riskProfile),
+    inspections,
+    violationPatterns,
+  });
+}
+
 Deno.serve(async (request: Request): Promise<Response> => {
   const startedAt = performance.now();
   const requestId = crypto.randomUUID();
@@ -340,6 +397,9 @@ Deno.serve(async (request: Request): Promise<Response> => {
     }
     if (action === "risk") {
       return finish(await analyzeRisk(requestUrl, environment));
+    }
+    if (action === "profile") {
+      return finish(await getRestaurantProfile(requestUrl, environment));
     }
     throw new ApiError(400, "Unknown action.");
   } catch (error) {

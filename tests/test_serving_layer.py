@@ -134,3 +134,16 @@ def test_edge_function_validates_and_serves_one_risk_profile() -> None:
     assert 'fetchView("api_restaurant_risk_profile"' in source
     assert 'event: "restaurant_intelligence_request"' in source
     assert "buildRiskComponents(profile)" in source
+
+
+def test_edge_function_serves_customer_report_profile_contract() -> None:
+    source = EDGE_FUNCTION.read_text(encoding="utf-8")
+
+    assert 'if (action === "profile")' in source
+    assert "Restaurant profile requires one eight-digit CAMIS" in source
+    assert 'fetchView("api_restaurant_comparison"' in source
+    assert 'fetchView("api_restaurant_risk_profile"' in source
+    assert 'fetchView("api_restaurant_inspection_history"' in source
+    assert 'fetchView("api_restaurant_violation_patterns"' in source
+    assert "riskProfile," in source
+    assert "components: buildRiskComponents(riskProfile)" in source

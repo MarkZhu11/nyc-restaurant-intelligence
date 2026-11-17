@@ -33,6 +33,7 @@ const comparison = {
       latest_inspection_type: "Cycle Inspection / Re-inspection",
       days_since_last_inspection: 15,
       inspection_count: 4,
+      critical_inspection_count: 4,
       critical_inspection_rate: 1,
       repeated_violation_code_count: 2,
       grade_a_share: 1,
@@ -40,12 +41,14 @@ const comparison = {
       peer_group_size: 24,
       nta_name: "Ridgewood",
       population: 66747,
+      nta_restaurant_count: 280,
       restaurants_per_1000_population: 4.2,
       cuisine_hhi: 0.1,
       nta_critical_inspection_rate: 0.801,
       outdoor_dining_penetration: 0.025,
       poverty_rate: 0.135,
       renter_share: 0.794,
+      unemployment_rate: 0.053,
       public_transit_share: 0.521,
       walk_share: 0.057,
       bachelors_or_higher_share: 0.371,
@@ -59,6 +62,7 @@ const comparison = {
       latest_inspection_type: "Cycle Inspection / Re-inspection",
       days_since_last_inspection: 340,
       inspection_count: 5,
+      critical_inspection_count: 3,
       critical_inspection_rate: 0.6,
       repeated_violation_code_count: 2,
       grade_a_share: 0.5,
@@ -66,12 +70,14 @@ const comparison = {
       peer_group_size: 13,
       nta_name: "Westerleigh-Castleton Corners",
       population: 31542,
+      nta_restaurant_count: 107,
       restaurants_per_1000_population: 3.4,
       cuisine_hhi: 0.1,
       nta_critical_inspection_rate: 0.799,
       outdoor_dining_penetration: 0,
       poverty_rate: 0.074,
       renter_share: 0.256,
+      unemployment_rate: 0.047,
       public_transit_share: 0.186,
       walk_share: 0.02,
       bachelors_or_higher_share: 0.383,
@@ -136,6 +142,21 @@ const riskResponse = {
   violationPatterns: comparison.violationPatterns.slice(0, 1),
 };
 
+const profileResponse = {
+  dataVersion: comparison.dataVersion,
+  restaurant: comparison.restaurants[0],
+  riskProfile: riskResponse.profile,
+  components: riskResponse.components,
+  inspections: comparison.inspections
+    .filter((inspection) => inspection.camis === "50043922")
+    .map((inspection, index) => ({
+      ...inspection,
+      grade: index === 0 ? "B" : "A",
+      critical_violation_count: index === 0 ? 2 : 1,
+    })),
+  violationPatterns: riskResponse.violationPatterns,
+};
+
 async function installApiMock(page, { failFirstComparison = false } = {}) {
   let comparisonCalls = 0;
   await page.route("**/functions/v1/restaurant-comparison**", async (route) => {
@@ -147,6 +168,11 @@ async function installApiMock(page, { failFirstComparison = false } = {}) {
 
     if (url.searchParams.get("action") === "risk") {
       await route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify(riskResponse) });
+      return;
+    }
+
+    if (url.searchParams.get("action") === "profile") {
+      await route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify(profileResponse) });
       return;
     }
 
@@ -224,4 +250,68 @@ test("completes the explainable inspection risk workflow", async ({ page }) => {
     scroll: document.documentElement.scrollWidth,
   }));
   expect(widths.scroll).toBe(widths.client);
+});
+
+async function openReportGenerator(page) {
+  await page.getByRole("button", { name: "Customer report generator" }).click();
+  return page.locator("#report-tool");
+}
+
+async function selectReportRestaurant(report, name) {
+  const search = report.getByRole("searchbox", { name: /search by restaurant name/i });
+  await search.fill("joe");
+  await report.getByRole("option", { name }).click();
+}
+
+test("generates a restaurant health and risk profile", async ({ page }) => {
+  await installApiMock(page);
+  await page.goto("/");
+  const report = await openReportGenerator(page);
+
+  await selectReportRestaurant(report, /JOE & JOHN'S PIZZERIA/i);
+  await report.getByRole("button", { name: "Generate customer report" }).click();
+
+  await expect(report.getByText("Restaurant Health and Risk Profile", { exact: true })).toBeVisible();
+  await expect(report.locator("#generated-report-title")).toHaveText("JOE & JOHN'S PIZZERIA");
+  await expect(report.getByText("40 / 100", { exact: true })).toBeVisible();
+  await expect(report.getByRole("heading", { name: "Recent inspection history" })).toBeVisible();
+  await expect(report.getByRole("button", { name: "Print / Save as PDF" })).toBeVisible();
+
+  const widths = await page.evaluate(() => ({
+    client: document.documentElement.clientWidth,
+    scroll: document.documentElement.scrollWidth,
+  }));
+  expect(widths.scroll).toBe(widths.client);
+});
+
+test("reuses comparison data for a competitor report", async ({ page }) => {
+  await installApiMock(page);
+  await page.goto("/");
+  const report = await openReportGenerator(page);
+  await report.getByRole("radio", { name: /Competitor Comparison/i }).click();
+
+  await selectReportRestaurant(report, /JOE & JOHN'S PIZZERIA/i);
+  await selectReportRestaurant(report, /JOE & PAT'S/i);
+  await report.getByRole("button", { name: "Generate customer report" }).click();
+
+  await expect(report.getByText("Competitor Comparison Report", { exact: true })).toBeVisible();
+  await expect(report.locator("#generated-report-title")).toHaveText("Selected Restaurant Competitor Set");
+  await expect(report.getByRole("heading", { name: "Inspection comparison" })).toBeVisible();
+  await expect(report.locator(".report-table").first()).toContainText("Critical-inspection rate");
+});
+
+test("reuses profile data for a neighborhood market report", async ({ page }) => {
+  await installApiMock(page);
+  await page.goto("/");
+  const report = await openReportGenerator(page);
+  await report.getByRole("radio", { name: /Neighborhood Market Profile/i }).click();
+
+  await selectReportRestaurant(report, /JOE & JOHN'S PIZZERIA/i);
+  await report.getByRole("button", { name: "Generate customer report" }).click();
+
+  await expect(report.getByText("Neighborhood Market Profile", { exact: true })).toBeVisible();
+  await expect(report.locator("#generated-report-title")).toHaveText("Ridgewood");
+  await expect(report.getByText("66,747", { exact: true })).toBeVisible();
+  await expect(report.getByText("4.2", { exact: true }).first()).toBeVisible();
+  await expect(report.getByRole("heading", { name: "Interpretation boundaries" })).toBeVisible();
 });

@@ -15,6 +15,7 @@ import {
   formatRiskObserved,
   riskTone,
 } from "./lib/risk.mjs";
+import { initReportGenerator } from "./report.js";
 
 const config = window.APP_CONFIG ?? {};
 const functionUrl = config.SUPABASE_URL
@@ -25,6 +26,7 @@ const elements = {
   toolTabs: [...document.querySelectorAll("[data-tool]")],
   comparisonTool: document.querySelector("#comparison-tool"),
   riskTool: document.querySelector("#risk-tool"),
+  reportTool: document.querySelector("#report-tool"),
   search: document.querySelector("#restaurant-search"),
   searchResults: document.querySelector("#search-results"),
   searchSpinner: document.querySelector("#search-spinner"),
@@ -84,6 +86,8 @@ const riskState = {
   searchController: null,
   lastAnalyzedId: null,
 };
+
+let reportGenerator;
 
 function createElement(tag, className, text) {
   const element = document.createElement(tag);
@@ -668,17 +672,21 @@ elements.changeSelection.addEventListener("click", () => {
 });
 
 function switchTool(tool) {
+  const showComparison = tool === "comparison";
   const showRisk = tool === "risk";
-  elements.comparisonTool.hidden = showRisk;
-  elements.results.hidden = showRisk || !state.hasComparisonResults;
+  const showReport = tool === "report";
+  elements.comparisonTool.hidden = !showComparison;
+  elements.results.hidden = !showComparison || !state.hasComparisonResults;
   elements.errorPanel.hidden = true;
   elements.riskTool.hidden = !showRisk;
+  elements.reportTool.hidden = !showReport;
   elements.toolTabs.forEach((tab) => {
     const active = tab.dataset.tool === tool;
     tab.classList.toggle("is-active", active);
     tab.setAttribute("aria-pressed", String(active));
   });
   if (showRisk) elements.riskSearch.focus({ preventScroll: true });
+  else if (showReport) reportGenerator.focus();
   else elements.search.focus({ preventScroll: true });
 }
 
@@ -946,6 +954,8 @@ async function analyzeRisk() {
     setRiskBusy(false);
   }
 }
+
+reportGenerator = initReportGenerator({ functionUrl, requestJson, createElement });
 
 elements.toolTabs.forEach((tab) => {
   tab.addEventListener("click", () => switchTool(tab.dataset.tool));
