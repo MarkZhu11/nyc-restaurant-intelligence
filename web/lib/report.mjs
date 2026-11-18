@@ -5,6 +5,14 @@ const configs = {
     max: 1,
     placeholder: "Select one restaurant for the Health & Risk Profile.",
     limitation: "The risk score is an explainable current-state triage measure, not a prediction, compliance decision, or statement of food safety.",
+    sections: [
+      { id: "summary", label: "Executive summary" },
+      { id: "snapshot", label: "Current snapshot" },
+      { id: "drivers", label: "Explainable risk drivers" },
+      { id: "history", label: "Recent inspection history" },
+      { id: "patterns", label: "Repeated violation evidence" },
+      { id: "context", label: "Neighborhood context" },
+    ],
   },
   competitor: {
     label: "Competitor Comparison Report",
@@ -12,6 +20,12 @@ const configs = {
     max: 4,
     placeholder: "Select two to four restaurants for a competitor comparison.",
     limitation: "Comparisons are descriptive. Different inspection programs and inspection dates can limit direct interpretation.",
+    sections: [
+      { id: "summary", label: "Executive summary" },
+      { id: "inspection", label: "Inspection comparison" },
+      { id: "neighborhood", label: "Neighborhood market comparison" },
+      { id: "patterns", label: "Repeated violation evidence" },
+    ],
   },
   neighborhood: {
     label: "Neighborhood Market Profile",
@@ -19,11 +33,46 @@ const configs = {
     max: 1,
     placeholder: "Select one restaurant to anchor its Neighborhood Market Profile.",
     limitation: "Neighborhood metrics describe the matched NTA and do not establish demand, causality, site eligibility, or future performance.",
+    sections: [
+      { id: "summary", label: "Executive summary" },
+      { id: "market", label: "Market snapshot" },
+      { id: "demographics", label: "Population and commute context" },
+      { id: "anchor", label: "Anchor restaurant context" },
+      { id: "boundaries", label: "Interpretation boundaries" },
+    ],
   },
 };
 
 export function reportTypeConfig(type) {
   return configs[type] ?? configs.health;
+}
+
+export function reportSections(type) {
+  return reportTypeConfig(type).sections.map((section) => ({ ...section }));
+}
+
+export function defaultReportSectionIds(type) {
+  return reportSections(type).map((section) => section.id);
+}
+
+export function normalizeReportText(value, maxLength, { multiline = false } = {}) {
+  let normalized = String(value ?? "")
+    .normalize("NFKC")
+    .replace(/\r\n?/g, "\n")
+    .replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g, "");
+
+  if (multiline) {
+    normalized = normalized
+      .split("\n")
+      .map((line) => line.replace(/[\t ]+/g, " ").trim())
+      .join("\n")
+      .replace(/\n{3,}/g, "\n\n")
+      .trim();
+  } else {
+    normalized = normalized.replace(/\s+/g, " ").trim();
+  }
+
+  return normalized.slice(0, maxLength);
 }
 
 function hasNumber(value) {

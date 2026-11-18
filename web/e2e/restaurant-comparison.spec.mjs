@@ -284,6 +284,35 @@ test("generates a restaurant health and risk profile", async ({ page }) => {
   expect(widths.scroll).toBe(widths.client);
 });
 
+test("customizes the client report and omits disabled sections", async ({ page }) => {
+  await installApiMock(page);
+  await page.goto("/");
+  const report = await openReportGenerator(page);
+
+  await report.getByLabel("Client name Optional").fill("Northstar Hospitality");
+  await report.getByLabel("Analyst note Optional").fill(
+    "Review recurring violations with the operator before the next routine inspection.",
+  );
+  await selectReportRestaurant(report, /JOE & JOHN'S PIZZERIA/i);
+  for (const checkbox of await report.getByRole("checkbox").all()) await checkbox.uncheck();
+  await expect(report.getByRole("button", { name: "Generate customer report" })).toBeDisabled();
+  await expect(report.locator("#report-picker-message")).toHaveText(
+    "Select at least one report section before generating.",
+  );
+  await report.getByRole("button", { name: "Restore all sections" }).click();
+  await report.getByRole("checkbox", { name: "Recent inspection history" }).uncheck();
+  await report.getByRole("button", { name: "Generate customer report" }).click();
+
+  const output = report.locator("#report-output");
+  await expect(output.getByText("Prepared for Northstar Hospitality", { exact: true })).toBeVisible();
+  await expect(output.getByRole("heading", { name: "Analyst note" })).toBeVisible();
+  await expect(output).toContainText("Review recurring violations with the operator");
+  await expect(output.getByRole("heading", { name: "Current snapshot" })).toBeVisible();
+  await expect(output.getByRole("heading", { name: "Recent inspection history" })).toHaveCount(0);
+  await expect(report.locator("#report-client-count")).toHaveText("21");
+  await expect(report.getByRole("button", { name: "Print / Save as PDF" })).toBeVisible();
+});
+
 test("reuses comparison data for a competitor report", async ({ page }) => {
   await installApiMock(page);
   await page.goto("/");

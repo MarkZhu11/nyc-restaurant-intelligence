@@ -19,9 +19,10 @@
 | 11 · Deliver | 完成 | 统一 Pipeline、自动 Data Quality Report、clean-room 全量复跑、演示与下一阶段计划 |
 | 12 · Enrich | 完成 | 2020 NTA、2024 ACS、空间连接、Dining Out 审计匹配、NTA KPI 与 Supabase 发布 |
 
-Restaurant Intelligence 的 Sprint 0–4 已形成独立产品层：service-role-only serving views、
+Restaurant Intelligence 的 Sprint 0–5 已形成独立产品层：service-role-only serving views、
 公开只读 Edge Function、responsive frontend、桌面/移动 E2E、CI、可观测性，以及可解释、
-非预测性的 Inspection Risk Analyzer 和三类可打印 Customer Reports。
+非预测性的 Inspection Risk Analyzer、三类可打印 Customer Reports，以及浏览器端客户名称、
+分析师备注和报告区块定制。不可变快照与分享链接已完成安全可行性评估，待身份与保留策略确定后实施。
 
 前三阶段检查结果见 [reports/stages_01_03_completion_report.md](reports/stages_01_03_completion_report.md)。
 阶段 04 检查结果见 [reports/stage04_completion_report.md](reports/stage04_completion_report.md)。

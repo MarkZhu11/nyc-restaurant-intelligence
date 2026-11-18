@@ -28,7 +28,7 @@
           <small>Inspection & neighborhood data</small>
         </span>
       </a>
-      <span class="release-pill">Sprint 4 Beta</span>
+      <span class="release-pill">Sprint 5 Beta</span>
     </header>
 
     <main>
@@ -370,6 +370,41 @@
             </div>
           </fieldset>
 
+          <fieldset class="report-customization-fieldset">
+            <legend>Customize the report</legend>
+            <div class="report-identity-grid">
+              <label class="report-field" for="report-client-name">
+                <span>Client name <small>Optional</small></span>
+                <input
+                  id="report-client-name"
+                  type="text"
+                  maxlength="80"
+                  autocomplete="organization"
+                  placeholder="Example: Northstar Hospitality"
+                >
+                <small><span id="report-client-count">0</span> / 80 characters</small>
+              </label>
+              <label class="report-field" for="report-analyst-note">
+                <span>Analyst note <small>Optional</small></span>
+                <textarea
+                  id="report-analyst-note"
+                  maxlength="600"
+                  rows="4"
+                  placeholder="Add context, follow-up questions, or a short recommendation boundary."
+                ></textarea>
+                <small><span id="report-note-count">0</span> / 600 characters</small>
+              </label>
+            </div>
+            <div class="report-sections-heading">
+              <div>
+                <strong>Report sections</strong>
+                <small>Select at least one section. Choices are retained separately for each report type.</small>
+              </div>
+              <button id="report-restore-sections" class="text-button" type="button">Restore all sections</button>
+            </div>
+            <div id="report-section-options" class="report-section-options"></div>
+          </fieldset>
+
           <div class="search-shell">
             <label for="report-search">Search by restaurant name, 8-digit CAMIS, or ZIP code</label>
             <div class="search-control">
@@ -418,12 +453,18 @@
               <p id="report-kind-label" class="report-kicker">Restaurant Health and Risk Profile</p>
               <h2 id="generated-report-title">Customer report</h2>
               <p id="report-subtitle" class="report-subtitle"></p>
+              <p id="report-client-line" class="report-client-line" hidden></p>
               <div id="report-meta" class="report-meta"></div>
             </header>
 
-            <section class="report-section" aria-labelledby="report-summary-title">
+            <section id="report-summary-section" class="report-section" aria-labelledby="report-summary-title">
               <h3 id="report-summary-title">Executive summary</h3>
               <ul id="report-summary" class="report-summary"></ul>
+            </section>
+
+            <section id="report-analyst-section" class="report-section report-analyst-section" aria-labelledby="report-analyst-title" hidden>
+              <h3 id="report-analyst-title">Analyst note</h3>
+              <p id="report-analyst-note-output" class="report-analyst-note"></p>
             </section>
 
             <div id="report-body"></div>

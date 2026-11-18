@@ -10,7 +10,10 @@ import {
   buildCompetitorSummary,
   buildHealthSummary,
   buildNeighborhoodSummary,
+  defaultReportSectionIds,
+  normalizeReportText,
   reportFilename,
+  reportSections,
   reportTypeConfig,
 } from "./lib/report.mjs";
 
@@ -24,13 +27,23 @@ export function initReportGenerator({ functionUrl, requestJson, createElement })
     selectionCount: document.querySelector("#report-selection-count"),
     pickerMessage: document.querySelector("#report-picker-message"),
     generateButton: document.querySelector("#report-generate-button"),
+    clientName: document.querySelector("#report-client-name"),
+    clientCount: document.querySelector("#report-client-count"),
+    analystNote: document.querySelector("#report-analyst-note"),
+    noteCount: document.querySelector("#report-note-count"),
+    sectionOptions: document.querySelector("#report-section-options"),
+    restoreSections: document.querySelector("#report-restore-sections"),
     output: document.querySelector("#report-output"),
     document: document.querySelector("#report-document"),
     kindLabel: document.querySelector("#report-kind-label"),
     title: document.querySelector("#generated-report-title"),
     subtitle: document.querySelector("#report-subtitle"),
+    clientLine: document.querySelector("#report-client-line"),
     meta: document.querySelector("#report-meta"),
+    summarySection: document.querySelector("#report-summary-section"),
     summary: document.querySelector("#report-summary"),
+    analystSection: document.querySelector("#report-analyst-section"),
+    analystNoteOutput: document.querySelector("#report-analyst-note-output"),
     body: document.querySelector("#report-body"),
     limitations: document.querySelector("#report-limitations"),
     changeInputs: document.querySelector("#report-change-inputs"),
@@ -48,6 +61,12 @@ export function initReportGenerator({ functionUrl, requestJson, createElement })
     searchController: null,
     lastBody: null,
     previousTitle: null,
+    enabledSections: Object.fromEntries(
+      ["health", "competitor", "neighborhood"].map((type) => [
+        type,
+        new Set(defaultReportSectionIds(type)),
+      ]),
+    ),
   };
 
   function config() {
@@ -59,8 +78,29 @@ export function initReportGenerator({ functionUrl, requestJson, createElement })
     elements.search.setAttribute("aria-expanded", "false");
   }
 
+  function enabledSections() {
+    return state.enabledSections[state.type];
+  }
+
+  function hasValidSelection() {
+    return state.selected.length >= config().min && state.selected.length <= config().max;
+  }
+
+  function hasEnabledSections() {
+    return enabledSections().size > 0;
+  }
+
+  function invalidateReport() {
+    state.lastBody = null;
+    elements.output.hidden = true;
+  }
+
+  function updateGenerateState(busy = false) {
+    elements.generateButton.disabled = busy || !hasValidSelection() || !hasEnabledSections();
+  }
+
   function setBusy(busy) {
-    elements.generateButton.disabled = busy || state.selected.length < config().min;
+    updateGenerateState(busy);
     elements.generateButton.classList.toggle("is-loading", busy);
     elements.generateButton.firstChild.textContent = busy
       ? "Preparing report…"
@@ -71,7 +111,7 @@ export function initReportGenerator({ functionUrl, requestJson, createElement })
     const currentConfig = config();
     elements.selected.replaceChildren();
     elements.selectionCount.textContent = `${state.selected.length} of ${currentConfig.max} selected`;
-    elements.generateButton.disabled = state.selected.length < currentConfig.min;
+    updateGenerateState();
 
     if (state.selected.length === 0) {
       elements.selected.append(createElement("p", "selection-placeholder", currentConfig.placeholder));
@@ -97,6 +137,7 @@ export function initReportGenerator({ functionUrl, requestJson, createElement })
       remove.setAttribute("aria-label", `Remove ${restaurant.dba || restaurant.camis}`);
       remove.addEventListener("click", () => {
         state.selected = state.selected.filter((candidate) => candidate.camis !== restaurant.camis);
+        invalidateReport();
         renderSelected();
       });
       chip.append(order, copy, remove);
@@ -110,6 +151,7 @@ export function initReportGenerator({ functionUrl, requestJson, createElement })
       elements.pickerMessage.textContent = `This report accepts up to ${config().max} restaurant${config().max === 1 ? "" : "s"}.`;
       return;
     }
+    invalidateReport();
     state.selected.push(restaurant);
     elements.search.value = "";
     elements.pickerMessage.textContent = "";
@@ -117,6 +159,35 @@ export function initReportGenerator({ functionUrl, requestJson, createElement })
     renderSelected();
     if (state.selected.length < config().min) elements.search.focus();
     else elements.generateButton.focus();
+  }
+
+  function renderSectionOptions() {
+    elements.sectionOptions.replaceChildren();
+    reportSections(state.type).forEach((section) => {
+      const label = createElement("label", "report-section-option");
+      const checkbox = createElement("input");
+      checkbox.type = "checkbox";
+      checkbox.value = section.id;
+      checkbox.checked = enabledSections().has(section.id);
+      checkbox.addEventListener("change", () => {
+        if (checkbox.checked) enabledSections().add(section.id);
+        else enabledSections().delete(section.id);
+        label.classList.toggle("is-selected", checkbox.checked);
+        invalidateReport();
+        updateGenerateState();
+        elements.pickerMessage.textContent = hasEnabledSections()
+          ? ""
+          : "Select at least one report section before generating.";
+      });
+      label.classList.toggle("is-selected", checkbox.checked);
+      label.append(checkbox, createElement("span", "", section.label));
+      elements.sectionOptions.append(label);
+    });
+    updateGenerateState();
+  }
+
+  function updateCustomizationCount(input, output) {
+    output.textContent = String(input.value.length);
   }
 
   function renderSearchResults(restaurants) {
@@ -187,8 +258,7 @@ export function initReportGenerator({ functionUrl, requestJson, createElement })
     state.type = type;
     const currentConfig = config();
     state.selected = state.selected.slice(0, currentConfig.max);
-    state.lastBody = null;
-    elements.output.hidden = true;
+    invalidateReport();
     elements.errorPanel.hidden = true;
     elements.pickerMessage.textContent = "";
     elements.typeOptions.forEach((option) => {
@@ -199,6 +269,7 @@ export function initReportGenerator({ functionUrl, requestJson, createElement })
     elements.search.placeholder = currentConfig.max === 1
       ? "Select a restaurant to begin"
       : "Add two to four restaurants";
+    renderSectionOptions();
     renderSelected();
   }
 
@@ -279,12 +350,26 @@ export function initReportGenerator({ functionUrl, requestJson, createElement })
       body.dataVersion?.enrichment_id ? `Enrichment ${body.dataVersion.enrichment_id}` : null,
       `Prepared ${new Intl.DateTimeFormat("en-US", { month: "short", day: "numeric", year: "numeric" }).format(new Date())}`,
     ].filter(Boolean).forEach((value) => elements.meta.append(createElement("span", "", value)));
+    const clientName = normalizeReportText(elements.clientName.value, 80);
+    elements.clientLine.textContent = clientName ? `Prepared for ${clientName}` : "";
+    elements.clientLine.hidden = !clientName;
     elements.limitations.textContent = currentConfig.limitation;
   }
 
   function renderSummary(items) {
     elements.summary.replaceChildren();
     items.forEach((item) => elements.summary.append(createElement("li", "", item)));
+  }
+
+  function renderCustomization() {
+    elements.summarySection.hidden = !enabledSections().has("summary");
+    const analystNote = normalizeReportText(elements.analystNote.value, 600, { multiline: true });
+    elements.analystNoteOutput.textContent = analystNote;
+    elements.analystSection.hidden = !analystNote;
+  }
+
+  function appendEnabled(parent, sectionId, section) {
+    if (enabledSections().has(sectionId)) parent.append(section);
   }
 
   function renderPatterns(patterns) {
@@ -310,6 +395,7 @@ export function initReportGenerator({ functionUrl, requestJson, createElement })
     const risk = body.riskProfile;
     renderHeader("health", [restaurant], body);
     renderSummary(buildHealthSummary(restaurant, risk));
+    renderCustomization();
     elements.body.replaceChildren();
 
     const snapshot = reportSection("Current snapshot");
@@ -356,13 +442,18 @@ export function initReportGenerator({ functionUrl, requestJson, createElement })
       ["NTA critical-inspection rate", formatPercent(restaurant.nta_critical_inspection_rate)],
       ["Outdoor dining penetration", formatPercent(restaurant.outdoor_dining_penetration)],
     ]));
-    elements.body.append(snapshot, drivers, history, patterns, context);
+    appendEnabled(elements.body, "snapshot", snapshot);
+    appendEnabled(elements.body, "drivers", drivers);
+    appendEnabled(elements.body, "history", history);
+    appendEnabled(elements.body, "patterns", patterns);
+    appendEnabled(elements.body, "context", context);
   }
 
   function renderCompetitor(body) {
     const restaurants = body.restaurants ?? [];
     renderHeader("competitor", restaurants, body);
     renderSummary(buildCompetitorSummary(restaurants));
+    renderCustomization();
     elements.body.replaceChildren();
 
     const overview = reportSection("Inspection comparison", "Rates use inspection events as the denominator.");
@@ -403,13 +494,16 @@ export function initReportGenerator({ functionUrl, requestJson, createElement })
       cards.append(card);
     });
     evidence.append(cards);
-    elements.body.append(overview, neighborhood, evidence);
+    appendEnabled(elements.body, "inspection", overview);
+    appendEnabled(elements.body, "neighborhood", neighborhood);
+    appendEnabled(elements.body, "patterns", evidence);
   }
 
   function renderNeighborhood(body) {
     const restaurant = body.restaurant;
     renderHeader("neighborhood", [restaurant], body);
     renderSummary(buildNeighborhoodSummary(restaurant));
+    renderCustomization();
     elements.body.replaceChildren();
 
     const market = reportSection("Market snapshot");
@@ -451,7 +545,10 @@ export function initReportGenerator({ functionUrl, requestJson, createElement })
       "Dining Out no-match means no accepted entity match, not that a restaurant is ineligible.",
     ].forEach((note) => list.append(createElement("li", "", note)));
     interpretation.append(list);
-    elements.body.append(market, demographics, anchor, interpretation);
+    appendEnabled(elements.body, "market", market);
+    appendEnabled(elements.body, "demographics", demographics);
+    appendEnabled(elements.body, "anchor", anchor);
+    appendEnabled(elements.body, "boundaries", interpretation);
   }
 
   function renderReport(body) {
@@ -472,7 +569,11 @@ export function initReportGenerator({ functionUrl, requestJson, createElement })
   }
 
   async function generateReport() {
-    if (state.selected.length < config().min || state.selected.length > config().max) return;
+    if (!hasValidSelection()) return;
+    if (!hasEnabledSections()) {
+      elements.pickerMessage.textContent = "Select at least one report section before generating.";
+      return;
+    }
     if (!functionUrl) {
       showError("The frontend is missing its Supabase project URL.");
       return;
@@ -505,6 +606,20 @@ export function initReportGenerator({ functionUrl, requestJson, createElement })
   elements.typeOptions.forEach((option) => {
     option.addEventListener("click", () => changeType(option.dataset.reportType));
   });
+  elements.clientName.addEventListener("input", () => {
+    updateCustomizationCount(elements.clientName, elements.clientCount);
+    invalidateReport();
+  });
+  elements.analystNote.addEventListener("input", () => {
+    updateCustomizationCount(elements.analystNote, elements.noteCount);
+    invalidateReport();
+  });
+  elements.restoreSections.addEventListener("click", () => {
+    state.enabledSections[state.type] = new Set(defaultReportSectionIds(state.type));
+    elements.pickerMessage.textContent = "";
+    invalidateReport();
+    renderSectionOptions();
+  });
   elements.search.addEventListener("input", () => {
     window.clearTimeout(state.searchTimer);
     state.searchTimer = window.setTimeout(runSearch, 280);
@@ -533,6 +648,9 @@ export function initReportGenerator({ functionUrl, requestJson, createElement })
   });
   window.addEventListener("afterprint", restoreDocumentTitle);
 
+  renderSectionOptions();
+  updateCustomizationCount(elements.clientName, elements.clientCount);
+  updateCustomizationCount(elements.analystNote, elements.noteCount);
   renderSelected();
   return { focus: () => elements.search.focus({ preventScroll: true }) };
 }

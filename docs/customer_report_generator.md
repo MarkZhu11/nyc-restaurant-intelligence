@@ -1,6 +1,7 @@
 # Customer Report Generator
 
 Sprint 4 turns the existing Comparison and Inspection Risk contracts into client-readable reports.
+Sprint 5 adds browser-only report customization without changing either backend contract.
 It does not introduce a new analytical model or duplicate serving tables. Every report preserves the
 source data version, displays missing values as unavailable, and states its interpretation limits.
 
@@ -76,6 +77,30 @@ a Letter-size print stylesheet, hides application controls, preserves table head
 and changes the document title to a stable filename based on report type, restaurant, and data date.
 The browser print dialog performs the final PDF save; the server does not store customer reports.
 
+## Sprint 5 customization
+
+Before selecting restaurants, an analyst can optionally add:
+
+- a client name, displayed as `Prepared for …` in the report header;
+- an analyst note, rendered as a dedicated report section with line breaks preserved;
+- a report-type-specific section selection.
+
+The Health/Risk Profile supports the executive summary, current snapshot, risk drivers, inspection
+history, repeated violations, and neighborhood context. The Competitor report supports the executive
+summary, inspection comparison, neighborhood comparison, and repeated violations. The Neighborhood
+report supports the executive summary, market snapshot, demographic and commute context, anchor
+restaurant context, and interpretation boundaries.
+
+All sections are enabled by default. Choices are held separately for each report type, a restore
+control returns the active type to its defaults, and generation requires at least one selected
+section. Changing a customization invalidates an already rendered report so the visible report and
+the eventual print/PDF always use the same inputs.
+
+Client names are limited to 80 characters and analyst notes to 600 characters. Both are normalized
+and inserted with DOM `textContent`; the application never treats either value as HTML. These values
+remain in the current browser page only: they are not sent to the read-only Edge Function, written to
+Supabase, placed in a URL, or restored after a page refresh.
+
 ## Interpretation and privacy boundaries
 
 - Report prose is deterministic client-side formatting of returned metrics, not generative advice.
@@ -86,9 +111,12 @@ The browser print dialog performs the final PDF save; the server does not store 
 - ACS additive measures are aggregated to NTA geography. Invalid tract-median aggregation remains
   intentionally excluded.
 - The reports contain public administrative restaurant data and are not persisted by the application.
+- Client names and analyst notes may be private business information even though the underlying
+  restaurant metrics are public. They must remain out of URLs, logs, and analytics payloads.
 
 ## Verification
 
-Automated tests cover report selection limits, deterministic summaries and filenames, profile API
-validation, and all three report workflows at desktop and mobile viewports. Print CSS and a sample
-Restaurant Health and Risk Profile PDF are visually inspected before release.
+Automated tests cover report selection limits, deterministic summaries and filenames, customization
+normalization, empty-section prevention, selected-section rendering, profile API validation, and all
+three report workflows at desktop and mobile viewports. Print CSS and a sample Restaurant Health and
+Risk Profile PDF are visually inspected before release.

@@ -6,7 +6,10 @@ import {
   buildHealthSummary,
   buildNeighborhoodSummary,
   concentrationLabel,
+  defaultReportSectionIds,
+  normalizeReportText,
   reportFilename,
+  reportSections,
   reportTypeConfig,
 } from "../lib/report.mjs";
 
@@ -45,6 +48,31 @@ test("report type contracts enforce the intended restaurant counts", () => {
     [reportTypeConfig("neighborhood").min, reportTypeConfig("neighborhood").max],
     [1, 1],
   );
+});
+
+test("report section contracts are type-specific and default to all sections", () => {
+  assert.deepEqual(
+    defaultReportSectionIds("health"),
+    ["summary", "snapshot", "drivers", "history", "patterns", "context"],
+  );
+  assert.deepEqual(
+    reportSections("competitor").map((section) => section.id),
+    ["summary", "inspection", "neighborhood", "patterns"],
+  );
+  assert.deepEqual(
+    defaultReportSectionIds("neighborhood"),
+    ["summary", "market", "demographics", "anchor", "boundaries"],
+  );
+});
+
+test("report customization text is normalized and bounded", () => {
+  assert.equal(normalizeReportText("  Northstar\t Hospitality  ", 80), "Northstar Hospitality");
+  assert.equal(
+    normalizeReportText("First line  \r\n\r\n\r\n Second\tline", 600, { multiline: true }),
+    "First line\n\nSecond line",
+  );
+  assert.equal(normalizeReportText("１２３", 2), "12");
+  assert.equal(normalizeReportText("safe\u0000 note", 80), "safe note");
 });
 
 test("health summary reports transparent current-state evidence", () => {
