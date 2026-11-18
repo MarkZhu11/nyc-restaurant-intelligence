@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Evidence-backed NYC restaurant market context with supply, attention, menu, and demand shown separately."
+    />
+    <title>NYC Restaurant Market Context</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#workspace">Skip to market intelligence workspace</a>
+    <header class="masthead">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">GS</span>
+        <span>Gateway Solutions / Market Intelligence</span>
+      </div>
+      <div class="live-indicator" id="live-indicator"><span aria-hidden="true"></span> Connecting</div>
+    </header>
+
+    <section class="catalog-band" aria-labelledby="workspace-heading">
+      <div class="catalog-inner">
+        <div>
+          <p class="eyebrow">Discovery + monitoring</p>
+          <h1 id="workspace-heading">Find signals before they become tracked trends.</h1>
+          <p class="catalog-intro">General NYC restaurant feeds surface candidates first. Human-reviewed topics then move into cross-week monitoring.</p>
+        </div>
+        <div>
+          <nav id="workspace-tabs" class="workspace-tabs" aria-label="Market trend workspace">
+            <button type="button" class="workspace-tab selected" data-view="discover">Discover</button>
+            <button type="button" class="workspace-tab" data-view="watchlist">Watchlist</button>
+            <button type="button" class="workspace-tab" data-view="validated">Validated trends</button>
+            <button type="button" class="workspace-tab" data-view="monitored">Monitored topics</button>
+          </nav>
+          <p id="workspace-source" class="workspace-source">Connecting to the evidence APIs…</p>
+        </div>
+      </div>
+    </section>
+
+    <main id="workspace" class="page-shell" aria-live="polite">
+      <section id="discovery-workspace" class="discovery-workspace" aria-labelledby="discovery-heading">
+        <div class="discovery-heading">
+          <div>
+            <p id="view-kicker" class="eyebrow">This week's review queue</p>
+            <h2 id="discovery-heading">Candidates ranked for investigation</h2>
+            <p id="view-description">Discovery Score ranks what deserves review; it does not certify a market trend.</p>
+          </div>
+          <div class="candidate-count"><strong id="candidate-count">0</strong><span>candidates</span></div>
+        </div>
+        <div id="candidate-grid" class="candidate-grid"></div>
+        <div id="candidate-empty" class="empty-state" hidden>
+          <h3>No candidate currently meets this view.</h3>
+          <p>The system preserves an empty result instead of lowering validation gates.</p>
+        </div>
+      </section>
+
+      <section id="monitoring-workspace" hidden>
+        <section class="monitoring-catalog" aria-labelledby="catalog-heading">
+          <div>
+            <p class="eyebrow">Known-topic monitoring</p>
+            <h2 id="catalog-heading">Promoted topics under weekly observation</h2>
+            <p>Choose a reviewed concept. Every card preserves scope, history, evidence, and missing demand data.</p>
+          </div>
+          <div id="trend-catalog" class="trend-catalog" role="list" aria-label="Tracked market trends"></div>
+        </section>
+
+      <div id="brief">
+      <section class="hero" aria-labelledby="headline">
+        <div>
+          <p class="eyebrow">NYC restaurant decision brief</p>
+          <h1 id="headline">Loading validated Trend Card…</h1>
+          <p id="scope-line" class="scope-line"></p>
+          <p id="refresh-line" class="refresh-line"></p>
+        </div>
+        <div class="readiness" id="readiness">
+          <span>Decision readiness</span>
+          <strong>Loading</strong>
+          <small>Business inference is gated by available evidence.</small>
+        </div>
+      </section>
+
+      <section class="decision-note" aria-labelledby="bottom-line-heading">
+        <div class="note-index">01</div>
+        <div>
+          <h2 id="bottom-line-heading">What this evidence can support</h2>
+          <p id="why-it-matters"></p>
+        </div>
+      </section>
+
+      <section aria-labelledby="signals-heading">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Separate the signals</p>
+            <h2 id="signals-heading">Supply is not demand</h2>
+          </div>
+          <p>Each panel preserves its own geography, time window, and evidence limits.</p>
+        </div>
+        <div id="signal-grid" class="signal-grid"></div>
+      </section>
+
+      <section class="history-panel" aria-labelledby="history-heading">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Immutable weekly history</p>
+            <h2 id="history-heading">Comparable runs accumulate here</h2>
+          </div>
+          <p id="history-note">A single week is evidence collection, not a trend.</p>
+        </div>
+        <div id="history-chart" class="history-chart"></div>
+      </section>
+
+      <section class="confidence-panel" aria-labelledby="confidence-heading">
+        <div>
+          <p class="eyebrow">Confidence decomposition</p>
+          <h2 id="confidence-heading">Strong data can still support a weak business inference</h2>
+        </div>
+        <div id="confidence-grid" class="confidence-grid"></div>
+      </section>
+
+      <section class="two-column">
+        <div class="panel actions-panel">
+          <p class="eyebrow">Next investigation</p>
+          <h2>What to validate before acting</h2>
+          <ol id="actions"></ol>
+        </div>
+        <div class="panel limitations-panel">
+          <p class="eyebrow">Guardrails</p>
+          <h2>What this card does not claim</h2>
+          <ul id="limitations"></ul>
+        </div>
+      </section>
+
+      <section class="evidence-section" aria-labelledby="evidence-heading">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Traceable evidence</p>
+            <h2 id="evidence-heading">Open the source behind every signal</h2>
+          </div>
+          <p id="evidence-count"></p>
+        </div>
+        <div id="evidence-list" class="evidence-list"></div>
+      </section>
+      </div>
+      </section>
+    </main>
+
+    <footer>
+      <span>NYC Restaurant Intelligence and Business Analytics Platform</span>
+      <span id="card-meta"></span>
+    </footer>
+
+    <template id="error-template">
+      <section class="error-card" role="alert">
+        <h1>Trend Card unavailable</h1>
+        <p>The validated evidence artifact could not be loaded. No fallback conclusion was generated.</p>
+      </section>
+    </template>
+    <script src="./runtime-config.js"></script>
+    <script src="./app.js" defer></script>
+  </body>
+</html>

@@ -1,0 +1,22 @@
+{
+  "enrichment_id": "20261110T031004Z",
+  "restaurant_snapshot_id": "20261104T160158Z",
+  "status": "full_analytics_ready",
+  "already_published": true,
+  "counts": {
+    "ref_nta2020": 262,
+    "ref_census_tract_nta2020": 2327,
+    "fact_acs_tract": 2327,
+    "bridge_restaurant_nta2020": 31422,
+    "dining_out_locations": 2539,
+    "restaurant_dining_out_matches": 2512,
+    "mart_nta_restaurant_kpi": 262
+  },
+  "integrity": {
+    "orphan_restaurant_bridge_rows": 0,
+    "orphan_crosswalk_rows": 0,
+    "orphan_dining_matches": 0,
+    "orphan_kpi_rows": 0
+  },
+  "loaded_at_utc": "2026-11-10T03:11:17.033196+00:00"
+}

@@ -1,0 +1,151 @@
+{
+  "version": 1,
+  "candidate_types": [
+    "cuisine",
+    "dish_beverage",
+    "business_format",
+    "menu_pricing",
+    "business_event",
+    "policy_cost"
+  ],
+  "known_topics": [
+    {
+      "canonical_label": "Matcha",
+      "candidate_type": "dish_beverage",
+      "aliases": ["matcha", "matcha latte", "ceremonial matcha", "抹茶"]
+    },
+    {
+      "canonical_label": "Korean fried chicken",
+      "candidate_type": "dish_beverage",
+      "aliases": ["korean fried chicken", "k-fried chicken", "korean chicken", "치킨"]
+    },
+    {
+      "canonical_label": "Omakase",
+      "candidate_type": "business_format",
+      "aliases": ["omakase", "chef tasting counter"]
+    },
+    {
+      "canonical_label": "Ube latte",
+      "candidate_type": "dish_beverage",
+      "aliases": ["ube latte", "purple yam latte"]
+    },
+    {
+      "canonical_label": "Thai",
+      "candidate_type": "cuisine",
+      "aliases": ["thai", "thai restaurant", "thai food"]
+    },
+    {
+      "canonical_label": "Korean",
+      "candidate_type": "cuisine",
+      "aliases": ["korean", "korean restaurant", "korean food"]
+    },
+    {
+      "canonical_label": "Mexican",
+      "candidate_type": "cuisine",
+      "aliases": ["mexican", "mexican restaurant", "mexican food"]
+    },
+    {
+      "canonical_label": "Bakery café",
+      "candidate_type": "business_format",
+      "aliases": ["bakery cafe", "bakery café", "cafe bakery", "café bakery"]
+    },
+    {
+      "canonical_label": "Food hall",
+      "candidate_type": "business_format",
+      "aliases": ["food hall", "market hall"]
+    },
+    {
+      "canonical_label": "Prix fixe",
+      "candidate_type": "menu_pricing",
+      "aliases": ["prix fixe", "fixed-price menu", "fixed price menu"]
+    },
+    {
+      "canonical_label": "Happy hour",
+      "candidate_type": "menu_pricing",
+      "aliases": ["happy hour", "happy-hour"]
+    },
+    {
+      "canonical_label": "Tasting menu",
+      "candidate_type": "menu_pricing",
+      "aliases": ["tasting menu", "degustation menu"]
+    },
+    {
+      "canonical_label": "Opening",
+      "candidate_type": "business_event",
+      "aliases": [
+        "open",
+        "opening",
+        "opens",
+        "opened",
+        "debut",
+        "debuts",
+        "debuting",
+        "coming soon"
+      ]
+    },
+    {
+      "canonical_label": "Expansion",
+      "candidate_type": "business_event",
+      "aliases": ["expansion", "expands", "new location", "additional location"]
+    },
+    {
+      "canonical_label": "Closure",
+      "candidate_type": "business_event",
+      "aliases": ["closure", "closing", "closes", "closed", "shuts down"]
+    },
+    {
+      "canonical_label": "Outdoor dining",
+      "candidate_type": "policy_cost",
+      "aliases": ["outdoor dining", "sidewalk dining", "roadway dining"]
+    },
+    {
+      "canonical_label": "Minimum wage",
+      "candidate_type": "policy_cost",
+      "aliases": ["minimum wage", "tipped wage", "tip credit"]
+    },
+    {
+      "canonical_label": "Liquor license",
+      "candidate_type": "policy_cost",
+      "aliases": ["liquor license", "liquor licence", "alcohol license"]
+    }
+  ],
+  "unknown_phrase_extraction": {
+    "minimum_unique_documents": 2,
+    "ngram_sizes": [2, 3],
+    "food_or_format_heads": [
+      "bar",
+      "bowl",
+      "bread",
+      "burger",
+      "cafe",
+      "café",
+      "cake",
+      "chicken",
+      "coffee",
+      "counter",
+      "dessert",
+      "drink",
+      "hall",
+      "latte",
+      "menu",
+      "noodle",
+      "pizza",
+      "restaurant",
+      "rice",
+      "sandwich",
+      "shop",
+      "taco",
+      "tea"
+    ],
+    "stop_phrases": [
+      "new york",
+      "new york city",
+      "restaurant news",
+      "food and drink",
+      "best restaurants",
+      "things to do",
+      "coming soon",
+      "new restaurant"
+    ]
+  }
+}

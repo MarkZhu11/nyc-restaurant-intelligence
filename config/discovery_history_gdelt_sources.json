@@ -1,0 +1,38 @@
+{
+  "version": 1,
+  "pipeline_version": 1,
+  "provider": {
+    "name": "GDELT DOC 2.0",
+    "adapter": "gdelt_doc_v2",
+    "endpoint": "https://api.gdeltproject.org/api/v2/doc/doc",
+    "documentation_url": "https://blog.gdeltproject.org/gdelt-doc-2-0-api-debuts/",
+    "minimum_request_interval_seconds": 6,
+    "timeout_seconds": 90,
+    "maximum_retries": 3
+  },
+  "sampling_frame": {
+    "sampling_frame_id": "gdelt_nyc_restaurant_general_v1",
+    "description": "Two stable, topic-agnostic proximity queries over English US-source GDELT coverage.",
+    "history_weeks": 12,
+    "maximum_records_per_query": 250,
+    "saturated_query_completeness": 0.5
+  },
+  "sources": [
+    {
+      "source_id": "gdelt_nyc_restaurant_general",
+      "name": "GDELT NYC restaurant general",
+      "source_family": "news_index",
+      "scope": "historical_general_news_index",
+      "reliability_tier": "C_index",
+      "query": "(near15:\"new york restaurant\" OR near15:\"nyc restaurant\" OR near15:\"manhattan restaurant\" OR near15:\"brooklyn restaurant\") sourcelang:english sourcecountry:US"
+    },
+    {
+      "source_id": "gdelt_nyc_cafe_bakery_general",
+      "name": "GDELT NYC cafe and bakery general",
+      "source_family": "news_index",
+      "scope": "historical_general_news_index",
+      "reliability_tier": "C_index",
+      "query": "(near15:\"new york cafe\" OR near15:\"nyc cafe\" OR near15:\"brooklyn cafe\" OR near15:\"manhattan cafe\" OR near15:\"new york bakery\" OR near15:\"nyc bakery\") sourcelang:english sourcecountry:US"
+    }
+  ]
+}

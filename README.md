@@ -17,6 +17,10 @@
 | 09 · Load | 完成 | Manifest fail-closed validation、transactional DuckDB Load、幂等重跑、完整性检查与示例 SQL |
 | 10 · Validate | 完成 | 37 项独立 checks、Raw-to-clean 对账、6 个真实餐厅 lineage 人工复核与重复结果验证 |
 | 11 · Deliver | 完成 | 统一 Pipeline、自动 Data Quality Report、clean-room 全量复跑、演示与下一阶段计划 |
+| 12 · Enrich | 完成 | 2020 NTA、2024 ACS、空间连接、Dining Out 审计匹配、NTA KPI 与 Supabase 发布 |
+| 13 · Market Trend MVP | 本地验证 | Evidence/Signal/Trend schema、方法实验、Dining Out 供给动量与个性化 Trend Card |
+| 14 · Trend Validity Sprint | 本地验证 | 供给语义安全、8 NTA 人工复核、67 条真实 RSS benchmark、Matcha attention/menu spike |
+| 15 · Trend Discovery | 生产可用 MVP | General-feed discovery、12 周真实历史、60 条人工 benchmark、人工晋升、只读 Dashboard |
 
 前三阶段检查结果见 [reports/stages_01_03_completion_report.md](reports/stages_01_03_completion_report.md)。
 阶段 04 检查结果见 [reports/stage04_completion_report.md](reports/stage04_completion_report.md)。
@@ -24,9 +28,9 @@
 阶段 06 检查结果见 [reports/stage06_completion_report.md](reports/stage06_completion_report.md)，完整数据画像见 [reports/raw_profile.md](reports/raw_profile.md)。
 Week 1 Technical Audit 见 [docs/WEEK1_TECHNICAL_AUDIT.md](docs/WEEK1_TECHNICAL_AUDIT.md)，五项优先改进的验收结果见 [reports/week1_audit_improvements_completion_report.md](reports/week1_audit_improvements_completion_report.md)。
 
-## 当前范围
+## Core pipeline 范围
 
-Week 1–2 只处理一个官方数据源：
+Stage 01–11 的 core pipeline 只处理一个官方数据源：
 
 - 数据集：DOHMH New York City Restaurant Inspection Results
 - 数据集 ID：`43nn-pn8j`
@@ -34,7 +38,9 @@ Week 1–2 只处理一个官方数据源：
 - 官方页面：<https://data.cityofnewyork.us/Health/DOHMH-New-York-City-Restaurant-Inspection-Results/43nn-pn8j>
 - API 资源：<https://data.cityofnewyork.us/resource/43nn-pn8j.json>
 
-本阶段不开发 Dashboard、预测模型、完整选址评分，也不引入 Census 或社区边界等外部数据。地理字段只做保留和质量检查。
+Stage 12 在独立、版本化的 enrichment layer 中加入 NTA、ACS 与 Dining Out；它不改变
+core 三表粒度。Stage 13–15 增加 Market Trend vertical slice、validity spike、自动候选发现
+和 owner-only Dashboard；真实消费需求、预测模型与完整选址评分仍不在当前能力范围内。
 
 ## 数据层
 
@@ -259,6 +265,121 @@ make publish-supabase
 [docs/supabase.md](docs/supabase.md)，版本化基线见
 [`supabase/migrations/`](supabase/migrations/)。
 
+## Geography, demographics, and Dining Out enrichment
+
+Stage 12 在不改变 core entity grain 的前提下增加版本化 enrichment：
+
+- NYC 2020 NTA boundary（`9nt8-h7nd`）和 2020 tract→NTA crosswalk（`hm78-6dwm`）；
+- 2024 ACS 5-year tract estimates 与每个 estimate 对应的 margin of error；
+- Dining Out NYC（`fpeh-f7ci`）及可审计 restaurant entity matching；
+- restaurant→NTA bridge 和 NTA restaurant KPI mart。
+
+完整运行需要在被忽略的 `.env` 中配置 `CENSUS_API_KEY`：
+
+```bash
+make enrichment
+make publish-enrichment
+```
+
+如果 Census key 尚未到位，可显式运行地理/Dining Out 阶段：
+
+```bash
+make enrichment-geography
+make publish-enrichment
+```
+
+partial run 不会伪造人口数据：`fact_acs_tract` 保持为空，KPI 中人口与 demographics
+字段为 null，load marker 标记为 `geography_dining_ready`。完整设计、指标口径、质量门禁和
+当前验证结果见 [docs/enrichment_pipeline.md](docs/enrichment_pipeline.md) 与
+[reports/stage12_enrichment_completion_report.md](reports/stage12_enrichment_completion_report.md)。
+
+## Restaurant Market Trend MVP
+
+当前代表性场景是按 2020 NTA 计算 Dining Out NYC 新许可供给动量。它验证本地官方 snapshot
+hash 后生成 source documents、2,534 条 signal observations、30/90 天 trend snapshots、
+confidence/evidence 和 profile-ranked Trend Cards：
+
+```bash
+make market-trends
+```
+
+默认命令不访问网络，也不修改远程 Supabase。真实运行生成 110 个 NTA cards，其中 70 个因
+证据不足明确返回 `insufficient_evidence`。Demand source 当前不存在，所以
+`demand_momentum` 保持 null，不把卫生检查或人口指标冒充消费需求。
+
+Validity Sprint 将阶段改为供给范围内的 `license_supply_activity_*`，将竞争字段改为
+`active_license_density_percentile`，并拆分 data/metric/business-inference confidence。
+Demand 缺失时强制 `market_opportunity_status=insufficient_evidence`，recommended actions
+只列后续调查。8 个真实 NTA 已逐一复核原始计数与规则边界。
+
+Matcha Attention Spike 使用 7 个公开 RSS 和 4 个官方菜单页：
+
+```bash
+make attention-signals                       # 离线重放最新 hash-valid snapshot
+.venv/bin/python -m src.attention_signals --extract  # 获取新 snapshot
+```
+
+67 条真实人工标注 RSS benchmark 比较 exact title、TF-IDF 与 character-trigram Jaccard。
+媒体关注度、菜单存在性、搜索意向和消费需求保持为不同字段；当前真实输出因历史与样本框不足，
+仍返回 `attention_momentum.value=null` 和 `market_opportunity_status=insufficient_evidence`。
+
+双侧卡片、只读 API 和 dashboard 已可运行：
+
+```bash
+make two-sided-trends
+make trend-dashboard
+make trend-api                # http://127.0.0.1:8765
+make publish-market-trends    # 幂等发布到 Supabase
+```
+
+远程原始 Market Trend 表保持 backend-only；浏览器角色只能 SELECT
+`public.market_trend_cards_api` 中已审核发布的卡片。当前 owner-private dashboard 为
+<https://nyc-restaurant-market-context.exoticskink4.chatgpt.site>。产品口径与发布验证见
+[双侧 Trend Card 文档](docs/two_sided_trend_card.md) 和
+[产品化报告](reports/market_trend_productization_report.md)。
+
+动态周度平台已增加 Matcha cafés、Omakase 和 Korean fried chicken 三个配置化主题。
+Dashboard 每五分钟读取 Supabase catalog/latest/history/evidence API，新周数据发布后无需
+重新部署前端：
+
+```bash
+make weekly-market-trends
+make publish-weekly-market-trends
+```
+
+版本化的 GitHub Actions workflow 每周一运行，但只有在代码进入默认分支并配置
+`SUPABASE_DB_URL` repository secret 后才会实际启用。规则和可选开源模型的边界、首个真实
+周度运行结果见 [周度平台文档](docs/weekly_market_trends.md) 与
+[Phase 1 报告](reports/weekly_market_trend_phase1_report.md)。
+
+Trend Discovery 现在位于已知主题 Monitoring 之前。五个 general RSS 源不再绑定
+`trend_id`；系统先做 NYC 餐饮相关性、三层去重、候选抽取和每周排名，再由人工审核决定是否
+晋升到 Monitoring。Discovery Score 只用于 review queue，Trend Confidence 单独计算：
+
+```bash
+make trend-discovery
+make trend-dashboard
+make trend-api                         # /api/v1/discovery
+make publish-trend-discovery           # 仅在远程 schema 获授权后
+```
+
+首个真实 general-feed 运行抓取 85 篇文档，22 篇通过相关性，4/5 feeds 成功；只产生
+`Opening`（watching）和 `Doughnut Shop`（new candidate）两个待审核候选，0 个 validated
+trend。Dashboard 已新增 Discover、Watchlist、Validated Trends、Monitored Topics；线上
+Discovery 在远程 migration 应用前明确使用 validated snapshot fallback。详见
+[Discovery 运行手册](docs/trend_discovery.md)、
+[可行性报告](reports/trend_discovery_feasibility_report.md) 和
+[ADR 0006](docs/decisions/0006-trend-discovery-before-monitoring.md)。
+
+完整运行、字段、阶段规则与 prototype 边界见 [docs/market_trend_mvp.md](docs/market_trend_mvp.md)；
+审计、实验与架构决定分别见
+[docs/market_trend_current_state_audit.md](docs/market_trend_current_state_audit.md)、
+[reports/market_trend_feasibility_report.md](reports/market_trend_feasibility_report.md) 和
+[ADR 0002](docs/decisions/0002-market-trend-mvp-architecture.md)。
+Validity Sprint 结果见 [reports/market_trend_validity_sprint.md](reports/market_trend_validity_sprint.md)、
+[Attention Spike 文档](docs/attention_signal_spike.md) 和
+[ADR 0003](docs/decisions/0003-attention-signal-spike.md)。
+
 ## Independent Validation
 
 ```bash
@@ -302,6 +423,12 @@ python -m src.pipeline --snapshot latest
 - 3 分钟演示：[docs/stage11_demo.md](docs/stage11_demo.md)
 - 下一阶段计划：[docs/next_stage.md](docs/next_stage.md)
 - Clean-room 复现：[docs/clean_environment_verification.md](docs/clean_environment_verification.md)
+- Stage 12 enrichment：[reports/stage12_enrichment_completion_report.md](reports/stage12_enrichment_completion_report.md)
+- Market Trend MVP：[docs/market_trend_mvp.md](docs/market_trend_mvp.md)
+- Market Trend feasibility：[reports/market_trend_feasibility_report.md](reports/market_trend_feasibility_report.md)
+- Trend Validity Sprint：[reports/market_trend_validity_sprint.md](reports/market_trend_validity_sprint.md)
+- Trend Discovery：[docs/trend_discovery.md](docs/trend_discovery.md)
+- Trend Discovery feasibility：[reports/trend_discovery_feasibility_report.md](reports/trend_discovery_feasibility_report.md)
 
 ## 项目结构
 
@@ -315,9 +442,11 @@ python -m src.pipeline --snapshot latest
 ├── sql/
 ├── tests/
 ├── docs/
+├── config/
 ├── data/
 │   ├── raw/
 │   ├── staging/
+│   ├── enrichment/
 │   └── processed/
 └── reports/
 ```
@@ -339,3 +468,7 @@ python -m src.pipeline --snapshot latest
 - Week 1 终点（2026-11-06）：完整 Raw Snapshot、数据结构说明、第一份 Raw Profile。
 - Week 2 终点（2026-11-13）：完整 ETL、DuckDB 三表、测试、质量报告和文档。
 - Stage 11 交付（2026-11-04 验证）：统一 Pipeline 与 clean-room Raw-to-DuckDB release gate。
+- Stage 12 交付（2026-11-09 验证）：NTA、2024 ACS、Dining Out 和完整 KPI enrichment 已发布。
+- Stage 13 prototype（2026-11-15 本地验证）：Dining Out evidence→signal→trend→Trend Card 链路；远程发布和 Dashboard 尚未实现。
+- Stage 14 validity sprint（2026-11-15 本地验证）：安全语义、真实 RSS benchmark 与 Matcha attention/menu spike；consumer demand 仍未知。
+- Stage 15 discovery MVP（2026-11-16 验证）：topic-agnostic general feeds、三层去重、候选生命周期、跨周计算、人工晋升和四页 owner-only Dashboard；远程 Discovery schema 尚未应用。

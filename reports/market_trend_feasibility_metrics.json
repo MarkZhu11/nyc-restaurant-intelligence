@@ -1,0 +1,45 @@
+{
+  "fixture": {
+    "documents": 12,
+    "expected_duplicate_pairs": 6,
+    "path": "tests/fixtures/market_trends/benchmark.json",
+    "production_evidence": false,
+    "type": "synthetic_labeled_benchmark"
+  },
+  "method_a_deterministic": {
+    "duplicate_detection": {
+      "expected_pairs": 6,
+      "f1": 0.285714,
+      "precision": 1.0,
+      "predicted_pairs": 1,
+      "recall": 0.166667,
+      "true_positive_pairs": 1
+    },
+    "entity_precision": 0.846154,
+    "entity_recall": 1.0,
+    "event_accuracy": 1.0,
+    "event_coverage": 1.0,
+    "paid_api_cost_usd": 0.0,
+    "runtime_ms": 0.31
+  },
+  "method_b_tfidf": {
+    "duplicate_detection": {
+      "expected_pairs": 6,
+      "f1": 0.666667,
+      "precision": 1.0,
+      "predicted_pairs": 3,
+      "recall": 0.5,
+      "true_positive_pairs": 3
+    },
+    "paid_api_cost_usd": 0.0,
+    "runtime_ms": 0.238,
+    "task": "duplicate_event_candidate_recall",
+    "threshold": 0.43
+  },
+  "method_c_llm": {
+    "fallback": "deterministic structured parsing remains fully operational",
+    "paid_api_cost_usd": 0.0,
+    "reason": "No explicit local model plus runtime was configured; paid APIs were not used.",
+    "status": "not_run"
+  }
+}

@@ -1,5 +1,16 @@
 # 下一阶段工作说明
 
+> 2026-11-15 状态更新：本文原先把 geography/enrichment 和 analytical marts 列为未来工作；
+> 本地工作树现已完成 Stage 12 NTA/ACS/Dining Out enrichment，并完成一个 Market Trend MVP。
+> 当前真正未完成的是连续 snapshot history、需求侧数据、远程 trend publication、serving API
+> 和 Dashboard。Validity Sprint 已加入真实 RSS/menu spike，但历史仍不足；当前边界与下一步以
+> `docs/market_trend_mvp.md`、`docs/attention_signal_spike.md`、ADR 0002 和 ADR 0003 为准。
+
+> 2026-11-16 更新：Discovery、跨周 sampling-frame 计算、serving contract 和 owner-only
+> Dashboard 已实现。当前最高优先级变为：获授权后应用两条 Discovery migration；连续积累
+> 12 个 general-frame 周；建立 50–100 条真实 Discovery benchmark；接入合法需求代理。
+> 详见 `docs/trend_discovery.md` 与 ADR 0006。
+
 ## 当前交付边界
 
 Stage 11 已提供单一官方数据源的完整 Snapshot Pipeline：Extract（可选）→ Profile →

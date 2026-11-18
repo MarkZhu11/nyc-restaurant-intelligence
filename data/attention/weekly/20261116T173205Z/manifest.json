@@ -1,0 +1,66 @@
+{
+  "config_version": 1,
+  "documents_sha256": "09055ea412f3e274ab04152573a8a89d0b786fa63601021dfe2c0aa3324a610d",
+  "fetched_at": "2026-11-16T17:32:05.865963+00:00",
+  "pipeline_version": 1,
+  "snapshot_id": "20261116T173205Z",
+  "sources": [
+    {
+      "document_count": 22,
+      "http_status": 200,
+      "response_sha256": "9dc635a8aa78e254d299070828d10c1fd0b757c6a28e8f48d476399af4a01db5",
+      "source_id": "google_news_matcha_nyc",
+      "status": "ok",
+      "trend_id": "matcha_cafe",
+      "url": "https://news.google.com/rss/search?q=%22matcha%22+restaurant+NYC&hl=en-US&gl=US&ceid=US:en"
+    },
+    {
+      "document_count": 10,
+      "http_status": 200,
+      "response_sha256": "8aaabc54e2389f814f30eb81b98cbfc13d5073f7a8e1853ef33b7140e39c6afb",
+      "source_id": "secret_nyc_matcha_search",
+      "status": "ok",
+      "trend_id": "matcha_cafe",
+      "url": "https://secretnyc.co/?s=matcha&feed=rss2"
+    },
+    {
+      "document_count": 54,
+      "http_status": 200,
+      "response_sha256": "00916b4b04b51169563b6d3ae75102c60bcdc54f2179343cfc07a9311efa4ef8",
+      "source_id": "google_news_omakase_nyc",
+      "status": "ok",
+      "trend_id": "omakase",
+      "url": "https://news.google.com/rss/search?q=%22omakase%22+restaurant+NYC&hl=en-US&gl=US&ceid=US:en"
+    },
+    {
+      "document_count": 10,
+      "http_status": 200,
+      "response_sha256": "f7a74a7bf84ed4fa6a04263c6a6e42a9d1e4559ba2a0d4abd06ccd3c926da056",
+      "source_id": "secret_nyc_omakase_search",
+      "status": "ok",
+      "trend_id": "omakase",
+      "url": "https://secretnyc.co/?s=omakase&feed=rss2"
+    },
+    {
+      "document_count": 35,
+      "http_status": 200,
+      "response_sha256": "ad7b28851e144d4286810a25f505e05963f580bf59b7261f34b2c726019265f7",
+      "source_id": "google_news_korean_fried_chicken_nyc",
+      "status": "ok",
+      "trend_id": "korean_fried_chicken",
+      "url": "https://news.google.com/rss/search?q=%22korean+fried+chicken%22+NYC&hl=en-US&gl=US&ceid=US:en"
+    },
+    {
+      "document_count": 10,
+      "http_status": 200,
+      "response_sha256": "5dae20eeeffbc1ba9b00d88cb680186988a065a30361df4d843a35a96496d573",
+      "source_id": "secret_nyc_korean_chicken_search",
+      "status": "ok",
+      "trend_id": "korean_fried_chicken",
+      "url": "https://secretnyc.co/?s=korean+fried+chicken&feed=rss2"
+    }
+  ],
+  "storage_policy": "metadata, URL, hash, date, title, and <=500-character summary only",
+  "week_end": "2026-11-15",
+  "week_start": "2026-11-09"
+}

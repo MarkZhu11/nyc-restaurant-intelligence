@@ -1,0 +1,144 @@
+{
+  "version": 1,
+  "topic": {
+    "id": "matcha_cafes",
+    "label": "Matcha cafés",
+    "aliases": ["matcha", "抹茶"],
+    "geography": "New York City"
+  },
+  "windows": {
+    "current_days": 30,
+    "baseline_days": 90,
+    "minimum_history_days": 90,
+    "minimum_topic_documents": 6,
+    "minimum_sources": 2
+  },
+  "deduplication": {
+    "tfidf_threshold": 0.12,
+    "char_trigram_jaccard_threshold": 0.20,
+    "selected_method": "char_trigram_jaccard"
+  },
+  "feeds": [
+    {
+      "id": "eater_ny",
+      "name": "Eater NY",
+      "url": "https://ny.eater.com/rss/index.xml",
+      "scope": "nyc_restaurant_media",
+      "reliability_tier": "B_editorial"
+    },
+    {
+      "id": "gothamist",
+      "name": "Gothamist",
+      "url": "https://cms.prod.nypr.digital/feed/",
+      "scope": "nyc_local_media",
+      "reliability_tier": "B_editorial"
+    },
+    {
+      "id": "what_now_ny",
+      "name": "What Now New York",
+      "url": "https://whatnow.com/new-york/feed/",
+      "scope": "nyc_opening_media",
+      "reliability_tier": "B_editorial"
+    },
+    {
+      "id": "secret_nyc",
+      "name": "Secret NYC",
+      "url": "https://secretnyc.co/feed/",
+      "scope": "nyc_local_media",
+      "reliability_tier": "B_editorial"
+    },
+    {
+      "id": "qsr",
+      "name": "QSR Magazine",
+      "url": "https://www.qsrmagazine.com/feed/",
+      "scope": "restaurant_trade_media",
+      "reliability_tier": "B_trade_media"
+    },
+    {
+      "id": "what_now_matcha_search",
+      "name": "What Now matcha search RSS",
+      "url": "https://whatnow.com/?s=matcha&feed=rss2",
+      "scope": "topic_search_feed",
+      "reliability_tier": "B_editorial"
+    },
+    {
+      "id": "secret_nyc_matcha_search",
+      "name": "Secret NYC matcha search RSS",
+      "url": "https://secretnyc.co/?s=matcha&feed=rss2",
+      "scope": "topic_search_feed",
+      "reliability_tier": "B_editorial"
+    }
+  ],
+  "menu_pages": [
+    {
+      "entity": "Matchaful",
+      "url": "https://www.matchaful.com/pages/cafes"
+    },
+    {
+      "entity": "12 Matcha",
+      "url": "https://www.12matcha.com/store"
+    },
+    {
+      "entity": "Kettl Matcha Sen Mon Ten",
+      "url": "https://kettl.co/pages/locations"
+    },
+    {
+      "entity": "Setsugekka Matcha Teahouse",
+      "url": "https://www.setsugekkany.com/menu/"
+    }
+  ],
+  "known_entities": [
+    "12 Matcha",
+    "Birdcall",
+    "Black Rock",
+    "Carrot",
+    "Checkers & Rally's",
+    "Chicken Salad Chick",
+    "Clean Juice",
+    "Clutch City Cluckers",
+    "El Pollo Loco",
+    "Free Rein Coffee Company",
+    "Gong cha",
+    "HTeaO",
+    "Kettl",
+    "Luke's Lobster",
+    "Matchaful",
+    "Noodles & Company",
+    "Nothing Bundt Cakes",
+    "Original ChopShop",
+    "Papa Johns",
+    "Potbelly",
+    "Robeks",
+    "Saigon",
+    "Setsugekka",
+    "Shinjidai Izakaya",
+    "Shogun Matcha",
+    "Swig",
+    "Taco Bell",
+    "The Melt",
+    "Whataburger",
+    "Yum China"
+  ],
+  "neighborhood_aliases": {
+    "Astoria": ["astoria"],
+    "East Village": ["east village"],
+    "Hell's Kitchen": ["hell's kitchen", "hells kitchen"],
+    "Lower East Side": ["lower east side"],
+    "NoHo": ["noho"],
+    "SoHo": ["soho"],
+    "West Village": ["west village"],
+    "Williamsburg": ["williamsburg"]
+  },
+  "external_capabilities": {
+    "gdelt": {
+      "endpoint": "https://api.gdeltproject.org/api/v2/doc/doc",
+      "status": "unavailable_http_429_after_two_attempts_2026-11-15",
+      "required_for_pipeline": false
+    },
+    "youtube": {
+      "status": "not_run_missing_api_key",
+      "required_environment_variable": "YOUTUBE_API_KEY",
+      "required_for_pipeline": false
+    }
+  }
+}

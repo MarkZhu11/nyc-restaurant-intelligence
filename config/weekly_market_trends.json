@@ -1,0 +1,124 @@
+{
+  "version": 1,
+  "pipeline_version": 1,
+  "schedule": {
+    "cadence": "weekly",
+    "completed_week_timezone": "America/New_York",
+    "recommended_run": "Monday 06:00"
+  },
+  "sampling_frame": {
+    "sampling_frame_id": "nyc_topic_query_rss_v1",
+    "description": "Stable topic-query monitoring frame for promoted topics.",
+    "minimum_completeness": 0.8
+  },
+  "windows": {
+    "baseline_weeks": 4,
+    "minimum_history_weeks": 12,
+    "minimum_topic_documents": 4,
+    "minimum_sources": 2
+  },
+  "deduplication": {
+    "fact_count_method": "canonical_url_content_hash_plus_exact_title",
+    "candidate_method": "char_trigram_jaccard",
+    "candidate_threshold": 0.2
+  },
+  "trends": [
+    {
+      "trend_id": "matcha_cafe",
+      "label": "Matcha cafés",
+      "description": "Matcha café concepts, openings, menus, and media attention.",
+      "entity_type": "dish_and_business_concept",
+      "aliases": ["matcha", "matcha latte", "ceremonial matcha", "抹茶"],
+      "geographies": ["NYC", "MN0201"],
+      "enabled_signals": ["supply_activity", "attention_momentum", "menu_adoption"]
+    },
+    {
+      "trend_id": "omakase",
+      "label": "Omakase",
+      "description": "Omakase openings, tasting-menu adoption, pricing, and attention.",
+      "entity_type": "restaurant_and_menu_concept",
+      "aliases": ["omakase", "chef tasting", "tasting counter"],
+      "geographies": ["NYC"],
+      "enabled_signals": ["supply_activity", "attention_momentum", "menu_adoption"]
+    },
+    {
+      "trend_id": "korean_fried_chicken",
+      "label": "Korean fried chicken",
+      "description": "Korean fried chicken openings, expansion, menus, and attention.",
+      "entity_type": "dish_and_business_concept",
+      "aliases": ["korean fried chicken", "korean chicken", "치킨"],
+      "geographies": ["NYC"],
+      "enabled_signals": ["supply_activity", "attention_momentum", "menu_adoption"]
+    }
+  ],
+  "feeds": [
+    {
+      "id": "google_news_matcha_nyc",
+      "name": "Google News RSS: Matcha NYC",
+      "trend_id": "matcha_cafe",
+      "source_family": "news_aggregator",
+      "publisher": "Google News",
+      "url": "https://news.google.com/rss/search?q=%22matcha%22+restaurant+NYC&hl=en-US&gl=US&ceid=US:en",
+      "scope": "nyc_topic_search_feed",
+      "reliability_tier": "C_aggregator"
+    },
+    {
+      "id": "secret_nyc_matcha_search",
+      "name": "Secret NYC search: Matcha",
+      "trend_id": "matcha_cafe",
+      "source_family": "local_lifestyle_media",
+      "publisher": "Secret NYC",
+      "url": "https://secretnyc.co/?s=matcha&feed=rss2",
+      "scope": "nyc_topic_search_feed",
+      "reliability_tier": "B_editorial"
+    },
+    {
+      "id": "google_news_omakase_nyc",
+      "name": "Google News RSS: Omakase NYC",
+      "trend_id": "omakase",
+      "source_family": "news_aggregator",
+      "publisher": "Google News",
+      "url": "https://news.google.com/rss/search?q=%22omakase%22+restaurant+NYC&hl=en-US&gl=US&ceid=US:en",
+      "scope": "nyc_topic_search_feed",
+      "reliability_tier": "C_aggregator"
+    },
+    {
+      "id": "secret_nyc_omakase_search",
+      "name": "Secret NYC search: Omakase",
+      "trend_id": "omakase",
+      "source_family": "local_lifestyle_media",
+      "publisher": "Secret NYC",
+      "url": "https://secretnyc.co/?s=omakase&feed=rss2",
+      "scope": "nyc_topic_search_feed",
+      "reliability_tier": "B_editorial"
+    },
+    {
+      "id": "google_news_korean_fried_chicken_nyc",
+      "name": "Google News RSS: Korean fried chicken NYC",
+      "trend_id": "korean_fried_chicken",
+      "source_family": "news_aggregator",
+      "publisher": "Google News",
+      "url": "https://news.google.com/rss/search?q=%22korean+fried+chicken%22+NYC&hl=en-US&gl=US&ceid=US:en",
+      "scope": "nyc_topic_search_feed",
+      "reliability_tier": "C_aggregator"
+    },
+    {
+      "id": "secret_nyc_korean_chicken_search",
+      "name": "Secret NYC search: Korean fried chicken",
+      "trend_id": "korean_fried_chicken",
+      "source_family": "local_lifestyle_media",
+      "publisher": "Secret NYC",
+      "url": "https://secretnyc.co/?s=korean+fried+chicken&feed=rss2",
+      "scope": "nyc_topic_search_feed",
+      "reliability_tier": "B_editorial"
+    }
+  ],
+  "open_source_ai": {
+    "mode": "optional_openai_compatible",
+    "base_url_environment_variable": "OPEN_SOURCE_LLM_BASE_URL",
+    "model_environment_variable": "OPEN_SOURCE_LLM_MODEL",
+    "use_only_when_rule_event_is_other": true,
+    "required_for_pipeline": false
+  }
+}
+

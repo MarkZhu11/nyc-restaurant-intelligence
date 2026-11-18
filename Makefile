@@ -1,4 +1,6 @@
-.PHONY: bootstrap tool-versions verify validate pipeline check-supabase publish-supabase
+.PHONY: bootstrap tool-versions verify validate pipeline
+.PHONY: enrichment enrichment-geography market-trends attention-signals two-sided-trends weekly-market-trends trend-discovery discovery-history trend-discovery-benchmark audit-trend-discovery
+.PHONY: trend-dashboard trend-api check-supabase publish-supabase publish-enrichment publish-market-trends publish-weekly-market-trends publish-trend-discovery
 
 PYTHON ?= .venv/bin/python
 GH ?= $(CURDIR)/.tools/bin/gh
@@ -25,8 +27,59 @@ validate:
 pipeline:
 	$(PYTHON) -m src.pipeline --snapshot latest
 
+enrichment:
+	$(PYTHON) -m src.enrichment --extract
+
+enrichment-geography:
+	$(PYTHON) -m src.enrichment --extract --allow-missing-acs
+
+market-trends:
+	$(PYTHON) -m src.market_trends
+
+attention-signals:
+	$(PYTHON) -m src.attention_signals
+
+weekly-market-trends:
+	$(PYTHON) -m src.weekly_market_trends --extract
+
+trend-discovery:
+	$(PYTHON) -m src.candidate_weekly_metrics --extract
+
+discovery-history:
+	$(PYTHON) -m src.discovery_history_backfill
+
+trend-discovery-benchmark:
+	$(PYTHON) -m src.discovery_benchmark
+
+audit-trend-discovery:
+	$(PYTHON) -m src.audit_trend_discovery_production
+
+publish-discovery-history:
+	$(PYTHON) -m src.discovery_history_backfill --bundle $${DISCOVERY_HISTORY_BUNDLE:?set DISCOVERY_HISTORY_BUNDLE} --publish
+
+two-sided-trends:
+	$(PYTHON) -m src.two_sided_trends
+
+trend-dashboard:
+	$(PYTHON) -m src.build_trend_dashboard
+
+trend-api: trend-dashboard
+	$(PYTHON) -m src.trend_api
+
 check-supabase:
 	$(PYTHON) -m src.check_supabase
 
 publish-supabase:
 	$(PYTHON) -m src.publish_supabase
+
+publish-enrichment:
+	$(PYTHON) -m src.publish_enrichment
+
+publish-market-trends:
+	$(PYTHON) -m src.publish_market_trends
+
+publish-weekly-market-trends:
+	$(PYTHON) -m src.publish_weekly_market_trends
+
+publish-trend-discovery:
+	$(PYTHON) -m src.publish_trend_discovery

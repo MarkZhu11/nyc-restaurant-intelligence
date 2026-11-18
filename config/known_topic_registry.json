@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "topics": [
+    {
+      "trend_id": "matcha_cafe",
+      "candidate_id": "matcha_cafe",
+      "label": "Matcha cafés",
+      "candidate_type": "dish_beverage",
+      "status": "monitored_topic",
+      "aliases": ["matcha", "matcha latte", "ceremonial matcha", "抹茶"]
+    },
+    {
+      "trend_id": "omakase",
+      "candidate_id": "omakase",
+      "label": "Omakase",
+      "candidate_type": "business_format",
+      "status": "monitored_topic",
+      "aliases": ["omakase", "chef tasting", "tasting counter"]
+    },
+    {
+      "trend_id": "korean_fried_chicken",
+      "candidate_id": "korean_fried_chicken",
+      "label": "Korean fried chicken",
+      "candidate_type": "dish_beverage",
+      "status": "monitored_topic",
+      "aliases": ["korean fried chicken", "k-fried chicken", "korean chicken", "치킨"]
+    }
+  ]
+}

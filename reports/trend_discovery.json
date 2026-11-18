@@ -1,0 +1,1246 @@
+{
+  "business_event_clusters": [
+    {
+      "candidate_ids": [
+        "candidate_70d6b118a00bcc1847685d07"
+      ],
+      "document_count": 2,
+      "document_ids": [
+        "0f17e6d11020e2dbf16d64f2e12865e3a95e2dcd587eaab6ac862f2a0d76aeea",
+        "af0f2fc390de9048996d2ed9ac07c891b56e10d74db43538e272fc3ab3109a66"
+      ],
+      "entity": "voodoo doughnut",
+      "event_cluster_id": "0c9f1d689dbdc18ade0d9d35b0bea1c38119b0f4edfdf5b28d157df905e3dd25",
+      "event_date": "2026-11-10",
+      "event_type": "opening",
+      "geography": "NYC",
+      "publishers": [
+        "Eater NY",
+        "What Now New York"
+      ],
+      "source_families": [
+        "editorial_news",
+        "opening_news"
+      ]
+    },
+    {
+      "candidate_ids": [
+        "candidate_a8a991c7ea5bae680c22fbbb"
+      ],
+      "document_count": 2,
+      "document_ids": [
+        "94b29201d189bcdb630c5839c95cdd09f2f9c5ef0aefd6268d1ef94e8ab09063",
+        "9c94365e52a743295bcbb8c2a0e2569ff95b9f2ea506ca0cefdfb45846237dcd"
+      ],
+      "entity": "bacio di latte",
+      "event_cluster_id": "4818bfa02eb0537aa5658fd56f5ef514510e1df36f4f3f712544a317c25a80f5",
+      "event_date": "2026-11-12",
+      "event_type": "opening",
+      "geography": "NYC",
+      "publishers": [
+        "QSR Magazine",
+        "What Now New York"
+      ],
+      "source_families": [
+        "opening_news",
+        "trade_media"
+      ]
+    },
+    {
+      "candidate_ids": [
+        "candidate_a8a991c7ea5bae680c22fbbb"
+      ],
+      "document_count": 1,
+      "document_ids": [
+        "8380382459a0738f638d81700f55f19b7f2df44d329a89a154cc0661b44b1146"
+      ],
+      "entity": "williamsburg s domino sugar factory",
+      "event_cluster_id": "7f58bc5a18b05ccfe937496d1658a1b05134f1853bdb196519ef5afc1a448f69",
+      "event_date": "2026-11-13",
+      "event_type": "opening",
+      "geography": "NYC",
+      "publishers": [
+        "Gothamist"
+      ],
+      "source_families": [
+        "local_news"
+      ]
+    },
+    {
+      "candidate_ids": [
+        "candidate_a8a991c7ea5bae680c22fbbb"
+      ],
+      "document_count": 1,
+      "document_ids": [
+        "dd41ca37fe6629952fff7f6878440ebb2977c1ca4a8c49ca74f5a497ea3951b9"
+      ],
+      "entity": "new williamsburg italian restaurant",
+      "event_cluster_id": "9d402ba9e5297610d0cef3dda384f8ee39833cabc8990e6ca5cf8cf2eaa56be3",
+      "event_date": "2026-11-13",
+      "event_type": "opening",
+      "geography": "NYC",
+      "publishers": [
+        "Eater NY"
+      ],
+      "source_families": [
+        "editorial_news"
+      ]
+    },
+    {
+      "candidate_ids": [
+        "candidate_a8a991c7ea5bae680c22fbbb"
+      ],
+      "document_count": 1,
+      "document_ids": [
+        "1a3eb53c6f62dffa158bf9c94702303db47bb0c0c8ab9c740f33bc71dd411e2c"
+      ],
+      "entity": "pizza czar finally opens",
+      "event_cluster_id": "fd20d4294869b8c5d7ae5eeaf9c648f160063cbd9f834727ff19c8d1ed89982b",
+      "event_date": "2026-11-13",
+      "event_type": "opening",
+      "geography": "NYC",
+      "publishers": [
+        "Eater NY"
+      ],
+      "source_families": [
+        "editorial_news"
+      ]
+    }
+  ],
+  "candidate_cards": [
+    {
+      "acceleration": null,
+      "candidate_card_id": "2aab0acf7fe6173ba6118a09e21d0888403ba4650edd81bd84beff3db553d2f1",
+      "candidate_id": "candidate_a8a991c7ea5bae680c22fbbb",
+      "candidate_type": "business_event",
+      "canonical_label": "Opening",
+      "discovery_score": 69.0,
+      "duplicate_concentration": 0.0,
+      "evidence": [
+        {
+          "document_id": "94b29201d189bcdb630c5839c95cdd09f2f9c5ef0aefd6268d1ef94e8ab09063",
+          "evidence_window": "historical_context",
+          "published_at": "2026-11-16T22:32:06+00:00",
+          "publisher": "QSR Magazine",
+          "source": "QSR Magazine",
+          "title": "Bacio di Latte to Open in NYC’s West Village",
+          "url": "https://www.qsrmagazine.com/growth/bacio-di-latte-to-open-in-nycs-west-village/"
+        },
+        {
+          "document_id": "dd41ca37fe6629952fff7f6878440ebb2977c1ca4a8c49ca74f5a497ea3951b9",
+          "evidence_window": "completed_week",
+          "published_at": "2026-11-13T20:13:29+00:00",
+          "publisher": "Eater NY",
+          "source": "Eater NY",
+          "title": "ICYMI: Two Sisters Open a New Williamsburg Italian Restaurant With Pasta and Pizettes",
+          "url": "https://ny.eater.com/news/414704/nyc-restaurant-news-november-2026"
+        },
+        {
+          "document_id": "1a3eb53c6f62dffa158bf9c94702303db47bb0c0c8ab9c740f33bc71dd411e2c",
+          "evidence_window": "completed_week",
+          "published_at": "2026-11-13T17:07:27+00:00",
+          "publisher": "Eater NY",
+          "source": "Eater NY",
+          "title": "A Pizza Czar Finally Opens His Own Brooklyn Spot",
+          "url": "https://ny.eater.com/restaurant-openings/414922/pizzeria-the-pantheon-bar-opens-in-williamsburg-anthony-falco-mateo-vivas"
+        },
+        {
+          "document_id": "8380382459a0738f638d81700f55f19b7f2df44d329a89a154cc0661b44b1146",
+          "evidence_window": "completed_week",
+          "published_at": "2026-11-13T15:01:10+00:00",
+          "publisher": "Gothamist",
+          "source": "Gothamist",
+          "title": "A Mumford & Sons member is opening a new venue in Williamsburg's Domino Sugar Factory",
+          "url": "https://gothamist.com/arts-entertainment/a-mumford-sons-member-is-opening-a-new-venue-in-williamsburgs-domino-sugar-factory"
+        },
+        {
+          "document_id": "9c94365e52a743295bcbb8c2a0e2569ff95b9f2ea506ca0cefdfb45846237dcd",
+          "evidence_window": "completed_week",
+          "published_at": "2026-11-12T11:10:36+00:00",
+          "publisher": "What Now New York",
+          "source": "What Now New York",
+          "title": "A Gelato Brand With 250+ Locations Is Debuting in the West Village",
+          "url": "https://whatnow.com/new-york/restaurants/a-brazilian-gelato-brand-with-250-locations-is-debuting-in-the-west-village/"
+        }
+      ],
+      "failure_reasons": [
+        "requires_12_consecutive_weeks"
+      ],
+      "growth": null,
+      "lifecycle_status": "watching",
+      "persistence": null,
+      "sampling_completeness": 0.8,
+      "source_families": 3,
+      "source_run_evidence": {
+        "sampling_completeness": 0.8,
+        "sampling_frame_hash": "9e3a8b5488e2394f31823b5d3d8da42dae722a1aec65768d7a4ec0927a4e6cb6",
+        "sampling_frame_id": "nyc_restaurant_editorial_v1",
+        "source_status": {
+          "eater_ny_general": "ok",
+          "gothamist_general": "ok",
+          "qsr_general": "ok",
+          "secret_nyc_general": "unavailable",
+          "what_now_ny_general": "ok"
+        }
+      },
+      "trend_confidence": 0.525,
+      "unique_documents": 4,
+      "unique_events": 4,
+      "unique_publishers": 3,
+      "week_end": "2026-11-15",
+      "week_start": "2026-11-09",
+      "why_surfaced": "4 unique event(s) across 3 publisher(s) in the completed week; 5 deduplicated document(s) support candidate formation in the available snapshot."
+    },
+    {
+      "acceleration": null,
+      "candidate_card_id": "c618a85ed3fc02bcccc28fc688100e963072e8103fd83d961f11956f91aaec26",
+      "candidate_id": "candidate_70d6b118a00bcc1847685d07",
+      "candidate_type": "business_format",
+      "canonical_label": "Doughnut Shop",
+      "discovery_score": 42.3333,
+      "duplicate_concentration": 0.0,
+      "evidence": [
+        {
+          "document_id": "af0f2fc390de9048996d2ed9ac07c891b56e10d74db43538e272fc3ab3109a66",
+          "evidence_window": "historical_context",
+          "published_at": "2026-11-16T13:05:37+00:00",
+          "publisher": "What Now New York",
+          "source": "What Now New York",
+          "title": "New York City Is Getting a Doughnut Shop With a Hot Dog-Inspired Creation",
+          "url": "https://whatnow.com/new-york/restaurants/new-york-city-is-getting-a-doughnut-shop-with-a-hot-dog-inspired-creation/"
+        },
+        {
+          "document_id": "0f17e6d11020e2dbf16d64f2e12865e3a95e2dcd587eaab6ac862f2a0d76aeea",
+          "evidence_window": "completed_week",
+          "published_at": "2026-11-10T18:00:00+00:00",
+          "publisher": "Eater NY",
+          "source": "Eater NY",
+          "title": "Portland’s Very Late-Night Doughnuts Come to NYC",
+          "url": "https://ny.eater.com/news/414756/voodoo-doughnut-nyc-open-new-york-city-doughnut-shop-union-square"
+        }
+      ],
+      "failure_reasons": [
+        "requires_12_consecutive_weeks"
+      ],
+      "growth": null,
+      "lifecycle_status": "new_candidate",
+      "persistence": null,
+      "sampling_completeness": 0.8,
+      "source_families": 1,
+      "source_run_evidence": {
+        "sampling_completeness": 0.8,
+        "sampling_frame_hash": "9e3a8b5488e2394f31823b5d3d8da42dae722a1aec65768d7a4ec0927a4e6cb6",
+        "sampling_frame_id": "nyc_restaurant_editorial_v1",
+        "source_status": {
+          "eater_ny_general": "ok",
+          "gothamist_general": "ok",
+          "qsr_general": "ok",
+          "secret_nyc_general": "unavailable",
+          "what_now_ny_general": "ok"
+        }
+      },
+      "trend_confidence": 0.425,
+      "unique_documents": 1,
+      "unique_events": 1,
+      "unique_publishers": 1,
+      "week_end": "2026-11-15",
+      "week_start": "2026-11-09",
+      "why_surfaced": "1 unique event(s) across 1 publisher(s) in the completed week; 2 deduplicated document(s) support candidate formation in the available snapshot."
+    }
+  ],
+  "candidate_topics": [
+    {
+      "aliases": [
+        "debuting",
+        "open",
+        "opening",
+        "opens"
+      ],
+      "candidate_id": "candidate_a8a991c7ea5bae680c22fbbb",
+      "candidate_type": "business_event",
+      "canonical_label": "Opening",
+      "observed_in_run": true,
+      "promoted_trend_id": null,
+      "status": "new_candidate"
+    },
+    {
+      "aliases": [
+        "doughnut shop"
+      ],
+      "candidate_id": "candidate_70d6b118a00bcc1847685d07",
+      "candidate_type": "business_format",
+      "canonical_label": "Doughnut Shop",
+      "observed_in_run": true,
+      "promoted_trend_id": null,
+      "status": "new_candidate"
+    }
+  ],
+  "candidate_weekly_metrics": [
+    {
+      "candidate_id": "candidate_a8a991c7ea5bae680c22fbbb",
+      "discovery_score": 69.0,
+      "document_ids": [
+        "1a3eb53c6f62dffa158bf9c94702303db47bb0c0c8ab9c740f33bc71dd411e2c",
+        "8380382459a0738f638d81700f55f19b7f2df44d329a89a154cc0661b44b1146",
+        "9c94365e52a743295bcbb8c2a0e2569ff95b9f2ea506ca0cefdfb45846237dcd",
+        "dd41ca37fe6629952fff7f6878440ebb2977c1ca4a8c49ca74f5a497ea3951b9"
+      ],
+      "duplicate_concentration": 0.0,
+      "event_cluster_ids": [
+        "4818bfa02eb0537aa5658fd56f5ef514510e1df36f4f3f712544a317c25a80f5",
+        "7f58bc5a18b05ccfe937496d1658a1b05134f1853bdb196519ef5afc1a448f69",
+        "9d402ba9e5297610d0cef3dda384f8ee39833cabc8990e6ca5cf8cf2eaa56be3",
+        "fd20d4294869b8c5d7ae5eeaf9c648f160063cbd9f834727ff19c8d1ed89982b"
+      ],
+      "geographic_spread": 1,
+      "mention_count": 4,
+      "menu_adoption_count": null,
+      "metric_id": "74bc5510417e4644e998316e28048dca48612a89c45754725a419cb753d69076",
+      "publishers": [
+        "Eater NY",
+        "Gothamist",
+        "What Now New York"
+      ],
+      "sampling_completeness": 0.8,
+      "sampling_frame_hash": "9e3a8b5488e2394f31823b5d3d8da42dae722a1aec65768d7a4ec0927a4e6cb6",
+      "sampling_frame_id": "nyc_restaurant_editorial_v1",
+      "source_families": [
+        "editorial_news",
+        "local_news",
+        "opening_news"
+      ],
+      "source_family_count": 3,
+      "source_snapshot_id": "20261117T023056Z",
+      "supply_event_count": 4,
+      "unique_document_count": 4,
+      "unique_event_count": 4,
+      "unique_publisher_count": 3,
+      "week_end": "2026-11-15",
+      "week_start": "2026-11-09"
+    },
+    {
+      "candidate_id": "candidate_70d6b118a00bcc1847685d07",
+      "discovery_score": 42.3333,
+      "document_ids": [
+        "0f17e6d11020e2dbf16d64f2e12865e3a95e2dcd587eaab6ac862f2a0d76aeea"
+      ],
+      "duplicate_concentration": 0.0,
+      "event_cluster_ids": [
+        "0c9f1d689dbdc18ade0d9d35b0bea1c38119b0f4edfdf5b28d157df905e3dd25"
+      ],
+      "geographic_spread": 1,
+      "mention_count": 1,
+      "menu_adoption_count": null,
+      "metric_id": "f41de297939813d72e23f7819e201ece04dfe1115365579a3905dbbbb7c18f17",
+      "publishers": [
+        "Eater NY"
+      ],
+      "sampling_completeness": 0.8,
+      "sampling_frame_hash": "9e3a8b5488e2394f31823b5d3d8da42dae722a1aec65768d7a4ec0927a4e6cb6",
+      "sampling_frame_id": "nyc_restaurant_editorial_v1",
+      "source_families": [
+        "editorial_news"
+      ],
+      "source_family_count": 1,
+      "source_snapshot_id": "20261117T023056Z",
+      "supply_event_count": 1,
+      "unique_document_count": 1,
+      "unique_event_count": 1,
+      "unique_publisher_count": 1,
+      "week_end": "2026-11-15",
+      "week_start": "2026-11-09"
+    }
+  ],
+  "discovery_report_version": 1,
+  "document_candidate_mentions": [
+    {
+      "candidate_id": "candidate_a8a991c7ea5bae680c22fbbb",
+      "confidence": 0.96,
+      "document_id": "dd41ca37fe6629952fff7f6878440ebb2977c1ca4a8c49ca74f5a497ea3951b9",
+      "evidence_span": "ICYMI: Two Sisters Open a New Williamsburg Italian Restaurant With Pasta and Pizettes",
+      "extraction_method": "taxonomy_alias_v1",
+      "geography": "NYC",
+      "mention_id": "44a1d3bfc2ff911fa870d1fffc0c912acbf24c0075b4cb2ec1f7b376458087d9",
+      "published_at": "2026-11-13T20:13:29+00:00",
+      "publisher": "Eater NY",
+      "source_family": "editorial_news"
+    },
+    {
+      "candidate_id": "candidate_a8a991c7ea5bae680c22fbbb",
+      "confidence": 0.96,
+      "document_id": "9c94365e52a743295bcbb8c2a0e2569ff95b9f2ea506ca0cefdfb45846237dcd",
+      "evidence_span": "A Gelato Brand With 250+ Locations Is Debuting in the West Village",
+      "extraction_method": "taxonomy_alias_v1",
+      "geography": "NYC",
+      "mention_id": "539d26408d44177b8ddf680f09e06c9e9b2867b638e960629014e66a3b352f7d",
+      "published_at": "2026-11-12T11:10:36+00:00",
+      "publisher": "What Now New York",
+      "source_family": "opening_news"
+    },
+    {
+      "candidate_id": "candidate_a8a991c7ea5bae680c22fbbb",
+      "confidence": 0.96,
+      "document_id": "8380382459a0738f638d81700f55f19b7f2df44d329a89a154cc0661b44b1146",
+      "evidence_span": "A Mumford & Sons member is opening a new venue in Williamsburg's Domino Sugar Factory",
+      "extraction_method": "taxonomy_alias_v1",
+      "geography": "NYC",
+      "mention_id": "88cb1c2a3f1ed249ad98f2dfa571df9d0f2e6cce641b2a00b01abe3fbe713586",
+      "published_at": "2026-11-13T15:01:10+00:00",
+      "publisher": "Gothamist",
+      "source_family": "local_news"
+    },
+    {
+      "candidate_id": "candidate_a8a991c7ea5bae680c22fbbb",
+      "confidence": 0.96,
+      "document_id": "94b29201d189bcdb630c5839c95cdd09f2f9c5ef0aefd6268d1ef94e8ab09063",
+      "evidence_span": "Bacio di Latte to Open in NYC’s West Village",
+      "extraction_method": "taxonomy_alias_v1",
+      "geography": "NYC",
+      "mention_id": "8d8da995f304302fca879247a8f4b99af37a563b8fca318f625c3a6c53cfd418",
+      "published_at": "2026-11-16T22:32:06+00:00",
+      "publisher": "QSR Magazine",
+      "source_family": "trade_media"
+    },
+    {
+      "candidate_id": "candidate_70d6b118a00bcc1847685d07",
+      "confidence": 0.65,
+      "document_id": "0f17e6d11020e2dbf16d64f2e12865e3a95e2dcd587eaab6ac862f2a0d76aeea",
+      "evidence_span": "Portland’s Very Late-Night Doughnuts Come to NYC New York City’s out-of-town doughnut shop scene has been absolutely blossoming these past couple of years. See: Tokyo’s I’m donut?, Randy’s D",
+      "extraction_method": "repeated_context_ngram_v1",
+      "geography": "NYC",
+      "mention_id": "c51285838ebb3d7e09cd90839439ae0922e14b12cd4bfeadaf0e72720f97c654",
+      "published_at": "2026-11-10T18:00:00+00:00",
+      "publisher": "Eater NY",
+      "source_family": "editorial_news"
+    },
+    {
+      "candidate_id": "candidate_70d6b118a00bcc1847685d07",
+      "confidence": 0.65,
+      "document_id": "af0f2fc390de9048996d2ed9ac07c891b56e10d74db43538e272fc3ab3109a66",
+      "evidence_span": "New York City Is Getting a Doughnut Shop With a Hot Dog-Inspired Creation Voodoo Doughnut is opening a new store in New York City on Novembe",
+      "extraction_method": "repeated_context_ngram_v1",
+      "geography": "NYC",
+      "mention_id": "f07c18b9188fcb6be4e21f29d0ea96b8770855d85eccf76836498382707301b3",
+      "published_at": "2026-11-16T13:05:37+00:00",
+      "publisher": "What Now New York",
+      "source_family": "opening_news"
+    },
+    {
+      "candidate_id": "candidate_a8a991c7ea5bae680c22fbbb",
+      "confidence": 0.96,
+      "document_id": "1a3eb53c6f62dffa158bf9c94702303db47bb0c0c8ab9c740f33bc71dd411e2c",
+      "evidence_span": "A Pizza Czar Finally Opens His Own Brooklyn Spot",
+      "extraction_method": "taxonomy_alias_v1",
+      "geography": "NYC",
+      "mention_id": "f8b3a27e8bd2bd63bc2b58b5d4488a7ce9defb544f6489faa444fbd3bb120422",
+      "published_at": "2026-11-13T17:07:27+00:00",
+      "publisher": "Eater NY",
+      "source_family": "editorial_news"
+    }
+  ],
+  "document_count": 85,
+  "eligible_document_count": 22,
+  "history_hash": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+  "history_source": "supabase_unavailable_safe_fallback",
+  "limitations": [
+    "Discovery Score ranks review candidates; it is not a validated trend score.",
+    "Consumer demand is not measured by editorial RSS.",
+    "Unknown n-grams require human review before promotion."
+  ],
+  "registry_hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+  "run_id": "db2fb9f67bee76379e361d168c6344b8c04438644de6a616697195f80e07c038",
+  "run_manifest_hash": "b0ef553f01764b33a0546386942749fe105fa0f5af8a7ae0bf440ec8b736b682",
+  "sampling_completeness": 0.8,
+  "sampling_frame_hash": "9e3a8b5488e2394f31823b5d3d8da42dae722a1aec65768d7a4ec0927a4e6cb6",
+  "sampling_frame_id": "nyc_restaurant_editorial_v1",
+  "source_documents": [
+    {
+      "cluster_publishers": [
+        "What Now New York"
+      ],
+      "cluster_source_families": [
+        "opening_news"
+      ],
+      "content_hash": "bdafea08d987e223d2199a0271e23beddecaec42a53827e15deb15e8c698ec22",
+      "discovery_eligible": true,
+      "document_cluster_id": "e88ba9ce9f1682438706a422c2f7c62180d8197dd570e5c921905527df1cd058",
+      "document_duplicate_count": 0,
+      "document_id": "020c26a1043a8c03bdffbc46fab5ac91baba2d754ca5aa1c453996d1ca5b8d4a",
+      "fetched_at": "2026-11-17T02:30:56.236414+00:00",
+      "geography": "NYC",
+      "geography_confidence": 0.9,
+      "is_document_representative": true,
+      "normalized_title": "new dining concept eyes lower east side with new american fare",
+      "published_at": "2026-11-12T19:59:18+00:00",
+      "publisher": "What Now New York",
+      "reliability_tier": "B_editorial",
+      "restaurant_relevance_confidence": 0.88,
+      "sampling_frame_id": "nyc_restaurant_editorial_v1",
+      "source_family": "opening_news",
+      "source_id": "what_now_ny_general",
+      "source_name": "What Now New York",
+      "source_type": "nyc_opening_media",
+      "summary": "The yet-to-be-named concept will serve creative small plates, fire-grilled entrees and curated cocktails.",
+      "title": "New Dining Concept Eyes Lower East Side With New American Fare",
+      "url": "https://whatnow.com/new-york/restaurants/new-dining-concept-eyes-lower-east-side-with-new-american-fare/"
+    },
+    {
+      "cluster_publishers": [
+        "What Now New York"
+      ],
+      "cluster_source_families": [
+        "opening_news"
+      ],
+      "content_hash": "c3deb4a034ffbf086dbd73db8af00165b1e89039cea3e8f1f8029286312254d1",
+      "discovery_eligible": true,
+      "document_cluster_id": "ea6c544e0fee634fdd1959b7d27aea93f29b94d509ebea0d0534575e62cc6d58",
+      "document_duplicate_count": 0,
+      "document_id": "052c5cd678701f9bed283e6e95ce23a48d9754e72bf58c7a1e3a4e009ba9fb53",
+      "fetched_at": "2026-11-17T02:30:56.236414+00:00",
+      "geography": "NYC",
+      "geography_confidence": 0.9,
+      "is_document_representative": true,
+      "normalized_title": "lower east side to welcome performance venue all day cafe and late night bar",
+      "published_at": "2026-11-12T14:54:07+00:00",
+      "publisher": "What Now New York",
+      "reliability_tier": "B_editorial",
+      "restaurant_relevance_confidence": 0.88,
+      "sampling_frame_id": "nyc_restaurant_editorial_v1",
+      "source_family": "opening_news",
+      "source_id": "what_now_ny_general",
+      "source_name": "What Now New York",
+      "source_type": "nyc_opening_media",
+      "summary": "Meanwhile will serve breakfast, pub-style fare, coffee and cocktails, alongside a lineup of live entertainment and weekly events.",
+      "title": "Lower East Side to Welcome Performance Venue, All-Day Cafe and Late-Night Bar",
+      "url": "https://whatnow.com/new-york/restaurants/lower-east-side-to-welcome-new-all-day-cafe-and-late-night-bar/"
+    },
+    {
+      "cluster_publishers": [
+        "Eater NY"
+      ],
+      "cluster_source_families": [
+        "editorial_news"
+      ],
+      "content_hash": "24f81072a2f4730ff7fc5f57ea25a123a046a3db6698cf5b853a6df0240de267",
+      "discovery_eligible": true,
+      "document_cluster_id": "72becd3c0fefb63f0a00d527509284ddbd7d19e3a4dd86c07b6b843e05dde5d8",
+      "document_duplicate_count": 0,
+      "document_id": "077711e2e09eafc89487f3f523e75a7b6e3747796dd229d364d2ac2c9625fb5b",
+      "fetched_at": "2026-11-17T02:30:56.236414+00:00",
+      "geography": "NYC",
+      "geography_confidence": 0.98,
+      "is_document_representative": true,
+      "normalized_title": "where to eat on thanksgiving in new york city",
+      "published_at": "2026-11-12T19:08:26+00:00",
+      "publisher": "Eater NY",
+      "reliability_tier": "B_editorial",
+      "restaurant_relevance_confidence": 0.96,
+      "sampling_frame_id": "nyc_restaurant_editorial_v1",
+      "source_family": "editorial_news",
+      "source_id": "eater_ny_general",
+      "source_name": "Eater NY",
+      "source_type": "nyc_restaurant_media",
+      "summary": "Thanksgiving might be the best food holiday in America: It’s a time for celebrating with family and friends while surrounded by turkey (or chicken or duck or a vegan substitute if you’re so inclined), so many carby and vegetable sides, and glorious pies. This is especially so in New York City, which occupies the ancestral […]",
+      "title": "Where to Eat on Thanksgiving in New York City",
+      "url": "https://ny.eater.com/maps/best-thanksgiving-restaurants-nyc"
+    },
+    {
+      "cluster_publishers": [
+        "Eater NY"
+      ],
+      "cluster_source_families": [
+        "editorial_news"
+      ],
+      "content_hash": "ae76d3aee3a5449b06e7e8c869e963f1cebdc0417ad7909ddf9dd4ff2b49cf79",
+      "discovery_eligible": true,
+      "document_cluster_id": "d735e650cea4b73022d8f2551b725f5526898f4dccba7769c4d42424fc15844a",
+      "document_duplicate_count": 0,
+      "document_id": "0f17e6d11020e2dbf16d64f2e12865e3a95e2dcd587eaab6ac862f2a0d76aeea",
+      "fetched_at": "2026-11-17T02:30:56.236414+00:00",
+      "geography": "NYC",
+      "geography_confidence": 0.98,
+      "is_document_representative": true,
+      "normalized_title": "portland s very late night doughnuts come to nyc",
+      "published_at": "2026-11-10T18:00:00+00:00",
+      "publisher": "Eater NY",
+      "reliability_tier": "B_editorial",
+      "restaurant_relevance_confidence": 0.96,
+      "sampling_frame_id": "nyc_restaurant_editorial_v1",
+      "source_family": "editorial_news",
+      "source_id": "eater_ny_general",
+      "source_name": "Eater NY",
+      "source_type": "nyc_restaurant_media",
+      "summary": "New York City’s out-of-town doughnut shop scene has been absolutely blossoming these past couple of years. See: Tokyo’s I’m donut?, Randy’s Donuts from Los Angeles, and Homie’s Donuts from Montreal. Now, there’s another West Coaster entering the fray: Portland’s Voodoo Doughnut is finally opening its first New York City shop in the Union Square neighborhood […]",
+      "title": "Portland’s Very Late-Night Doughnuts Come to NYC",
+      "url": "https://ny.eater.com/news/414756/voodoo-doughnut-nyc-open-new-york-city-doughnut-shop-union-square"
+    },
+    {
+      "cluster_publishers": [
+        "What Now New York"
+      ],
+      "cluster_source_families": [
+        "opening_news"
+      ],
+      "content_hash": "ec0be52f3dee097103a1b3aed818f653899f5d229c09e5d5d0707b364354c36c",
+      "discovery_eligible": true,
+      "document_cluster_id": "b53094a07e581e3536036eb9af34694034dd3c53806a59e43ac3036ac6551759",
+      "document_duplicate_count": 0,
+      "document_id": "13bd3dd4564e63e73e9d3668de141c0b428de7498e4cca20d709d76473f63c1d",
+      "fetched_at": "2026-11-17T02:30:56.236414+00:00",
+      "geography": "NYC",
+      "geography_confidence": 0.9,
+      "is_document_representative": true,
+      "normalized_title": "a new york beverage distributor is closing a facility affecting 91 jobs",
+      "published_at": "2026-11-13T14:56:13+00:00",
+      "publisher": "What Now New York",
+      "reliability_tier": "B_editorial",
+      "restaurant_relevance_confidence": 0.88,
+      "sampling_frame_id": "nyc_restaurant_editorial_v1",
+      "source_family": "opening_news",
+      "source_id": "what_now_ny_general",
+      "source_name": "What Now New York",
+      "source_type": "nyc_opening_media",
+      "summary": "Craft Beer Guild Distributing is closing its New Paltz facility, impacting 91 workers as layoffs are set for January 2027.",
+      "title": "A New York Beverage Distributor Is Closing a Facility, Affecting 91 Jobs",
+      "url": "https://whatnow.com/new-york/local-news/a-new-york-beverage-distributor-is-closing-a-facility-affecting-91-jobs/"
+    },
+    {
+      "cluster_publishers": [
+        "Eater NY"
+      ],
+      "cluster_source_families": [
+        "editorial_news"
+      ],
+      "content_hash": "ea9fd572ec7b8dc61f9a578d83a903582dd0e6cfaee3fbaf1ff6c2ead90ab384",
+      "discovery_eligible": true,
+      "document_cluster_id": "b1fe1f6e2c9fe714d02a477aae2c7e3f23352ab64b913b96615e7b834fa09570",
+      "document_duplicate_count": 0,
+      "document_id": "1a3eb53c6f62dffa158bf9c94702303db47bb0c0c8ab9c740f33bc71dd411e2c",
+      "fetched_at": "2026-11-17T02:30:56.236414+00:00",
+      "geography": "NYC",
+      "geography_confidence": 0.98,
+      "is_document_representative": true,
+      "normalized_title": "a pizza czar finally opens his own brooklyn spot",
+      "published_at": "2026-11-13T17:07:27+00:00",
+      "publisher": "Eater NY",
+      "reliability_tier": "B_editorial",
+      "restaurant_relevance_confidence": 0.96,
+      "sampling_frame_id": "nyc_restaurant_editorial_v1",
+      "source_family": "editorial_news",
+      "source_id": "eater_ny_general",
+      "source_name": "Eater NY",
+      "source_type": "nyc_restaurant_media",
+      "summary": "Anthony Falco, the pizzaiolo who helped make Roberta’s a breakout pizza destination, opens Pizzeria the Pantheon Bar on Friday, November 20, at 276 Grand Street, between Roebling and Havemeyer streets, in Williamsburg. Falco started making dough at Roberta’s in Bushwick when it opened in 2008; for at least a decade, he has consulted for pizzerias […]",
+      "title": "A Pizza Czar Finally Opens His Own Brooklyn Spot",
+      "url": "https://ny.eater.com/restaurant-openings/414922/pizzeria-the-pantheon-bar-opens-in-williamsburg-anthony-falco-mateo-vivas"
+    },
+    {
+      "cluster_publishers": [
+        "Eater NY"
+      ],
+      "cluster_source_families": [
+        "editorial_news"
+      ],
+      "content_hash": "5c515d7c5fc94e5c4717cdc63aff75e16d136a564d1c66dc276bae405418bd13",
+      "discovery_eligible": true,
+      "document_cluster_id": "780a1a1930c72087c39010875383cb7bd7d59baba89eb9f20b7f53a8d72b7323",
+      "document_duplicate_count": 0,
+      "document_id": "2de3ba291e5920363e270335ca497b326937264a318429fc52321089c9c0d439",
+      "fetched_at": "2026-11-17T02:30:56.236414+00:00",
+      "geography": "NYC",
+      "geography_confidence": 0.98,
+      "is_document_representative": true,
+      "normalized_title": "every new york city 2026 eater award winner mapped",
+      "published_at": "2026-11-10T15:00:00+00:00",
+      "publisher": "Eater NY",
+      "reliability_tier": "B_editorial",
+      "restaurant_relevance_confidence": 0.96,
+      "sampling_frame_id": "nyc_restaurant_editorial_v1",
+      "source_family": "editorial_news",
+      "source_id": "eater_ny_general",
+      "source_name": "Eater NY",
+      "source_type": "nyc_restaurant_media",
+      "summary": "As checks kept climbing this year, New York’s best new restaurants still managed to show off great value, paired with excellent cooking and hospitality. Those destinations are celebrated throughout both Eater’s local and national 2026 Eater Awards, presented by Capital One. At Somssi, the team’s histories come together over caviar-topped potatoes and mini cocktails. New […]",
+      "title": "Every New York City 2026 Eater Award Winner, Mapped",
+      "url": "https://ny.eater.com/maps/new-york-eater-awards-2026-best-new-restaurants-bars-bakeries"
+    },
+    {
+      "cluster_publishers": [
+        "Eater NY"
+      ],
+      "cluster_source_families": [
+        "editorial_news"
+      ],
+      "content_hash": "5c88c0658d0addb3d6327839fb3659dde0db976e2e9e043ff5d5d0be43abdb81",
+      "discovery_eligible": true,
+      "document_cluster_id": "df710ed227490880217c2bc19a9ae7613ebb082179dc3209adffdae107eab529",
+      "document_duplicate_count": 0,
+      "document_id": "32881a8197ba416355cc498408ce6cfb9816ea78c9387fdbbf082faefe50f677",
+      "fetched_at": "2026-11-17T02:30:56.236414+00:00",
+      "geography": "NYC",
+      "geography_confidence": 0.98,
+      "is_document_representative": true,
+      "normalized_title": "introducing new york s 2026 eater award winners",
+      "published_at": "2026-11-10T15:00:00+00:00",
+      "publisher": "Eater NY",
+      "reliability_tier": "B_editorial",
+      "restaurant_relevance_confidence": 0.96,
+      "sampling_frame_id": "nyc_restaurant_editorial_v1",
+      "source_family": "editorial_news",
+      "source_id": "eater_ny_general",
+      "source_name": "Eater NY",
+      "source_type": "nyc_restaurant_media",
+      "summary": "This year’s New York City restaurant award winners have a point of view, and they’re sticking to it. Their menus tell a story about where the chefs grew up, who trained them, and how they like to cook. Some give a familiar kind of restaurant a fresh reason to exist; others bring together ingredients you […]",
+      "title": "Introducing New York’s 2026 Eater Award Winners",
+      "url": "https://ny.eater.com/dining-out/414484/eater-new-york-award-winners-2026"
+    },
+    {
+      "cluster_publishers": [
+        "Gothamist"
+      ],
+      "cluster_source_families": [
+        "local_news"
+      ],
+      "content_hash": "049489bd91ddf1cd01f0bb442d4122d762c763bc0aa8b4a670199b27740764a0",
+      "discovery_eligible": true,
+      "document_cluster_id": "43bdcb0b4ffa2835d268995d15d0559d53578dd1f0a28c876eb3bb0ea65d7d39",
+      "document_duplicate_count": 0,
+      "document_id": "35f158958770cf8beea33ad90e4e218894f85ad53ac90d7908e3b5f7c74a7d53",
+      "fetched_at": "2026-11-17T02:30:56.236414+00:00",
+      "geography": "NYC",
+      "geography_confidence": 0.98,
+      "is_document_representative": true,
+      "normalized_title": "2 co op city peace officers shot during bronx wellness check officials say",
+      "published_at": "2026-11-17T01:48:00+00:00",
+      "publisher": "Gothamist",
+      "reliability_tier": "B_editorial",
+      "restaurant_relevance_confidence": 0.88,
+      "sampling_frame_id": "nyc_restaurant_editorial_v1",
+      "source_family": "local_news",
+      "source_id": "gothamist_general",
+      "source_name": "Gothamist",
+      "source_type": "nyc_local_media",
+      "summary": "A view of residential buildings at Co-op City A 56-year-old man opened fire from inside his apartment, according to the complex's public safety chief. He was later found dead. [ more › ]",
+      "title": "2 Co-op City peace officers shot during Bronx wellness check, officials say",
+      "url": "https://gothamist.com/news/3-people-shot-in-co-op-city-in-the-bronx-including-two-peace-officers-nypd-says"
+    },
+    {
+      "cluster_publishers": [
+        "Eater NY"
+      ],
+      "cluster_source_families": [
+        "editorial_news"
+      ],
+      "content_hash": "c5148d2899864e84d86cd5aac32f6611d6a0788482d4f4a4a770a8d6f14e8af9",
+      "discovery_eligible": true,
+      "document_cluster_id": "deb7f56c6d7df0bc69144afc21754db006b78eb019922368c67f5944775ac69f",
+      "document_duplicate_count": 0,
+      "document_id": "3a95a53042ac6043ea4d844e9d7e228f983d55d9c552215757221e3630140f7d",
+      "fetched_at": "2026-11-17T02:30:56.236414+00:00",
+      "geography": "NYC",
+      "geography_confidence": 0.98,
+      "is_document_representative": true,
+      "normalized_title": "all the new restaurant openings to know in new york city",
+      "published_at": "2026-11-12T22:02:16+00:00",
+      "publisher": "Eater NY",
+      "reliability_tier": "B_editorial",
+      "restaurant_relevance_confidence": 0.96,
+      "sampling_frame_id": "nyc_restaurant_editorial_v1",
+      "source_family": "editorial_news",
+      "source_id": "eater_ny_general",
+      "source_name": "Eater NY",
+      "source_type": "nyc_restaurant_media",
+      "summary": "This is Eater NY’s new guide to all of the new restaurants, bars, and cafes that have opened around New York City this November 2026, in a brand-new format as a map. Throughout the month, we’ll update the list weekly (see: October, September, August, July, June, May, April, March, February, January). When we’ve been to […]",
+      "title": "All the New Restaurant Openings to Know in New York City",
+      "url": "https://ny.eater.com/maps/nyc-new-restaurant-openings-2026"
+    },
+    {
+      "cluster_publishers": [
+        "What Now New York"
+      ],
+      "cluster_source_families": [
+        "opening_news"
+      ],
+      "content_hash": "9b49eff67081d83fa5f3c9fb29b73b53b3eb4121c21e2e7cc68500729a4acc56",
+      "discovery_eligible": true,
+      "document_cluster_id": "031d8b39aa03cb4831aa2ebc73695449b59890bb6b74c6d36c07fc640b360483",
+      "document_duplicate_count": 0,
+      "document_id": "4c3530cd8dc8cd7774672b3c11a15c70918b732e57bffc3ab2c0b9bd5694b065",
+      "fetched_at": "2026-11-17T02:30:56.236414+00:00",
+      "geography": "NYC",
+      "geography_confidence": 0.9,
+      "is_document_representative": true,
+      "normalized_title": "a burger chain is bringing new cocktails happy hour and burgers to new york",
+      "published_at": "2026-11-13T14:28:32+00:00",
+      "publisher": "What Now New York",
+      "reliability_tier": "B_editorial",
+      "restaurant_relevance_confidence": 0.88,
+      "sampling_frame_id": "nyc_restaurant_editorial_v1",
+      "source_family": "opening_news",
+      "source_id": "what_now_ny_general",
+      "source_name": "What Now New York",
+      "source_type": "nyc_opening_media",
+      "summary": "Burger Village is expanding with two new Bar & Grill locations in New York.",
+      "title": "A Burger Chain Is Bringing New Cocktails, Happy Hour, and Burgers to New York",
+      "url": "https://whatnow.com/new-york/restaurants/a-burger-chain-is-bringing-new-cocktails-happy-hour-and-burgers-to-new-york/"
+    },
+    {
+      "cluster_publishers": [
+        "What Now New York"
+      ],
+      "cluster_source_families": [
+        "opening_news"
+      ],
+      "content_hash": "3942088900ae686a65a6ecb3dd3818881a1973bdca532132d612e0cd6ce4b6c8",
+      "discovery_eligible": true,
+      "document_cluster_id": "ab68cea0bbda86b679bdb8336736066db6c6fb239293979766c47f6b5f6f9395",
+      "document_duplicate_count": 0,
+      "document_id": "4cb63300c8f291b9656423676e3d6f80bbb1dd83470eb8491db024c147f47e18",
+      "fetched_at": "2026-11-17T02:30:56.236414+00:00",
+      "geography": "NYC",
+      "geography_confidence": 0.9,
+      "is_document_representative": true,
+      "normalized_title": "an italian inspired steakhouse is bringing its dining concept to nyc s meatpacking district",
+      "published_at": "2026-11-16T15:12:03+00:00",
+      "publisher": "What Now New York",
+      "reliability_tier": "B_editorial",
+      "restaurant_relevance_confidence": 0.88,
+      "sampling_frame_id": "nyc_restaurant_editorial_v1",
+      "source_family": "opening_news",
+      "source_id": "what_now_ny_general",
+      "source_name": "What Now New York",
+      "source_type": "nyc_opening_media",
+      "summary": "Sparrow Italia is opening its third location worldwide in New York City on November 23.",
+      "title": "An Italian-Inspired Steakhouse Is Bringing Its Dining Concept to NYC’s Meatpacking District",
+      "url": "https://whatnow.com/new-york/restaurants/an-italian-inspired-steakhouse-is-bringing-its-dining-concept-to-nycs-meatpacking-district/"
+    },
+    {
+      "cluster_publishers": [
+        "Eater NY"
+      ],
+      "cluster_source_families": [
+        "editorial_news"
+      ],
+      "content_hash": "25f73ad05a738014ea8fb336324b0514a2a104e9afe578b8732e0dc71756fad3",
+      "discovery_eligible": true,
+      "document_cluster_id": "a9a35f183cc729bc618f9d0ddc261cc94d4bd592c8143b69efa9cf95c77ea8eb",
+      "document_duplicate_count": 0,
+      "document_id": "65631c3b4a350e5d1f0d57285c27703179951c776df8e90f4cbb27f6d07dee6c",
+      "fetched_at": "2026-11-17T02:30:56.236414+00:00",
+      "geography": "NYC",
+      "geography_confidence": 0.98,
+      "is_document_representative": true,
+      "normalized_title": "where to order thanksgiving takeout in new york city",
+      "published_at": "2026-11-10T14:01:56+00:00",
+      "publisher": "Eater NY",
+      "reliability_tier": "B_editorial",
+      "restaurant_relevance_confidence": 0.96,
+      "sampling_frame_id": "nyc_restaurant_editorial_v1",
+      "source_family": "editorial_news",
+      "source_id": "eater_ny_general",
+      "source_name": "Eater NY",
+      "source_type": "nyc_restaurant_media",
+      "summary": "Thanksgiving is coming up soon on Thursday, November 26: For New Yorkers who’d rather eat at home but with quality meals, restaurants around New York City — which occupies the ancestral lands of the Lenape — are making it easier by offering takeout Thanksgiving feasts and dishes. Find everything from smoked brisket at Bark Barbecue […]",
+      "title": "Where to Order Thanksgiving Takeout in New York City",
+      "url": "https://ny.eater.com/maps/best-thanksgiving-takeout-nyc-holiday-orders-turkey-dinners"
+    },
+    {
+      "cluster_publishers": [
+        "Gothamist"
+      ],
+      "cluster_source_families": [
+        "local_news"
+      ],
+      "content_hash": "ae5ee1b710b9c27e87fa2b27c788dfeb2e04ead5b9598a2d9cc5eb0522a633d9",
+      "discovery_eligible": true,
+      "document_cluster_id": "13acb4ada073c7dfa2d27e99fe987ee9ca881874e24328575ef75e35dd145b38",
+      "document_duplicate_count": 0,
+      "document_id": "8380382459a0738f638d81700f55f19b7f2df44d329a89a154cc0661b44b1146",
+      "fetched_at": "2026-11-17T02:30:56.236414+00:00",
+      "geography": "NYC",
+      "geography_confidence": 0.98,
+      "is_document_representative": true,
+      "normalized_title": "a mumford sons member is opening a new venue in williamsburg s domino sugar factory",
+      "published_at": "2026-11-13T15:01:10+00:00",
+      "publisher": "Gothamist",
+      "reliability_tier": "B_editorial",
+      "restaurant_relevance_confidence": 0.88,
+      "sampling_frame_id": "nyc_restaurant_editorial_v1",
+      "source_family": "local_news",
+      "source_id": "gothamist_general",
+      "source_name": "Gothamist",
+      "source_type": "nyc_local_media",
+      "summary": "The Domino Sugar Factory Domino will welcome audiences in April of 2027. [ more › ]",
+      "title": "A Mumford & Sons member is opening a new venue in Williamsburg's Domino Sugar Factory",
+      "url": "https://gothamist.com/arts-entertainment/a-mumford-sons-member-is-opening-a-new-venue-in-williamsburgs-domino-sugar-factory"
+    },
+    {
+      "cluster_publishers": [
+        "Eater NY"
+      ],
+      "cluster_source_families": [
+        "editorial_news"
+      ],
+      "content_hash": "37a4fdcded62c09927edaa4d51ce93236c628fa5f793e112e33bb73a1b681800",
+      "discovery_eligible": true,
+      "document_cluster_id": "1cbde4b9db0bf33f061e4f11872db45b55ca5285445bece7c4dea926d4d73229",
+      "document_duplicate_count": 0,
+      "document_id": "870ddcf0092e68068b3f57a05adbc62bd65b501fb0721d4834124d2dfc35168f",
+      "fetched_at": "2026-11-17T02:30:56.236414+00:00",
+      "geography": "NYC",
+      "geography_confidence": 0.98,
+      "is_document_representative": true,
+      "normalized_title": "the best new cocktail bars in new york city according to eater editors",
+      "published_at": "2026-11-12T23:01:18+00:00",
+      "publisher": "Eater NY",
+      "reliability_tier": "B_editorial",
+      "restaurant_relevance_confidence": 0.96,
+      "sampling_frame_id": "nyc_restaurant_editorial_v1",
+      "source_family": "editorial_news",
+      "source_id": "eater_ny_general",
+      "source_name": "Eater NY",
+      "source_type": "nyc_restaurant_media",
+      "summary": "Welcome to the Eater Cocktail Heatmap, focusing on the hottest new bar openings in New York every month. Eater editors do thorough reporting on the most exciting restaurant openings to hit the city, as well as smaller openings worth having on the radar. In this monthly map, we narrow the field to cocktail bars that are drawing the most […]",
+      "title": "The Best New Cocktail Bars in New York City, According to Eater Editors",
+      "url": "https://ny.eater.com/maps/nyc-best-new-cocktail-bars-heatmap"
+    },
+    {
+      "cluster_publishers": [
+        "QSR Magazine"
+      ],
+      "cluster_source_families": [
+        "trade_media"
+      ],
+      "content_hash": "a0e92cbd07c34805a75b0ade16812273428ddff4f5942411f855aacb52fe8e71",
+      "discovery_eligible": true,
+      "document_cluster_id": "a98470af359991c263c2aa34aa0eed68dab26478ffe095577188fafae7774e40",
+      "document_duplicate_count": 0,
+      "document_id": "94b29201d189bcdb630c5839c95cdd09f2f9c5ef0aefd6268d1ef94e8ab09063",
+      "fetched_at": "2026-11-17T02:30:56.236414+00:00",
+      "geography": "NYC",
+      "geography_confidence": 0.9,
+      "is_document_representative": true,
+      "normalized_title": "bacio di latte to open in nyc s west village",
+      "published_at": "2026-11-16T22:32:06+00:00",
+      "publisher": "QSR Magazine",
+      "reliability_tier": "B_trade_media",
+      "restaurant_relevance_confidence": 0.96,
+      "sampling_frame_id": "nyc_restaurant_editorial_v1",
+      "source_family": "trade_media",
+      "source_id": "qsr_general",
+      "source_name": "QSR Magazine",
+      "source_type": "restaurant_trade_media",
+      "summary": "Bacio di Latte was founded in 2011 by brothers Edoardo and Luigi Tonolli, inspired by their shared passion for authentic Italian gelato. The brothers traveled from their hometown of Milan throughout Italy, sampling gelato, researching traditional techniques, and refining the art of gelato-making. Their journey shaped the signature recipes and artisanal approach that would come […]",
+      "title": "Bacio di Latte to Open in NYC’s West Village",
+      "url": "https://www.qsrmagazine.com/growth/bacio-di-latte-to-open-in-nycs-west-village/"
+    },
+    {
+      "cluster_publishers": [
+        "What Now New York"
+      ],
+      "cluster_source_families": [
+        "opening_news"
+      ],
+      "content_hash": "e58206bcfdd41d065c407491d6cf1c5531ddd9f2fdc28d201842e11257013ca1",
+      "discovery_eligible": true,
+      "document_cluster_id": "8a2e64fdfbf834b2c45a59f39ee343a83b80c4eca71dae796f58b5fa64654763",
+      "document_duplicate_count": 0,
+      "document_id": "9c94365e52a743295bcbb8c2a0e2569ff95b9f2ea506ca0cefdfb45846237dcd",
+      "fetched_at": "2026-11-17T02:30:56.236414+00:00",
+      "geography": "NYC",
+      "geography_confidence": 0.9,
+      "is_document_representative": true,
+      "normalized_title": "a gelato brand with 250 locations is debuting in the west village",
+      "published_at": "2026-11-12T11:10:36+00:00",
+      "publisher": "What Now New York",
+      "reliability_tier": "B_editorial",
+      "restaurant_relevance_confidence": 0.88,
+      "sampling_frame_id": "nyc_restaurant_editorial_v1",
+      "source_family": "opening_news",
+      "source_id": "what_now_ny_general",
+      "source_name": "What Now New York",
+      "source_type": "nyc_opening_media",
+      "summary": "Bacio di Latte is opening its first NYC location in the West Village on November 20.",
+      "title": "A Gelato Brand With 250+ Locations Is Debuting in the West Village",
+      "url": "https://whatnow.com/new-york/restaurants/a-brazilian-gelato-brand-with-250-locations-is-debuting-in-the-west-village/"
+    },
+    {
+      "cluster_publishers": [
+        "What Now New York"
+      ],
+      "cluster_source_families": [
+        "opening_news"
+      ],
+      "content_hash": "f8735b5d9c452b8668de228654b1a1f0e144a17ecb740b119d174ae1f0085714",
+      "discovery_eligible": true,
+      "document_cluster_id": "3482b45a33e1cec6b01852121e06c8f119ed4c701f68fdc25361d8339c471531",
+      "document_duplicate_count": 0,
+      "document_id": "af0f2fc390de9048996d2ed9ac07c891b56e10d74db43538e272fc3ab3109a66",
+      "fetched_at": "2026-11-17T02:30:56.236414+00:00",
+      "geography": "NYC",
+      "geography_confidence": 0.9,
+      "is_document_representative": true,
+      "normalized_title": "new york city is getting a doughnut shop with a hot dog inspired creation",
+      "published_at": "2026-11-16T13:05:37+00:00",
+      "publisher": "What Now New York",
+      "reliability_tier": "B_editorial",
+      "restaurant_relevance_confidence": 0.88,
+      "sampling_frame_id": "nyc_restaurant_editorial_v1",
+      "source_family": "opening_news",
+      "source_id": "what_now_ny_general",
+      "source_name": "What Now New York",
+      "source_type": "nyc_opening_media",
+      "summary": "Voodoo Doughnut is opening a new store in New York City on November 19.",
+      "title": "New York City Is Getting a Doughnut Shop With a Hot Dog-Inspired Creation",
+      "url": "https://whatnow.com/new-york/restaurants/new-york-city-is-getting-a-doughnut-shop-with-a-hot-dog-inspired-creation/"
+    },
+    {
+      "cluster_publishers": [
+        "QSR Magazine"
+      ],
+      "cluster_source_families": [
+        "trade_media"
+      ],
+      "content_hash": "39839e2ad30d7894e4a048ca09c1edd0a1d5daa61de7adb5d12408a2bb04cce4",
+      "discovery_eligible": true,
+      "document_cluster_id": "8416dd770083ade12373ba0786550675045b0dd6a367e9f73a9aa7c2af1757a0",
+      "document_duplicate_count": 0,
+      "document_id": "b91938a88a3f64d1f365dae1f8eeae351fae8177402630ed85d2749c30dff8ec",
+      "fetched_at": "2026-11-17T02:30:56.236414+00:00",
+      "geography": "NYC",
+      "geography_confidence": 0.9,
+      "is_document_representative": true,
+      "normalized_title": "just salad releases collectible jalen brunson bobblehead",
+      "published_at": "2026-11-16T14:29:34+00:00",
+      "publisher": "QSR Magazine",
+      "reliability_tier": "B_trade_media",
+      "restaurant_relevance_confidence": 0.96,
+      "sampling_frame_id": "nyc_restaurant_editorial_v1",
+      "source_family": "trade_media",
+      "source_id": "qsr_general",
+      "source_name": "QSR Magazine",
+      "source_type": "restaurant_trade_media",
+      "summary": "Just Salad, the fast-casual restaurant chain committed to making everyday health and sustainability possible, is giving Jalen Brunson fans a new way to celebrate their favorite New York Knicks point guard with the launch of a collectible bobblehead featuring the 2026 NBA Champion, Finals MVP and Just Salad partner and equity owner. Available beginning November […]",
+      "title": "Just Salad Releases Collectible Jalen Brunson Bobblehead",
+      "url": "https://www.qsrmagazine.com/news/just-salad-releases-collectible-jalen-brunson-bobblehead/"
+    },
+    {
+      "cluster_publishers": [
+        "Eater NY"
+      ],
+      "cluster_source_families": [
+        "editorial_news"
+      ],
+      "content_hash": "cab7ea44a1aa79e594e2dbecac555fcb42987c023409f8e4781cbff49b1d5563",
+      "discovery_eligible": true,
+      "document_cluster_id": "1143f03422ba0d8c590e93efd83d69d9b3162918a9dc44c1d9ac7a8e1af3eda3",
+      "document_duplicate_count": 0,
+      "document_id": "dd41ca37fe6629952fff7f6878440ebb2977c1ca4a8c49ca74f5a497ea3951b9",
+      "fetched_at": "2026-11-17T02:30:56.236414+00:00",
+      "geography": "NYC",
+      "geography_confidence": 0.98,
+      "is_document_representative": true,
+      "normalized_title": "icymi two sisters open a new williamsburg italian restaurant with pasta and pizettes",
+      "published_at": "2026-11-13T20:13:29+00:00",
+      "publisher": "Eater NY",
+      "reliability_tier": "B_editorial",
+      "restaurant_relevance_confidence": 0.96,
+      "sampling_frame_id": "nyc_restaurant_editorial_v1",
+      "source_family": "editorial_news",
+      "source_id": "eater_ny_general",
+      "source_name": "Eater NY",
+      "source_type": "nyc_restaurant_media",
+      "summary": "We’ve been covering various NYC restaurants, food, drinks, bars, etc. news intel over on our daily newsletter (please sign up if you haven’t already!), but we’re also making it easier for everyone to catch up by rounding ‘em up here every week (check out October, September, August, July, and June’s). November 13 A new sibling-run […]",
+      "title": "ICYMI: Two Sisters Open a New Williamsburg Italian Restaurant With Pasta and Pizettes",
+      "url": "https://ny.eater.com/news/414704/nyc-restaurant-news-november-2026"
+    },
+    {
+      "cluster_publishers": [
+        "Eater NY"
+      ],
+      "cluster_source_families": [
+        "editorial_news"
+      ],
+      "content_hash": "5e1ad4d0a235e156a9619512ab86a699826c5a82687c054e84f3ef6816382dde",
+      "discovery_eligible": true,
+      "document_cluster_id": "2963c8bf5e284170056d837054e1e9756ba079a4a1bc4252f4ba6c875236b468",
+      "document_duplicate_count": 0,
+      "document_id": "f2bf12b8075468118cef92a9f935e92b02f3b9a772d670fcd509b6de148d9949",
+      "fetched_at": "2026-11-17T02:30:56.236414+00:00",
+      "geography": "NYC",
+      "geography_confidence": 0.98,
+      "is_document_representative": true,
+      "normalized_title": "the lower east side s most interesting new restaurant is a love letter to cassava",
+      "published_at": "2026-11-12T20:11:17+00:00",
+      "publisher": "Eater NY",
+      "reliability_tier": "B_editorial",
+      "restaurant_relevance_confidence": 0.96,
+      "sampling_frame_id": "nyc_restaurant_editorial_v1",
+      "source_family": "editorial_news",
+      "source_id": "eater_ny_general",
+      "source_name": "Eater NY",
+      "source_type": "nyc_restaurant_media",
+      "summary": "Isn’t it refreshing when you find a restaurant that actually feels like it has a new perspective? That’s the case at Iara, which opened in October from chef Vitor Mendes, an alum of the ever-popular Theodora. Like Theodora, Iara emphasizes its use of live fire, on display through the restaurant’s open kitchen, where chefs wrangle […]",
+      "title": "The Lower East Side’s Most Interesting New Restaurant Is a Love Letter to Cassava",
+      "url": "https://ny.eater.com/dining-report/414880/iara-nyc-restaurant-review-brazilian-amazon-rainforest-ingredients-vitor-mendes"
+    },
+    {
+      "cluster_publishers": [
+        "Gothamist"
+      ],
+      "cluster_source_families": [
+        "local_news"
+      ],
+      "content_hash": "056e67d7682903c01f39ddb780f45868b8be95611c413814b0f44811cdfd46bb",
+      "discovery_eligible": true,
+      "document_cluster_id": "4413936e6310219ec079c275cd8c53d92a09e729d92fb1876e4d80429fa31810",
+      "document_duplicate_count": 0,
+      "document_id": "f5430e536dfecfd6d784f4a153e3eb4732eeae58efca996d001b464b6d89618f",
+      "fetched_at": "2026-11-17T02:30:56.236414+00:00",
+      "geography": "NYC",
+      "geography_confidence": 0.98,
+      "is_document_representative": true,
+      "normalized_title": "having a job doesn t save you from going hungry in nyc report finds",
+      "published_at": "2026-11-16T14:00:55+00:00",
+      "publisher": "Gothamist",
+      "reliability_tier": "B_editorial",
+      "restaurant_relevance_confidence": 0.88,
+      "sampling_frame_id": "nyc_restaurant_editorial_v1",
+      "source_family": "local_news",
+      "source_id": "gothamist_general",
+      "source_name": "Gothamist",
+      "source_type": "nyc_local_media",
+      "summary": "Residents participate in a twice-weekly food distribution at a church in the South Bronx on April 23, 2025, in New York City. A new Robin Hood report finds 15% of New Yorkers relied on food pantries last year. [ more › ]",
+      "title": "Having a job doesn’t save you from going hungry in NYC, report finds",
+      "url": "https://gothamist.com/news/having-a-job-doesnt-save-you-from-going-hungry-in-nyc-report-finds"
+    }
+  ],
+  "source_snapshot_id": "20261117T023056Z",
+  "source_status": [
+    {
+      "document_count": 10,
+      "eligible_document_count": 10,
+      "http_status": 200,
+      "publisher": "Eater NY",
+      "response_sha256": "a618779ac7105209b9a0b50cf124b309b2c5634144a3519d6e7eeb254917b9d9",
+      "source_family": "editorial_news",
+      "source_id": "eater_ny_general",
+      "status": "ok"
+    },
+    {
+      "document_count": 40,
+      "eligible_document_count": 3,
+      "http_status": 200,
+      "publisher": "Gothamist",
+      "response_sha256": "0f1bced52c100faf1a1874f8761ae29fbea4ec1c65ccb0dc96d00c68bd28b537",
+      "source_family": "local_news",
+      "source_id": "gothamist_general",
+      "status": "ok"
+    },
+    {
+      "document_count": 10,
+      "eligible_document_count": 7,
+      "http_status": 200,
+      "publisher": "What Now New York",
+      "response_sha256": "e13bf0abf4718690aab8c21030b568ac516b9df5ea47ceb81dfb9f8d877a5388",
+      "source_family": "opening_news",
+      "source_id": "what_now_ny_general",
+      "status": "ok"
+    },
+    {
+      "document_count": 0,
+      "eligible_document_count": 0,
+      "error_type": "AttentionSignalError",
+      "publisher": "Secret NYC",
+      "source_family": "local_lifestyle_media",
+      "source_id": "secret_nyc_general",
+      "status": "unavailable"
+    },
+    {
+      "document_count": 25,
+      "eligible_document_count": 2,
+      "http_status": 200,
+      "publisher": "QSR Magazine",
+      "response_sha256": "bb3ddc79f66ed20e0dae09a3d1827151a62abfd77b5acd707e9ace205aefa632",
+      "source_family": "trade_media",
+      "source_id": "qsr_general",
+      "status": "ok"
+    }
+  ],
+  "trend_evaluations": [
+    {
+      "acceleration": null,
+      "baseline_events_per_week": null,
+      "baseline_window_weeks": 0,
+      "candidate_id": "candidate_a8a991c7ea5bae680c22fbbb",
+      "comparable_weeks": 1,
+      "current_events_per_week": 4.0,
+      "current_window_minimum_completeness": 0.8,
+      "current_window_weeks": 1,
+      "discovery_score": 69.0,
+      "discovery_score_components": {
+        "acceleration": 1.0,
+        "baseline_events_per_week": 0.0,
+        "burst": 1.0,
+        "duplicate_penalty": 0.0,
+        "growth": 0.0,
+        "novelty": 1.0,
+        "sampling_penalty": 0.2,
+        "source_diversity": 1.0
+      },
+      "duplicate_concentration": 0.0,
+      "evaluated_week_start": "2026-11-09",
+      "evaluation_id": "f7547e084076e9060d9b61776c5f37a54e69310245d053f1416ae364e596350d",
+      "failure_reasons": [
+        "requires_12_consecutive_weeks"
+      ],
+      "growth": null,
+      "persistence": null,
+      "sampling_completeness": 0.8,
+      "sampling_frame_hash": "9e3a8b5488e2394f31823b5d3d8da42dae722a1aec65768d7a4ec0927a4e6cb6",
+      "sampling_frame_id": "nyc_restaurant_editorial_v1",
+      "source_family_count": 3,
+      "trend_confidence": 0.525,
+      "trend_status": "watching",
+      "unique_publisher_count": 3
+    },
+    {
+      "acceleration": null,
+      "baseline_events_per_week": null,
+      "baseline_window_weeks": 0,
+      "candidate_id": "candidate_70d6b118a00bcc1847685d07",
+      "comparable_weeks": 1,
+      "current_events_per_week": 1.0,
+      "current_window_minimum_completeness": 0.8,
+      "current_window_weeks": 1,
+      "discovery_score": 42.3333,
+      "discovery_score_components": {
+        "acceleration": 1.0,
+        "baseline_events_per_week": 0.0,
+        "burst": 0.333333,
+        "duplicate_penalty": 0.0,
+        "growth": 0.0,
+        "novelty": 1.0,
+        "sampling_penalty": 0.2,
+        "source_diversity": 0.333333
+      },
+      "duplicate_concentration": 0.0,
+      "evaluated_week_start": "2026-11-09",
+      "evaluation_id": "f6949dc82049cba7f25e48a35fea3922a6a487386739bff47e65bdd4a3745f33",
+      "failure_reasons": [
+        "requires_12_consecutive_weeks"
+      ],
+      "growth": null,
+      "persistence": null,
+      "sampling_completeness": 0.8,
+      "sampling_frame_hash": "9e3a8b5488e2394f31823b5d3d8da42dae722a1aec65768d7a4ec0927a4e6cb6",
+      "sampling_frame_id": "nyc_restaurant_editorial_v1",
+      "source_family_count": 1,
+      "trend_confidence": 0.425,
+      "trend_status": "new_candidate",
+      "unique_publisher_count": 1
+    }
+  ],
+  "week_end": "2026-11-15",
+  "week_start": "2026-11-09"
+}

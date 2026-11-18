@@ -1,0 +1,247 @@
+{
+  "benchmark": {
+    "manually_reviewed": true,
+    "name": "real_rss_restaurant_events_2026_11_15",
+    "real_source_records": true,
+    "review_scope": "67 real RSS records manually labeled for event/status, strict entity, neighborhood, matcha relevance, and same-event duplicate cluster.",
+    "sample_count": 67
+  },
+  "cost": {
+    "model_required": false,
+    "paid_api_cost_usd": 0.0
+  },
+  "duplicate_detection": {
+    "char_trigram_jaccard": {
+      "expected_pairs": 33,
+      "f1": 0.714286,
+      "precision": 0.675676,
+      "predicted_pairs": 37,
+      "recall": 0.757576
+    },
+    "exact_title": {
+      "expected_pairs": 33,
+      "f1": 0.058824,
+      "precision": 1.0,
+      "predicted_pairs": 1,
+      "recall": 0.030303
+    },
+    "tfidf": {
+      "expected_pairs": 33,
+      "f1": 0.514286,
+      "precision": 0.375,
+      "predicted_pairs": 72,
+      "recall": 0.818182
+    }
+  },
+  "event_classification": {
+    "accuracy": 1.0,
+    "correct": 67,
+    "total": 67
+  },
+  "evidence_traceability": 1.0,
+  "failure_cases": {
+    "duplicate_false_negatives": [
+      {
+        "ids": [
+          "rss-056",
+          "rss-057"
+        ],
+        "titles": [
+          "Gov. Hochul calls on Duffy to resign after FAA meltdown grounds nation's flights",
+          "FAA meltdown strands NJ Gov. Sherrill at Dem conference in Denver"
+        ]
+      },
+      {
+        "ids": [
+          "rss-056",
+          "rss-058"
+        ],
+        "titles": [
+          "Gov. Hochul calls on Duffy to resign after FAA meltdown grounds nation's flights",
+          "NYC and NJ travelers may face long delays as air travel resumes nationwide"
+        ]
+      },
+      {
+        "ids": [
+          "rss-057",
+          "rss-058"
+        ],
+        "titles": [
+          "FAA meltdown strands NJ Gov. Sherrill at Dem conference in Denver",
+          "NYC and NJ travelers may face long delays as air travel resumes nationwide"
+        ]
+      },
+      {
+        "ids": [
+          "rss-059",
+          "rss-062"
+        ],
+        "titles": [
+          "Engineers question city-approved plans after Brooklyn building collapse",
+          "With search for victims over, NYC officials look to what caused fatal building collapse"
+        ]
+      },
+      {
+        "ids": [
+          "rss-062",
+          "rss-063"
+        ],
+        "titles": [
+          "With search for victims over, NYC officials look to what caused fatal building collapse",
+          "Brooklyn building collapse has residents questioning pace of development"
+        ]
+      },
+      {
+        "ids": [
+          "rss-062",
+          "rss-064"
+        ],
+        "titles": [
+          "With search for victims over, NYC officials look to what caused fatal building collapse",
+          "Exclusive video shows shocking moment Brooklyn building collapsed"
+        ]
+      },
+      {
+        "ids": [
+          "rss-062",
+          "rss-066"
+        ],
+        "titles": [
+          "With search for victims over, NYC officials look to what caused fatal building collapse",
+          "FDNY ends search at Brooklyn building collapse: 6 adults, 2 children dead, 18 injured"
+        ]
+      },
+      {
+        "ids": [
+          "rss-062",
+          "rss-067"
+        ],
+        "titles": [
+          "With search for victims over, NYC officials look to what caused fatal building collapse",
+          "Brooklyn building collapse: 4 dead, 7 children among at least 23 injured"
+        ]
+      }
+    ],
+    "duplicate_false_positives": [
+      {
+        "ids": [
+          "rss-003",
+          "rss-004"
+        ],
+        "titles": [
+          "The Best New Cocktail Bars in New York City, According to Eater Editors",
+          "All the New Restaurant Openings to Know in New York City"
+        ]
+      },
+      {
+        "ids": [
+          "rss-003",
+          "rss-006"
+        ],
+        "titles": [
+          "The Best New Cocktail Bars in New York City, According to Eater Editors",
+          "Where to Eat on Thanksgiving in New York City"
+        ]
+      },
+      {
+        "ids": [
+          "rss-003",
+          "rss-010"
+        ],
+        "titles": [
+          "The Best New Cocktail Bars in New York City, According to Eater Editors",
+          "Where to Order Thanksgiving Takeout in New York City"
+        ]
+      },
+      {
+        "ids": [
+          "rss-003",
+          "rss-038"
+        ],
+        "titles": [
+          "The Best New Cocktail Bars in New York City, According to Eater Editors",
+          "A Burger Chain Is Bringing New Cocktails, Happy Hour, and Burgers to New York"
+        ]
+      },
+      {
+        "ids": [
+          "rss-004",
+          "rss-006"
+        ],
+        "titles": [
+          "All the New Restaurant Openings to Know in New York City",
+          "Where to Eat on Thanksgiving in New York City"
+        ]
+      },
+      {
+        "ids": [
+          "rss-004",
+          "rss-010"
+        ],
+        "titles": [
+          "All the New Restaurant Openings to Know in New York City",
+          "Where to Order Thanksgiving Takeout in New York City"
+        ]
+      },
+      {
+        "ids": [
+          "rss-006",
+          "rss-010"
+        ],
+        "titles": [
+          "Where to Eat on Thanksgiving in New York City",
+          "Where to Order Thanksgiving Takeout in New York City"
+        ]
+      },
+      {
+        "ids": [
+          "rss-020",
+          "rss-032"
+        ],
+        "titles": [
+          "Clutch City Cluckers to Open New Location in Houston",
+          "Carrot to Open Seventh NYC Location"
+        ]
+      },
+      {
+        "ids": [
+          "rss-020",
+          "rss-047"
+        ],
+        "titles": [
+          "Clutch City Cluckers to Open New Location in Houston",
+          "Winston Pies To Open Newport Beach Location"
+        ]
+      },
+      {
+        "ids": [
+          "rss-032",
+          "rss-047"
+        ],
+        "titles": [
+          "Carrot to Open Seventh NYC Location",
+          "Winston Pies To Open Newport Beach Location"
+        ]
+      }
+    ],
+    "event": []
+  },
+  "neighborhood": {
+    "expected": 8,
+    "labeled_recall": 1.0
+  },
+  "restaurant_entity": {
+    "expected": 28,
+    "precision": 1.0,
+    "predicted": 28,
+    "recall": 1.0
+  },
+  "selected_duplicate_method": "char_trigram_jaccard",
+  "topic_relevance": {
+    "accuracy": 1.0,
+    "correct": 67,
+    "total": 67
+  },
+  "unknown_demand_safe_fallback": 1.0,
+  "unsupported_business_conclusions": 0
+}

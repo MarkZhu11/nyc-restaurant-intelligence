@@ -1,0 +1,181 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[a4paper,top=2.1cm,bottom=2.1cm,left=2.3cm,right=2.3cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{booktabs,tabularx,array}
+\usepackage{xcolor,enumitem,fancyhdr,hyperref}
+\usepackage{microtype}
+
+\definecolor{Navy}{HTML}{12355B}
+\definecolor{Blue}{HTML}{1D70A2}
+\definecolor{Teal}{HTML}{168C80}
+\definecolor{LightBlue}{HTML}{EAF4FA}
+\definecolor{LightGray}{HTML}{F3F5F7}
+\definecolor{DarkGray}{HTML}{40464D}
+\definecolor{Green}{HTML}{257A4A}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=Navy,
+  urlcolor=Blue,
+  pdftitle={Week 1 Delivery Report - NYC Restaurant Intelligence},
+  pdfauthor={Project 3}
+}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small NYC Restaurant Intelligence}
+\fancyhead[R]{\small Week 1 Delivery Report}
+\fancyfoot[C]{\small \thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.45em}
+\setlist[itemize]{leftmargin=1.5em,itemsep=0.2em,topsep=0.25em}
+\renewcommand{\arraystretch}{1.18}
+
+\newcommand{\sectiontitle}[1]{%
+  \vspace{0.35em}%
+  {\large\bfseries\color{Navy}#1}\par\vspace{0.2em}%
+}
+
+\newcommand{\resultbox}[1]{%
+  \begin{center}
+  \fcolorbox{Teal}{LightBlue}{%
+    \begin{minipage}{0.93\textwidth}
+    \textbf{Week 1 outcome.} #1
+    \end{minipage}}
+  \end{center}
+}
+
+\begin{document}
+
+\begin{center}
+  {\color{Navy}\rule{\textwidth}{1.1pt}}\\[0.65cm]
+  {\LARGE\bfseries NYC Restaurant Intelligence and Business Analytics Platform}\par
+  \vspace{0.25cm}
+  {\Large\color{Blue}Week 1 Delivery Report}\par
+  \vspace{0.15cm}
+  {\normalsize Prepared for Mentor Review - November 9, 2026}\par
+  \vspace{0.55cm}
+  {\color{Navy}\rule{\textwidth}{0.7pt}}
+\end{center}
+
+\sectiontitle{1. Executive Summary}
+
+During Week 1, I built the working data foundation for the NYC Restaurant Intelligence project.
+The work moved beyond initial dataset exploration: I implemented a reproducible core pipeline,
+added the first geography and demographic enrichment layer, and published validated outputs to
+Supabase. The current system is ready to support neighborhood-level restaurant analysis and the
+next dashboard phase.
+
+\resultbox{The core and enrichment pipelines are complete, validated, reproducible, and published.
+The latest enrichment reached \texttt{full\_analytics\_ready}.}
+
+\sectiontitle{2. What I Completed}
+
+\textbf{Project and development setup}
+\begin{itemize}
+  \item Configured the GitHub workflow, Python environment, dependency files, automated tests,
+        linting, Makefile commands, and Supabase CLI/migrations.
+  \item Kept credentials outside version control and separated code from raw and generated data.
+\end{itemize}
+
+\textbf{Core restaurant inspection pipeline}
+\begin{itemize}
+  \item Extracted and fixed an immutable snapshot of the NYC DOHMH Restaurant Inspection dataset.
+  \item Profiled field meanings, null patterns, duplicate behavior, placeholder dates, and keys.
+  \item Converted violation-level raw records into separate restaurant, inspection, and violation
+        entities with row-level lineage.
+  \item Loaded the clean data into DuckDB and added independent validation, reconciliation, and
+        idempotent rerun checks.
+\end{itemize}
+
+\textbf{Dataset exploration and enrichment pipeline}
+\begin{itemize}
+  \item Evaluated multiple NYC datasets and selected NTA 2020 boundaries, the tract-to-NTA
+        crosswalk, 2024 ACS 5-year estimates, and Dining Out NYC for the first enrichment sprint.
+  \item Configured and validated the Census API key, then loaded all 2,327 NYC census tracts.
+  \item Recalculated restaurant-to-NTA assignments from coordinates instead of relying on outdated
+        source geography codes.
+  \item Matched Dining Out licenses to restaurants using address, BIN/BBL, distance, and name
+        evidence while retaining review status for uncertain cases.
+\end{itemize}
+
+\textbf{Supabase publication and security}
+\begin{itemize}
+  \item Published core and enrichment tables through transactional, versioned migrations.
+  \item Enabled RLS, kept client table grants disabled, and removed an unnecessary client-executable
+        security-definer permission.
+  \item Confirmed that republishing the same version does not create duplicate rows.
+\end{itemize}
+
+\newpage
+
+\sectiontitle{3. Measured Results}
+
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}X r}
+\toprule
+\textbf{Deliverable or validation} & \textbf{Result}\\
+\midrule
+Raw restaurant inspection records & 294,707\\
+Clean restaurants / inspections / violations & 31,422 / 92,767 / 287,430\\
+Restaurants with valid coordinates & 30,612\\
+Successful restaurant-to-NTA assignments & 30,601 (99.9641\%)\\
+ACS tracts and crosswalk coverage & 2,327 / 100\%\\
+ACS population reconciliation & 8,483,844 = 8,483,844\\
+Active Dining Out licenses & 2,538\\
+Dining Out auto-accepted / review / unmatched & 2,478 / 34 / 26\\
+Completed NTA KPI rows & 262 / 262\\
+Core independent validations & 37 / 37 passed\\
+Automated tests and remote orphan checks & 65 passed / 0\\
+Supabase status & \texttt{full\_analytics\_ready}\\
+\bottomrule
+\end{tabularx}
+
+\sectiontitle{4. What the Delivery Enables}
+
+The current data mart can now support transparent neighborhood-level analysis, including:
+
+\begin{itemize}
+  \item restaurant density per 1,000 residents;
+  \item latest grade A share and critical inspection rate;
+  \item cuisine concentration by NTA;
+  \item outdoor dining penetration;
+  \item population, poverty, renter, labor, commuting, and education context.
+\end{itemize}
+
+The main benefit is that these metrics are calculated from validated entities and versioned source
+data rather than directly from duplicated raw violation rows.
+
+\sectiontitle{5. Key Engineering Decisions}
+
+\begin{itemize}
+  \item \textbf{Correct grain first:} restaurants, inspections, and violations are modeled separately
+        to prevent double counting.
+  \item \textbf{Reproducibility:} snapshots are immutable and tracked with hashes, row counts, and
+        version identifiers.
+  \item \textbf{Geography accuracy:} restaurant coordinates are spatially matched to NTA 2020.
+  \item \textbf{Responsible ACS aggregation:} only additive counts are summed; margins of error are
+        preserved and median income is not incorrectly added across tracts.
+  \item \textbf{Auditable entity matching:} uncertain Dining Out matches are flagged for review and
+        excluded from the KPI until accepted.
+  \item \textbf{Safe publication:} database writes are transactional, idempotent, and protected by
+        RLS and restricted grants.
+\end{itemize}
+
+\sectiontitle{6. Next Week Plan}
+
+\begin{enumerate}[leftmargin=1.6em,itemsep=0.2em,topsep=0.25em]
+  \item Review the 34 uncertain and 26 unmatched Dining Out records.
+  \item Create a limited serving layer for dashboard queries with minimum read permissions.
+  \item Build an initial neighborhood comparison and map-based dashboard prototype.
+  \item Add scheduled refreshes and monitoring for data freshness, row-count drift, and failures.
+  \item Prepare the next enrichment sprint after the dashboard metrics are confirmed.
+\end{enumerate}
+
+\resultbox{Week 1 delivered a production-oriented analytical foundation. Week 2 can focus on
+reviewed matching, safe data consumption, and the first user-facing analysis.}
+
+\end{document}

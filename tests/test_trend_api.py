@@ -1,0 +1,104 @@
+from __future__ import annotations
+
+import json
+from pathlib import Path
+
+import pytest
+
+from src.build_trend_dashboard import build_dashboard_data, build_discovery_dashboard_data
+from src.trend_api import resolve_request
+
+
+@pytest.fixture
+def trend_paths(tmp_path: Path) -> tuple[Path, Path]:
+    card = {
+        "card_id": "a" * 64,
+        "market_opportunity_status": "insufficient_evidence",
+        "consumer_demand": None,
+    }
+    card_path = tmp_path / "card.json"
+    card_path.write_text(json.dumps(card), encoding="utf-8")
+    static = tmp_path / "static"
+    static.mkdir()
+    (static / "index.html").write_text("<h1>Dashboard</h1>", encoding="utf-8")
+    return card_path, static
+
+
+def test_api_serves_validated_card_and_health(trend_paths: tuple[Path, Path]) -> None:
+    card, static = trend_paths
+    status, content_type, body = resolve_request("GET", "/api/v1/trends/two-sided", card, static)
+    assert status == 200
+    assert json.loads(body)["consumer_demand"] is None
+    assert content_type == "application/json; charset=utf-8"
+    assert resolve_request("GET", "/health", card, static)[0] == 200
+    assert b"Dashboard" in resolve_request("GET", "/", card, static)[2]
+    weekly = json.loads(resolve_request("GET", "/api/v1/trends", card, static)[2])
+    assert {row["trend_id"] for row in weekly} == {
+        "matcha_cafe",
+        "omakase",
+        "korean_fried_chicken",
+    }
+    detail = json.loads(resolve_request("GET", "/api/v1/trends/omakase", card, static)[2])
+    assert detail["trend_id"] == "omakase"
+    history = json.loads(resolve_request("GET", "/api/v1/trends/omakase/history", card, static)[2])
+    assert len(history) == 1
+    discovery = json.loads(resolve_request("GET", "/api/v1/discovery", card, static)[2])
+    assert {row["canonical_label"] for row in discovery} == {"Opening", "Doughnut Shop"}
+    detail = json.loads(
+        resolve_request("GET", f"/api/v1/discovery/{discovery[0]['candidate_id']}", card, static)[2]
+    )
+    assert detail["candidate_id"] == discovery[0]["candidate_id"]
+
+
+@pytest.mark.parametrize("method", ["POST", "PUT", "PATCH", "DELETE"])
+def test_api_rejects_write_methods(trend_paths: tuple[Path, Path], method: str) -> None:
+    card, static = trend_paths
+    status, _, body = resolve_request(method, "/api/v1/trends/two-sided", card, static)
+    assert status == 405
+    assert json.loads(body) == {"error": "read_only_api"}
+
+
+def test_api_does_not_allow_path_traversal(trend_paths: tuple[Path, Path]) -> None:
+    card, static = trend_paths
+    assert resolve_request("GET", "/../card.json", card, static)[0] == 404
+
+
+def test_dashboard_build_copies_only_a_validated_card(tmp_path: Path) -> None:
+    source = Path("reports/two_sided_trend_card.json")
+    destination = tmp_path / "data" / "card.json"
+    result = build_dashboard_data(source, destination)
+    assert json.loads(destination.read_text(encoding="utf-8")) == json.loads(
+        source.read_text(encoding="utf-8")
+    )
+    assert result["card_id"] == json.loads(source.read_text(encoding="utf-8"))["card_id"]
+
+
+def test_dashboard_copy_has_no_promoted_opportunity() -> None:
+    card = json.loads(Path("reports/two_sided_trend_card.json").read_text(encoding="utf-8"))
+    assert card["consumer_demand"] is None
+    assert card["market_opportunity_status"] == "insufficient_evidence"
+    assert card["confidence"]["business_inference_confidence"] <= 0.25
+
+
+def test_dashboard_build_copies_manifest_validated_discovery(tmp_path: Path) -> None:
+    source = Path("reports/trend_discovery.json")
+    destination = tmp_path / "data" / "trend_discovery.json"
+    result = build_discovery_dashboard_data(source, destination)
+    report = json.loads(destination.read_text(encoding="utf-8"))
+    assert result["run_id"] == report["run_id"]
+    assert result["card_count"] == 2
+    assert all(row["evidence"] for row in report["candidate_cards"])
+    assert all(
+        row["lifecycle_status"] != "validated_attention_trend" for row in report["candidate_cards"]
+    )
+
+
+def test_dashboard_has_four_discovery_monitoring_views() -> None:
+    html = Path("sites/market-trend-dashboard/dist/index.html").read_text(encoding="utf-8")
+    script = Path("sites/market-trend-dashboard/dist/app.js").read_text(encoding="utf-8")
+    assert all(
+        f'data-view="{view}"' in html
+        for view in ("discover", "watchlist", "validated", "monitored")
+    )
+    assert "trend_discovery_latest_api" in script
+    assert "discovery_score" in script

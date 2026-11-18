@@ -1,0 +1,38 @@
+{
+  "version": 1,
+  "pipeline_version": 1,
+  "provider": {
+    "name": "Google News RSS",
+    "adapter": "google_news_rss",
+    "endpoint": "https://news.google.com/rss/search",
+    "documentation_url": "https://news.google.com/",
+    "minimum_request_interval_seconds": 1,
+    "timeout_seconds": 30,
+    "maximum_retries": 3
+  },
+  "sampling_frame": {
+    "sampling_frame_id": "google_news_nyc_restaurant_general_v1",
+    "description": "Two stable, topic-agnostic weekly Google News RSS queries for NYC restaurant coverage.",
+    "history_weeks": 12,
+    "maximum_records_per_query": 100,
+    "saturated_query_completeness": 0.5
+  },
+  "sources": [
+    {
+      "source_id": "google_news_nyc_restaurant_general",
+      "name": "Google News NYC restaurant general",
+      "source_family": "news_aggregator",
+      "scope": "historical_general_news_aggregator",
+      "reliability_tier": "C_aggregator",
+      "query": "NYC (restaurant OR cafe OR bakery OR dining)"
+    },
+    {
+      "source_id": "google_news_borough_restaurant_general",
+      "name": "Google News NYC borough restaurant general",
+      "source_family": "news_aggregator",
+      "scope": "historical_general_news_aggregator",
+      "reliability_tier": "C_aggregator",
+      "query": "(Manhattan OR Brooklyn OR Queens OR Bronx OR Staten Island) (restaurant OR cafe OR bakery)"
+    }
+  ]
+}

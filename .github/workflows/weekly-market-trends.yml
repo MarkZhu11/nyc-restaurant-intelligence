@@ -1,0 +1,52 @@
+name: Weekly market trends
+
+on:
+  workflow_dispatch:
+  schedule:
+    # Monday 11:00 UTC: 06:00 ET in standard time, 07:00 ET in daylight time.
+    - cron: "0 11 * * 1"
+
+concurrency:
+  group: weekly-market-trends
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      SUPABASE_DB_URL: ${{ secrets.SUPABASE_DB_URL }}
+      OPEN_SOURCE_LLM_BASE_URL: ${{ secrets.OPEN_SOURCE_LLM_BASE_URL }}
+      OPEN_SOURCE_LLM_MODEL: ${{ vars.OPEN_SOURCE_LLM_MODEL }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: python -m pip install -r requirements-lock.txt
+      - name: Extract and validate completed week
+        run: python -m src.weekly_market_trends --extract
+      - name: Run weekly safety tests
+        run: python -m pytest tests/test_weekly_market_trends.py tests/test_open_source_ai.py
+      - name: Publish immutable weekly run
+        run: python -m src.publish_weekly_market_trends
+      - name: Extract topic-agnostic discovery candidates
+        run: python -m src.candidate_weekly_metrics --extract
+      - name: Run discovery safety tests
+        run: python -m pytest tests/test_trend_discovery.py tests/test_market_trend_serving_sql.py
+      - name: Publish discovery review queue
+        run: python -m src.publish_trend_discovery
+      - name: Retain credential-free run artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: weekly-market-trend-${{ github.run_id }}
+          path: |
+            reports/weekly_market_trends.json
+            reports/trend_discovery.json
+            reports/supabase_weekly_market_trend_publish_report.json
+            reports/supabase_trend_discovery_publish_report.json
+          retention-days: 30

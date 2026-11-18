@@ -1,0 +1,361 @@
+{
+  "candidate_history": [
+    {
+      "candidate_id": "candidate_048ec01ee80859ebe8a97f56",
+      "metric_weeks": 12,
+      "unique_document_total": 24,
+      "zero_weeks": 7
+    },
+    {
+      "candidate_id": "candidate_1ece46f25c233044e47c4307",
+      "metric_weeks": 12,
+      "unique_document_total": 13,
+      "zero_weeks": 4
+    },
+    {
+      "candidate_id": "candidate_4682eab0265cc4afc259d458",
+      "metric_weeks": 12,
+      "unique_document_total": 19,
+      "zero_weeks": 2
+    },
+    {
+      "candidate_id": "candidate_620bed32f6f1cd5068cb9421",
+      "metric_weeks": 12,
+      "unique_document_total": 11,
+      "zero_weeks": 4
+    },
+    {
+      "candidate_id": "candidate_a8a991c7ea5bae680c22fbbb",
+      "metric_weeks": 12,
+      "unique_document_total": 48,
+      "zero_weeks": 0
+    },
+    {
+      "candidate_id": "korean_fried_chicken",
+      "metric_weeks": 12,
+      "unique_document_total": 0,
+      "zero_weeks": 12
+    },
+    {
+      "candidate_id": "matcha_cafe",
+      "metric_weeks": 12,
+      "unique_document_total": 0,
+      "zero_weeks": 12
+    },
+    {
+      "candidate_id": "omakase",
+      "metric_weeks": 12,
+      "unique_document_total": 1,
+      "zero_weeks": 11
+    },
+    {
+      "candidate_id": "candidate_1d34103b34f439007b4a2b3e",
+      "metric_weeks": 11,
+      "unique_document_total": 2,
+      "zero_weeks": 9
+    },
+    {
+      "candidate_id": "candidate_d9a87e9bc7899ef7ad2191d9",
+      "metric_weeks": 11,
+      "unique_document_total": 2,
+      "zero_weeks": 9
+    },
+    {
+      "candidate_id": "candidate_a048ea1e7345b03519bdf977",
+      "metric_weeks": 10,
+      "unique_document_total": 4,
+      "zero_weeks": 6
+    },
+    {
+      "candidate_id": "candidate_805421a88b8276d2ca5172be",
+      "metric_weeks": 9,
+      "unique_document_total": 2,
+      "zero_weeks": 7
+    },
+    {
+      "candidate_id": "candidate_390fd86047efae1151016f82",
+      "metric_weeks": 8,
+      "unique_document_total": 2,
+      "zero_weeks": 7
+    },
+    {
+      "candidate_id": "candidate_bfff29d9776c583a001a8471",
+      "metric_weeks": 8,
+      "unique_document_total": 2,
+      "zero_weeks": 7
+    },
+    {
+      "candidate_id": "candidate_2bc5956737fb5315549694ac",
+      "metric_weeks": 7,
+      "unique_document_total": 3,
+      "zero_weeks": 5
+    },
+    {
+      "candidate_id": "candidate_2d3c4c8a933bfacabee0159c",
+      "metric_weeks": 7,
+      "unique_document_total": 2,
+      "zero_weeks": 6
+    },
+    {
+      "candidate_id": "candidate_39ce7c2dcf237040136b23cd",
+      "metric_weeks": 7,
+      "unique_document_total": 1,
+      "zero_weeks": 6
+    },
+    {
+      "candidate_id": "candidate_b7b45d9916692dbde39965bf",
+      "metric_weeks": 6,
+      "unique_document_total": 5,
+      "zero_weeks": 1
+    },
+    {
+      "candidate_id": "candidate_b7ba640c615f006c2a37b019",
+      "metric_weeks": 5,
+      "unique_document_total": 3,
+      "zero_weeks": 3
+    },
+    {
+      "candidate_id": "candidate_bf897414d64e20705e91e239",
+      "metric_weeks": 5,
+      "unique_document_total": 2,
+      "zero_weeks": 4
+    },
+    {
+      "candidate_id": "candidate_984c95a15c74c5cbea5caf19",
+      "metric_weeks": 4,
+      "unique_document_total": 1,
+      "zero_weeks": 3
+    },
+    {
+      "candidate_id": "candidate_a1831fb629eb3d2b3e6dc6d5",
+      "metric_weeks": 4,
+      "unique_document_total": 2,
+      "zero_weeks": 2
+    },
+    {
+      "candidate_id": "candidate_b5b2a0fa42f49f70ee89f95a",
+      "metric_weeks": 4,
+      "unique_document_total": 2,
+      "zero_weeks": 3
+    },
+    {
+      "candidate_id": "candidate_35e1a7d13bf64ecd707b5e50",
+      "metric_weeks": 3,
+      "unique_document_total": 1,
+      "zero_weeks": 2
+    },
+    {
+      "candidate_id": "candidate_4a6988c91147d6e2b1c06f14",
+      "metric_weeks": 2,
+      "unique_document_total": 2,
+      "zero_weeks": 1
+    },
+    {
+      "candidate_id": "candidate_6f4fc16c16e36c0b056e109b",
+      "metric_weeks": 2,
+      "unique_document_total": 2,
+      "zero_weeks": 1
+    },
+    {
+      "candidate_id": "candidate_a5c21bf7079d284f63d5b575",
+      "metric_weeks": 2,
+      "unique_document_total": 1,
+      "zero_weeks": 1
+    },
+    {
+      "candidate_id": "candidate_bbc916eff8236dedb2a41e45",
+      "metric_weeks": 1,
+      "unique_document_total": 1,
+      "zero_weeks": 0
+    },
+    {
+      "candidate_id": "candidate_f106936fc776c07cbfd4f6fc",
+      "metric_weeks": 1,
+      "unique_document_total": 2,
+      "zero_weeks": 0
+    }
+  ],
+  "duplicate_run_weeks": [
+    {
+      "immutable_run_count": 2,
+      "run_ids": [
+        "efcbb08bd80ad0879126fba144e5875da2e76c19eed4a20c2cb7286e17c5cebe",
+        "dddedd50fa32848268f5b12ddefcd9f786331042af5773ed612f4aea111382ba"
+      ],
+      "week_start": "2026-08-24"
+    },
+    {
+      "immutable_run_count": 2,
+      "run_ids": [
+        "dacc9f7d145b7880300c7d983385894df838806367f517625f18bdb21f8439b7",
+        "b03a7b4e7f101375577056d9aa131aab61e1299e733cf13ff658764c1108baa6"
+      ],
+      "week_start": "2026-08-31"
+    },
+    {
+      "immutable_run_count": 2,
+      "run_ids": [
+        "32d3ae0d2ff912de08e7db7335b160072bb501fc9d90946fbc31a6927d8c2e6d",
+        "4fa53f597ffb60daa3e83a2502d5b1a18cb06e39e50abfc69f982f0194830c53"
+      ],
+      "week_start": "2026-09-07"
+    },
+    {
+      "immutable_run_count": 2,
+      "run_ids": [
+        "c03f1d63a490932271bc3e8dc0aef65e94191b14a9d464751d404d393e5a0650",
+        "4686209bc09d599d4163afb67c6ef31f71b5ac31bcbdfefbc809e58896162d53"
+      ],
+      "week_start": "2026-09-14"
+    }
+  ],
+  "metrics": {
+    "candidate_count": 29,
+    "distinct_week_count": 12,
+    "metric_count": 213,
+    "minimum_completeness": 1.0,
+    "zero_mention_metric_count": 135
+  },
+  "missing_weeks": [],
+  "rls": {
+    "all_private_tables_enabled": true,
+    "client_private_grants": [
+      {
+        "grantee": "anon",
+        "privilege_type": "SELECT",
+        "table_name": "discovery_candidate_cards",
+        "table_schema": "private_market_trends"
+      },
+      {
+        "grantee": "anon",
+        "privilege_type": "SELECT",
+        "table_name": "market_trend_cards",
+        "table_schema": "private_market_trends"
+      },
+      {
+        "grantee": "anon",
+        "privilege_type": "SELECT",
+        "table_name": "trend_definitions",
+        "table_schema": "private_market_trends"
+      },
+      {
+        "grantee": "authenticated",
+        "privilege_type": "SELECT",
+        "table_name": "discovery_candidate_cards",
+        "table_schema": "private_market_trends"
+      },
+      {
+        "grantee": "authenticated",
+        "privilege_type": "SELECT",
+        "table_name": "market_trend_cards",
+        "table_schema": "private_market_trends"
+      },
+      {
+        "grantee": "authenticated",
+        "privilege_type": "SELECT",
+        "table_name": "trend_definitions",
+        "table_schema": "private_market_trends"
+      }
+    ],
+    "policies": [
+      {
+        "cmd": "SELECT",
+        "policyname": "published discovery candidate cards are readable",
+        "roles": [
+          "anon",
+          "authenticated"
+        ],
+        "schemaname": "private_market_trends",
+        "tablename": "discovery_candidate_cards"
+      }
+    ],
+    "serving_views": [
+      {
+        "anon_select": true,
+        "authenticated_select": true,
+        "reloptions": [
+          "security_invoker=true"
+        ],
+        "view_name": "trend_discovery_history_api"
+      },
+      {
+        "anon_select": true,
+        "authenticated_select": true,
+        "reloptions": [
+          "security_invoker=true"
+        ],
+        "view_name": "trend_discovery_latest_api"
+      }
+    ],
+    "tables": [
+      {
+        "rowsecurity": true,
+        "tablename": "business_event_cluster_documents"
+      },
+      {
+        "rowsecurity": true,
+        "tablename": "business_event_clusters"
+      },
+      {
+        "rowsecurity": true,
+        "tablename": "candidate_topic_aliases"
+      },
+      {
+        "rowsecurity": true,
+        "tablename": "candidate_topics"
+      },
+      {
+        "rowsecurity": true,
+        "tablename": "candidate_weekly_metrics"
+      },
+      {
+        "rowsecurity": true,
+        "tablename": "discovery_candidate_cards"
+      },
+      {
+        "rowsecurity": true,
+        "tablename": "discovery_source_runs"
+      },
+      {
+        "rowsecurity": true,
+        "tablename": "document_candidate_mentions"
+      },
+      {
+        "rowsecurity": true,
+        "tablename": "loaded_market_trend_runs"
+      },
+      {
+        "rowsecurity": true,
+        "tablename": "market_trend_cards"
+      },
+      {
+        "rowsecurity": true,
+        "tablename": "market_trend_weekly_runs"
+      },
+      {
+        "rowsecurity": true,
+        "tablename": "trend_definitions"
+      },
+      {
+        "rowsecurity": true,
+        "tablename": "trend_evaluations"
+      },
+      {
+        "rowsecurity": true,
+        "tablename": "trend_promotion_log"
+      }
+    ]
+  },
+  "sampling_frame_id": "google_news_nyc_restaurant_general_v1",
+  "source_runs": {
+    "all_expected_sources_succeeded": true,
+    "distinct_week_count": 12,
+    "first_week_start": "2026-08-24",
+    "frame_hash_count": 1,
+    "last_week_start": "2026-11-09",
+    "maximum_completeness": 1.0,
+    "minimum_completeness": 1.0,
+    "run_count": 16,
+    "run_document_count": 528
+  }
+}

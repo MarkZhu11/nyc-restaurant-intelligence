@@ -1,0 +1,404 @@
+{
+  "architecture_decision": {
+    "embedding": "defer_pending_out_of_sample_gain",
+    "rationale": "Keep deterministic extraction and the best measured lightweight candidate method. Do not add model cost or drift until a permitted model beats this fixture on an independent holdout while preserving traceable evidence.",
+    "small_llm": "defer_no_configured_runtime_and_no_measured_incremental_gain"
+  },
+  "benchmark": {
+    "fixture_hash": "c5420b821e1893e0a7c36f900866e9c44cd95831029931e54d2efeee639d2e1b",
+    "manually_reviewed": true,
+    "name": "real_general_nyc_restaurant_news_2026_q3_q4",
+    "review_scope": "60 real records from topic-agnostic NYC restaurant queries, manually labeled from retained title/summary metadata for event type, same-event cluster, and strict restaurant entity.",
+    "sample_count": 60,
+    "sampling_note": "Stratified, duplicate-enriched feasibility sample with similar-title hard negatives; not a prevalence estimate and not an independent holdout set.",
+    "source_sampling_frame_id": "google_news_nyc_restaurant_general_v1"
+  },
+  "calibrated_duplicate_event_detection": {
+    "development_count": 42,
+    "holdout_count": 18,
+    "methods": {
+      "char_trigram_jaccard": {
+        "development": {
+          "expected_pairs": 35,
+          "f1": 0.712329,
+          "precision": 0.684211,
+          "predicted_pairs": 38,
+          "recall": 0.742857
+        },
+        "holdout": {
+          "expected_pairs": 12,
+          "f1": 1.0,
+          "precision": 1.0,
+          "predicted_pairs": 12,
+          "recall": 1.0
+        },
+        "selected_threshold": 0.3
+      },
+      "exact_title": {
+        "development": {
+          "expected_pairs": 35,
+          "f1": 0.0,
+          "precision": 0.0,
+          "predicted_pairs": 0,
+          "recall": 0.0
+        },
+        "holdout": {
+          "expected_pairs": 12,
+          "f1": 0.153846,
+          "precision": 1.0,
+          "predicted_pairs": 1,
+          "recall": 0.083333
+        },
+        "selected_threshold": 1.0
+      },
+      "tfidf": {
+        "development": {
+          "expected_pairs": 35,
+          "f1": 0.753623,
+          "precision": 0.764706,
+          "predicted_pairs": 34,
+          "recall": 0.742857
+        },
+        "holdout": {
+          "expected_pairs": 12,
+          "f1": 1.0,
+          "precision": 1.0,
+          "predicted_pairs": 12,
+          "recall": 1.0
+        },
+        "selected_threshold": 0.4
+      }
+    },
+    "split_method": "event-cluster-grouped deterministic development/holdout"
+  },
+  "capabilities": {
+    "embedding_runtime_installed": false,
+    "open_source_llm_configured": false,
+    "paid_api_used": false
+  },
+  "duplicate_event_detection": {
+    "char_trigram_jaccard": {
+      "expected_pairs": 47,
+      "f1": 0.597222,
+      "precision": 0.443299,
+      "predicted_pairs": 97,
+      "recall": 0.914894,
+      "threshold": 0.2
+    },
+    "exact_title": {
+      "expected_pairs": 47,
+      "f1": 0.041667,
+      "precision": 1.0,
+      "predicted_pairs": 1,
+      "recall": 0.021277,
+      "threshold": 1.0
+    },
+    "tfidf": {
+      "expected_pairs": 47,
+      "f1": 0.513661,
+      "precision": 0.345588,
+      "predicted_pairs": 136,
+      "recall": 1.0,
+      "threshold": 0.12
+    }
+  },
+  "event_classification": {
+    "accuracy": 0.95,
+    "correct": 57,
+    "failures": [
+      {
+        "expected": "policy",
+        "id": "general-023",
+        "predicted": "other",
+        "title": "Mamdani makes NYC outdoor dining year-round"
+      },
+      {
+        "expected": "opening",
+        "id": "general-220",
+        "predicted": "other",
+        "title": "Daniel Humm Finally Puts His Name on a Restaurant"
+      },
+      {
+        "expected": "opening",
+        "id": "general-248",
+        "predicted": "other",
+        "title": "Daniel Humm\u2019s New NYC Restaurant Is His Most Personal Yet"
+      }
+    ],
+    "total": 60
+  },
+  "evidence_traceability": {
+    "rate": 1.0,
+    "total": 60,
+    "traced": 60
+  },
+  "legacy_fixed_threshold_winner": "char_trigram_jaccard",
+  "report_hash": "150bd662042d0f2d8f56b16ecd0c871a674dcf3b4dab6d337c8174189ee63046",
+  "restaurant_entity_dictionary_match": {
+    "correct": 8,
+    "expected": 12,
+    "failure_count": 4,
+    "failures": [
+      {
+        "expected": "Caf\u00e9 des Artistes",
+        "id": "general-107",
+        "predicted": null,
+        "title": "Caf\u00e9 des Artistes is reopening in NYC. Help by sharing your memories"
+      },
+      {
+        "expected": "Caf\u00e9 des Artistes",
+        "id": "general-110",
+        "predicted": null,
+        "title": "Upper West Side Icon Caf\u00e9 des Artistes Is Reopening"
+      },
+      {
+        "expected": "Udon Shin",
+        "id": "general-222",
+        "predicted": null,
+        "title": "Udon Shin to Open First NYC Restaurant in Flatiron District"
+      },
+      {
+        "expected": "Udon Shin",
+        "id": "general-229",
+        "predicted": null,
+        "title": "Japanese Restaurant Udon Shin to Open First NYC Spot at 37 West 17th Street"
+      }
+    ],
+    "precision": 1.0,
+    "predicted": 8,
+    "recall": 0.666667
+  },
+  "runtime_seconds": 0.020919,
+  "safety": {
+    "consumer_demand_inferred": false,
+    "unsupported_business_conclusions": 0
+  },
+  "selected_lightweight_method": "tfidf",
+  "selected_lightweight_threshold": 0.4,
+  "selected_method_failures": {
+    "false_negatives": [
+      {
+        "ids": [
+          "general-075",
+          "general-122"
+        ],
+        "titles": [
+          "New York City Bakery Goes Viral for Selling $60 Bread: Here\u2019s Why Its So Expensive (Exclusive)",
+          "How a $60 loaf of rye bread went viral in New York City: \u2018It\u2019s a conversation piece\u2019"
+        ]
+      },
+      {
+        "ids": [
+          "general-075",
+          "general-250"
+        ],
+        "titles": [
+          "New York City Bakery Goes Viral for Selling $60 Bread: Here\u2019s Why Its So Expensive (Exclusive)",
+          "A $60 loaf of sourdough went viral in New York City. What could possibly make bread worth that much?"
+        ]
+      },
+      {
+        "ids": [
+          "general-101",
+          "general-122"
+        ],
+        "titles": [
+          "New York City Bakery Selling $60 Loaf of Bread Goes Viral, Owner Explains Reason Behind the Cost",
+          "How a $60 loaf of rye bread went viral in New York City: \u2018It\u2019s a conversation piece\u2019"
+        ]
+      },
+      {
+        "ids": [
+          "general-101",
+          "general-250"
+        ],
+        "titles": [
+          "New York City Bakery Selling $60 Loaf of Bread Goes Viral, Owner Explains Reason Behind the Cost",
+          "A $60 loaf of sourdough went viral in New York City. What could possibly make bread worth that much?"
+        ]
+      },
+      {
+        "ids": [
+          "general-122",
+          "general-129"
+        ],
+        "titles": [
+          "How a $60 loaf of rye bread went viral in New York City: \u2018It\u2019s a conversation piece\u2019",
+          "New York bakery selling single loaf for $60 goes viral"
+        ]
+      },
+      {
+        "ids": [
+          "general-122",
+          "general-250"
+        ],
+        "titles": [
+          "How a $60 loaf of rye bread went viral in New York City: \u2018It\u2019s a conversation piece\u2019",
+          "A $60 loaf of sourdough went viral in New York City. What could possibly make bread worth that much?"
+        ]
+      },
+      {
+        "ids": [
+          "general-129",
+          "general-250"
+        ],
+        "titles": [
+          "New York bakery selling single loaf for $60 goes viral",
+          "A $60 loaf of sourdough went viral in New York City. What could possibly make bread worth that much?"
+        ]
+      },
+      {
+        "ids": [
+          "general-240",
+          "general-278"
+        ],
+        "titles": [
+          "McDonald\u2019s is launching its first fine dining tasting menu",
+          "McDonald\u2019s Just Announced a First-Of-Its-Kind Restaurant Experience"
+        ]
+      },
+      {
+        "ids": [
+          "general-315",
+          "general-281"
+        ],
+        "titles": [
+          "Upper East Side restaurant to serve final meal after 42 years",
+          "An Upper East Side Italian Icon Serves Its Last Meal This Weekend"
+        ]
+      }
+    ],
+    "false_positives": [
+      {
+        "ids": [
+          "general-315",
+          "general-015"
+        ],
+        "titles": [
+          "Upper East Side restaurant to serve final meal after 42 years",
+          "The Best Restaurants On The Upper East Side"
+        ]
+      },
+      {
+        "ids": [
+          "general-124",
+          "general-297"
+        ],
+        "titles": [
+          "The New York Restaurants We\u2019re Loving Right Now \u2014 Resy | Right This Way",
+          "The Top Restaurants in NYC Right Now \u2014 Resy | Right This Way"
+        ]
+      },
+      {
+        "ids": [
+          "general-124",
+          "general-391"
+        ],
+        "titles": [
+          "The New York Restaurants We\u2019re Loving Right Now \u2014 Resy | Right This Way",
+          "How to Get the Toughest Restaurant Reservations in New York \u2014 Resy | Right This Way"
+        ]
+      },
+      {
+        "ids": [
+          "general-297",
+          "general-391"
+        ],
+        "titles": [
+          "The Top Restaurants in NYC Right Now \u2014 Resy | Right This Way",
+          "How to Get the Toughest Restaurant Reservations in New York \u2014 Resy | Right This Way"
+        ]
+      },
+      {
+        "ids": [
+          "general-365",
+          "general-391"
+        ],
+        "titles": [
+          "The Toughest Reservations In NYC Right Now (And How To Get Them) - New York",
+          "How to Get the Toughest Restaurant Reservations in New York \u2014 Resy | Right This Way"
+        ]
+      },
+      {
+        "ids": [
+          "general-019",
+          "general-120"
+        ],
+        "titles": [
+          "The 21 Best Vietnamese Restaurants In NYC - New York",
+          "The 21 Best French Restaurants In NYC - New York"
+        ]
+      },
+      {
+        "ids": [
+          "general-115",
+          "general-288"
+        ],
+        "titles": [
+          "The 26 Best Pizza Places In NYC - New York",
+          "NYC's 20 best pizza places"
+        ]
+      },
+      {
+        "ids": [
+          "general-115",
+          "general-358"
+        ],
+        "titles": [
+          "The 26 Best Pizza Places In NYC - New York",
+          "The 22 Best Pizza Places in New York Right Now"
+        ]
+      },
+      {
+        "ids": [
+          "general-288",
+          "general-358"
+        ],
+        "titles": [
+          "NYC's 20 best pizza places",
+          "The 22 Best Pizza Places in New York Right Now"
+        ]
+      },
+      {
+        "ids": [
+          "general-269",
+          "general-280"
+        ],
+        "titles": [
+          "The Best Restaurants In The West Village",
+          "A NYC Local's Field Guide to the Best Restaurants in the West Village"
+        ]
+      },
+      {
+        "ids": [
+          "general-269",
+          "general-147"
+        ],
+        "titles": [
+          "The Best Restaurants In The West Village",
+          "The 28 Best Restaurants On The Upper West Side - New York"
+        ]
+      },
+      {
+        "ids": [
+          "general-015",
+          "general-147"
+        ],
+        "titles": [
+          "The Best Restaurants On The Upper East Side",
+          "The 28 Best Restaurants On The Upper West Side - New York"
+        ]
+      },
+      {
+        "ids": [
+          "general-018",
+          "general-354"
+        ],
+        "titles": [
+          "The Most Expensive Tasting Menus In NYC, Ranked",
+          "NYC's Most Affordable Tasting Menus - New York"
+        ]
+      }
+    ]
+  }
+}

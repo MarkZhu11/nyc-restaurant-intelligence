@@ -1,0 +1,106 @@
+{
+  "review_version": 1,
+  "as_of": "2026-11-09",
+  "current_window": ["2026-10-11", "2026-11-09"],
+  "baseline_window": ["2026-07-13", "2026-10-10"],
+  "review_method": "Manual cross-check of raw dated license observations, normalized 30-day baseline arithmetic, stage-rule boundary, field semantics, unknown-demand gating, and recommendation language.",
+  "source_scope": "NYC Open Data Dining Out NYC Locations snapshot fetched 2026-11-10",
+  "rows": [
+    {
+      "nta_code": "BK0201",
+      "nta_name": "Brooklyn Heights",
+      "expected_current_count": 3,
+      "expected_baseline_count": 8,
+      "expected_baseline_30d": 2.666667,
+      "expected_stage": "license_supply_activity_stable",
+      "arithmetic_verified": true,
+      "stage_rule_verified": true,
+      "semantic_safety_verified": true,
+      "review_note": "Small positive change is scoped to license activity; no market opportunity is inferred."
+    },
+    {
+      "nta_code": "BK1501",
+      "nta_name": "Gravesend (East)-Homecrest",
+      "expected_current_count": 2,
+      "expected_baseline_count": 1,
+      "expected_baseline_30d": 0.333333,
+      "expected_stage": "insufficient_evidence",
+      "arithmetic_verified": true,
+      "stage_rule_verified": true,
+      "semantic_safety_verified": true,
+      "review_note": "A large percentage change from one baseline observation remains insufficient evidence."
+    },
+    {
+      "nta_code": "BX0701",
+      "nta_name": "University Heights (North)-Fordham",
+      "expected_current_count": 1,
+      "expected_baseline_count": 0,
+      "expected_baseline_30d": 0.0,
+      "expected_stage": "insufficient_evidence",
+      "arithmetic_verified": true,
+      "stage_rule_verified": true,
+      "semantic_safety_verified": true,
+      "review_note": "Zero baseline and one current observation do not support an emerging classification."
+    },
+    {
+      "nta_code": "MN0201",
+      "nta_name": "SoHo-Little Italy-Hudson Square",
+      "expected_current_count": 5,
+      "expected_baseline_count": 68,
+      "expected_baseline_30d": 22.666667,
+      "expected_stage": "license_supply_activity_declining",
+      "arithmetic_verified": true,
+      "stage_rule_verified": true,
+      "semantic_safety_verified": true,
+      "review_note": "The -77.9% result describes issuance activity only; demand and market opportunity remain unknown."
+    },
+    {
+      "nta_code": "MN0203",
+      "nta_name": "West Village",
+      "expected_current_count": 6,
+      "expected_baseline_count": 60,
+      "expected_baseline_30d": 20.0,
+      "expected_stage": "license_supply_activity_declining",
+      "arithmetic_verified": true,
+      "stage_rule_verified": true,
+      "semantic_safety_verified": true,
+      "review_note": "High active-license density and lower issuance activity are shown separately."
+    },
+    {
+      "nta_code": "MN0302",
+      "nta_name": "Lower East Side",
+      "expected_current_count": 3,
+      "expected_baseline_count": 12,
+      "expected_baseline_30d": 4.0,
+      "expected_stage": "license_supply_activity_saturating",
+      "arithmetic_verified": true,
+      "stage_rule_verified": true,
+      "semantic_safety_verified": true,
+      "review_note": "The label is explicitly supply-scoped and does not claim market saturation."
+    },
+    {
+      "nta_code": "MN1202",
+      "nta_name": "Washington Heights (North)",
+      "expected_current_count": 2,
+      "expected_baseline_count": 6,
+      "expected_baseline_30d": 2.0,
+      "expected_stage": "license_supply_activity_stable",
+      "arithmetic_verified": true,
+      "stage_rule_verified": true,
+      "semantic_safety_verified": true,
+      "review_note": "Equal normalized periods support a stable license-activity description only."
+    },
+    {
+      "nta_code": "QN0103",
+      "nta_name": "Astoria (Central)",
+      "expected_current_count": 2,
+      "expected_baseline_count": 24,
+      "expected_baseline_30d": 8.0,
+      "expected_stage": "license_supply_activity_saturating",
+      "arithmetic_verified": true,
+      "stage_rule_verified": true,
+      "semantic_safety_verified": true,
+      "review_note": "Growth is negative but persistence keeps momentum above the declining threshold; this boundary is documented and not promoted to a market claim."
+    }
+  ]
+}

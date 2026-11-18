@@ -1,0 +1,12 @@
+{
+  "already_published": true,
+  "card_id": "0fdb2bfa8b6a40e493a218c361c7e33dc8a25a9783d0c8c4f2d08b6d6f3c62b0",
+  "counts": {
+    "market_signal_observations": 2535,
+    "source_documents": 6,
+    "trend_snapshot_evidence": 110,
+    "trend_snapshots": 110
+  },
+  "run_id": "3c19bf152b116b320a481017cf70eb08fca52f80620cef3552c8040a6d1d9033",
+  "serving_view_rows": 1
+}

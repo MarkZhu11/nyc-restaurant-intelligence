@@ -1,0 +1,22 @@
+{
+  "already_published_count": 0,
+  "backfill_id": "20261118T053731Z",
+  "card_count": 201,
+  "metric_count": 201,
+  "published_week_count": 12,
+  "run_ids": [
+    "dddedd50fa32848268f5b12ddefcd9f786331042af5773ed612f4aea111382ba",
+    "b03a7b4e7f101375577056d9aa131aab61e1299e733cf13ff658764c1108baa6",
+    "4fa53f597ffb60daa3e83a2502d5b1a18cb06e39e50abfc69f982f0194830c53",
+    "4686209bc09d599d4163afb67c6ef31f71b5ac31bcbdfefbc809e58896162d53",
+    "77b46331cdfcf3a2a9a08f56c67f37d92d652f671012d220e0070b17e3ca8d35",
+    "e2ef612750dc57438258f57eae37a744df77a4cf50fe9e2060906e0f26084f4f",
+    "6380b3d707c720001a5abfe9a3bdcc8d70c9869eee78ce901de9b6b8b0616122",
+    "a02cc89a753e83b39fdbc32d28d11dd4dec06121507960f04898c707c547aff6",
+    "509079aa52439a243c444df07f64a2ae424d707fde7e18c8b639d76fbde7fd64",
+    "429b5150e208ac07ff7067d11c1e75f161d043b84b5002fea8be45fadc12c53e",
+    "69a634452f197b6adaa3f2b7fcb7c2c2d8f1fe85a88fbe31bda1f0b86762d249",
+    "2e2b2a0c22ad5855a8b4b7e88e2e8cce6b548eeefd13278f496f5ce769c68bb7"
+  ],
+  "sampling_frame_id": "google_news_nyc_restaurant_general_v1"
+}
