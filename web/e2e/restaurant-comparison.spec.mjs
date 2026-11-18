@@ -338,7 +338,7 @@ test("reuses profile data for a neighborhood market report", async ({ page }) =>
   await selectReportRestaurant(report, /JOE & JOHN'S PIZZERIA/i);
   await report.getByRole("button", { name: "Generate customer report" }).click();
 
-  await expect(report.getByText("Neighborhood Market Profile", { exact: true })).toBeVisible();
+  await expect(report.locator("#report-kind-label")).toHaveText("Neighborhood Market Profile");
   await expect(report.locator("#generated-report-title")).toHaveText("Ridgewood");
   await expect(report.getByText("66,747", { exact: true })).toBeVisible();
   await expect(report.getByText("4.2", { exact: true }).first()).toBeVisible();
