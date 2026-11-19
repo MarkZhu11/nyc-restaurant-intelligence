@@ -5,6 +5,7 @@ from datetime import date, timedelta
 from pathlib import Path
 
 import duckdb
+import pytest
 
 import src.market_trends as market_trends
 from src.market_trends import (
@@ -379,6 +380,10 @@ def test_market_trend_schema_and_migration_are_backend_only_and_in_sync() -> Non
     assert "market_opportunity_status = 'insufficient_evidence'" in validity_schema
 
 
+@pytest.mark.skipif(
+    not any(Path("data/enrichment/staging").glob("*/enrichment_manifest.json")),
+    reason="needs a local enrichment snapshot (data/ is not committed)",
+)
 def test_eight_reviewed_ntas_match_raw_counts_and_safe_card_contract() -> None:
     review = json.loads(
         Path("tests/fixtures/market_trends/nta_validity_review.json").read_text(encoding="utf-8")

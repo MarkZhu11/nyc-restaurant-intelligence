@@ -104,6 +104,10 @@ def test_history_config_is_topic_agnostic_and_requires_twelve_weeks() -> None:
     assert all(topic not in serialized for topic in ("matcha", "omakase", "korean fried"))
 
 
+@pytest.mark.skipif(
+    not Path("data/processed/nyc_restaurant_inspections.duckdb").exists(),
+    reason="needs the local DuckDB mart (data/ is not committed)",
+)
 def test_real_general_corpus_benchmark_meets_safety_and_precision_gates() -> None:
     result = evaluate_general_benchmark()
     assert result["benchmark"]["sample_count"] == 60
