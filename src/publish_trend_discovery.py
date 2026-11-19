@@ -413,7 +413,22 @@ def main() -> None:
         type=Path,
         default=Path("reports/supabase_trend_discovery_publish_report.json"),
     )
+    parser.add_argument(
+        "--allow-without-history",
+        action="store_true",
+        help="Publish even if the report was computed without prior weekly metrics.",
+    )
     args = parser.parse_args()
+    report = json.loads(args.report.read_text(encoding="utf-8"))
+    if report.get("history_source") != "supabase_candidate_weekly_metrics" and not (
+        args.allow_without_history
+    ):
+        raise SystemExit(
+            "Refusing to publish: the discovery report was computed without prior weekly "
+            f"metrics (history_source={report.get('history_source')!r}). Growth, persistence "
+            "and lifecycle status would be misleading. Re-run with database access, or pass "
+            "--allow-without-history to publish it deliberately."
+        )
     result = publish_discovery_report(args.report, get_settings().supabase_db_url)
     payload = asdict(result)
     args.publish_report.write_text(

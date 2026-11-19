@@ -112,6 +112,17 @@ make trend-api
 # http://127.0.0.1:8765
 ```
 
+### Inspection Risk Score（rules v2）
+
+Risk Score 是经过 as-of 回测的分诊指标，不是对某次检查的预测，也不是食品安全结论。v2 用 4 个
+有回测支持的组件替换了 v1 的 7 个规则组件：recent routine average 45、latest scored inspection 25、
+non-A share 20、recent repeats 10。在 14,717 家餐厅上的 AUC 为 0.69（v1 约 0.63）；证据不足时
+不显示风险等级。公式、回测与 v1 问题见 [docs/risk_score_methodology.md](docs/risk_score_methodology.md)：
+
+```bash
+python -m src.risk_backtest --snapshot data/staging/<snapshot_id>
+```
+
 `make trend-dashboard` 会从 `portal/`、`trend/` 与仓库根目录 `web/` 组装
 `sites/market-trend-dashboard/dist/`，同时验证并写入三份 trend JSON artifacts。
 
@@ -395,8 +406,11 @@ make publish-trend-discovery           # 仅在远程 schema 获授权后
 
 首个真实 general-feed 运行抓取 85 篇文档，22 篇通过相关性，4/5 feeds 成功；只产生
 `Opening`（watching）和 `Doughnut Shop`（new candidate）两个待审核候选，0 个 validated
-trend。Dashboard 已新增 Discover、Watchlist、Validated Trends、Monitored Topics；线上
-Discovery 在远程 migration 应用前明确使用 validated snapshot fallback。详见
+trend。Dashboard 已新增 Discover、Watchlist、Validated Trends、Monitored Topics。远程 Discovery
+migration 已于 2026-11-18 应用；live API 不可用时才使用 validated snapshot fallback。
+注意：12 周历史使用 Google News frame，与 live editorial frame 不可比，live 评估不会读取它。
+Evidence coverage（原 Trend Confidence）在当前窗口事件不足 4 个时按比例降低，零事件即为 0；
+没有历史数据的 discovery 报告默认拒绝发布。详见
 [Discovery 运行手册](docs/trend_discovery.md)、
 [可行性报告](reports/trend_discovery_feasibility_report.md) 和
 [ADR 0006](docs/decisions/0006-trend-discovery-before-monitoring.md)。
@@ -501,4 +515,5 @@ python -m src.pipeline --snapshot latest
 - Stage 12 交付（2026-11-09 验证）：NTA、2024 ACS、Dining Out 和完整 KPI enrichment 已发布。
 - Stage 13 prototype（2026-11-15 本地验证）：Dining Out evidence→signal→trend→Trend Card 链路；远程发布和 Dashboard 尚未实现。
 - Stage 14 validity sprint（2026-11-15 本地验证）：安全语义、真实 RSS benchmark 与 Matcha attention/menu spike；consumer demand 仍未知。
-- Stage 15 discovery MVP（2026-11-16 验证）：topic-agnostic general feeds、三层去重、候选生命周期、跨周计算、人工晋升和四页 owner-only Dashboard；远程 Discovery schema 尚未应用。
+- Stage 15 discovery MVP（2026-11-16 验证）：topic-agnostic general feeds、三层去重、候选生命周期、跨周计算、人工晋升和四页 owner-only Dashboard；远程 Discovery schema 已于 2026-11-18 应用。
+- Demo hardening（2026-11-19）：合并 Sprint 2–5 分支历史与 CI；Risk rules v2（回测 AUC 0.69）；各工具结果页增加一句话结论与可比性提示；Evidence coverage 加入最小事件量。

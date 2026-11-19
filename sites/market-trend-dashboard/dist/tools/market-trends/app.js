@@ -288,7 +288,7 @@ function candidateCard(card, index) {
 
   const footer = element("footer", "candidate-card-footer");
   footer.append(
-    element("span", null, `Trend confidence: ${confidenceLabel(card.trend_confidence)}`),
+    element("span", null, `Evidence coverage: ${confidenceLabel(card.trend_confidence)}`),
     element("span", null, `Week ending ${card.week_end}`),
   );
   article.append(header, status, reason, metrics, gates, candidateEvidence(card), footer);

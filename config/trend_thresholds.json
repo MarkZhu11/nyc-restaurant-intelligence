@@ -14,6 +14,7 @@
     "validated_minimum_source_families": 2,
     "validated_minimum_persistence": 0.75,
     "validated_minimum_growth": 0.5,
+    "validated_minimum_current_events": 4,
     "validated_maximum_duplicate_concentration": 0.6
   },
   "discovery_score_weights": {

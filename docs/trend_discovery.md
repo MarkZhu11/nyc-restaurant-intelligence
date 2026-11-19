@@ -95,9 +95,19 @@ acceleration, source diversity, novelty, duplicate penalty, and sampling
 penalty. It is not a probability, a trend score, or a business-opportunity
 score.
 
-Trend Confidence is separate. It uses history length, sampling completeness,
-source-family diversity, persistence, and duplicate concentration. A candidate
-can rank highly in Discovery while retaining low confidence.
+Trend Confidence (shown in the dashboard as **Evidence coverage**) is separate.
+It measures how much trustworthy evidence exists, not whether the trend is real:
+
+```text
+evidence_coverage = volume_factor × (0.30 history + 0.25 completeness
+                    + 0.20 source diversity + 0.15 persistence
+                    + 0.10 (1 − duplicate concentration))
+volume_factor     = min(1, events in the current 4-week window / 4)
+```
+
+The volume factor was added on 2026-11-19: before it, a topic with a complete
+12-week history and zero events scored 0.65. A candidate can rank highly in
+Discovery while retaining low coverage.
 
 Lifecycle states are:
 
@@ -111,6 +121,8 @@ Other terminal or diagnostic states are `rejected`, `merged`, `expired`,
 trend currently requires:
 
 - 12 consecutive comparable weeks;
+- at least four distinct events in the current four-week window (a growth ratio
+  on one or two events is noise);
 - current four-week growth of at least 50% over the prior eight-week baseline;
 - persistence of at least 0.75;
 - at least two source families;

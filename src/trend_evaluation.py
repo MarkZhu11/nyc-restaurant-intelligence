@@ -200,13 +200,20 @@ def evaluate_trend_history(
         int(_metric(row, "unique_publisher_count", "unique_publishers")) for row in current_rows
     )
 
+    # A ratio such as "+50% growth" is meaningless on one or two events, so validation
+    # and evidence coverage both require a minimum number of distinct events in the
+    # current window.
+    minimum_current_events = int(lifecycle.get("validated_minimum_current_events", 4))
+    volume_factor = min(1.0, total_events / max(1, minimum_current_events))
+
     status = "new_candidate"
     observed_weeks = len(comparable)
     if frame_changed and observed_weeks < required:
         status = "sampling_frame_changed"
     elif observed_weeks >= required:
         gates = (
-            growth is not None
+            total_events >= minimum_current_events
+            and growth is not None
             and growth >= lifecycle["validated_minimum_growth"]
             and persistence is not None
             and persistence >= lifecycle["validated_minimum_persistence"]
@@ -218,6 +225,10 @@ def evaluate_trend_history(
         status = "validated_attention_trend" if gates else "watching"
         if not gates:
             failure_reasons.append("validated_trend_gates_not_met")
+            if total_events < minimum_current_events:
+                failure_reasons.append(
+                    f"requires_{minimum_current_events}_events_in_current_window"
+                )
     elif growth is not None and growth >= lifecycle["validated_minimum_growth"]:
         status = "emerging_candidate"
     elif (
@@ -233,12 +244,18 @@ def evaluate_trend_history(
     )
     persistence_factor = persistence if persistence is not None else 0.0
     concentration_factor = max(0.0, 1 - duplicate_concentration)
+    # "trend_confidence" is evidence coverage: how much trustworthy evidence exists for
+    # judging this topic. It is multiplied by the volume factor so a topic with no
+    # events scores 0 instead of inheriting credit from a complete, but empty, history.
     trend_confidence = round(
-        0.30 * history_factor
-        + 0.25 * completeness_factor
-        + 0.20 * diversity_factor
-        + 0.15 * persistence_factor
-        + 0.10 * concentration_factor,
+        volume_factor
+        * (
+            0.30 * history_factor
+            + 0.25 * completeness_factor
+            + 0.20 * diversity_factor
+            + 0.15 * persistence_factor
+            + 0.10 * concentration_factor
+        ),
         6,
     )
     return {
@@ -251,6 +268,8 @@ def evaluate_trend_history(
         "current_window_weeks": len(current_rows),
         "baseline_window_weeks": len(baseline_rows),
         "current_events_per_week": round(current_mean, 6),
+        "current_window_events": int(total_events),
+        "volume_factor": round(volume_factor, 6),
         "baseline_events_per_week": None if baseline_mean is None else round(baseline_mean, 6),
         "growth": None if growth is None else round(growth, 6),
         "acceleration": None if acceleration is None else round(acceleration, 6),
