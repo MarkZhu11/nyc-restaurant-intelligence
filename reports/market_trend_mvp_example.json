@@ -1,0 +1,521 @@
+{
+  "as_of": "2026-11-09",
+  "counts": {
+    "market_signal_observations": 2534,
+    "observations_this_run": 2534,
+    "source_documents": 1,
+    "trend_cards": 110,
+    "trend_snapshot_evidence": 110,
+    "trend_snapshots": 110,
+    "trend_snapshots_this_run": 110
+  },
+  "input": {
+    "config_hash": "26c15fb45b728150b9e909008a8ca64bb75b1196050d73eea041ad7ddc994edc",
+    "config_path": "config/market_trend_mvp.json",
+    "enrichment_dir": "/Users/muaddibmark/Documents/ChatGPT/实习/data/enrichment/staging/20261110T031004Z",
+    "network_required": false,
+    "source_content_hash": "011b8a9ea53380c8ed85c2625a80a5bd13c7b0f26f19331d1085f085725814ce",
+    "source_document_id": "88b8c879077871960b9db54ce1334347bbb35772d33371ef1471ecc2af2beb45"
+  },
+  "mvp_version": 1,
+  "run_id": "cfb1cfaaf8994a6f20bff35b25d5e907e7de441780d77453312fa9a00cdfc692",
+  "scenario": "dining_out_license_supply_by_nta",
+  "selected_profile": {
+    "business_stage": "planned_opening",
+    "business_type": "cafe",
+    "competition_tolerance": "low",
+    "cuisine": "Cafe/Coffee/Tea",
+    "desired_recommendation_type": "site_selection",
+    "liquor_requirement": false,
+    "outdoor_dining_interest": true,
+    "profile_id": "example-planned-cafe-mn0201",
+    "target_neighborhood": "MN0201",
+    "target_price_range": "mid"
+  },
+  "selected_trend_card": {
+    "active_license_density_percentile": 0.990991,
+    "as_of": "2026-11-09",
+    "business_inference_confidence": 0.15,
+    "card_id": "d2b8a3b72e89d86ca6b3588a251953cdfb395da941b8c68da4391b512967dc4a",
+    "data_confidence": 0.999836,
+    "demand_momentum": null,
+    "entity": {
+      "key": "dining_out_license_supply",
+      "name": "Dining Out NYC license issuance",
+      "type": "outdoor_dining_program"
+    },
+    "evidence": [
+      {
+        "content_hash": "011b8a9ea53380c8ed85c2625a80a5bd13c7b0f26f19331d1085f085725814ce",
+        "document_id": "88b8c879077871960b9db54ce1334347bbb35772d33371ef1471ecc2af2beb45",
+        "fetched_at": "2026-11-10T03:10:04.428682+00:00",
+        "published_at": "2026-11-09T13:30:56+00:00",
+        "reliability_tier": "A_official",
+        "source": "NYC Open Data",
+        "source_type": "official_dataset_snapshot",
+        "supporting_observations": 73,
+        "title": "Dining Out NYC Locations",
+        "url": "https://data.cityofnewyork.us/Transportation/Dining-Out-NYC-Locations/fpeh-f7ci"
+      }
+    ],
+    "geography": {
+      "code": "MN0201",
+      "name": "SoHo-Little Italy-Hudson Square",
+      "type": "NTA2020"
+    },
+    "headline": "SoHo-Little Italy-Hudson Square: recent Dining Out license issuance activity is below its prior-period baseline (-78%)",
+    "limitations": [
+      "只有一个官方许可来源；数据置信度可以较高，但指标置信度按配置封顶，商业推断置信度保持较低。",
+      "数据是当前许可快照按 issue date 重建的发放序列，不是完整申请、撤回、关闭或续期历史。",
+      "demand_momentum 为 null：没有把许可证、卫生检查、媒体文章或人口指标冒充消费需求。",
+      "许可发放可能按行政批次集中，30 天变化不代表因果关系或长期季节性。",
+      "本卡支持选址假设筛选，不构成法律、许可或投资建议。"
+    ],
+    "market_opportunity_status": "insufficient_evidence",
+    "metric_confidence": 0.75,
+    "metrics": {
+      "acceleration": -0.285714,
+      "baseline_value": 22.666667,
+      "current_value": 5.0,
+      "geographic_spread": 0.3,
+      "growth": -0.779412,
+      "persistence": 0.6,
+      "robust_z_score": 0.289067,
+      "source_diversity": 1,
+      "statistical_anomaly": false
+    },
+    "period": {
+      "baseline_end": "2026-10-10",
+      "baseline_start": "2026-07-13",
+      "end": "2026-11-09",
+      "start": "2026-10-11",
+      "window_days": 30
+    },
+    "recommended_actions": [
+      "收集目标 NTA 的客流、交易、预订或搜索意向数据，以补足当前缺失的消费需求证据。",
+      "核对许可证发布日期是否受行政批次影响，并与申请、撤回和关闭记录交叉验证。",
+      "人工复核至少三家同类 café 的营业时段、菜单、价格与座位利用率。",
+      "该 NTA 的活跃户外许可证密度处于较高分位；人工确认它是否对应同类竞品，而非其他餐厅类型。"
+    ],
+    "supply_momentum": -0.388349,
+    "trend_stage": "license_supply_activity_declining",
+    "user_relevance": {
+      "business_stage": "planned_opening",
+      "business_type": "cafe",
+      "profile_id": "example-planned-cafe-mn0201",
+      "score": 1.0
+    },
+    "what_changed": "最近 30 天记录 5 个新许可；此前 90 天折算为每 30 天 22.7 个，变化 -77.9%。",
+    "why_it_matters": "This measures official license-supply activity, not consumer demand. Consumer demand is unavailable, so the result cannot determine whether the overall restaurant market is declining or whether a market gap exists. 该 NTA 的活跃户外许可证密度位于全市有数据 NTA 的约 99% 分位；这是竞争背景，不是竞争压力的直接测量。"
+  },
+  "top_trend_cards": [
+    {
+      "active_license_density_percentile": 0.990991,
+      "as_of": "2026-11-09",
+      "business_inference_confidence": 0.15,
+      "card_id": "d2b8a3b72e89d86ca6b3588a251953cdfb395da941b8c68da4391b512967dc4a",
+      "data_confidence": 0.999836,
+      "demand_momentum": null,
+      "entity": {
+        "key": "dining_out_license_supply",
+        "name": "Dining Out NYC license issuance",
+        "type": "outdoor_dining_program"
+      },
+      "evidence": [
+        {
+          "content_hash": "011b8a9ea53380c8ed85c2625a80a5bd13c7b0f26f19331d1085f085725814ce",
+          "document_id": "88b8c879077871960b9db54ce1334347bbb35772d33371ef1471ecc2af2beb45",
+          "fetched_at": "2026-11-10T03:10:04.428682+00:00",
+          "published_at": "2026-11-09T13:30:56+00:00",
+          "reliability_tier": "A_official",
+          "source": "NYC Open Data",
+          "source_type": "official_dataset_snapshot",
+          "supporting_observations": 73,
+          "title": "Dining Out NYC Locations",
+          "url": "https://data.cityofnewyork.us/Transportation/Dining-Out-NYC-Locations/fpeh-f7ci"
+        }
+      ],
+      "geography": {
+        "code": "MN0201",
+        "name": "SoHo-Little Italy-Hudson Square",
+        "type": "NTA2020"
+      },
+      "headline": "SoHo-Little Italy-Hudson Square: recent Dining Out license issuance activity is below its prior-period baseline (-78%)",
+      "limitations": [
+        "只有一个官方许可来源；数据置信度可以较高，但指标置信度按配置封顶，商业推断置信度保持较低。",
+        "数据是当前许可快照按 issue date 重建的发放序列，不是完整申请、撤回、关闭或续期历史。",
+        "demand_momentum 为 null：没有把许可证、卫生检查、媒体文章或人口指标冒充消费需求。",
+        "许可发放可能按行政批次集中，30 天变化不代表因果关系或长期季节性。",
+        "本卡支持选址假设筛选，不构成法律、许可或投资建议。"
+      ],
+      "market_opportunity_status": "insufficient_evidence",
+      "metric_confidence": 0.75,
+      "metrics": {
+        "acceleration": -0.285714,
+        "baseline_value": 22.666667,
+        "current_value": 5.0,
+        "geographic_spread": 0.3,
+        "growth": -0.779412,
+        "persistence": 0.6,
+        "robust_z_score": 0.289067,
+        "source_diversity": 1,
+        "statistical_anomaly": false
+      },
+      "period": {
+        "baseline_end": "2026-10-10",
+        "baseline_start": "2026-07-13",
+        "end": "2026-11-09",
+        "start": "2026-10-11",
+        "window_days": 30
+      },
+      "recommended_actions": [
+        "收集目标 NTA 的客流、交易、预订或搜索意向数据，以补足当前缺失的消费需求证据。",
+        "核对许可证发布日期是否受行政批次影响，并与申请、撤回和关闭记录交叉验证。",
+        "人工复核至少三家同类 café 的营业时段、菜单、价格与座位利用率。",
+        "该 NTA 的活跃户外许可证密度处于较高分位；人工确认它是否对应同类竞品，而非其他餐厅类型。"
+      ],
+      "supply_momentum": -0.388349,
+      "trend_stage": "license_supply_activity_declining",
+      "user_relevance": {
+        "business_stage": "planned_opening",
+        "business_type": "cafe",
+        "profile_id": "example-planned-cafe-mn0201",
+        "score": 1.0
+      },
+      "what_changed": "最近 30 天记录 5 个新许可；此前 90 天折算为每 30 天 22.7 个，变化 -77.9%。",
+      "why_it_matters": "This measures official license-supply activity, not consumer demand. Consumer demand is unavailable, so the result cannot determine whether the overall restaurant market is declining or whether a market gap exists. 该 NTA 的活跃户外许可证密度位于全市有数据 NTA 的约 99% 分位；这是竞争背景，不是竞争压力的直接测量。"
+    },
+    {
+      "active_license_density_percentile": 0.783784,
+      "as_of": "2026-11-09",
+      "business_inference_confidence": 0.15,
+      "card_id": "c3d1b81c4e09388f7ac49c425d5b014e094382e8332202166dea1603bd4f2e48",
+      "data_confidence": 1.0,
+      "demand_momentum": null,
+      "entity": {
+        "key": "dining_out_license_supply",
+        "name": "Dining Out NYC license issuance",
+        "type": "outdoor_dining_program"
+      },
+      "evidence": [
+        {
+          "content_hash": "011b8a9ea53380c8ed85c2625a80a5bd13c7b0f26f19331d1085f085725814ce",
+          "document_id": "88b8c879077871960b9db54ce1334347bbb35772d33371ef1471ecc2af2beb45",
+          "fetched_at": "2026-11-10T03:10:04.428682+00:00",
+          "published_at": "2026-11-09T13:30:56+00:00",
+          "reliability_tier": "A_official",
+          "source": "NYC Open Data",
+          "source_type": "official_dataset_snapshot",
+          "supporting_observations": 10,
+          "title": "Dining Out NYC Locations",
+          "url": "https://data.cityofnewyork.us/Transportation/Dining-Out-NYC-Locations/fpeh-f7ci"
+        }
+      ],
+      "geography": {
+        "code": "QN0602",
+        "name": "Forest Hills",
+        "type": "NTA2020"
+      },
+      "headline": "Forest Hills: recent Dining Out license issuance activity is below its prior-period baseline (-67%)",
+      "limitations": [
+        "只有一个官方许可来源；数据置信度可以较高，但指标置信度按配置封顶，商业推断置信度保持较低。",
+        "数据是当前许可快照按 issue date 重建的发放序列，不是完整申请、撤回、关闭或续期历史。",
+        "demand_momentum 为 null：没有把许可证、卫生检查、媒体文章或人口指标冒充消费需求。",
+        "许可发放可能按行政批次集中，30 天变化不代表因果关系或长期季节性。",
+        "本卡支持选址假设筛选，不构成法律、许可或投资建议。"
+      ],
+      "market_opportunity_status": "insufficient_evidence",
+      "metric_confidence": 0.75,
+      "metrics": {
+        "acceleration": -0.5,
+        "baseline_value": 3.0,
+        "current_value": 1.0,
+        "geographic_spread": 0.3,
+        "growth": -0.666667,
+        "persistence": 0.2,
+        "robust_z_score": null,
+        "source_diversity": 1,
+        "statistical_anomaly": false
+      },
+      "period": {
+        "baseline_end": "2026-10-10",
+        "baseline_start": "2026-07-13",
+        "end": "2026-11-09",
+        "start": "2026-10-11",
+        "window_days": 30
+      },
+      "recommended_actions": [
+        "收集目标 NTA 的客流、交易、预订或搜索意向数据，以补足当前缺失的消费需求证据。",
+        "核对许可证发布日期是否受行政批次影响，并与申请、撤回和关闭记录交叉验证。",
+        "人工复核至少三家同类 café 的营业时段、菜单、价格与座位利用率。",
+        "该 NTA 的活跃户外许可证密度处于较高分位；人工确认它是否对应同类竞品，而非其他餐厅类型。"
+      ],
+      "supply_momentum": -0.55606,
+      "trend_stage": "license_supply_activity_declining",
+      "user_relevance": {
+        "business_stage": "planned_opening",
+        "business_type": "cafe",
+        "profile_id": "example-planned-cafe-mn0201",
+        "score": 0.5
+      },
+      "what_changed": "最近 30 天记录 1 个新许可；此前 90 天折算为每 30 天 3.0 个，变化 -66.7%。",
+      "why_it_matters": "This measures official license-supply activity, not consumer demand. Consumer demand is unavailable, so the result cannot determine whether the overall restaurant market is declining or whether a market gap exists. 该 NTA 的活跃户外许可证密度位于全市有数据 NTA 的约 78% 分位；这是竞争背景，不是竞争压力的直接测量。"
+    },
+    {
+      "active_license_density_percentile": 0.828829,
+      "as_of": "2026-11-09",
+      "business_inference_confidence": 0.15,
+      "card_id": "d6093c1a627afe1efe47500da53765f2b031c32523ab8a6ca44bc633b46c400a",
+      "data_confidence": 1.0,
+      "demand_momentum": null,
+      "entity": {
+        "key": "dining_out_license_supply",
+        "name": "Dining Out NYC license issuance",
+        "type": "outdoor_dining_program"
+      },
+      "evidence": [
+        {
+          "content_hash": "011b8a9ea53380c8ed85c2625a80a5bd13c7b0f26f19331d1085f085725814ce",
+          "document_id": "88b8c879077871960b9db54ce1334347bbb35772d33371ef1471ecc2af2beb45",
+          "fetched_at": "2026-11-10T03:10:04.428682+00:00",
+          "published_at": "2026-11-09T13:30:56+00:00",
+          "reliability_tier": "A_official",
+          "source": "NYC Open Data",
+          "source_type": "official_dataset_snapshot",
+          "supporting_observations": 11,
+          "title": "Dining Out NYC Locations",
+          "url": "https://data.cityofnewyork.us/Transportation/Dining-Out-NYC-Locations/fpeh-f7ci"
+        }
+      ],
+      "geography": {
+        "code": "QN0201",
+        "name": "Long Island City-Hunters Point",
+        "type": "NTA2020"
+      },
+      "headline": "Long Island City-Hunters Point: recent Dining Out license issuance activity is below its prior-period baseline (-70%)",
+      "limitations": [
+        "只有一个官方许可来源；数据置信度可以较高，但指标置信度按配置封顶，商业推断置信度保持较低。",
+        "数据是当前许可快照按 issue date 重建的发放序列，不是完整申请、撤回、关闭或续期历史。",
+        "demand_momentum 为 null：没有把许可证、卫生检查、媒体文章或人口指标冒充消费需求。",
+        "许可发放可能按行政批次集中，30 天变化不代表因果关系或长期季节性。",
+        "本卡支持选址假设筛选，不构成法律、许可或投资建议。"
+      ],
+      "market_opportunity_status": "insufficient_evidence",
+      "metric_confidence": 0.75,
+      "metrics": {
+        "acceleration": 0.0,
+        "baseline_value": 3.333333,
+        "current_value": 1.0,
+        "geographic_spread": 0.3,
+        "growth": -0.7,
+        "persistence": 0.2,
+        "robust_z_score": null,
+        "source_diversity": 1,
+        "statistical_anomaly": false
+      },
+      "period": {
+        "baseline_end": "2026-10-10",
+        "baseline_start": "2026-07-13",
+        "end": "2026-11-09",
+        "start": "2026-10-11",
+        "window_days": 30
+      },
+      "recommended_actions": [
+        "收集目标 NTA 的客流、交易、预订或搜索意向数据，以补足当前缺失的消费需求证据。",
+        "核对许可证发布日期是否受行政批次影响，并与申请、撤回和关闭记录交叉验证。",
+        "人工复核至少三家同类 café 的营业时段、菜单、价格与座位利用率。",
+        "该 NTA 的活跃户外许可证密度处于较高分位；人工确认它是否对应同类竞品，而非其他餐厅类型。"
+      ],
+      "supply_momentum": -0.452402,
+      "trend_stage": "license_supply_activity_declining",
+      "user_relevance": {
+        "business_stage": "planned_opening",
+        "business_type": "cafe",
+        "profile_id": "example-planned-cafe-mn0201",
+        "score": 0.5
+      },
+      "what_changed": "最近 30 天记录 1 个新许可；此前 90 天折算为每 30 天 3.3 个，变化 -70.0%。",
+      "why_it_matters": "This measures official license-supply activity, not consumer demand. Consumer demand is unavailable, so the result cannot determine whether the overall restaurant market is declining or whether a market gap exists. 该 NTA 的活跃户外许可证密度位于全市有数据 NTA 的约 83% 分位；这是竞争背景，不是竞争压力的直接测量。"
+    },
+    {
+      "active_license_density_percentile": 0.806306,
+      "as_of": "2026-11-09",
+      "business_inference_confidence": 0.15,
+      "card_id": "48d3409ebc0d39cbd1ebf21c97772e6cb675fb3cff9a16aa26860871684d7714",
+      "data_confidence": 1.0,
+      "demand_momentum": null,
+      "entity": {
+        "key": "dining_out_license_supply",
+        "name": "Dining Out NYC license issuance",
+        "type": "outdoor_dining_program"
+      },
+      "evidence": [
+        {
+          "content_hash": "011b8a9ea53380c8ed85c2625a80a5bd13c7b0f26f19331d1085f085725814ce",
+          "document_id": "88b8c879077871960b9db54ce1334347bbb35772d33371ef1471ecc2af2beb45",
+          "fetched_at": "2026-11-10T03:10:04.428682+00:00",
+          "published_at": "2026-11-09T13:30:56+00:00",
+          "reliability_tier": "A_official",
+          "source": "NYC Open Data",
+          "source_type": "official_dataset_snapshot",
+          "supporting_observations": 11,
+          "title": "Dining Out NYC Locations",
+          "url": "https://data.cityofnewyork.us/Transportation/Dining-Out-NYC-Locations/fpeh-f7ci"
+        }
+      ],
+      "geography": {
+        "code": "QN0104",
+        "name": "Astoria (East)-Woodside (North)",
+        "type": "NTA2020"
+      },
+      "headline": "Astoria (East)-Woodside (North): recent Dining Out license issuance activity is below its prior-period baseline (-100%)",
+      "limitations": [
+        "只有一个官方许可来源；数据置信度可以较高，但指标置信度按配置封顶，商业推断置信度保持较低。",
+        "数据是当前许可快照按 issue date 重建的发放序列，不是完整申请、撤回、关闭或续期历史。",
+        "demand_momentum 为 null：没有把许可证、卫生检查、媒体文章或人口指标冒充消费需求。",
+        "许可发放可能按行政批次集中，30 天变化不代表因果关系或长期季节性。",
+        "本卡支持选址假设筛选，不构成法律、许可或投资建议。"
+      ],
+      "market_opportunity_status": "insufficient_evidence",
+      "metric_confidence": 0.75,
+      "metrics": {
+        "acceleration": -1.0,
+        "baseline_value": 3.666667,
+        "current_value": 0.0,
+        "geographic_spread": 0.3,
+        "growth": -1.0,
+        "persistence": 0.0,
+        "robust_z_score": null,
+        "source_diversity": 1,
+        "statistical_anomaly": false
+      },
+      "period": {
+        "baseline_end": "2026-10-10",
+        "baseline_start": "2026-07-13",
+        "end": "2026-11-09",
+        "start": "2026-10-11",
+        "window_days": 30
+      },
+      "recommended_actions": [
+        "收集目标 NTA 的客流、交易、预订或搜索意向数据，以补足当前缺失的消费需求证据。",
+        "核对许可证发布日期是否受行政批次影响，并与申请、撤回和关闭记录交叉验证。",
+        "人工复核至少三家同类 café 的营业时段、菜单、价格与座位利用率。",
+        "该 NTA 的活跃户外许可证密度处于较高分位；人工确认它是否对应同类竞品，而非其他餐厅类型。"
+      ],
+      "supply_momentum": -0.809275,
+      "trend_stage": "license_supply_activity_declining",
+      "user_relevance": {
+        "business_stage": "planned_opening",
+        "business_type": "cafe",
+        "profile_id": "example-planned-cafe-mn0201",
+        "score": 0.5
+      },
+      "what_changed": "最近 30 天记录 0 个新许可；此前 90 天折算为每 30 天 3.7 个，变化 -100.0%。",
+      "why_it_matters": "This measures official license-supply activity, not consumer demand. Consumer demand is unavailable, so the result cannot determine whether the overall restaurant market is declining or whether a market gap exists. 该 NTA 的活跃户外许可证密度位于全市有数据 NTA 的约 81% 分位；这是竞争背景，不是竞争压力的直接测量。"
+    },
+    {
+      "active_license_density_percentile": 0.923423,
+      "as_of": "2026-11-09",
+      "business_inference_confidence": 0.15,
+      "card_id": "cc77f657cd0231fc8c018baced05e00e55b923ebed256c744cd5a086d6c6ce11",
+      "data_confidence": 0.999538,
+      "demand_momentum": null,
+      "entity": {
+        "key": "dining_out_license_supply",
+        "name": "Dining Out NYC license issuance",
+        "type": "outdoor_dining_program"
+      },
+      "evidence": [
+        {
+          "content_hash": "011b8a9ea53380c8ed85c2625a80a5bd13c7b0f26f19331d1085f085725814ce",
+          "document_id": "88b8c879077871960b9db54ce1334347bbb35772d33371ef1471ecc2af2beb45",
+          "fetched_at": "2026-11-10T03:10:04.428682+00:00",
+          "published_at": "2026-11-09T13:30:56+00:00",
+          "reliability_tier": "A_official",
+          "source": "NYC Open Data",
+          "source_type": "official_dataset_snapshot",
+          "supporting_observations": 26,
+          "title": "Dining Out NYC Locations",
+          "url": "https://data.cityofnewyork.us/Transportation/Dining-Out-NYC-Locations/fpeh-f7ci"
+        }
+      ],
+      "geography": {
+        "code": "QN0103",
+        "name": "Astoria (Central)",
+        "type": "NTA2020"
+      },
+      "headline": "Astoria (Central) 的 Dining Out 许可证供给活动：license_supply_activity_saturating",
+      "limitations": [
+        "只有一个官方许可来源；数据置信度可以较高，但指标置信度按配置封顶，商业推断置信度保持较低。",
+        "数据是当前许可快照按 issue date 重建的发放序列，不是完整申请、撤回、关闭或续期历史。",
+        "demand_momentum 为 null：没有把许可证、卫生检查、媒体文章或人口指标冒充消费需求。",
+        "许可发放可能按行政批次集中，30 天变化不代表因果关系或长期季节性。",
+        "本卡支持选址假设筛选，不构成法律、许可或投资建议。"
+      ],
+      "market_opportunity_status": "insufficient_evidence",
+      "metric_confidence": 0.75,
+      "metrics": {
+        "acceleration": 1.0,
+        "baseline_value": 8.0,
+        "current_value": 2.0,
+        "geographic_spread": 0.3,
+        "growth": -0.75,
+        "persistence": 0.4,
+        "robust_z_score": 2.023472,
+        "source_diversity": 1,
+        "statistical_anomaly": false
+      },
+      "period": {
+        "baseline_end": "2026-10-10",
+        "baseline_start": "2026-07-13",
+        "end": "2026-11-09",
+        "start": "2026-10-11",
+        "window_days": 30
+      },
+      "recommended_actions": [
+        "收集目标 NTA 的客流、交易、预订或搜索意向数据，以补足当前缺失的消费需求证据。",
+        "核对许可证发布日期是否受行政批次影响，并与申请、撤回和关闭记录交叉验证。",
+        "人工复核至少三家同类 café 的营业时段、菜单、价格与座位利用率。",
+        "该 NTA 的活跃户外许可证密度处于较高分位；人工确认它是否对应同类竞品，而非其他餐厅类型。"
+      ],
+      "supply_momentum": -0.198933,
+      "trend_stage": "license_supply_activity_saturating",
+      "user_relevance": {
+        "business_stage": "planned_opening",
+        "business_type": "cafe",
+        "profile_id": "example-planned-cafe-mn0201",
+        "score": 0.5
+      },
+      "what_changed": "最近 30 天记录 2 个新许可；此前 90 天折算为每 30 天 8.0 个，变化 -75.0%。",
+      "why_it_matters": "This measures official license-supply activity, not consumer demand. Consumer demand is unavailable, so the result cannot determine whether the overall restaurant market is declining or whether a market gap exists. 该 NTA 的活跃户外许可证密度位于全市有数据 NTA 的约 92% 分位；这是竞争背景，不是竞争压力的直接测量。"
+    }
+  ],
+  "trend_method_comparison": {
+    "robust_z_diagnostic": {
+      "available_geographies": 27,
+      "failure_reasons": {
+        "zero_median_absolute_deviation": 83
+      },
+      "selected_anomaly": false,
+      "selected_z_score": 0.289067,
+      "total_geographies": 110,
+      "used_as_stage_authority": false
+    },
+    "transparent_kpi_rules": {
+      "explainable": true,
+      "growth": -0.779412,
+      "selected_stage": "license_supply_activity_declining",
+      "supply_momentum": -0.388349
+    }
+  },
+  "verified_capabilities": [
+    "local official snapshot hash validation",
+    "deterministic structured ingestion and observation IDs",
+    "30-day versus 90-day normalized baseline",
+    "supply-scoped stage plus separated data, metric, and business-inference confidence",
+    "unknown-demand opportunity gating and research-only recommended actions",
+    "robust-z statistical diagnostic",
+    "profile-based relevance ranking",
+    "idempotent local DuckDB persistence"
+  ]
+}

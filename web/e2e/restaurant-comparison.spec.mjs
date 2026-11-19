@@ -1,0 +1,357 @@
+import { expect, test } from "@playwright/test";
+
+const searchResults = [
+  {
+    camis: "50043922",
+    dba: "JOE & JOHN'S PIZZERIA",
+    boro: "Queens",
+    zipcode: "11385",
+    cuisine_description: "Pizza",
+  },
+  {
+    camis: "50061281",
+    dba: "JOE & PAT'S",
+    boro: "Staten Island",
+    zipcode: "10314",
+    cuisine_description: "Pizza",
+  },
+];
+
+const comparison = {
+  dataVersion: {
+    snapshot_id: "20261104T160158Z",
+    enrichment_id: "20261110T031004Z",
+    data_as_of_date: "2026-10-30",
+  },
+  restaurants: [
+    {
+      ...searchResults[0],
+      address: "59-10 MYRTLE AVENUE",
+      latest_grade: "A",
+      latest_score: 10,
+      latest_scored_score: 10,
+      latest_scored_grade: "A",
+      latest_scored_inspection_date: "2026-10-15",
+      latest_scored_inspection_type: "Cycle Inspection / Re-inspection",
+      recent_routine_mean_score: 22.5,
+      recent_routine_count: 2,
+      latest_inspection_date: "2026-10-15",
+      latest_inspection_type: "Cycle Inspection / Re-inspection",
+      days_since_last_inspection: 15,
+      inspection_count: 4,
+      critical_inspection_count: 4,
+      critical_inspection_rate: 1,
+      repeated_violation_code_count: 2,
+      grade_a_share: 1,
+      outdoor_dining_status: "no_match",
+      peer_group_size: 24,
+      nta_name: "Ridgewood",
+      population: 66747,
+      nta_restaurant_count: 280,
+      restaurants_per_1000_population: 4.2,
+      cuisine_hhi: 0.1,
+      nta_critical_inspection_rate: 0.801,
+      outdoor_dining_penetration: 0.025,
+      poverty_rate: 0.135,
+      renter_share: 0.794,
+      unemployment_rate: 0.053,
+      public_transit_share: 0.521,
+      walk_share: 0.057,
+      bachelors_or_higher_share: 0.371,
+    },
+    {
+      ...searchResults[1],
+      address: "1758 VICTORY BOULEVARD",
+      latest_grade: "A",
+      latest_score: 13,
+      latest_scored_score: 13,
+      latest_scored_grade: "A",
+      latest_scored_inspection_date: "2025-11-24",
+      latest_scored_inspection_type: "Cycle Inspection / Re-inspection",
+      recent_routine_mean_score: 23,
+      recent_routine_count: 1,
+      latest_inspection_date: "2025-11-24",
+      latest_inspection_type: "Cycle Inspection / Re-inspection",
+      days_since_last_inspection: 340,
+      inspection_count: 5,
+      critical_inspection_count: 3,
+      critical_inspection_rate: 0.6,
+      repeated_violation_code_count: 2,
+      grade_a_share: 0.5,
+      outdoor_dining_status: "no_match",
+      peer_group_size: 13,
+      nta_name: "Westerleigh-Castleton Corners",
+      population: 31542,
+      nta_restaurant_count: 107,
+      restaurants_per_1000_population: 3.4,
+      cuisine_hhi: 0.1,
+      nta_critical_inspection_rate: 0.799,
+      outdoor_dining_penetration: 0,
+      poverty_rate: 0.074,
+      renter_share: 0.256,
+      unemployment_rate: 0.047,
+      public_transit_share: 0.186,
+      walk_share: 0.02,
+      bachelors_or_higher_share: 0.383,
+    },
+  ],
+  inspections: [
+    { camis: "50043922", inspection_id: "a1", inspection_date: "2026-02-12", inspection_type: "Cycle Inspection / Initial Inspection", score: 28 },
+    { camis: "50043922", inspection_id: "a2", inspection_date: "2026-10-15", inspection_type: "Cycle Inspection / Re-inspection", score: 10 },
+    { camis: "50061281", inspection_id: "b1", inspection_date: "2025-05-14", inspection_type: "Cycle Inspection / Initial Inspection", score: 21 },
+    { camis: "50061281", inspection_id: "b2", inspection_date: "2025-11-24", inspection_type: "Cycle Inspection / Re-inspection", score: 13 },
+  ],
+  violationPatterns: [
+    { camis: "50043922", violation_code: "06C", inspection_occurrences: 3, violation_description: "Food not protected from contamination.", last_seen_date: "2026-10-15" },
+    { camis: "50061281", violation_code: "04L", inspection_occurrences: 3, violation_description: "Evidence of mice in the establishment.", last_seen_date: "2025-11-24" },
+  ],
+};
+
+const riskResponse = {
+  dataVersion: comparison.dataVersion,
+  profile: {
+    ...comparison.restaurants[0],
+    latest_action: "Violations were cited in the following area(s).",
+    latest_violation_count: 2,
+    latest_critical_violation_count: 1,
+    scored_inspection_count: 4,
+    critical_inspection_count: 4,
+    graded_inspection_count: 2,
+    non_a_inspection_count: 0,
+    historical_non_a_rate: 0,
+    recent_repeated_code_count: 1,
+    latest_routine_score: 28,
+    previous_routine_score: 17,
+    routine_score_change: 11,
+    peer_restaurant_count: 23,
+    peer_routine_mean_score: 18.17,
+    peer_share_with_better_average: 0.6957,
+    routine_average_points: 36.2,
+    latest_scored_points: 8.9,
+    non_a_share_points: 0,
+    recent_repeat_points: 3.3,
+    raw_risk_points: 48.4,
+    available_weight: 100,
+    risk_score: 48,
+    risk_band: "watch",
+    evidence_confidence: "high",
+    methodology_version: "risk_rules_v2_2026_11",
+    is_predictive: false,
+  },
+  components: [
+    { id: "routine_average", label: "Recent routine inspection average", description: "Average of up to three routine initial inspections.", points: 36.2, maxPoints: 45, available: true },
+    { id: "latest_scored", label: "Latest scored inspection", description: "Most recent scored inspection.", points: 8.9, maxPoints: 25, available: true },
+    { id: "non_a_share", label: "Historical non-A grades", description: "B or C grade share.", points: 0, maxPoints: 20, available: true },
+    { id: "recent_repeats", label: "Recently repeated violations", description: "Codes in two of the last three scored inspections.", points: 3.3, maxPoints: 10, available: true },
+  ],
+  violationPatterns: comparison.violationPatterns.slice(0, 1),
+};
+
+const profileResponse = {
+  dataVersion: comparison.dataVersion,
+  restaurant: comparison.restaurants[0],
+  riskProfile: riskResponse.profile,
+  components: riskResponse.components,
+  inspections: comparison.inspections
+    .filter((inspection) => inspection.camis === "50043922")
+    .map((inspection, index) => ({
+      ...inspection,
+      grade: index === 0 ? "B" : "A",
+      critical_violation_count: index === 0 ? 2 : 1,
+    })),
+  violationPatterns: riskResponse.violationPatterns,
+};
+
+async function installApiMock(page, { failFirstComparison = false } = {}) {
+  let comparisonCalls = 0;
+  await page.route("**/functions/v1/restaurant-comparison**", async (route) => {
+    const url = new URL(route.request().url());
+    if (url.searchParams.get("action") === "search") {
+      await route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({ query: "joe", restaurants: searchResults }) });
+      return;
+    }
+
+    if (url.searchParams.get("action") === "risk") {
+      await route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify(riskResponse) });
+      return;
+    }
+
+    if (url.searchParams.get("action") === "profile") {
+      await route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify(profileResponse) });
+      return;
+    }
+
+    comparisonCalls += 1;
+    if (failFirstComparison && comparisonCalls === 1) {
+      await route.fulfill({ status: 502, contentType: "application/json", body: JSON.stringify({ error: "The comparison data service is temporarily unavailable." }) });
+      return;
+    }
+    await route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify(comparison) });
+  });
+}
+
+async function selectRestaurants(page) {
+  const search = page.getByRole("searchbox", { name: /search by restaurant name/i });
+  await search.fill("joe");
+  await page.getByRole("option", { name: /JOE & JOHN'S PIZZERIA/i }).click();
+  await search.fill("joe");
+  await page.getByRole("option", { name: /JOE & PAT'S/i }).click();
+}
+
+test("completes the restaurant comparison workflow", async ({ page }) => {
+  await installApiMock(page);
+  await page.goto("/");
+  await selectRestaurants(page);
+
+  await expect(page.getByText("2 of 4 selected")).toBeVisible();
+  await page.getByRole("button", { name: "Compare selected restaurants" }).click();
+
+  await expect(page.getByRole("heading", { name: "Comparison", exact: true })).toBeVisible();
+  const cards = page.locator("#restaurant-cards");
+  await expect(cards.getByRole("heading", { name: "JOE & JOHN'S PIZZERIA" })).toBeVisible();
+  await expect(cards.getByRole("heading", { name: "JOE & PAT'S" })).toBeVisible();
+  await expect(page.locator("#metrics-table").getByText("Critical inspection rate", { exact: true })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "At a glance" })).toBeVisible();
+  await expect(page.locator("#comparison-takeaways")).toContainText("no clear leader on inspections");
+  await expect(page.locator("#comparison-takeaways")).toContainText("fewer than two routine inspections");
+  await expect(page.locator("#metrics-table td.is-best").first()).toBeVisible();
+  await expect(page.getByText("Ridgewood", { exact: true }).first()).toBeVisible();
+
+  const widths = await page.evaluate(() => ({
+    client: document.documentElement.clientWidth,
+    scroll: document.documentElement.scrollWidth,
+  }));
+  expect(widths.scroll).toBe(widths.client);
+});
+
+test("surfaces a comparison error and succeeds on retry", async ({ page }) => {
+  await installApiMock(page, { failFirstComparison: true });
+  await page.goto("/");
+  await selectRestaurants(page);
+
+  await page.getByRole("button", { name: "Compare selected restaurants" }).click();
+  await expect(page.getByRole("alert")).toContainText("temporarily unavailable");
+  await page.getByRole("button", { name: "Try again" }).click();
+
+  await expect(page.getByRole("heading", { name: "Comparison", exact: true })).toBeVisible();
+  await expect(page.getByText("Comparison loaded for 2 restaurants.")).toBeAttached();
+});
+
+test("completes the explainable inspection risk workflow", async ({ page }) => {
+  await installApiMock(page);
+  await page.goto("/");
+  await page.getByRole("button", { name: "Inspection risk analyzer" }).click();
+
+  const search = page.getByRole("searchbox", { name: /search by restaurant name/i });
+  await search.fill("joe");
+  await page.getByRole("option", { name: /JOE & JOHN'S PIZZERIA/i }).click();
+  await page.getByRole("button", { name: "Analyze inspection risk" }).click();
+
+  await expect(page.getByRole("heading", { name: "Inspection risk profile" })).toBeVisible();
+  await expect(page.locator("#risk-score-ring")).toHaveAttribute("aria-label", "Risk score 48 out of 100");
+  await expect(page.getByText("Watch band", { exact: true })).toBeVisible();
+  await expect(page.getByText("High evidence confidence", { exact: true })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Recent routine inspection average" })).toBeVisible();
+  await expect(page.locator("#risk-verdict")).toContainText("of restaurants in this band scored 28 or more");
+  await expect(page.getByText("Main driver", { exact: true }).first()).toBeVisible();
+  await expect(page.locator(".risk-disclaimer")).toContainText("does not predict a specific inspection");
+
+  const widths = await page.evaluate(() => ({
+    client: document.documentElement.clientWidth,
+    scroll: document.documentElement.scrollWidth,
+  }));
+  expect(widths.scroll).toBe(widths.client);
+});
+
+async function openReportGenerator(page) {
+  await page.getByRole("button", { name: "Customer report generator" }).click();
+  return page.locator("#report-tool");
+}
+
+async function selectReportRestaurant(report, name) {
+  const search = report.getByRole("searchbox", { name: /search by restaurant name/i });
+  await search.fill("joe");
+  await report.getByRole("option", { name }).click();
+}
+
+test("generates a restaurant health and risk profile", async ({ page }) => {
+  await installApiMock(page);
+  await page.goto("/");
+  const report = await openReportGenerator(page);
+
+  await selectReportRestaurant(report, /JOE & JOHN'S PIZZERIA/i);
+  await report.getByRole("button", { name: "Generate customer report" }).click();
+
+  await expect(report.getByText("Restaurant Health and Risk Profile", { exact: true })).toBeVisible();
+  await expect(report.locator("#generated-report-title")).toHaveText("JOE & JOHN'S PIZZERIA");
+  await expect(report.getByText("48 / 100", { exact: true })).toBeVisible();
+  await expect(report.getByRole("heading", { name: "Recent inspection history" })).toBeVisible();
+  await expect(report.getByRole("button", { name: "Print / Save as PDF" })).toBeVisible();
+
+  const widths = await page.evaluate(() => ({
+    client: document.documentElement.clientWidth,
+    scroll: document.documentElement.scrollWidth,
+  }));
+  expect(widths.scroll).toBe(widths.client);
+});
+
+test("customizes the client report and omits disabled sections", async ({ page }) => {
+  await installApiMock(page);
+  await page.goto("/");
+  const report = await openReportGenerator(page);
+
+  await report.getByLabel("Client name Optional").fill("Northstar Hospitality");
+  await report.getByLabel("Analyst note Optional").fill(
+    "Review recurring violations with the operator before the next routine inspection.",
+  );
+  await selectReportRestaurant(report, /JOE & JOHN'S PIZZERIA/i);
+  for (const checkbox of await report.getByRole("checkbox").all()) await checkbox.uncheck();
+  await expect(report.getByRole("button", { name: "Generate customer report" })).toBeDisabled();
+  await expect(report.locator("#report-picker-message")).toHaveText(
+    "Select at least one report section before generating.",
+  );
+  await report.getByRole("button", { name: "Restore all sections" }).click();
+  await report.getByRole("checkbox", { name: "Recent inspection history" }).uncheck();
+  await report.getByRole("button", { name: "Generate customer report" }).click();
+
+  const output = report.locator("#report-output");
+  await expect(output.getByText("Prepared for Northstar Hospitality", { exact: true })).toBeVisible();
+  await expect(output.getByRole("heading", { name: "Analyst note" })).toBeVisible();
+  await expect(output).toContainText("Review recurring violations with the operator");
+  await expect(output.getByRole("heading", { name: "Current snapshot" })).toBeVisible();
+  await expect(output.getByRole("heading", { name: "Recent inspection history" })).toHaveCount(0);
+  await expect(report.locator("#report-client-count")).toHaveText("21");
+  await expect(report.getByRole("button", { name: "Print / Save as PDF" })).toBeVisible();
+});
+
+test("reuses comparison data for a competitor report", async ({ page }) => {
+  await installApiMock(page);
+  await page.goto("/");
+  const report = await openReportGenerator(page);
+  await report.getByRole("radio", { name: /Competitor Comparison/i }).click();
+
+  await selectReportRestaurant(report, /JOE & JOHN'S PIZZERIA/i);
+  await selectReportRestaurant(report, /JOE & PAT'S/i);
+  await report.getByRole("button", { name: "Generate customer report" }).click();
+
+  await expect(report.getByText("Competitor Comparison Report", { exact: true })).toBeVisible();
+  await expect(report.locator("#generated-report-title")).toHaveText("Selected Restaurant Competitor Set");
+  await expect(report.getByRole("heading", { name: "Inspection comparison" })).toBeVisible();
+  await expect(report.locator(".report-table").first()).toContainText("Critical-inspection rate");
+});
+
+test("reuses profile data for a neighborhood market report", async ({ page }) => {
+  await installApiMock(page);
+  await page.goto("/");
+  const report = await openReportGenerator(page);
+  await report.getByRole("radio", { name: /Neighborhood Market Profile/i }).click();
+
+  await selectReportRestaurant(report, /JOE & JOHN'S PIZZERIA/i);
+  await report.getByRole("button", { name: "Generate customer report" }).click();
+
+  await expect(report.locator("#report-kind-label")).toHaveText("Neighborhood Market Profile");
+  await expect(report.locator("#generated-report-title")).toHaveText("Ridgewood");
+  await expect(report.getByText("66,747", { exact: true })).toBeVisible();
+  await expect(report.getByText("4.2", { exact: true }).first()).toBeVisible();
+  await expect(report.getByRole("heading", { name: "Interpretation boundaries" })).toBeVisible();
+});

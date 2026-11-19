@@ -6,9 +6,18 @@ __pycache__/
 .ruff_cache/
 .coverage
 htmlcov/
+artifacts/
+playwright-report/
+test-results/
 build/
 dist/
+# The Sites dashboard is a buildless static application; its dist directory is source.
+!sites/market-trend-dashboard/dist/
+!sites/market-trend-dashboard/dist/**
 *.egg-info/
+node_modules/
+.tools/
+supabase/.temp/
 
 # Local configuration and secrets
 .env
@@ -22,6 +31,20 @@ data/staging/*
 !data/staging/.gitkeep
 data/processed/*
 !data/processed/.gitkeep
+data/enrichment/raw/*
+!data/enrichment/raw/.gitkeep
+data/enrichment/staging/*
+!data/enrichment/staging/.gitkeep
+data/attention/raw/*
+!data/attention/raw/.gitkeep
+data/attention/staging/*
+!data/attention/staging/.gitkeep
+data/discovery/raw/*
+!data/discovery/raw/.gitkeep
+data/discovery/history/*
+!data/discovery/history/.gitkeep
+data/discovery/staging/*
+!data/discovery/staging/.gitkeep
 *.duckdb
 *.duckdb.wal
 *.db

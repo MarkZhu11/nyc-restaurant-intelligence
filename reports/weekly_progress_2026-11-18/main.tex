@@ -1,0 +1,475 @@
+% !TEX program = xelatex
+\documentclass[11pt,a4paper]{ctexart}
+
+\usepackage[margin=1.8cm,headheight=15pt]{geometry}
+\usepackage{fontspec}
+\usepackage{microtype}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage[most]{tcolorbox}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,fit,calc,backgrounds}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{hyperref}
+\usepackage{lastpage}
+\usepackage{graphicx}
+\usepackage{xurl}
+
+\definecolor{Forest}{HTML}{103F32}
+\definecolor{ForestMid}{HTML}{1C5A47}
+\definecolor{Lime}{HTML}{C9ED72}
+\definecolor{Mint}{HTML}{DCE8DE}
+\definecolor{Paper}{HTML}{F3F0E7}
+\definecolor{Ink}{HTML}{13251F}
+\definecolor{Muted}{HTML}{65726C}
+\definecolor{Amber}{HTML}{D99732}
+\definecolor{SoftRed}{HTML}{A94A3F}
+\definecolor{Line}{HTML}{CED4CD}
+\definecolor{BlueSoft}{HTML}{DDEAF1}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=ForestMid,
+  urlcolor=ForestMid,
+  pdftitle={Restaurant Intelligence Weekly Progress Report},
+  pdfauthor={Restaurant Intelligence Project}
+}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlist[itemize]{leftmargin=1.5em,itemsep=2pt,topsep=3pt}
+\setlist[enumerate]{leftmargin=1.7em,itemsep=2pt,topsep=3pt}
+\renewcommand{\arraystretch}{1.28}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{Muted}RESTAURANT INTELLIGENCE}
+\fancyhead[R]{\small\color{Muted}WEEKLY PROGRESS REPORT}
+\fancyfoot[L]{\small\color{Muted}Week ending 2026-11-18}
+\fancyfoot[R]{\small\color{Muted}\thepage\ / \pageref{LastPage}}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0pt}
+
+\titleformat{\section}
+  {\Large\bfseries\color{Forest}}{\thesection}{0.7em}{}
+\titleformat{\subsection}
+  {\large\bfseries\color{Ink}}{\thesubsection}{0.6em}{}
+\titlespacing*{\section}{0pt}{18pt}{8pt}
+\titlespacing*{\subsection}{0pt}{12pt}{4pt}
+
+\newtcolorbox{summarybox}[1]{
+  enhanced,
+  colback=Paper,
+  colframe=Line,
+  boxrule=0.6pt,
+  arc=1mm,
+  left=4mm,right=4mm,top=3mm,bottom=3mm,
+  title={#1},
+  coltitle=Forest,
+  fonttitle=\bfseries
+}
+
+\newtcolorbox{statusbox}[2]{
+  enhanced,
+  colback=#2,
+  colframe=#2,
+  boxrule=0pt,
+  arc=1mm,
+  left=3mm,right=3mm,top=2.5mm,bottom=2.5mm,
+  title={#1},
+  coltitle=Forest,
+  fonttitle=\bfseries\small
+}
+
+\newcommand{\statusdone}{\textcolor{ForestMid}{\textbf{COMPLETED}}}
+\newcommand{\statuslive}{\textcolor{ForestMid}{\textbf{LIVE}}}
+\newcommand{\statusguard}{\textcolor{Amber}{\textbf{GUARDED}}}
+
+\begin{document}
+
+% Cover
+\thispagestyle{empty}
+\begin{tikzpicture}[remember picture,overlay]
+  \fill[Forest] (current page.north west) rectangle ([xshift=3.2cm]current page.south west);
+  \fill[Lime] ([xshift=3.2cm,yshift=-2.2cm]current page.north west)
+    rectangle ([xshift=3.33cm,yshift=-9.2cm]current page.north west);
+  \fill[Paper] ([xshift=3.2cm]current page.north west) rectangle (current page.south east);
+  \draw[Line,line width=0.6pt] ([xshift=4.3cm,yshift=-4.7cm]current page.north west)
+    -- ([xshift=-1.8cm,yshift=-4.7cm]current page.north east);
+\end{tikzpicture}
+
+\vspace*{2.1cm}
+\hspace*{3.1cm}
+\begin{minipage}{0.72\textwidth}
+  {\small\bfseries\color{ForestMid}\MakeUppercase{Weekly Progress Report}}\par
+  \vspace{1.2cm}
+  {\fontsize{33}{38}\selectfont\bfseries\color{Forest}
+  Restaurant\\Intelligence}\par
+  \vspace{0.45cm}
+  {\Large\color{Muted}统一平台合并、架构与技术进展}\par
+  \vspace{1.6cm}
+
+  \begin{tabular}{@{}>{\color{Muted}}p{3.4cm}p{7.1cm}@{}}
+    Reporting period & Week ending 18 November 2026\\
+    Project phase & Unified Portal Integration\\
+    Delivery status & \statusdone\\
+    Production site & \href{https://nyc-restaurant-market-context.exoticskink4.chatgpt.site}{Restaurant Intelligence}\\
+    Source branch & \texttt{codex/supabase-integration}\\
+  \end{tabular}
+
+  \vfill
+  \begin{tcolorbox}[
+    colback=Forest,colframe=Forest,boxrule=0pt,arc=1mm,
+    left=5mm,right=5mm,top=4mm,bottom=4mm
+  ]
+    \color{white}
+    \textbf{本周结论}\quad
+    公开数据库工具与 non-dataset Market Trend 已合并为一个主入口和四个独立工具子页面；
+    数据边界、安全边界与推断边界继续保持分离。
+  \end{tcolorbox}
+\end{minipage}
+
+\newpage
+\tableofcontents
+\newpage
+
+\section{Executive Summary}
+
+本周完成了 Restaurant Intelligence 的产品层合并。此前项目由两条相对独立的能力线组成：
+一条是基于 NYC 公开数据库的可重复数据 pipeline，并向 Restaurant Comparison、Inspection
+Risk Analyzer 和 Customer Report Generator 提供事实；另一条是基于公开网页、general feeds
+和可引用证据的 Market Trend Discovery / Monitoring。合并后，用户从同一个主页面选择问题，
+但底层仍保留两条不同的证据路径和各自的验证规则。
+
+\begin{center}
+\begin{minipage}[t]{0.48\textwidth}
+  \begin{statusbox}{Product integration}{Mint}
+    主页面与四个工具子页面已统一导航；Comparison、Risk、Report 可由
+    \texttt{?tool=} 直接路由，Market Trends 保持独立工作区。
+  \end{statusbox}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.48\textwidth}
+  \begin{statusbox}{Serving integration}{BlueSoft}
+    Operational tools 继续通过 Supabase Edge Function 读取 backend-only serving views；
+    Trend UI 使用 read-only views，并保留 validated JSON fallback。
+  \end{statusbox}
+\end{minipage}
+
+\vspace{3mm}
+\begin{minipage}[t]{0.48\textwidth}
+  \begin{statusbox}{Quality gate}{Paper}
+    128 个 Python tests、16 个 Node tests、Ruff check 与 format check 均通过；
+    四个本地页面返回 HTTP 200，真实 search endpoint 返回有效记录。
+  \end{statusbox}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.48\textwidth}
+  \begin{statusbox}{Deployment}{Mint}
+    静态 bundle 已发布到原 Sites project；原 project ID、URL 与 custom audience
+    均保持不变。
+  \end{statusbox}
+\end{minipage}
+\end{center}
+
+\subsection{本周目标与完成度}
+
+\begin{tabularx}{\textwidth}{>{\bfseries}p{0.28\textwidth}X>{\raggedleft\arraybackslash}p{0.16\textwidth}}
+\toprule
+目标 & 验收结果 & 状态\\
+\midrule
+统一入口 & 建立 Restaurant Intelligence 主页面，集中展示可选工具 & \statusdone\\
+工具子页面化 & Comparison、Risk、Report、Market Trends 均有明确路由 & \statusdone\\
+保留数据边界 & 两条 pipeline 不混合 grain、权限或推断语义 & \statusdone\\
+可重复构建 & 单一命令组装 Portal、tools 与 validated artifacts & \statusdone\\
+完整技术呈现 & 本报告记录项目框架、技术知识、验证与后续计划 & \statusdone\\
+\bottomrule
+\end{tabularx}
+
+\section{本周完成工作}
+
+\subsection{统一产品入口}
+
+\begin{itemize}
+  \item 新建 Restaurant Intelligence 主页面，按用户问题而不是按代码仓库组织功能。
+  \item Dataset tools 归入 Operational Intelligence：Restaurant Comparison、Inspection Risk Analyzer、
+        Customer Report Generator。
+  \item Non-dataset 能力归入 Market Intelligence：Market Trend Explorer。
+  \item 为 operational workspace 增加 query-string routing：
+        \texttt{tool=comparison}、\texttt{tool=risk}、\texttt{tool=report}。
+  \item 在各子页面加入返回主页面和切换另一类工具的导航。
+\end{itemize}
+
+\subsection{统一构建与部署}
+
+\texttt{src.build\_trend\_dashboard} 已从“只复制 trend JSON”的脚本扩展为统一静态站点组装器：
+
+\begin{enumerate}
+  \item 从 \texttt{portal/} 复制主页面源文件；
+  \item 从根目录 \texttt{web/} 复制 Comparison / Risk / Report；
+  \item 从 \texttt{trend/} 复制 Discovery / Monitoring；
+  \item 验证 three trend artifacts 后写入 Market Trend 子页面；
+  \item 生成一个可直接部署的 \texttt{dist/}。
+\end{enumerate}
+
+\subsection{Operational tools 接入}
+
+已将成熟的 Sprint 5 前端和 \texttt{restaurant-comparison} Edge Function 源码纳入当前分支。
+浏览器只保存 Supabase project URL，不持有 service-role。服务端函数对 action、CAMIS 和数量边界
+进行检查，并以 read-only contract 提供以下操作：
+
+\begin{tabularx}{\textwidth}{>{\ttfamily}p{0.16\textwidth}p{0.30\textwidth}X}
+\toprule
+Action & Consumer & Contract\\
+\midrule
+search & 三个 operational tools & 按名称、CAMIS 或 ZIP 返回有界候选列表\\
+compare & Comparison / Report & 返回 2--4 家餐厅的同口径比较事实\\
+risk & Risk Analyzer & 应用七项透明规则并保留 unavailable evidence\\
+profile & Report Generator & 返回单餐厅健康、风险与上下文事实\\
+\bottomrule
+\end{tabularx}
+
+\subsection{Market Trend 保留的边界}
+
+Market Trend 并未因为产品合并而接入 operational risk score。它继续保持：
+
+\begin{itemize}
+  \item Discovery Score 只表示 review priority，不代表 market opportunity；
+  \item supply、attention、menu adoption 与 consumer demand 分字段存储；
+  \item consumer demand 未测量时保持 null；
+  \item 候选主题需要人工审核后才进入 monitored topics；
+  \item live views 不可用时明确显示 validated snapshot fallback。
+\end{itemize}
+
+\section{完整项目框架}
+
+\subsection{System Context}
+
+平台面对一个主要用户角色（Analyst / Operator），并依赖三类外部系统：
+NYC Open Data / Census、public web evidence、Supabase。GitHub Actions 负责已配置主题的周度调度。
+用户只看到一个入口，系统内部则依据问题选择不同的 evidence path。
+
+\subsection{Container Architecture}
+
+\begin{center}
+\resizebox{\textwidth}{!}{
+\begin{tikzpicture}[
+  node distance=10mm and 12mm,
+  box/.style={draw=Line,very thick,rounded corners=1mm,fill=white,
+              minimum width=34mm,minimum height=14mm,align=center,font=\small},
+  source/.style={box,fill=Paper,draw=ForestMid},
+  pipe/.style={box,fill=Mint,draw=ForestMid},
+  store/.style={box,fill=BlueSoft,draw=ForestMid},
+  service/.style={box,fill=Forest,text=white,draw=Forest},
+  tool/.style={box,fill=white,draw=Amber,minimum width=27mm},
+  flow/.style={-{Stealth[length=2.5mm]},very thick,draw=ForestMid}
+]
+  \node[source] (official) {Official datasets\\\scriptsize DOHMH, ACS, NTA, Dining Out};
+  \node[source,below=11mm of official] (websrc) {Non-dataset sources\\\scriptsize RSS, trade media, menus};
+
+  \node[pipe,right=17mm of official] (core) {Core + enrichment pipeline\\\scriptsize Python, pandas, GeoPandas};
+  \node[pipe,right=17mm of websrc] (trend) {Trend intelligence pipeline\\\scriptsize discovery, gates, history};
+
+  \node[store,right=18mm of core,yshift=-12mm] (mart) {Analytical mart\\\scriptsize DuckDB + Parquet};
+  \node[store,right=16mm of mart] (db) {Serving database\\\scriptsize Supabase PostgreSQL};
+
+  \node[service,right=16mm of db,yshift=11mm] (edge) {Controlled API\\\scriptsize Deno Edge Function};
+  \node[service,right=16mm of db,yshift=-11mm] (views) {Trend delivery\\\scriptsize read-only views + snapshots};
+
+  \node[service,right=18mm of edge,yshift=-11mm] (portal) {Restaurant Intelligence\\\scriptsize static portal};
+
+  \node[tool,right=15mm of portal,yshift=24mm] (compare) {Comparison};
+  \node[tool,right=15mm of portal,yshift=8mm] (risk) {Risk Analyzer};
+  \node[tool,right=15mm of portal,yshift=-8mm] (report) {Report Generator};
+  \node[tool,right=15mm of portal,yshift=-24mm] (trends) {Market Trends};
+
+  \draw[flow] (official) -- (core);
+  \draw[flow] (websrc) -- (trend);
+  \draw[flow] (core) -- (mart);
+  \draw[flow] (trend) -- (mart);
+  \draw[flow] (mart) -- (db);
+  \draw[flow] (db) -- (edge);
+  \draw[flow] (db) -- (views);
+  \draw[flow] (edge) -- (portal);
+  \draw[flow] (views) -- (portal);
+  \draw[flow] (portal) -- (compare);
+  \draw[flow] (portal) -- (risk);
+  \draw[flow] (portal) -- (report);
+  \draw[flow] (portal) -- (trends);
+\end{tikzpicture}
+}
+\end{center}
+
+\subsection{数据层与粒度}
+
+\begin{tabularx}{\textwidth}{>{\bfseries}p{0.17\textwidth}p{0.23\textwidth}X}
+\toprule
+层 & 主要载体 & 责任与粒度\\
+\midrule
+Raw & CSV / JSON snapshots & 源系统原始粒度；不可变、带 retrieval metadata 与 hash\\
+Staging & typed frames / Parquet & 标准化列名、日期、枚举和特殊值；不隐藏异常\\
+Core marts & DuckDB / Parquet & Restaurant、Inspection Event、Violation Citation 各自独立 grain\\
+Enrichment & NTA / ACS / Dining Out & 地理匹配、可合法聚合指标与 entity-match 审计\\
+Trend artifacts & JSON + history tables & candidate、evidence、weekly card 与 immutable run history\\
+Serving & PostgreSQL views & 面向具体 UI contract 的受控、只读发布层\\
+Presentation & Static multipage web & 主页面路由问题；工具解释结果与限制\\
+\bottomrule
+\end{tabularx}
+
+\subsection{Repository Map}
+
+\begin{tcolorbox}[colback=Ink,colframe=Ink,arc=1mm]
+\ttfamily\small\color{white}
+src/\hspace{2.7em}Python pipelines, validators, publishers, site assembler\\
+sql/\hspace{2.7em}DuckDB schema, marts and analytical transformations\\
+supabase/migrations/\hspace{1em}PostgreSQL serving schema, views and RLS\\
+supabase/functions/\hspace{1em}Deno restaurant-comparison API\\
+web/\hspace{2.7em}Comparison, risk and report source\\
+sites/market-trend-dashboard/portal/\hspace{1em}Unified home source\\
+sites/market-trend-dashboard/trend/\hspace{1.1em}Market Trend source\\
+sites/market-trend-dashboard/dist/\hspace{1.2em}Deployable bundle\\
+tests/\hspace{2.5em}Pipeline, API, schema and contract tests\\
+reports/\hspace{2.1em}Validated evidence artifacts and progress reports
+\end{tcolorbox}
+
+\section{技术知识与设计决策}
+
+\begin{tabularx}{\textwidth}{>{\bfseries}p{0.21\textwidth}p{0.26\textwidth}X}
+\toprule
+技术 & 在项目中的角色 & 关键知识 / 设计理由\\
+\midrule
+Python 3.12 & acquisition、transform、validation、publish & 模块化 CLI、可恢复分页、schema coercion、deterministic IDs、fail-closed validation\\
+pandas / GeoPandas & typed transform 与空间连接 & 连接前明确 grain 和 CRS；空间匹配结果需要审计，不能静默丢弃\\
+DuckDB / Parquet & 本地分析层与版本化中间产物 & 事务式 load、SQL marts、columnar snapshots、clean-room reproducibility\\
+Supabase PostgreSQL & 云端 serving 与历史存储 & object grants 与 RLS 必须共同设计；公开角色只读取专门 views\\
+Deno / TypeScript & Edge Function API & service-role 留在服务端；输入有界、输出 contract 稳定、浏览器不直接访问 backend tables\\
+HTML / CSS / ES Modules & 主页面与工具子页面 & buildless multipage deployment；纯函数可由 Node test 独立验证\\
+pytest / Ruff / Node test & 自动化质量门禁 & pipeline semantics、API behavior、risk/report formatting 与 code quality 分层验证\\
+GitHub Actions & 周度 trend runner & 只有在默认分支与 secrets 到位时执行；运行结果仍需 evidence gates\\
+\bottomrule
+\end{tabularx}
+
+\subsection{Supabase 安全边界}
+
+本项目采用“受控函数 + 最小公开视图”的组合。Supabase Edge Functions 使用 Deno-compatible
+TypeScript，并从运行环境读取 secrets；数据库层同时使用 grants 与 RLS，避免把 RLS 当作唯一防线。
+具体实现遵循官方 Edge Functions 与 API security 指南：\href{https://supabase.com/docs/guides/functions}{Edge Functions}
+及 \href{https://supabase.com/docs/guides/api/securing-your-api}{Securing your API}。
+
+\subsection{关键系统不变量}
+
+\begin{summarybox}{Identity \& grain}
+\begin{itemize}
+  \item CAMIS 始终作为 8 位字符串身份；可变 DBA 不能替代 CAMIS。
+  \item Raw row、restaurant、inspection event、violation citation 是四种不同 grain。
+  \item 检查次数必须基于 validated event key，不能对 raw violation rows 直接计数。
+\end{itemize}
+\end{summarybox}
+
+\begin{summarybox}{Missingness \& geography}
+\begin{itemize}
+  \item Missing value 保持 missing，不转换为零。
+  \item “No entity match” 不等于“不存在”或“不符合资格”。
+  \item Tract median 不能通过求和或简单平均转换为 NTA median。
+\end{itemize}
+\end{summarybox}
+
+\begin{summarybox}{Inference boundary}
+\begin{itemize}
+  \item Inspection risk 是透明规则结果，不是未来违规的预测概率。
+  \item Attention、supply 和 menu evidence 不等于 consumer demand。
+  \item Evidence 不足时系统返回 \texttt{insufficient\_evidence}，而不是降低门槛。
+\end{itemize}
+\end{summarybox}
+
+\section{验证与交付证据}
+
+\begin{tabularx}{\textwidth}{>{\bfseries}p{0.28\textwidth}X>{\raggedleft\arraybackslash}p{0.14\textwidth}}
+\toprule
+检查 & 结果 & 状态\\
+\midrule
+Python test suite & 128 tests collected and passed & \statusdone\\
+Frontend unit tests & 16 Node tests passed & \statusdone\\
+Ruff lint & All checks passed & \statusdone\\
+Ruff format & 121 Python files already formatted & \statusdone\\
+Unified build & 四个 tool routes 与 validated trend artifacts 生成成功 & \statusdone\\
+Local HTTP smoke test & Home、tools、Market Trend 均返回 HTTP 200 & \statusdone\\
+Remote API smoke test & \texttt{search?q=star\&limit=1} 返回有效餐厅对象 & \statusdone\\
+Production deployment & 原 Site URL 与 custom audience 保持不变 & \statuslive\\
+\bottomrule
+\end{tabularx}
+
+\subsection{可追溯交付}
+
+\begin{itemize}
+  \item 统一站点：\url{https://nyc-restaurant-market-context.exoticskink4.chatgpt.site}
+  \item Supabase project：\texttt{imxisobtuataudxfpuyf}
+  \item Sites project：\texttt{appgprj\_6afa5bfc5378819198cfce123f83e0cc}
+  \item 可编辑架构图：\url{https://lucid.app/lucidchart/ceb68308-41d5-4311-8ab5-ef7356871ad1/edit}
+  \item Build command：\texttt{make trend-dashboard}
+  \item Local preview：\texttt{make trend-api}，默认 \texttt{http://127.0.0.1:8765}
+\end{itemize}
+
+\section{风险、限制与下一步}
+
+\subsection{当前限制}
+
+\begin{tabularx}{\textwidth}{>{\bfseries}p{0.27\textwidth}X>{\raggedleft\arraybackslash}p{0.18\textwidth}}
+\toprule
+限制 & 当前处理 & 风险状态\\
+\midrule
+Consumer demand source 缺失 & demand 保持 null；不输出 promoted opportunity & \statusguard\\
+Trend 历史仍较短 & 继续 immutable weekly runs；不降低 validation gates & \statusguard\\
+Operational data 是行政快照 & UI 明确时间范围与 metric definitions & \statusguard\\
+Site 为静态前端 & 动态数据由 Supabase API / views 提供，静态 fallback 仅用于已验证 artifacts & \statusguard\\
+\bottomrule
+\end{tabularx}
+
+\subsection{建议的下一周计划}
+
+\begin{enumerate}
+  \item \textbf{Production observability}：为 Edge Function action 增加分 action latency / error monitoring，
+        并定义可接受服务阈值。
+  \item \textbf{Trend history accumulation}：持续周度运行，优先提高跨周可比性，而非扩充未经审核的 topic 数量。
+  \item \textbf{User acceptance review}：以 Comparison、Risk、Report、Market Trend 四个真实任务进行 UAT，
+        收集导航与解释性反馈。
+  \item \textbf{Demand-source spike}：只评估可以代表消费者行为的合法数据源；没有合格数据时维持
+        \texttt{insufficient\_evidence}。
+  \item \textbf{Release discipline}：将统一 bundle build 和 smoke checks 纳入发布 checklist，
+        确保 source commit、archive 与 deployed version 一致。
+\end{enumerate}
+
+\section{附录：运行与复核}
+
+\subsection{核心命令}
+
+\begin{tcolorbox}[colback=Ink,colframe=Ink,arc=1mm]
+\ttfamily\small\color{white}
+make trend-dashboard\\
+node --test web/tests/*.test.mjs\\
+.venv/bin/python -m pytest\\
+.venv/bin/ruff check .\\
+.venv/bin/ruff format --check .\\
+make trend-api
+\end{tcolorbox}
+
+\subsection{Tool routes}
+
+\begin{tabularx}{\textwidth}{>{\bfseries}p{0.30\textwidth}X}
+\toprule
+Tool & Route\\
+\midrule
+Restaurant Comparison & \texttt{/tools/restaurant/index.html?tool=comparison}\\
+Inspection Risk Analyzer & \texttt{/tools/restaurant/index.html?tool=risk}\\
+Customer Report Generator & \texttt{/tools/restaurant/index.html?tool=report}\\
+Market Trend Explorer & \texttt{/tools/market-trends/index.html}\\
+\bottomrule
+\end{tabularx}
+
+\vfill
+\begin{center}
+\color{Muted}\small
+End of report · Restaurant Intelligence · Week ending 18 November 2026
+\end{center}
+
+\end{document}

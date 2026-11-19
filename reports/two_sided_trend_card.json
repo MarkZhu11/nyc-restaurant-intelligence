@@ -1,0 +1,189 @@
+{
+  "as_of": "2026-11-15",
+  "attention_momentum": {
+    "baseline_normalized_to_current_window": 0.333333,
+    "count_deduplication_method": "canonical_url_content_hash_plus_exact_title",
+    "data_confidence": 1.0,
+    "duplicate_candidate_method": "char_trigram_jaccard",
+    "metric_confidence": 0.2,
+    "observed_baseline_mentions": 1,
+    "observed_current_mentions": 0,
+    "observed_mention_change": -1.0,
+    "scope": "NYC-wide Matcha media mentions; not neighborhood-level demand.",
+    "source_diversity": 1,
+    "status": "insufficient_evidence",
+    "topic_mentions_excluded_outside_nyc": 1,
+    "value": null
+  },
+  "card_id": "0fdb2bfa8b6a40e493a218c361c7e33dc8a25a9783d0c8c4f2d08b6d6f3c62b0",
+  "card_type": "two_sided_market_context",
+  "card_version": 1,
+  "competition_context": {
+    "active_license_density_percentile": 0.990991,
+    "scope": "Outdoor-license density across all restaurant types; not direct Matcha café competition."
+  },
+  "confidence": {
+    "business_inference_confidence": 0.1,
+    "data_confidence": 0.999836,
+    "metric_confidence": 0.2
+  },
+  "consumer_demand": null,
+  "entity": {
+    "key": "matcha_cafe",
+    "name": "Matcha café concept",
+    "type": "business_concept"
+  },
+  "evidence": [
+    {
+      "content_hash": "011b8a9ea53380c8ed85c2625a80a5bd13c7b0f26f19331d1085f085725814ce",
+      "dimension": "supply_activity",
+      "document_id": "88b8c879077871960b9db54ce1334347bbb35772d33371ef1471ecc2af2beb45",
+      "fetched_at": "2026-11-10T03:10:04.428682+00:00",
+      "published_at": "2026-11-09T13:30:56+00:00",
+      "reliability_tier": "A_official",
+      "scope": "MN0201",
+      "source": "NYC Open Data",
+      "source_type": "official_dataset_snapshot",
+      "supporting_observations": 73,
+      "title": "Dining Out NYC Locations",
+      "url": "https://data.cityofnewyork.us/Transportation/Dining-Out-NYC-Locations/fpeh-f7ci"
+    },
+    {
+      "content_hash": "4156c3d26acd9d1ff83a4da35956776f81078fc2db14414b80a0d4c298ff7ea4",
+      "dimension": "media_topic_mention",
+      "document_id": "d10513b5cdb5c38d8fd91ffdfe9618c5c8027cb3fcf76fb8b5b6509646c47694",
+      "evidence_type": "media_topic_mention",
+      "extraction_confidence": 0.7,
+      "published_at": "2026-09-10T18:45:30+00:00",
+      "scope": "NYC",
+      "source": "Secret NYC matcha search RSS",
+      "supporting_evidence_span": "ommunity Goods has built a following for its specialty drinks, ceremonial-grade matcha, and distinctly California take on a neighborhood café. Now, it’s heading east […] The post Viral L.A. coffee shop Community Goods is making its NYC debut with a SKIMS pop-u",
+      "title": "Viral L.A. coffee shop Community Goods is making its NYC debut with a SKIMS pop-up this weekend: exclusive merch, signature sips & more",
+      "url": "https://secretnyc.co/community-goods-skims-nyc-pop-up/"
+    },
+    {
+      "content_hash": "4a4f5e93814e9b4428b6432aa1467f83789d3be1299db2ee35040642646c80c1",
+      "dimension": "official_menu_presence",
+      "document_id": "498893130cb7aa088780786dc82f1fc10aec20177e19e2566b143fdf69e8ce54",
+      "evidence_type": "official_menu_presence",
+      "extraction_confidence": 0.95,
+      "fetched_at": "2026-11-15T18:49:09.035139+00:00",
+      "published_at": null,
+      "scope": "NYC",
+      "source": "Matchaful",
+      "supporting_evidence_span": "Configured topic term appears 76 times on the official page snapshot.",
+      "title": "Cafés – Matchaful",
+      "url": "https://www.matchaful.com/pages/cafes"
+    },
+    {
+      "content_hash": "0e8b950d8787d4d3cc8724f604edc4510874ab9cef8e19fd5e4435bd52caa1cc",
+      "dimension": "official_menu_presence",
+      "document_id": "4c91c2e6fcc2407654ff6ded70c5df65816e3ea1c72ff270d2f4b65dc8cfbefa",
+      "evidence_type": "official_menu_presence",
+      "extraction_confidence": 0.95,
+      "fetched_at": "2026-11-15T18:49:09.035139+00:00",
+      "published_at": null,
+      "scope": "NYC",
+      "source": "12 Matcha",
+      "supporting_evidence_span": "Configured topic term appears 54 times on the official page snapshot.",
+      "title": "Store | 12 Matcha",
+      "url": "https://www.12matcha.com/store"
+    },
+    {
+      "content_hash": "95492d69aad06d285b7432163096167cb3b3254d8110cb395daa13b3ae08ccbc",
+      "dimension": "official_menu_presence",
+      "document_id": "82b9c751b3b43d8585bffc5ba144855241ba2444a10aaaf6e6bfdb6b3e308ac9",
+      "evidence_type": "official_menu_presence",
+      "extraction_confidence": 0.95,
+      "fetched_at": "2026-11-15T18:49:09.035139+00:00",
+      "published_at": null,
+      "scope": "NYC",
+      "source": "Kettl Matcha Sen Mon Ten",
+      "supporting_evidence_span": "Configured topic term appears 48 times on the official page snapshot.",
+      "title": "Kettl Locations and Stores | Kettl Tea",
+      "url": "https://kettl.co/pages/locations"
+    },
+    {
+      "content_hash": "cc82db632daab1be55a2a80c348a7183ad1158745b3d94e7f19496294c608c93",
+      "dimension": "official_menu_presence",
+      "document_id": "fbcde95fc7f700f7bf7ba828786af44aa10a14a8ec799bbef9d2ef8f9631f14e",
+      "evidence_type": "official_menu_presence",
+      "extraction_confidence": 0.95,
+      "fetched_at": "2026-11-15T18:49:09.035139+00:00",
+      "published_at": null,
+      "scope": "NYC",
+      "source": "Setsugekka Matcha Teahouse",
+      "supporting_evidence_span": "Configured topic term appears 22 times on the official page snapshot.",
+      "title": "Matcha with a Tea Bowl, Iced Matcha, Matcha Latte, Matcha Tasting | Menu - Setsugekka Matcha Teahouse",
+      "url": "https://www.setsugekkany.com/menu/"
+    }
+  ],
+  "geography": {
+    "code": "MN0201",
+    "name": "SoHo-Little Italy-Hudson Square",
+    "type": "NTA2020"
+  },
+  "headline": "SoHo-Little Italy-Hudson Square Matcha café brief: license issuance is below its prior baseline; attention and demand remain unconfirmed",
+  "limitations": [
+    "Supply activity is NTA-specific but covers all Dining Out licenses, not Matcha cafés.",
+    "Attention and menu evidence are NYC-wide, not MN0201-specific.",
+    "Rolling RSS feeds are incomplete historical sampling frames.",
+    "Menu presence has only one snapshot and cannot establish adoption growth.",
+    "Consumer demand and search intent are unknown.",
+    "No total opportunity score is calculated."
+  ],
+  "market_opportunity_status": "insufficient_evidence",
+  "menu_adoption": {
+    "change": null,
+    "current_confirmed_official_pages": 4,
+    "entities": [
+      "Matchaful",
+      "12 Matcha",
+      "Kettl Matcha Sen Mon Ten",
+      "Setsugekka Matcha Teahouse"
+    ],
+    "scope": "Current presence on four official NYC Matcha business/menu pages; first snapshot only, so no adoption change is inferred.",
+    "status": "insufficient_history",
+    "tracked_official_pages": 4
+  },
+  "recommended_actions": [
+    "Collect at least four weeks of SoHo-Little Italy-Hudson Square search-intent, foot-traffic, reservation, or transaction evidence before making a demand claim.",
+    "Audit at least five cafés in the target trade area for Matcha menu breadth, price, format, hours, seating, and observed queue/traffic.",
+    "Continue weekly RSS and official-menu snapshots for 90 days, then recompute attention and menu-adoption changes on a comparable sampling frame.",
+    "Verify whether the recent Dining Out issuance decline reflects administrative batching, applications, withdrawals, closures, or a genuine supply change."
+  ],
+  "search_intent_momentum": null,
+  "source_runs": {
+    "attention_snapshot_id": "20261115T184909Z",
+    "supply_run_id": "cfb1cfaaf8994a6f20bff35b25d5e907e7de441780d77453312fa9a00cdfc692"
+  },
+  "supply_activity": {
+    "current_30d_issuances": 5.0,
+    "data_confidence": 0.999836,
+    "growth": -0.779412,
+    "metric_confidence": 0.75,
+    "persistence": 0.6,
+    "prior_90d_normalized_to_30d": 22.666667,
+    "scope": "All Dining Out active-license issuance in the selected NTA; not Matcha- or café-specific supply.",
+    "status": "license_supply_activity_declining",
+    "supply_momentum": -0.388349
+  },
+  "user_business_profile": {
+    "business_stage": "planned_opening",
+    "business_type": "cafe",
+    "competition_tolerance": "low",
+    "cuisine": "Cafe/Coffee/Tea",
+    "desired_recommendation_type": "site_selection",
+    "liquor_requirement": false,
+    "outdoor_dining_interest": true,
+    "profile_id": "example-planned-cafe-mn0201",
+    "target_neighborhood": "MN0201",
+    "target_price_range": "mid"
+  },
+  "what_changed": {
+    "attention": "The current rolling-feed sample has no eligible Matcha mention in the latest 30 days and one in the prior 90 days; the sampling frame is insufficient for a momentum claim.",
+    "menu": "Four official Matcha business/menu pages show current adoption presence.",
+    "supply": "最近 30 天记录 5 个新许可；此前 90 天折算为每 30 天 22.7 个，变化 -77.9%。"
+  },
+  "why_it_matters": "This brief prevents three common mistakes: treating license issuance as demand, treating citywide media mentions as neighborhood behavior, and treating current menu presence as adoption growth. It narrows the next validation work for a planned café without issuing an investment verdict."
+}

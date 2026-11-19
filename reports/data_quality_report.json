@@ -1,7 +1,7 @@
 {
   "quality_report_version": 1,
-  "pipeline_run_id": "20261105T033334Z_existing_raw_snapshot",
-  "generated_at_utc": "2026-11-05T03:33:45.240704+00:00",
+  "pipeline_run_id": "20261109T210730Z_existing_raw_snapshot",
+  "generated_at_utc": "2026-11-09T21:07:41.654562+00:00",
   "snapshot_id": "20261104T160158Z",
   "source_sha256": "8fcbf901a073697adc87fe4802f11537e12ec19f74962df92949c90baa09c493",
   "overall_pass": true,

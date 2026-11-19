@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "scenario": "dining_out_license_supply_by_nta",
+  "windows": {
+    "current_days": 30,
+    "baseline_days": 90,
+    "persistence_bucket_days": 7,
+    "minimum_history_days": 180,
+    "statistical_bucket_days": 30,
+    "minimum_statistical_buckets": 6
+  },
+  "evidence": {
+    "minimum_total_observations": 8,
+    "minimum_current_observations_for_emerging": 3,
+    "single_source_metric_confidence_cap": 0.75
+  },
+  "confidence": {
+    "unknown_demand_business_inference_confidence": 0.15
+  },
+  "momentum_weights": {
+    "growth": 0.55,
+    "acceleration": 0.25,
+    "persistence": 0.2
+  },
+  "stage_thresholds": {
+    "accelerating_growth": 0.5,
+    "emerging_growth": 0.5,
+    "declining_growth": -0.35,
+    "declining_momentum": -0.25,
+    "saturating_growth": -0.15,
+    "stable_growth_band": 0.25,
+    "minimum_persistence": 0.4
+  },
+  "statistics": {
+    "robust_z_threshold": 3.5
+  },
+  "benchmark": {
+    "tfidf_duplicate_threshold": 0.43
+  }
+}

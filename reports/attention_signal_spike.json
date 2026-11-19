@@ -1,0 +1,464 @@
+{
+  "attention_card": {
+    "as_of": "2026-11-15",
+    "attention_momentum": {
+      "baseline_normalized_to_current_window": 0.333333,
+      "count_deduplication_method": "canonical_url_content_hash_plus_exact_title",
+      "duplicate_candidate_method": "char_trigram_jaccard",
+      "observed_baseline_mentions": 1,
+      "observed_current_mentions": 0,
+      "observed_mention_change": -1.0,
+      "source_diversity": 1,
+      "status": "insufficient_evidence",
+      "topic_mentions_excluded_outside_nyc": 1,
+      "value": null
+    },
+    "business_inference_confidence": 0.1,
+    "consumer_demand": null,
+    "data_confidence": 1.0,
+    "entity": "Matcha cafés",
+    "evidence": [
+      {
+        "content_hash": "4156c3d26acd9d1ff83a4da35956776f81078fc2db14414b80a0d4c298ff7ea4",
+        "document_id": "d10513b5cdb5c38d8fd91ffdfe9618c5c8027cb3fcf76fb8b5b6509646c47694",
+        "evidence_type": "media_topic_mention",
+        "extraction_confidence": 0.7,
+        "published_at": "2026-09-10T18:45:30+00:00",
+        "source": "Secret NYC matcha search RSS",
+        "supporting_evidence_span": "ommunity Goods has built a following for its specialty drinks, ceremonial-grade matcha, and distinctly California take on a neighborhood café. Now, it’s heading east […] The post Viral L.A. coffee shop Community Goods is making its NYC debut with a SKIMS pop-u",
+        "title": "Viral L.A. coffee shop Community Goods is making its NYC debut with a SKIMS pop-up this weekend: exclusive merch, signature sips & more",
+        "url": "https://secretnyc.co/community-goods-skims-nyc-pop-up/"
+      },
+      {
+        "content_hash": "4a4f5e93814e9b4428b6432aa1467f83789d3be1299db2ee35040642646c80c1",
+        "document_id": "498893130cb7aa088780786dc82f1fc10aec20177e19e2566b143fdf69e8ce54",
+        "evidence_type": "official_menu_presence",
+        "extraction_confidence": 0.95,
+        "fetched_at": "2026-11-15T18:49:09.035139+00:00",
+        "published_at": null,
+        "source": "Matchaful",
+        "supporting_evidence_span": "Configured topic term appears 76 times on the official page snapshot.",
+        "title": "Cafés – Matchaful",
+        "url": "https://www.matchaful.com/pages/cafes"
+      },
+      {
+        "content_hash": "0e8b950d8787d4d3cc8724f604edc4510874ab9cef8e19fd5e4435bd52caa1cc",
+        "document_id": "4c91c2e6fcc2407654ff6ded70c5df65816e3ea1c72ff270d2f4b65dc8cfbefa",
+        "evidence_type": "official_menu_presence",
+        "extraction_confidence": 0.95,
+        "fetched_at": "2026-11-15T18:49:09.035139+00:00",
+        "published_at": null,
+        "source": "12 Matcha",
+        "supporting_evidence_span": "Configured topic term appears 54 times on the official page snapshot.",
+        "title": "Store | 12 Matcha",
+        "url": "https://www.12matcha.com/store"
+      },
+      {
+        "content_hash": "95492d69aad06d285b7432163096167cb3b3254d8110cb395daa13b3ae08ccbc",
+        "document_id": "82b9c751b3b43d8585bffc5ba144855241ba2444a10aaaf6e6bfdb6b3e308ac9",
+        "evidence_type": "official_menu_presence",
+        "extraction_confidence": 0.95,
+        "fetched_at": "2026-11-15T18:49:09.035139+00:00",
+        "published_at": null,
+        "source": "Kettl Matcha Sen Mon Ten",
+        "supporting_evidence_span": "Configured topic term appears 48 times on the official page snapshot.",
+        "title": "Kettl Locations and Stores | Kettl Tea",
+        "url": "https://kettl.co/pages/locations"
+      },
+      {
+        "content_hash": "cc82db632daab1be55a2a80c348a7183ad1158745b3d94e7f19496294c608c93",
+        "document_id": "fbcde95fc7f700f7bf7ba828786af44aa10a14a8ec799bbef9d2ef8f9631f14e",
+        "evidence_type": "official_menu_presence",
+        "extraction_confidence": 0.95,
+        "fetched_at": "2026-11-15T18:49:09.035139+00:00",
+        "published_at": null,
+        "source": "Setsugekka Matcha Teahouse",
+        "supporting_evidence_span": "Configured topic term appears 22 times on the official page snapshot.",
+        "title": "Matcha with a Tea Bowl, Iced Matcha, Matcha Latte, Matcha Tasting | Menu - Setsugekka Matcha Teahouse",
+        "url": "https://www.setsugekkany.com/menu/"
+      }
+    ],
+    "geography": "New York City",
+    "headline": "Matcha café attention: real-source spike completed; momentum remains provisional",
+    "limitations": [
+      "RSS item limits create a non-stationary sampling frame; observed mention change is diagnostic, not a population estimate.",
+      "Media attention is not search intent, transactions, reservations, foot traffic, or consumer demand.",
+      "The menu source is a first snapshot only, so menu adoption change and diffusion cannot yet be calculated.",
+      "GDELT returned HTTP 429 in two attempts; the spike records this failure and continues with publisher RSS.",
+      "YouTube keyword search was not scraped; its official Data API requires a configured key and quota."
+    ],
+    "market_opportunity_status": "insufficient_evidence",
+    "menu_adoption": {
+      "change": null,
+      "current_confirmed_official_pages": 4,
+      "entities": [
+        "Matchaful",
+        "12 Matcha",
+        "Kettl Matcha Sen Mon Ten",
+        "Setsugekka Matcha Teahouse"
+      ],
+      "status": "insufficient_history",
+      "tracked_official_pages": 4
+    },
+    "metric_confidence": 0.2,
+    "recommended_actions": [
+      "Accumulate daily feed snapshots for at least 90 days before estimating a comparable attention trend.",
+      "Add a permitted search-intent, reservation, transaction, or foot-traffic series before making demand claims.",
+      "Capture the same official menu pages on a schedule to measure additions and removals, not just current presence."
+    ],
+    "search_intent_momentum": null
+  },
+  "attention_observation_count": 1,
+  "attention_observations": [
+    {
+      "entity_key": "matcha_cafes",
+      "entity_match_confidence": null,
+      "entity_name": "Matcha cafés",
+      "entity_type": "topic",
+      "event_status": "opened_or_opening",
+      "event_type": "opening",
+      "extraction_confidence": 0.7,
+      "extraction_method": "rules_title_summary_v1",
+      "geography_id": "NYC",
+      "geography_match_confidence": 1.0,
+      "geography_type": "city",
+      "observation_id": "6c90f9eaa5397e2d9c4dc20e24fdf0ae6379ebbfed149c38f8f80f9a8bedb793",
+      "observed_at": "2026-09-10",
+      "restaurant_entity": null,
+      "signal_type": "media_topic_mention",
+      "signal_value": 1.0,
+      "source_document_id": "d10513b5cdb5c38d8fd91ffdfe9618c5c8027cb3fcf76fb8b5b6509646c47694",
+      "source_url": "https://secretnyc.co/community-goods-skims-nyc-pop-up/",
+      "supporting_evidence_span": "ommunity Goods has built a following for its specialty drinks, ceremonial-grade matcha, and distinctly California take on a neighborhood café. Now, it’s heading east […] The post Viral L.A. coffee shop Community Goods is making its NYC debut with a SKIMS pop-u"
+    }
+  ],
+  "benchmark": {
+    "benchmark": {
+      "manually_reviewed": true,
+      "name": "real_rss_restaurant_events_2026_11_15",
+      "real_source_records": true,
+      "review_scope": "67 real RSS records manually labeled for event/status, strict entity, neighborhood, matcha relevance, and same-event duplicate cluster.",
+      "sample_count": 67
+    },
+    "cost": {
+      "model_required": false,
+      "paid_api_cost_usd": 0.0
+    },
+    "duplicate_detection": {
+      "char_trigram_jaccard": {
+        "expected_pairs": 33,
+        "f1": 0.714286,
+        "precision": 0.675676,
+        "predicted_pairs": 37,
+        "recall": 0.757576
+      },
+      "exact_title": {
+        "expected_pairs": 33,
+        "f1": 0.058824,
+        "precision": 1.0,
+        "predicted_pairs": 1,
+        "recall": 0.030303
+      },
+      "tfidf": {
+        "expected_pairs": 33,
+        "f1": 0.514286,
+        "precision": 0.375,
+        "predicted_pairs": 72,
+        "recall": 0.818182
+      }
+    },
+    "event_classification": {
+      "accuracy": 1.0,
+      "correct": 67,
+      "total": 67
+    },
+    "evidence_traceability": 1.0,
+    "failure_cases": {
+      "duplicate_false_negatives": [
+        {
+          "ids": [
+            "rss-056",
+            "rss-057"
+          ],
+          "titles": [
+            "Gov. Hochul calls on Duffy to resign after FAA meltdown grounds nation's flights",
+            "FAA meltdown strands NJ Gov. Sherrill at Dem conference in Denver"
+          ]
+        },
+        {
+          "ids": [
+            "rss-056",
+            "rss-058"
+          ],
+          "titles": [
+            "Gov. Hochul calls on Duffy to resign after FAA meltdown grounds nation's flights",
+            "NYC and NJ travelers may face long delays as air travel resumes nationwide"
+          ]
+        },
+        {
+          "ids": [
+            "rss-057",
+            "rss-058"
+          ],
+          "titles": [
+            "FAA meltdown strands NJ Gov. Sherrill at Dem conference in Denver",
+            "NYC and NJ travelers may face long delays as air travel resumes nationwide"
+          ]
+        },
+        {
+          "ids": [
+            "rss-059",
+            "rss-062"
+          ],
+          "titles": [
+            "Engineers question city-approved plans after Brooklyn building collapse",
+            "With search for victims over, NYC officials look to what caused fatal building collapse"
+          ]
+        },
+        {
+          "ids": [
+            "rss-062",
+            "rss-063"
+          ],
+          "titles": [
+            "With search for victims over, NYC officials look to what caused fatal building collapse",
+            "Brooklyn building collapse has residents questioning pace of development"
+          ]
+        },
+        {
+          "ids": [
+            "rss-062",
+            "rss-064"
+          ],
+          "titles": [
+            "With search for victims over, NYC officials look to what caused fatal building collapse",
+            "Exclusive video shows shocking moment Brooklyn building collapsed"
+          ]
+        },
+        {
+          "ids": [
+            "rss-062",
+            "rss-066"
+          ],
+          "titles": [
+            "With search for victims over, NYC officials look to what caused fatal building collapse",
+            "FDNY ends search at Brooklyn building collapse: 6 adults, 2 children dead, 18 injured"
+          ]
+        },
+        {
+          "ids": [
+            "rss-062",
+            "rss-067"
+          ],
+          "titles": [
+            "With search for victims over, NYC officials look to what caused fatal building collapse",
+            "Brooklyn building collapse: 4 dead, 7 children among at least 23 injured"
+          ]
+        }
+      ],
+      "duplicate_false_positives": [
+        {
+          "ids": [
+            "rss-003",
+            "rss-004"
+          ],
+          "titles": [
+            "The Best New Cocktail Bars in New York City, According to Eater Editors",
+            "All the New Restaurant Openings to Know in New York City"
+          ]
+        },
+        {
+          "ids": [
+            "rss-003",
+            "rss-006"
+          ],
+          "titles": [
+            "The Best New Cocktail Bars in New York City, According to Eater Editors",
+            "Where to Eat on Thanksgiving in New York City"
+          ]
+        },
+        {
+          "ids": [
+            "rss-003",
+            "rss-010"
+          ],
+          "titles": [
+            "The Best New Cocktail Bars in New York City, According to Eater Editors",
+            "Where to Order Thanksgiving Takeout in New York City"
+          ]
+        },
+        {
+          "ids": [
+            "rss-003",
+            "rss-038"
+          ],
+          "titles": [
+            "The Best New Cocktail Bars in New York City, According to Eater Editors",
+            "A Burger Chain Is Bringing New Cocktails, Happy Hour, and Burgers to New York"
+          ]
+        },
+        {
+          "ids": [
+            "rss-004",
+            "rss-006"
+          ],
+          "titles": [
+            "All the New Restaurant Openings to Know in New York City",
+            "Where to Eat on Thanksgiving in New York City"
+          ]
+        },
+        {
+          "ids": [
+            "rss-004",
+            "rss-010"
+          ],
+          "titles": [
+            "All the New Restaurant Openings to Know in New York City",
+            "Where to Order Thanksgiving Takeout in New York City"
+          ]
+        },
+        {
+          "ids": [
+            "rss-006",
+            "rss-010"
+          ],
+          "titles": [
+            "Where to Eat on Thanksgiving in New York City",
+            "Where to Order Thanksgiving Takeout in New York City"
+          ]
+        },
+        {
+          "ids": [
+            "rss-020",
+            "rss-032"
+          ],
+          "titles": [
+            "Clutch City Cluckers to Open New Location in Houston",
+            "Carrot to Open Seventh NYC Location"
+          ]
+        },
+        {
+          "ids": [
+            "rss-020",
+            "rss-047"
+          ],
+          "titles": [
+            "Clutch City Cluckers to Open New Location in Houston",
+            "Winston Pies To Open Newport Beach Location"
+          ]
+        },
+        {
+          "ids": [
+            "rss-032",
+            "rss-047"
+          ],
+          "titles": [
+            "Carrot to Open Seventh NYC Location",
+            "Winston Pies To Open Newport Beach Location"
+          ]
+        }
+      ],
+      "event": []
+    },
+    "neighborhood": {
+      "expected": 8,
+      "labeled_recall": 1.0
+    },
+    "restaurant_entity": {
+      "expected": 28,
+      "precision": 1.0,
+      "predicted": 28,
+      "recall": 1.0
+    },
+    "selected_duplicate_method": "char_trigram_jaccard",
+    "topic_relevance": {
+      "accuracy": 1.0,
+      "correct": 67,
+      "total": 67
+    },
+    "unknown_demand_safe_fallback": 1.0,
+    "unsupported_business_conclusions": 0
+  },
+  "document_count": 114,
+  "external_capabilities": {
+    "gdelt": {
+      "endpoint": "https://api.gdeltproject.org/api/v2/doc/doc",
+      "required_for_pipeline": false,
+      "status": "unavailable_http_429_after_two_attempts_2026-11-15"
+    },
+    "youtube": {
+      "required_environment_variable": "YOUTUBE_API_KEY",
+      "required_for_pipeline": false,
+      "status": "not_run_missing_api_key"
+    }
+  },
+  "scenario": "matcha_cafe_attention_nyc",
+  "snapshot_id": "20261115T184909Z",
+  "source_status": [
+    {
+      "document_count": 10,
+      "http_status": 200,
+      "response_sha256": "9724109cb85900d24fa3a4afe7b8931efd3dd2f9fd83f873f164c3b91f6f4b9c",
+      "source_id": "eater_ny",
+      "status": "ok",
+      "url": "https://ny.eater.com/rss/index.xml"
+    },
+    {
+      "document_count": 40,
+      "http_status": 200,
+      "response_sha256": "909dac76b4a2db364fe6497d80510912c122e52f9fd89d08497ca685f6fda6c0",
+      "source_id": "gothamist",
+      "status": "ok",
+      "url": "https://cms.prod.nypr.digital/feed/"
+    },
+    {
+      "document_count": 10,
+      "http_status": 200,
+      "response_sha256": "747bfcb44ec6f5f3e6bd05a6fd78e57e96ad0913f3b09dff70000fa38ff485e8",
+      "source_id": "what_now_ny",
+      "status": "ok",
+      "url": "https://whatnow.com/new-york/feed/"
+    },
+    {
+      "document_count": 10,
+      "http_status": 200,
+      "response_sha256": "f8691fe0b89ae5db68f1505f22d963a84cdad67052a6207434d10bdfe1e128fc",
+      "source_id": "secret_nyc",
+      "status": "ok",
+      "url": "https://secretnyc.co/feed/"
+    },
+    {
+      "document_count": 25,
+      "http_status": 200,
+      "response_sha256": "68d025efdb91f5cce0d0085389f31f2bc40e2a1cbafe99552e367942b1677437",
+      "source_id": "qsr",
+      "status": "ok",
+      "url": "https://www.qsrmagazine.com/feed/"
+    },
+    {
+      "document_count": 10,
+      "http_status": 200,
+      "response_sha256": "98170928939f0d14b52ba9d0834ccd2e469b463c597bb668f3de27661948ac1d",
+      "source_id": "what_now_matcha_search",
+      "status": "ok",
+      "url": "https://whatnow.com/?s=matcha&feed=rss2"
+    },
+    {
+      "document_count": 10,
+      "http_status": 200,
+      "response_sha256": "8ec40621e44e3290becffa6d7d4c7973436cffc89b8bcc70fcd1ced4786f8f1e",
+      "source_id": "secret_nyc_matcha_search",
+      "status": "ok",
+      "url": "https://secretnyc.co/?s=matcha&feed=rss2"
+    }
+  ],
+  "spike_version": 1,
+  "verified_capabilities": [
+    "public RSS metadata ingestion with content hashes",
+    "exact-title, TF-IDF, and character-trigram duplicate comparison",
+    "rule-based event, status, entity, and neighborhood extraction",
+    "official menu-page presence snapshot without storing full page text",
+    "unknown-demand and insufficient-history safety gating",
+    "replay from immutable local metadata snapshot without network access"
+  ]
+}

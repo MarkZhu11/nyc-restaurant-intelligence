@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "history": {
+    "current_window_weeks": 4,
+    "baseline_window_weeks": 8,
+    "minimum_validated_weeks": 12,
+    "minimum_sampling_completeness": 0.8,
+    "maximum_missing_weeks": 0
+  },
+  "candidate_lifecycle": {
+    "new_candidate_minimum_unique_documents": 2,
+    "watching_minimum_publishers": 2,
+    "watching_minimum_observed_weeks": 2,
+    "validated_minimum_source_families": 2,
+    "validated_minimum_persistence": 0.75,
+    "validated_minimum_growth": 0.5,
+    "validated_minimum_current_events": 4,
+    "validated_maximum_duplicate_concentration": 0.6
+  },
+  "discovery_score_weights": {
+    "burst": 0.25,
+    "growth": 0.2,
+    "acceleration": 0.15,
+    "source_diversity": 0.15,
+    "novelty": 0.15,
+    "duplicate_penalty": 0.05,
+    "sampling_penalty": 0.05
+  }
+}

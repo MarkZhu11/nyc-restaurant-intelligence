@@ -1,0 +1,103 @@
+{
+  "fixture_type": "synthetic_labeled_benchmark",
+  "production_evidence": false,
+  "notes": "Hand-labeled paraphrases for repeatable method comparison only. These are not market facts.",
+  "documents": [
+    {
+      "id": "license-a",
+      "title": "City issues new Dining Out licenses in East Village",
+      "text": "NYC officials approved sidewalk outdoor dining permits for restaurants in the East Village.",
+      "expected_event_type": "license_issued",
+      "expected_entities": ["East Village"],
+      "duplicate_cluster": "license-east-village"
+    },
+    {
+      "id": "license-b",
+      "title": "East Village restaurants receive new sidewalk dining permits",
+      "text": "Several East Village eateries received approval for outdoor sidewalk seating under Dining Out NYC.",
+      "expected_event_type": "license_issued",
+      "expected_entities": ["East Village"],
+      "duplicate_cluster": "license-east-village"
+    },
+    {
+      "id": "license-c",
+      "title": "More outdoor dining licenses approved for East Village eateries",
+      "text": "New permits allow East Village restaurants to operate sidewalk dining areas.",
+      "expected_event_type": "license_issued",
+      "expected_entities": ["East Village"],
+      "duplicate_cluster": "license-east-village"
+    },
+    {
+      "id": "policy-a",
+      "title": "New Dining Out rules take effect citywide",
+      "text": "NYC's revised outdoor dining regulations are now in force for participating restaurants.",
+      "expected_event_type": "policy_change",
+      "expected_entities": ["New York City"],
+      "duplicate_cluster": "policy-citywide"
+    },
+    {
+      "id": "policy-b",
+      "title": "Revised NYC outdoor dining regulations are now in force",
+      "text": "The updated citywide Dining Out rules took effect for New York City restaurants.",
+      "expected_event_type": "policy_change",
+      "expected_entities": ["New York City"],
+      "duplicate_cluster": "policy-citywide"
+    },
+    {
+      "id": "opening-a",
+      "title": "Williamsburg cafe opens a backyard patio",
+      "text": "A Williamsburg coffee shop launched a new outdoor patio this week.",
+      "expected_event_type": "restaurant_opening",
+      "expected_entities": ["Williamsburg"],
+      "duplicate_cluster": "williamsburg-patio"
+    },
+    {
+      "id": "opening-b",
+      "title": "New patio opens at Williamsburg coffee shop",
+      "text": "The Williamsburg cafe began serving customers in its backyard outdoor area.",
+      "expected_event_type": "restaurant_opening",
+      "expected_entities": ["Williamsburg"],
+      "duplicate_cluster": "williamsburg-patio"
+    },
+    {
+      "id": "closing-a",
+      "title": "Astoria restaurant closes after lease dispute",
+      "text": "The Astoria dining room permanently closed following a disagreement over its lease.",
+      "expected_event_type": "restaurant_closure",
+      "expected_entities": ["Astoria"],
+      "duplicate_cluster": "astoria-closure"
+    },
+    {
+      "id": "closing-b",
+      "title": "Astoria restaurant closes after lease dispute",
+      "text": "The Astoria dining room permanently closed following a disagreement over its lease.",
+      "expected_event_type": "restaurant_closure",
+      "expected_entities": ["Astoria"],
+      "duplicate_cluster": "astoria-closure"
+    },
+    {
+      "id": "price-a",
+      "title": "Coffee bean prices rise for independent cafes",
+      "text": "Higher wholesale arabica costs are pressuring cafe margins.",
+      "expected_event_type": "price_change",
+      "expected_entities": [],
+      "duplicate_cluster": null
+    },
+    {
+      "id": "inspection-a",
+      "title": "Health department releases restaurant inspection report",
+      "text": "The report summarizes food safety inspection activity across the city.",
+      "expected_event_type": "inspection_report",
+      "expected_entities": ["New York City"],
+      "duplicate_cluster": null
+    },
+    {
+      "id": "menu-a",
+      "title": "Lower East Side bar adds weekend brunch",
+      "text": "A Lower East Side bar introduced a new Saturday and Sunday brunch menu.",
+      "expected_event_type": "menu_change",
+      "expected_entities": ["Lower East Side"],
+      "duplicate_cluster": null
+    }
+  ]
+}

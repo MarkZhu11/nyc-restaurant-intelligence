@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#103f32">
+    <meta
+      name="description"
+      content="Restaurant Intelligence：统一访问餐厅比较、检查风险、客户报告和市场趋势工具。"
+    >
+    <title>Restaurant Intelligence</title>
+    <link rel="stylesheet" href="./portal.css">
+  </head>
+  <body>
+    <a class="skip-link" href="#tools">跳转到工具</a>
+
+    <header class="topbar">
+      <a class="wordmark" href="./" aria-label="Restaurant Intelligence 首页">
+        <span class="wordmark-glyph" aria-hidden="true">RI</span>
+        <span>
+          <strong>Restaurant Intelligence</strong>
+          <small>NYC decision workspace</small>
+        </span>
+      </a>
+      <nav class="topnav" aria-label="主导航">
+        <a href="#tools">Tools</a>
+        <a class="nav-cta" href="./tools/restaurant/index.html?tool=comparison">Open workspace</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <p class="eyebrow"><span></span> ONE PLATFORM · TWO EVIDENCE PATHS</p>
+          <h1 id="hero-title">Restaurant decisions,<br><em>with the evidence attached.</em></h1>
+          <p class="hero-lede">
+            将公开数据 pipeline 与非结构化市场信号合并到一个入口。比较经营对象、解释检查风险、
+            输出客户报告，或观察尚未成为定论的市场趋势。
+          </p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="#tools">选择工具</a>
+          </div>
+        </div>
+      </section>
+
+      <section id="tools" class="tools-section" aria-labelledby="tools-title">
+        <div class="section-intro">
+          <div>
+            <p class="eyebrow"><span></span> TOOL CATALOG</p>
+            <h2 id="tools-title">Choose the question.<br>The platform routes the evidence.</h2>
+          </div>
+          <p>
+            每个工具是独立子页面，但共享同一数据边界、验证规则和部署入口。先从问题出发，
+            再进入所需的分析深度。
+          </p>
+        </div>
+
+        <div class="tool-groups">
+          <section class="tool-group" aria-labelledby="dataset-tools">
+            <header class="group-header">
+              <div>
+                <span class="group-index">A</span>
+                <div><p>PUBLIC DATASET PIPELINE</p><h3 id="dataset-tools">Operational intelligence</h3></div>
+              </div>
+              <span class="status-tag">Live API</span>
+            </header>
+
+            <div class="tool-grid tool-grid-three">
+              <a class="tool-card" href="./tools/restaurant/index.html?tool=comparison">
+                <span class="card-number">01</span>
+                <div class="tool-icon compare-icon" aria-hidden="true"><i></i><i></i><i></i></div>
+                <p class="tool-kicker">SIDE-BY-SIDE</p>
+                <h4>Restaurant<br>Comparison</h4>
+                <p>比较 2–4 家餐厅的检查历史、重复违规、分数趋势和社区背景。</p>
+                <span class="card-link">Open tool</span>
+              </a>
+
+              <a class="tool-card" href="./tools/restaurant/index.html?tool=risk">
+                <span class="card-number">02</span>
+                <div class="tool-icon risk-icon" aria-hidden="true"><i>!</i></div>
+                <p class="tool-kicker">EXPLAINABLE RULES</p>
+                <h4>Inspection Risk<br>Analyzer</h4>
+                <p>通过七项透明规则生成可追溯风险分数，并保留未知值和证据置信度。</p>
+                <span class="card-link">Analyze risk</span>
+              </a>
+
+              <a class="tool-card" href="./tools/restaurant/index.html?tool=report">
+                <span class="card-number">03</span>
+                <div class="tool-icon report-icon" aria-hidden="true"><i></i><i></i><i></i></div>
+                <p class="tool-kicker">CLIENT-READY OUTPUT</p>
+                <h4>Customer Report<br>Generator</h4>
+                <p>把同一套经过验证的指标转化为可定制、可打印的客户交付报告。</p>
+                <span class="card-link">Build report</span>
+              </a>
+            </div>
+          </section>
+
+          <section class="tool-group market-group" aria-labelledby="market-tools">
+            <header class="group-header">
+              <div>
+                <span class="group-index">B</span>
+                <div><p>NON-DATASET EVIDENCE</p><h3 id="market-tools">Market intelligence</h3></div>
+              </div>
+              <span class="status-tag status-tag-soft">Live + snapshot fallback</span>
+            </header>
+
+            <a class="market-card" href="./tools/market-trends/index.html">
+              <div class="market-card-copy">
+                <p class="tool-kicker">DISCOVERY + MONITORING</p>
+                <h4>Market Trend<br>Explorer</h4>
+                <p>
+                  从一般市场 feed 发现候选主题，再把经过人工审阅的概念纳入跨周监测。
+                  注意力、供给、菜单和需求始终分开陈述。
+                </p>
+                <span class="card-link card-link-light">Explore signals</span>
+              </div>
+              <div class="signal-viz" aria-label="市场信号示意图">
+                <div class="signal-labels"><span>Attention</span><span>Supply</span><span>Demand</span></div>
+                <svg viewBox="0 0 520 220" role="img" aria-label="三条分离的市场信号曲线">
+                  <path class="grid" d="M0 40H520M0 100H520M0 160H520" />
+                  <path class="line-one" d="M0 170 C60 165 75 126 130 132 S205 66 265 92 S350 40 410 60 S470 26 520 42" />
+                  <path class="line-two" d="M0 180 C72 180 92 158 146 160 S212 136 276 142 S350 102 420 114 S476 88 520 94" />
+                  <path class="line-three" d="M0 188 C86 187 132 182 196 183 S272 171 330 176 S420 163 520 167" />
+                  <circle cx="410" cy="60" r="5" class="point-one" />
+                  <circle cx="420" cy="114" r="5" class="point-two" />
+                  <circle cx="420" cy="164" r="5" class="point-three" />
+                </svg>
+                <p><span></span> Signal strength ≠ business opportunity</p>
+              </div>
+            </a>
+          </section>
+        </div>
+      </section>
+
+    </main>
+
+    <footer class="site-footer">
+      <a class="wordmark footer-mark" href="./">
+        <span class="wordmark-glyph" aria-hidden="true">RI</span>
+        <span><strong>Restaurant Intelligence</strong><small>Evidence before assumptions.</small></span>
+      </a>
+      <p>NYC Restaurant Intelligence &amp; Business Analytics Platform</p>
+      <a href="#tools">Open tools</a>
+    </footer>
+  </body>
+</html>

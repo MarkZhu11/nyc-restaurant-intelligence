@@ -1,0 +1,90 @@
+{
+  "base_rates": {
+    "c_range": 0.1858,
+    "non_a": 0.397
+  },
+  "evaluable_restaurants": 14717,
+  "limitations": [
+    "Single snapshot of active restaurants: closed ones are missing (survivor bias).",
+    "History covers roughly three years before each restaurant's latest inspection.",
+    "The outcome is an inspection score, not an illness or food-safety event.",
+    "AUC around 0.68-0.70 supports triage ordering, not individual prediction."
+  ],
+  "methodology_version": "risk_rules_v2_2026_11",
+  "outcome": "score of the latest Cycle Inspection / Initial Inspection",
+  "score_auc": {
+    "v1_without_peer": {
+      "auc_c_range": 0.6266,
+      "auc_non_a": 0.6297
+    },
+    "v2": {
+      "auc_c_range": 0.688,
+      "auc_non_a": 0.7026
+    }
+  },
+  "single_feature_auc": {
+    "critical_count": {
+      "auc_c_range": 0.5859,
+      "auc_non_a": 0.5861,
+      "coverage": 1.0
+    },
+    "critical_rate": {
+      "auc_c_range": 0.5623,
+      "auc_non_a": 0.5701,
+      "coverage": 1.0
+    },
+    "days_since_previous_inspection": {
+      "auc_c_range": 0.4663,
+      "auc_non_a": 0.4526,
+      "coverage": 1.0
+    },
+    "latest_scored": {
+      "auc_c_range": 0.6197,
+      "auc_non_a": 0.6215,
+      "coverage": 1.0
+    },
+    "non_a_share": {
+      "auc_c_range": 0.6121,
+      "auc_non_a": 0.6149,
+      "coverage": 0.984
+    },
+    "recent_repeats": {
+      "auc_c_range": 0.6012,
+      "auc_non_a": 0.6048,
+      "coverage": 1.0
+    },
+    "routine_average": {
+      "auc_c_range": 0.6747,
+      "auc_non_a": 0.6872,
+      "coverage": 0.9938
+    },
+    "routine_change": {
+      "auc_c_range": 0.4874,
+      "auc_non_a": 0.4847,
+      "coverage": 0.5697
+    }
+  },
+  "snapshot": "20261104T160158Z",
+  "v2_band_outcomes": {
+    "elevated": {
+      "next_routine_c_range_rate": 0.2412,
+      "next_routine_non_a_rate": 0.4977,
+      "restaurants": 4354
+    },
+    "high": {
+      "next_routine_c_range_rate": 0.3531,
+      "next_routine_non_a_rate": 0.6656,
+      "restaurants": 2291
+    },
+    "low": {
+      "next_routine_c_range_rate": 0.0633,
+      "next_routine_non_a_rate": 0.1722,
+      "restaurants": 2259
+    },
+    "watch": {
+      "next_routine_c_range_rate": 0.1261,
+      "next_routine_non_a_rate": 0.3031,
+      "restaurants": 5813
+    }
+  }
+}

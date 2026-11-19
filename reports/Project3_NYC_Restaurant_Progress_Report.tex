@@ -1,0 +1,766 @@
+\documentclass[UTF8,12pt,a4paper]{ctexart}
+
+\usepackage[a4paper,top=2.4cm,bottom=2.4cm,left=2.5cm,right=2.5cm]{geometry}
+\usepackage{booktabs,longtable,tabularx,array,multirow}
+\usepackage{xcolor,graphicx,enumitem,fancyhdr,lastpage}
+\usepackage{hyperref,url,listings,float,caption}
+\usepackage{setspace,microtype}
+
+\definecolor{Navy}{HTML}{12355B}
+\definecolor{Blue}{HTML}{1D70A2}
+\definecolor{Teal}{HTML}{168C80}
+\definecolor{LightBlue}{HTML}{EAF4FA}
+\definecolor{LightGray}{HTML}{F3F5F7}
+\definecolor{DarkGray}{HTML}{40464D}
+\definecolor{Green}{HTML}{257A4A}
+\definecolor{Orange}{HTML}{B85C24}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=Navy,
+  urlcolor=Blue,
+  citecolor=Teal,
+  pdftitle={NYC Restaurant Intelligence and Business Analytics Platform - Progress Report},
+  pdfauthor={Project 3}
+}
+
+\ctexset{
+  section={
+    format=\Large\bfseries\color{Navy},
+    number=\arabic{section},
+    beforeskip=1.4em,
+    afterskip=0.7em
+  },
+  subsection={
+    format=\large\bfseries\color{Blue},
+    beforeskip=1.1em,
+    afterskip=0.5em
+  },
+  subsubsection={
+    format=\normalsize\bfseries\color{Teal}
+  }
+}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small NYC Restaurant Intelligence}
+\fancyhead[R]{\small Project 3 Progress Report}
+\fancyfoot[C]{\small \thepage\ / \pageref{LastPage}}
+\renewcommand{\headrulewidth}{0.4pt}
+
+\setlength{\parindent}{2em}
+\setlength{\parskip}{0.35em}
+\setlist[itemize]{leftmargin=2em,itemsep=0.25em,topsep=0.35em}
+\setlist[enumerate]{leftmargin=2.2em,itemsep=0.3em,topsep=0.35em}
+\renewcommand{\arraystretch}{1.25}
+
+\lstdefinestyle{terminal}{
+  backgroundcolor=\color{LightGray},
+  basicstyle=\ttfamily\small,
+  frame=single,
+  rulecolor=\color{LightGray},
+  breaklines=true,
+  columns=fullflexible,
+  showstringspaces=false,
+  xleftmargin=0.5em,
+  xrightmargin=0.5em
+}
+\lstset{style=terminal}
+
+\newcommand{\resultbox}[1]{
+  \begin{center}
+  \fcolorbox{Teal}{LightBlue}{
+    \begin{minipage}{0.91\textwidth}
+    \textbf{\color{Green}Result.} #1
+    \end{minipage}}
+  \end{center}
+}
+
+\begin{document}
+
+\begin{titlepage}
+  \centering
+  \vspace*{1.8cm}
+  {\color{Navy}\rule{\textwidth}{1.2pt}}\\[1.2cm]
+  {\Huge\bfseries NYC Restaurant Intelligence\\[0.25cm]
+  and Business Analytics Platform\par}
+  \vspace{0.7cm}
+  {\LARGE\color{Blue}Project 3 Progress Report\par}
+  \vspace{0.35cm}
+  {\Large 从原始数据到可审计分析平台的完整实施记录\par}
+  \vspace{1.4cm}
+
+  \begin{tabular}{>{\bfseries}rl}
+    Project Scope: & NYC Restaurant Inspection Data Pipeline and Enrichment\\
+    Reporting Period: & 2026-11-04 to 2026-11-09\\
+    Latest Core Snapshot: & \texttt{20261104T160158Z}\\
+    Latest Enrichment Run: & \texttt{20261110T031004Z}\\
+    Current Status: & \textcolor{Green}{\textbf{full\_analytics\_ready}}\\
+  \end{tabular}
+
+  \vfill
+  \begin{minipage}{0.86\textwidth}
+    \centering
+    \color{DarkGray}
+    本报告以第一人称、按时间顺序说明我完成了什么、采用了什么方法、
+    如何验证结果，以及每一步最终产生了什么可复核交付物。
+  \end{minipage}
+  \vfill
+  {\large 2026年11月9日\par}
+  \vspace{0.8cm}
+  {\color{Navy}\rule{\textwidth}{1.2pt}}
+\end{titlepage}
+
+\tableofcontents
+\clearpage
+
+\section{执行摘要}
+
+我的目标是把一份 NYC 官方餐厅检查数据，逐步建设成一条可重复运行、可验证、
+可追溯并能发布到 Supabase 的分析数据流水线。项目最初只有一个大体方向：
+探索 NYC Restaurant Inspection 数据，并为后续商业分析和选址研究准备可靠数据。
+我没有直接制作 Dashboard 或预测模型，而是先建立数据质量、实体粒度、lineage、
+幂等性和安全边界。
+
+截至本报告日期，我已经完成以下闭环：
+
+\begin{enumerate}
+  \item 从 NYC Open Data 获取并固定不可变的 DOHMH Restaurant Inspection 快照；
+  \item 将 violation-level raw rows 转换为 restaurants、inspections 和 violations 三个正确粒度的实体；
+  \item 建立 DuckDB 本地分析数据库和独立 validation suite；
+  \item 配置 GitHub/Supabase 开发流程，并把经过验证的 mart 事务性发布到 PostgreSQL；
+  \item 调研多个可扩展数据集，确定先做 geography、ACS demographics 和 Dining Out；
+  \item 对餐厅坐标执行 2020 NTA point-in-polygon；
+  \item 抽取 2024 ACS 5-year tract estimates 及 margins of error，并按 tract-to-NTA crosswalk 聚合；
+  \item 对没有 CAMIS 的 Dining Out 数据执行带置信度和人工复核状态的 entity matching；
+  \item 生成 262 行完整 NTA KPI mart，并发布为版本化的
+        \texttt{full\_analytics\_ready} enrichment。
+\end{enumerate}
+
+\begin{table}[H]
+\centering
+\caption{当前核心成果}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}X r}
+\toprule
+\textbf{Metric} & \textbf{Result}\\
+\midrule
+Raw inspection rows & 294,707\\
+Restaurants & 31,422\\
+Inspections & 92,767\\
+Violations & 287,430\\
+2020 NTA polygons & 262\\
+Census tract-to-NTA crosswalk rows & 2,327\\
+2024 ACS tract rows & 2,327\\
+Restaurant spatial match rate & 99.9641\%\\
+Dining Out active licenses & 2,538\\
+Dining Out auto-accepted matches & 2,478\\
+NTA KPI rows & 262\\
+ACS tract and NTA population reconciliation & 8,483,844 = 8,483,844\\
+Automated tests & 65 passed\\
+Remote orphan checks & 0 across 4 categories\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{项目目标、原则与技术架构}
+
+\subsection{我希望解决的问题}
+
+这份 raw dataset 中的一行通常是一条 violation citation，而不是一家餐厅，也不一定是一场
+inspection。如果直接在 raw table 上执行 \texttt{COUNT(*)}，餐厅数、检查数和违规数都会被混淆。
+因此，我首先要解决的不是可视化，而是以下基础问题：
+
+\begin{itemize}
+  \item 正确定义 restaurant、inspection 和 violation 的业务粒度；
+  \item 保留 source snapshot、hash 和 row-level lineage；
+  \item 识别 placeholder dates、null violation codes、重复行和未知枚举；
+  \item 让相同输入重复运行时得到相同结果，且不会重复加载；
+  \item 在扩展外部数据前，先建立共同 geography 和严格的 join rules；
+  \item 在 Supabase 中同时使用 grants 和 RLS，避免无意暴露数据。
+\end{itemize}
+
+\subsection{总体架构}
+
+\begin{center}
+\fcolorbox{Navy}{LightBlue}{
+\begin{minipage}{0.92\textwidth}
+\centering
+Official APIs
+$\rightarrow$ Immutable Raw Snapshots
+$\rightarrow$ Typed Staging/Parquet
+$\rightarrow$ DuckDB Validation
+$\rightarrow$ Supabase PostgreSQL
+$\rightarrow$ Future Dashboard/API
+\end{minipage}}
+\end{center}
+
+核心技术栈为 Python 3.12、requests、pandas、DuckDB、Parquet、pytest、
+psycopg、PostgreSQL/Supabase，以及 Git/GitHub。Raw 和 staging data 不进入 Git；
+代码、SQL migrations、tests、documentation 和小型 evidence reports 进入版本控制。
+
+\section{Step-by-step 实施过程}
+
+\subsection{Step 1 - Define：确定范围和验收标准}
+
+\textbf{我做了什么。}
+我把第一阶段范围限定为一个官方数据源：DOHMH New York City Restaurant Inspection
+Results，dataset ID 为 \texttt{43nn-pn8j}。我明确不在基础数据尚未稳定时制作 Dashboard、
+预测模型或选址评分。
+
+\textbf{我是怎么做的。}
+我先定义三张目标业务表及其 grain：
+
+\begin{itemize}
+  \item \texttt{restaurants}：每个 snapshot 中每个 CAMIS 一行；
+  \item \texttt{inspections}：每个经验证的 inspection event 一行；
+  \item \texttt{violations}：每条 violation citation 一行，并关联 inspection。
+\end{itemize}
+
+我同时定义了 success criteria：完整 snapshot、不可覆盖、可追溯、自动验证、
+幂等重跑、明确的 data quality report 和可从干净环境复现。
+
+\resultbox{项目从“探索数据”转变为有明确 Definition of Done 的工程任务，后续每一阶段都有可验证的输入和输出。}
+
+\subsection{Step 2 - Setup：建立可复现开发环境}
+
+\textbf{我做了什么。}
+我完成 Git/GitHub、Python virtual environment、依赖、pre-commit、pytest、Ruff、
+Makefile 和 Supabase CLI 的配置。
+
+\textbf{我是怎么做的。}
+我把生产依赖、开发依赖和精确 lock file 分开；把 secrets 放在被忽略的
+\texttt{.env}；把 raw/staging/database artifacts 加入 \texttt{.gitignore}。
+我提供统一命令：
+
+\begin{lstlisting}
+make bootstrap
+make tool-versions
+make verify
+\end{lstlisting}
+
+\textbf{如何验证。}
+\texttt{make verify} 会执行 dependency check、smoke test、pytest、Ruff lint 和
+format check。Supabase migration files 保持在版本控制中，远端 migration history
+与本地文件名一致。
+
+\resultbox{开发环境可重复创建，credentials 不进入 Git，质量门禁可通过单一命令运行。}
+
+\subsection{Step 3 - Understand：理解 source semantics}
+
+\textbf{我做了什么。}
+我分析了 27 个 source columns、业务语义和特殊值，建立 data dictionary 和
+data semantics 文档。
+
+\textbf{关键发现。}
+
+\begin{itemize}
+  \item CAMIS 是稳定的餐厅标识，必须按 text 保存；
+  \item DBA 是可变名称，不能替代 CAMIS；
+  \item \texttt{INSPECTION DATE = 1900-01-01} 表示尚未检查，不是真实事件；
+  \item null violation code 可能代表没有违规，也可能代表 source inconsistency；
+  \item 一场检查可能产生多条 citation，因此 raw row count 不是 inspection count；
+  \item NTA、census tract、ZIP 和坐标需要版本化 geography validation。
+\end{itemize}
+
+\resultbox{所有后续 transform rules 都有明确业务依据，避免为了方便而删除或误解释特殊记录。}
+
+\subsection{Step 4 - Sample：验证 API 和字段行为}
+
+\textbf{我做了什么。}
+我从 Socrata API 抽取 100 行和 5,000 行样本，并测试 offset pagination、
+重复请求和 metadata。
+
+\textbf{我是怎么做的。}
+我保留 API response metadata，比较相同请求的结果，检查字段类型、null pattern、
+日期格式和排序风险。样本只用于理解 source，不替代正式 full snapshot。
+
+\resultbox{确认了字段契约和 API 行为，为 full extract 的重试、排序和一致性检查提供依据。}
+
+\subsection{Step 5 - Extract：构建不可变 Raw Snapshot}
+
+\textbf{我做了什么。}
+我实现全量 CSV extract，并把每次获取结果写入带 UTC timestamp 的不可变目录。
+
+\textbf{我是怎么做的。}
+
+\begin{enumerate}
+  \item 下载前读取 source row count 和 revision；
+  \item 在隐藏的 \texttt{.incomplete} 目录中写临时文件；
+  \item 校验 27-column header、row count、file size 和 SHA-256；
+  \item 下载后再次读取 row count 和 revision；
+  \item 只有前后 source 一致时，才原子 rename 为完整 snapshot；
+  \item 任何失败都会清理 incomplete output。
+\end{enumerate}
+
+\resultbox{得到 snapshot \texttt{20261104T160158Z}，包含 294,707 条 raw rows，并有完整 metadata 和 source hash。}
+
+\subsection{Step 6 - Profile：建立数据质量画像}
+
+\textbf{我做了什么。}
+我对 full snapshot 进行字段级和 cross-field profiling，并生成 Markdown/JSON reports。
+
+\textbf{我是怎么做的。}
+检查内容包括 null rate、distinct count、日期范围、unknown enums、zero coordinates、
+NYC QA bounds、ZIP format、duplicate groups、key conflicts、violation field presence
+和 restaurant attribute conflicts。
+
+\textbf{结果如何。}
+Profile 不把 warning rows 静默删除，而是为每种问题定义保留、隔离或报告策略。
+人工样例用于检查自动规则是否符合真实记录语义。
+
+\resultbox{数据问题从“不可见风险”变成了有数量、有样例、有处置原则的质量证据。}
+
+\subsection{Step 7 - Model：确定实体、键和约束}
+
+\textbf{我做了什么。}
+我设计 relational model 和可执行 DuckDB/PostgreSQL DDL。
+
+\textbf{我是怎么做的。}
+我验证 \texttt{CAMIS + INSPECTION DATE + INSPECTION TYPE} 在当前 snapshot 中可作为
+inspection candidate key；同时生成 deterministic surrogate IDs，建立 primary keys、
+candidate keys 和 composite foreign keys。
+
+\begin{table}[H]
+\centering
+\caption{核心实体模型}
+\begin{tabularx}{\textwidth}{l X X}
+\toprule
+\textbf{Table} & \textbf{Primary grain} & \textbf{Key relationship}\\
+\midrule
+restaurants & snapshot + CAMIS & Parent entity\\
+inspections & snapshot + inspection ID & FK to restaurant\\
+violations & snapshot + violation ID & FK to inspection\\
+loaded\_snapshots & one committed snapshot & Idempotent load marker\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\resultbox{模型阻止重复 entity 和 orphan records，分析查询不再依赖容易误计数的 raw grain。}
+
+\subsection{Step 8 - Transform：生成 typed、lineage-aware Parquet}
+
+\textbf{我做了什么。}
+我把 raw CSV 转换为 standardized rows、restaurants、inspections、violations、
+quality issues、quarantine 和 reconciliation artifacts。
+
+\textbf{我是怎么做的。}
+
+\begin{itemize}
+  \item 所有 raw text 先标准化 whitespace 和 null；
+  \item 日期、数值、坐标使用 safe parsing；
+  \item source row hash 和 duplicate ordinal 保留 row-level lineage；
+  \item placeholder inspection 与真实 inspection 分开处理；
+  \item exact duplicates 不丢失证据，而是聚合并保留 source row count；
+  \item transform manifest 记录每个 Parquet 的 hash、row count 和 schema。
+\end{itemize}
+
+\resultbox{生成 31,422 restaurants、92,767 inspections 和 287,430 violations；ERROR/quarantine 为 0。}
+
+\subsection{Step 9 - Load：事务性加载 DuckDB}
+
+\textbf{我做了什么。}
+我实现 Parquet-to-DuckDB loader，并把本地 DuckDB 作为可查询、可验证的 analytical
+system of record。
+
+\textbf{我是怎么做的。}
+Loader 在写入前重新校验 transform manifest、artifact hashes、row counts 和
+reconciliation gate；三张业务表和 load marker 在同一 transaction 中提交。
+若同一 snapshot 已加载，则比较 source 和 transform fingerprint 后返回已提交状态。
+
+\resultbox{首次加载成功；相同 snapshot 重跑不会产生重复 rows，数据库始终保持 referential integrity。}
+
+\subsection{Step 10 - Validate：独立验证与 lineage review}
+
+\textbf{我做了什么。}
+我建立独立 validation suite，而不是直接相信 transform 自己生成的 reconciliation。
+
+\textbf{我是怎么做的。}
+Validation 从 raw CSV 和 DuckDB 重新计算 required fields、PK/FK、enum/date、
+business semantics、raw-to-clean mappings 和 deterministic fingerprints。
+另外抽取 6 个真实 restaurants 做逐源行 lineage review，并重复运行两次比较 fingerprint。
+
+\resultbox{37/37 independent checks PASS，6 个真实 lineage samples 通过人工复核，重复结果一致。}
+
+\subsection{Step 11 - Deliver：统一 pipeline 与 Supabase publication}
+
+\textbf{我做了什么。}
+我把 Profile、Transform、Load、Validate 和 Quality Report 合并为单一 pipeline，
+并配置 Supabase PostgreSQL publication。
+
+\textbf{我是怎么做的。}
+
+\begin{lstlisting}
+python -m src.pipeline --snapshot latest
+make check-supabase
+make publish-supabase
+\end{lstlisting}
+
+Supabase publisher 使用 PostgreSQL \texttt{COPY}，按 parent-to-child 顺序在一个
+transaction 中发布 core tables，最后写 \texttt{loaded\_snapshots}。
+所有 public tables 启用 RLS，\texttt{anon} 和 \texttt{authenticated} 没有 table grants。
+
+\textbf{结果如何。}
+远端 core tables 与本地 row counts 一致：31,422 restaurants、92,767 inspections、
+287,430 violations。相同版本重复发布只执行 verification。
+
+\resultbox{本地验证闭环扩展为 credential-safe、transactional、idempotent 的 Supabase 发布流程。}
+
+\subsection{Step 12A - Explore Datasets：选择扩展数据源}
+
+\textbf{我做了什么。}
+我评估 NTA boundaries、tract crosswalk、ACS、Dining Out、storefront vacancy、
+MTA ridership、PLUTO、311、rodent inspections、pedestrian counts 和 liquor licenses。
+
+\textbf{我是怎么做的。}
+筛选标准包括：official/public、reproducible access、business signal、join feasibility、
+source size 和 safe loading plan。我没有把所有有趣的 raw data 都加载进 Supabase，
+而是分成三个 sprint：
+
+\begin{itemize}
+  \item Sprint A：restaurant inspections + NTA + ACS + Dining Out；
+  \item Sprint B：storefront vacancy + aggregated MTA + selected PLUTO；
+  \item Sprint C：pedestrian、rodent、311、liquor license 等可选信号。
+\end{itemize}
+
+\textbf{为什么这样做。}
+NTA 和 tract crosswalk 提供共同 geography；ACS 提供 population denominator；
+Dining Out 提供可解释的商业设施信号。几十百万行的数据源在 MVP 阶段只应抽取所需窗口并
+在进入 Supabase 前聚合。
+
+\resultbox{选择了一个能产生真实业务 KPI、同时不会把项目膨胀成城市级数据仓库的 Sprint A。}
+
+\subsection{Step 12B - Geography：restaurant-to-NTA spatial enrichment}
+
+\textbf{我做了什么。}
+我抽取 262 个 2020 NTA polygons 和 2,327 条 tract-to-NTA crosswalk，
+并为 31,422 家餐厅重新计算 NTA 2020 assignment。
+
+\textbf{我是怎么做的。}
+现有 DOHMH NTA code 可能属于旧版本，因此我没有直接连接，而是对 latitude/longitude
+执行 point-in-polygon。结果保留以下状态：
+
+\begin{itemize}
+  \item \texttt{matched};
+  \item \texttt{ambiguous\_boundary};
+  \item \texttt{unmatched};
+  \item \texttt{missing\_coordinate};
+  \item \texttt{invalid\_coordinate}.
+\end{itemize}
+
+\textbf{结果如何。}
+30,612 家餐厅有可用坐标，其中 30,601 家成功落入 NTA，match rate 为 99.9641\%；
+26 条 boundary cases 被标记为 ambiguous，11 条有效坐标未匹配。所有状态都保留，
+没有被静默覆盖。
+
+\resultbox{Geography hard gate PASS，restaurant analytics 可以稳定地按 NTA 2020 汇总。}
+
+\subsection{Step 12C - ACS：人口与社会经济 enrichment}
+
+\textbf{我做了什么。}
+我通过 Census API 抽取五个 NYC counties 的 2024 ACS 5-year tract estimates，
+并包含每个 estimate 对应的 margin of error。
+
+\textbf{关键变量。}
+Population、median household income、poverty numerator/denominator、
+renter occupancy、labor force/unemployment、public transit、walking 和
+bachelor's-or-higher components。
+
+\textbf{我是怎么做的。}
+
+\begin{enumerate}
+  \item 将 GEOID 始终作为 11 位 text 保存；
+  \item 用官方 tract-to-NTA crosswalk 做确定性连接；
+  \item 只对 additive counts 求和；
+  \item additive estimate 的 NTA margin of error 使用 root-sum-of-squares；
+  \item median household income 保留在 tract level，不把 median 相加；
+  \item 先聚合 numerator/denominator，再计算 rates。
+\end{enumerate}
+
+\textbf{遇到的问题和修复。}
+第一次完整请求返回 \texttt{Invalid Key}。诊断发现 key 在 \texttt{.env} 中被富文本智能引号
+包裹。为避免暴露 secret，我只检查长度、字符类型和外层 code points，然后在配置层增加
+smart quote normalization。最小真实请求成功返回 Manhattan 310 个 tracts 后，才重跑全量。
+
+\textbf{结果如何。}
+2,327 个 crosswalk tracts 全部找到 ACS rows，coverage 为 100\%。Tract population 和
+NTA mart population 都是 8,483,844，完成端到端 reconciliation。262 个 NTA 全部获得
+population 字段。
+
+\resultbox{ACS gate PASS，系统可以计算 restaurant density 和一组可解释的 demographic shares。}
+
+\subsection{Step 12D - Dining Out：auditable entity matching}
+
+\textbf{我做了什么。}
+我抽取 Dining Out NYC locations，并把没有 CAMIS 的 license records 与 restaurants 匹配。
+
+\textbf{我是怎么做的。}
+我没有用名称强行连接，而是组合以下证据：
+
+\begin{itemize}
+  \item exact BIN；
+  \item exact BBL；
+  \item normalized address；
+  \item coordinate proximity；
+  \item restaurant name similarity。
+\end{itemize}
+
+每条结果保存 \texttt{match\_method}、\texttt{match\_score}、\texttt{name\_score}、
+\texttt{distance\_meters} 和 \texttt{review\_status}。只有
+\texttt{auto\_accepted} rows 进入 outdoor-dining penetration；低置信度或候选接近的
+records 标记为 \texttt{needs\_review}。
+
+\textbf{结果如何。}
+2,538 个 active licenses 中，2,478 自动接受，34 需要人工复核，26 未匹配。
+匹配覆盖率高，同时保留了不确定性和人工复核入口。
+
+\resultbox{Dining Out enrichment 可以用于 KPI，但不会把概率匹配伪装成确定性 CAMIS。}
+
+\subsection{Step 12E - NTA KPI mart 与完整 Supabase 发布}
+
+\textbf{我做了什么。}
+我生成 262 行 NTA-level analytical mart，并把 geography、ACS、Dining Out 和 KPI
+作为同一个版本化 enrichment 发布。
+
+\textbf{主要 KPI。}
+
+\begin{itemize}
+  \item restaurants per 1,000 population；
+  \item latest grade A share；
+  \item critical inspection rate；
+  \item cuisine Herfindahl-Hirschman Index；
+  \item outdoor dining penetration；
+  \item poverty、renter、unemployment、transit、walking 和 education shares。
+\end{itemize}
+
+\textbf{我是怎么做的。}
+新的 Supabase schema 包括 reference、fact、bridge、match、mart 和
+\texttt{loaded\_enrichments}。Publisher 重新验证每个 Parquet hash 和 row count，
+按 foreign-key 顺序执行 \texttt{COPY}，检查 4 类 orphan metrics，最后在同一 transaction
+写 load marker。
+
+\textbf{安全加固。}
+所有 8 张新表启用 RLS，client table grants 为 0。Advisor 发现既有
+\texttt{public.rls\_auto\_enable()} 是可被 client 执行的 SECURITY DEFINER function；
+我通过条件式 migration 收回 \texttt{anon}/\texttt{authenticated} execute 权限，并补齐
+foreign-key indexes。
+
+\textbf{结果如何。}
+最新 enrichment ID 为 \texttt{20261110T031004Z}，远端状态为
+\texttt{full\_analytics\_ready}。第二次发布返回
+\texttt{already\_published = true}；所有 row counts 不变，4 类 orphan checks 均为 0。
+
+\resultbox{Sprint A 已形成 extract-transform-validate-publish 的完整闭环，而不是一次性的分析 notebook。}
+
+\section{最终结果与证据}
+
+\subsection{Core pipeline reconciliation}
+
+\begin{table}[H]
+\centering
+\caption{Core data counts}
+\begin{tabular}{lr}
+\toprule
+\textbf{Layer/Table} & \textbf{Rows}\\
+\midrule
+Raw inspection source & 294,707\\
+restaurants & 31,422\\
+inspections & 92,767\\
+violations & 287,430\\
+loaded snapshots & 1\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Latest full enrichment reconciliation}
+
+\begin{longtable}{p{0.58\textwidth}r}
+\caption{Latest enrichment results}\\
+\toprule
+\textbf{Artifact/Check} & \textbf{Result}\\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Artifact/Check} & \textbf{Result}\\
+\midrule
+\endhead
+ref\_nta2020 & 262\\
+ref\_census\_tract\_nta2020 & 2,327\\
+fact\_acs\_tract & 2,327\\
+bridge\_restaurant\_nta2020 & 31,422\\
+dining\_out\_locations & 2,539\\
+restaurant\_dining\_out\_matches & 2,512\\
+mart\_nta\_restaurant\_kpi & 262\\
+Restaurant spatial matches & 30,601\\
+ACS crosswalk match rate & 100\%\\
+Dining auto-accepted matches & 2,478\\
+Remote orphan checks & 0\\
+Latest status & full\_analytics\_ready\\
+\bottomrule
+\end{longtable}
+
+\subsection{质量门禁}
+
+\begin{itemize}
+  \item \textbf{65 automated tests passed};
+  \item Ruff lint passed；
+  \item Ruff format check passed；
+  \item Core independent validation：37/37 PASS；
+  \item Transform and enrichment manifests：hash/row-count validation PASS；
+  \item Supabase security advisor：无未处理 WARN；
+  \item Supabase health advisor：无 findings；
+  \item Idempotent publication：PASS。
+\end{itemize}
+
+\section{我解决的主要问题}
+
+\begin{longtable}{p{0.23\textwidth}p{0.35\textwidth}p{0.34\textwidth}}
+\caption{Problems, decisions, and outcomes}\\
+\toprule
+\textbf{Problem} & \textbf{Decision/Method} & \textbf{Outcome}\\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Problem} & \textbf{Decision/Method} & \textbf{Outcome}\\
+\midrule
+\endhead
+Raw row grain 混乱 &
+拆分 restaurant/inspection/violation，验证 candidate keys &
+避免重复计算，支持正确 KPI\\
+Placeholder date &
+将 1900-01-01 识别为 not-yet-inspected &
+不生成虚假 inspection events\\
+Null violation code 语义不唯一 &
+结合 action、inspection status 和 field presence 分类 &
+保留 no-violation 与 inconsistency 差异\\
+Source 在下载中可能变化 &
+before/after count + revision + atomic rename &
+不会发布半下载或跨 revision snapshot\\
+重复运行可能重复加载 &
+source/transform fingerprints + committed marker &
+Core 和 enrichment publication 均幂等\\
+旧 NTA code 不适合 2020 geography &
+独立 point-in-polygon，并保留 match status &
+99.9641\% 空间覆盖率\\
+ACS median 不可相加 &
+只聚合 additive counts，median 保留 tract level &
+避免错误的 NTA income metric\\
+Dining Out 没有 CAMIS &
+BIN/BBL/address/distance/name 多证据匹配 &
+2,478 自动接受，34 待复核\\
+Census key 被智能引号包裹 &
+不显示 secret，只诊断结构并规范化外层 quotes &
+真实 API 验证后 full run 成功\\
+SECURITY DEFINER helper 可被 client 调用 &
+条件式 migration 收回 execute 权限 &
+Advisor WARN 清零\\
+\bottomrule
+\end{longtable}
+
+\section{业务价值与解释边界}
+
+\subsection{现在可以回答的问题}
+
+当前 mart 可以支持以下分析：
+
+\begin{itemize}
+  \item 每个 NTA 的 active permitted restaurant density；
+  \item 不同 neighborhood 的 cuisine concentration；
+  \item latest inspection grade 和 critical violation patterns；
+  \item outdoor dining penetration；
+  \item population、poverty、renter、labor、commuting 和 education context；
+  \item 将 restaurant supply、competition 和 demographics 组合成透明的 opportunity
+        profile components。
+\end{itemize}
+
+\subsection{不能过度解释的地方}
+
+\begin{itemize}
+  \item DOHMH source 只包含 active establishments，不能直接推断 openings/closures；
+  \item NTA 是统计 geography，不等同于居民日常理解的 neighborhood；
+  \item ACS 5-year 是多年估计，必须保留 margin of error；
+  \item Dining Out matching 是概率连接，不是官方 CAMIS mapping；
+  \item Restaurant density、vacancy 或 transit signal 都不是 causal ROI；
+  \item Composite opportunity score 必须展示 components，不能包装成利润预测。
+\end{itemize}
+
+\section{可复现运行说明}
+
+\subsection{Core pipeline}
+
+\begin{lstlisting}
+python -m src.pipeline --snapshot latest
+make verify
+make check-supabase
+make publish-supabase
+\end{lstlisting}
+
+\subsection{Full enrichment pipeline}
+
+\begin{lstlisting}
+# .env contains CENSUS_API_KEY and SUPABASE_DB_URL
+make enrichment
+make publish-enrichment
+\end{lstlisting}
+
+每次 full enrichment 都会创建新的 immutable source ID 和 enrichment ID。相同版本再次发布
+不会重复插入，而是重新校验远端 metadata、row counts 和 integrity。
+
+\section{下一阶段计划}
+
+\begin{enumerate}
+  \item \textbf{人工复核 Dining Out。}
+        优先检查 34 条 \texttt{needs\_review} 和 26 条 unmatched records，形成 reviewed
+        match decisions。
+  \item \textbf{建立 serving layer。}
+        为 Dashboard 定义 documented, security-invoker views，并只授予最小 read grants。
+  \item \textbf{跨 snapshot history。}
+        增加 restaurants、inspections 和 violations 的 snapshot-to-snapshot diff，
+        区分 source corrections 与真实新增。
+  \item \textbf{调度和可观测性。}
+        定时运行 extract/pipeline，记录 freshness、duration、row-count drift 和 failure stage。
+  \item \textbf{Sprint B。}
+        在基线稳定后加入 storefront vacancy、monthly MTA station aggregates 和 selected PLUTO
+        fields；不把几十百万 raw rows 直接加载进 Supabase。
+  \item \textbf{Dashboard。}
+        在 metric contracts、freshness labels 和 access policies 完成后，再开发地图和
+        neighborhood comparison views。
+\end{enumerate}
+
+\section{交付物索引}
+
+\begin{longtable}{p{0.33\textwidth}p{0.59\textwidth}}
+\toprule
+\textbf{Artifact} & \textbf{Purpose}\\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Artifact} & \textbf{Purpose}\\
+\midrule
+\endhead
+\texttt{src/pipeline.py} & Core integrated pipeline\\
+\texttt{src/enrichment.py} & Geography, ACS, Dining Out extraction and transform\\
+\texttt{src/publish\_supabase.py} & Core transactional publisher\\
+\texttt{src/publish\_enrichment.py} & Enrichment transactional publisher\\
+\texttt{sql/030\_create\_supabase\_schema.sql} & Core PostgreSQL schema\\
+\texttt{sql/040\_create\_enrichment\_schema.sql} & Enrichment schema\\
+\texttt{sql/041\_harden\_enrichment\_access\_and\_indexes.sql} & Security and indexes\\
+\texttt{docs/enrichment\_pipeline.md} & Design, metrics, and runbook\\
+\texttt{reports/stage12\_enrichment\_completion\_report.md} & Stage 12 evidence\\
+\texttt{reports/supabase\_enrichment\_publish\_report.json} & Machine-readable remote result\\
+\texttt{tests/} & Automated behavior and schema tests\\
+\bottomrule
+\end{longtable}
+
+\section{结论}
+
+我没有把这项工作停留在“下载数据并做几个查询”。我先建立 source contract、grain、
+quality rules、lineage、transaction 和 idempotency，再扩展 geography、ACS 和 Dining Out。
+最终结果是一条可重复运行、可以失败关闭、能够被独立验证并安全发布到 Supabase 的分析流水线。
+
+目前 Stage 12 已达到 \texttt{full\_analytics\_ready}：核心实体、NTA geography、
+2024 ACS demographics、Dining Out matches 和 NTA KPI 全部形成版本化交付。
+后续工作的重点将从“数据是否可信”转向“如何通过 reviewed matches、history、
+serving views 和 Dashboard 安全地消费这些数据”。
+
+\end{document}
+
