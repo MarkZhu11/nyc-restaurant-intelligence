@@ -11,6 +11,7 @@ HISTORY_OPTIMIZATION_MIGRATION = (
 RISK_MIGRATION = (
     ROOT / "supabase" / "migrations" / "20261116173606_create_inspection_risk_analyzer.sql"
 )
+RISK_V2_MIGRATION = ROOT / "supabase" / "migrations" / "20261119180000_risk_rules_v2.sql"
 EDGE_FUNCTION = ROOT / "supabase" / "functions" / "restaurant-comparison" / "index.ts"
 FRONTEND_CONFIG = ROOT / "web" / "config.js"
 
@@ -133,7 +134,8 @@ def test_edge_function_validates_and_serves_one_risk_profile() -> None:
     assert "Risk analysis requires one eight-digit CAMIS" in source
     assert 'fetchView("api_restaurant_risk_profile"' in source
     assert 'event: "restaurant_intelligence_request"' in source
-    assert "buildRiskComponents(profile)" in source
+    assert "components: riskComponents(profile)" in source
+    assert "Array.isArray(profile.risk_components)" in source
 
 
 def test_edge_function_serves_customer_report_profile_contract() -> None:
@@ -146,4 +148,23 @@ def test_edge_function_serves_customer_report_profile_contract() -> None:
     assert 'fetchView("api_restaurant_inspection_history"' in source
     assert 'fetchView("api_restaurant_violation_patterns"' in source
     assert "riskProfile," in source
-    assert "components: buildRiskComponents(riskProfile)" in source
+    assert "components: riskComponents(riskProfile)" in source
+
+
+def test_risk_rules_v2_replaces_unsupported_v1_components() -> None:
+    sql = RISK_V2_MIGRATION.read_text(encoding="utf-8").lower()
+
+    assert "create view public.api_restaurant_risk_profile" in sql
+    assert "with (security_invoker = true)" in sql
+    assert "grant select on table public.api_restaurant_risk_profile to service_role" in sql
+    assert "revoke all on table public.api_restaurant_risk_profile" in sql
+    assert "'risk_rules_v2_2026_11'::text" in sql
+    assert "false as is_predictive" in sql
+    # Latest score comes from the latest *scored* inspection.
+    assert "comparison.latest_scored_score as latest_score" in sql
+    # Components without back-test support are context only, never scored.
+    for removed in ("score_trend_points", "inspection_recency_points", "peer_benchmark_points"):
+        assert removed not in sql
+    assert "when evidence_confidence = 'limited' then 'insufficient_evidence'" in sql
+    assert "'maxpoints', 45" in sql and "'maxpoints', 25" in sql
+    assert "'maxpoints', 20" in sql and "'maxpoints', 10" in sql

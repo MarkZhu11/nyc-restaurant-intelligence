@@ -196,6 +196,16 @@ async function compareRestaurants(
   });
 }
 
+// Risk rules v2 returns its components from the view (risk_components), so the
+// formula has one source of truth. The v1 builder stays as a fallback for a
+// database that has not applied the v2 migration yet.
+function riskComponents(profile: JsonRecord) {
+  if (Array.isArray(profile.risk_components)) {
+    return profile.risk_components;
+  }
+  return buildRiskComponents(profile);
+}
+
 function buildRiskComponents(profile: JsonRecord) {
   return [
     {
@@ -293,7 +303,7 @@ async function analyzeRisk(
   return jsonResponse({
     dataVersion: versions[0] ?? null,
     profile,
-    components: buildRiskComponents(profile),
+    components: riskComponents(profile),
     violationPatterns,
   });
 }
@@ -349,7 +359,7 @@ async function getRestaurantProfile(
     dataVersion: versions[0] ?? null,
     restaurant,
     riskProfile,
-    components: buildRiskComponents(riskProfile),
+    components: riskComponents(riskProfile),
     inspections,
     violationPatterns,
   });

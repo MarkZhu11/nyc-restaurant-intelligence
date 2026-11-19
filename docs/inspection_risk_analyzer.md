@@ -1,5 +1,9 @@
 # Inspection Risk Analyzer
 
+> **Superseded scoring (2026-11-19):** the formula below is rules v1. The live definition is
+> rules v2; see [risk_score_methodology.md](risk_score_methodology.md) for the components,
+> back-test, and the v1 issues it fixes.
+
 Sprint 3 adds an explainable, rules-based inspection triage profile to the same product surface as
 the Restaurant Comparison Tool. It is a current-state summary for prioritizing review; it is not a
 prediction of the next inspection, a compliance decision, or a statement of food safety.
