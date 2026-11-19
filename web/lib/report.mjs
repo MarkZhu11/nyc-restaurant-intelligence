@@ -1,0 +1,179 @@
+const configs = {
+  health: {
+    label: "Restaurant Health and Risk Profile",
+    min: 1,
+    max: 1,
+    placeholder: "Select one restaurant for the Health & Risk Profile.",
+    limitation: "The risk score is an explainable current-state triage measure, not a prediction, compliance decision, or statement of food safety.",
+    sections: [
+      { id: "summary", label: "Executive summary" },
+      { id: "snapshot", label: "Current snapshot" },
+      { id: "drivers", label: "Explainable risk drivers" },
+      { id: "history", label: "Recent inspection history" },
+      { id: "patterns", label: "Repeated violation evidence" },
+      { id: "context", label: "Neighborhood context" },
+    ],
+  },
+  competitor: {
+    label: "Competitor Comparison Report",
+    min: 2,
+    max: 4,
+    placeholder: "Select two to four restaurants for a competitor comparison.",
+    limitation: "Comparisons are descriptive. Different inspection programs and inspection dates can limit direct interpretation.",
+    sections: [
+      { id: "summary", label: "Executive summary" },
+      { id: "inspection", label: "Inspection comparison" },
+      { id: "neighborhood", label: "Neighborhood market comparison" },
+      { id: "patterns", label: "Repeated violation evidence" },
+    ],
+  },
+  neighborhood: {
+    label: "Neighborhood Market Profile",
+    min: 1,
+    max: 1,
+    placeholder: "Select one restaurant to anchor its Neighborhood Market Profile.",
+    limitation: "Neighborhood metrics describe the matched NTA and do not establish demand, causality, site eligibility, or future performance.",
+    sections: [
+      { id: "summary", label: "Executive summary" },
+      { id: "market", label: "Market snapshot" },
+      { id: "demographics", label: "Population and commute context" },
+      { id: "anchor", label: "Anchor restaurant context" },
+      { id: "boundaries", label: "Interpretation boundaries" },
+    ],
+  },
+};
+
+export function reportTypeConfig(type) {
+  return configs[type] ?? configs.health;
+}
+
+export function reportSections(type) {
+  return reportTypeConfig(type).sections.map((section) => ({ ...section }));
+}
+
+export function defaultReportSectionIds(type) {
+  return reportSections(type).map((section) => section.id);
+}
+
+export function normalizeReportText(value, maxLength, { multiline = false } = {}) {
+  let normalized = String(value ?? "")
+    .normalize("NFKC")
+    .replace(/\r\n?/g, "\n")
+    .replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g, "");
+
+  if (multiline) {
+    normalized = normalized
+      .split("\n")
+      .map((line) => line.replace(/[\t ]+/g, " ").trim())
+      .join("\n")
+      .replace(/\n{3,}/g, "\n\n")
+      .trim();
+  } else {
+    normalized = normalized.replace(/\s+/g, " ").trim();
+  }
+
+  return normalized.slice(0, maxLength);
+}
+
+function hasNumber(value) {
+  return value !== null && value !== undefined && value !== "" && Number.isFinite(Number(value));
+}
+
+function percent(value) {
+  return hasNumber(value) ? `${(Number(value) * 100).toFixed(1)}%` : "unavailable";
+}
+
+function number(value, digits = 0) {
+  return hasNumber(value)
+    ? Number(value).toLocaleString("en-US", { maximumFractionDigits: digits })
+    : "unavailable";
+}
+
+function restaurantName(restaurant) {
+  return restaurant?.dba || restaurant?.camis || "The restaurant";
+}
+
+export function concentrationLabel(value) {
+  if (!hasNumber(value)) return "unavailable";
+  const hhi = Number(value);
+  if (hhi < 0.15) return "relatively diversified";
+  if (hhi < 0.25) return "moderately concentrated";
+  return "highly concentrated";
+}
+
+export function buildHealthSummary(restaurant, riskProfile) {
+  const name = restaurantName(restaurant);
+  const summary = [];
+  const grade = restaurant.latest_grade ? `Grade ${restaurant.latest_grade}` : "no current grade";
+  const score = hasNumber(restaurant.latest_score) ? `score ${number(restaurant.latest_score)}` : "score unavailable";
+  summary.push(`${name} has ${grade} with a latest inspection ${score}.`);
+
+  if (hasNumber(riskProfile?.risk_score)) {
+    summary.push(
+      `The rules-based current-state profile is ${number(riskProfile.risk_score)} out of 100 (${riskProfile.risk_band || "unavailable"} band) with ${riskProfile.evidence_confidence || "limited"} evidence confidence.`,
+    );
+  } else {
+    summary.push("The current-state risk profile is unavailable because the required evidence is incomplete.");
+  }
+
+  summary.push(
+    `${number(restaurant.critical_inspection_count)} of ${number(restaurant.inspection_count)} inspection events contained a critical violation; ${number(restaurant.repeated_violation_code_count)} violation codes repeated across inspections.`,
+  );
+
+  if (hasNumber(riskProfile?.peer_restaurant_count) && Number(riskProfile.peer_restaurant_count) >= 5) {
+    summary.push(
+      `Its critical-inspection rate is ${percent(restaurant.critical_inspection_rate)}, compared with ${percent(riskProfile.peer_critical_inspection_rate)} across ${number(riskProfile.peer_restaurant_count)} other same-cuisine restaurants in the NTA.`,
+    );
+  }
+  return summary;
+}
+
+function extrema(restaurants, key, direction) {
+  const usable = restaurants.filter((restaurant) => hasNumber(restaurant[key]));
+  if (usable.length === 0) return null;
+  return usable.reduce((best, restaurant) => {
+    const value = Number(restaurant[key]);
+    const bestValue = Number(best[key]);
+    return direction === "min" ? (value < bestValue ? restaurant : best) : (value > bestValue ? restaurant : best);
+  });
+}
+
+export function buildCompetitorSummary(restaurants) {
+  if (!restaurants.length) return [];
+  const summary = [`This report compares ${restaurants.length} active restaurants in the current NYC inspection snapshot.`];
+  const lowestScore = extrema(restaurants, "latest_score", "min");
+  const lowestCriticalRate = extrema(restaurants, "critical_inspection_rate", "min");
+  const highestGradeShare = extrema(restaurants, "grade_a_share", "max");
+
+  if (lowestScore) {
+    summary.push(`${restaurantName(lowestScore)} has the lowest latest inspection score in the selected set at ${number(lowestScore.latest_score)}; lower scores are better.`);
+  }
+  if (lowestCriticalRate) {
+    summary.push(`${restaurantName(lowestCriticalRate)} has the lowest historical critical-inspection rate in the selected set at ${percent(lowestCriticalRate.critical_inspection_rate)}.`);
+  }
+  if (highestGradeShare) {
+    summary.push(`${restaurantName(highestGradeShare)} has the highest Grade A share among valid A/B/C grades at ${percent(highestGradeShare.grade_a_share)}.`);
+  }
+  return summary;
+}
+
+export function buildNeighborhoodSummary(restaurant) {
+  const nta = restaurant.nta_name || "The matched neighborhood";
+  return [
+    `${nta} has ${number(restaurant.population)} residents and ${number(restaurant.restaurants_per_1000_population, 1)} active restaurants per 1,000 residents in the current snapshot.`,
+    `Cuisine concentration is ${concentrationLabel(restaurant.cuisine_hhi)} (HHI ${number(restaurant.cuisine_hhi, 3)}); this is a diversity indicator, not proof of a market gap.`,
+    `The NTA critical-inspection rate is ${percent(restaurant.nta_critical_inspection_rate)}, while accepted outdoor-dining matches cover ${percent(restaurant.outdoor_dining_penetration)} of active restaurants.`,
+    `Context indicators include a ${percent(restaurant.poverty_rate)} poverty rate, ${percent(restaurant.renter_share)} renter share, and ${percent(restaurant.public_transit_share)} public-transit commute share.`,
+  ];
+}
+
+export function reportFilename(type, restaurants, dataVersion) {
+  const slug = restaurantName(restaurants[0])
+    .toLowerCase()
+    .normalize("NFKD")
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-|-$/g, "")
+    .slice(0, 48) || "restaurant";
+  const date = String(dataVersion?.data_as_of_date || "current").replace(/[^0-9-]/g, "");
+  return `${type}-${slug}-${date}`;
+}

@@ -32,8 +32,11 @@ a { color: inherit; }
   background: var(--green);
   color: white;
 }
-.brand { display: flex; align-items: center; gap: .75rem; font-size: .82rem; letter-spacing: .04em; }
+.brand { display: flex; align-items: center; gap: .75rem; font-size: .82rem; letter-spacing: .04em; text-decoration: none; }
 .brand-mark { display: grid; place-items: center; width: 34px; height: 34px; border: 1px solid var(--lime); border-radius: 50%; color: var(--lime); font-weight: 800; }
+.portal-links { display: flex; margin-left: auto; margin-right: 1.5rem; gap: 1rem; align-items: center; }
+.portal-links a { color: #dce9df; font-size: .61rem; font-weight: 800; letter-spacing: .08em; text-decoration: none; text-transform: uppercase; }
+.portal-links a:hover { color: var(--lime); }
 .live-indicator { font-size: .75rem; text-transform: uppercase; letter-spacing: .12em; }
 .live-indicator span { display: inline-block; width: 7px; height: 7px; margin-right: .45rem; border-radius: 50%; background: var(--lime); }
 
@@ -167,6 +170,7 @@ body > footer { display: flex; justify-content: space-between; gap: 2rem; paddin
 .error-card { margin: 5rem 0; padding: 3rem; border-left: 5px solid var(--red); background: white; }
 
 @media (max-width: 900px) {
+  .portal-links { display: none; }
   .catalog-inner { grid-template-columns: 1fr; gap: 2rem; }
   .monitoring-catalog { grid-template-columns: 1fr; }
   .trend-catalog { grid-template-columns: 1fr 1fr 1fr; }

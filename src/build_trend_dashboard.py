@@ -1,9 +1,10 @@
-"""Validate and copy monitoring plus discovery artifacts into the dashboard."""
+"""Build the unified Restaurant Intelligence portal and validated trend data."""
 
 from __future__ import annotations
 
 import argparse
 import json
+import shutil
 from pathlib import Path
 
 from src.publish_trend_discovery import validate_discovery_report
@@ -11,11 +12,44 @@ from src.two_sided_trends import validate_two_sided_trend_card
 from src.weekly_market_trends import validate_weekly_card
 
 DEFAULT_INPUT = Path("reports/two_sided_trend_card.json")
-DEFAULT_OUTPUT = Path("sites/market-trend-dashboard/dist/data/two_sided_trend_card.json")
+SITE_ROOT = Path("sites/market-trend-dashboard")
+PORTAL_SOURCE = SITE_ROOT / "portal"
+TREND_SOURCE = SITE_ROOT / "trend"
+RESTAURANT_SOURCE = Path("web")
+DEFAULT_STATIC_DIR = SITE_ROOT / "dist"
+TREND_STATIC_DIR = DEFAULT_STATIC_DIR / "tools" / "market-trends"
+RESTAURANT_STATIC_DIR = DEFAULT_STATIC_DIR / "tools" / "restaurant"
+
+DEFAULT_OUTPUT = TREND_STATIC_DIR / "data" / "two_sided_trend_card.json"
 DEFAULT_WEEKLY_INPUT = Path("reports/weekly_market_trends.json")
-DEFAULT_WEEKLY_OUTPUT = Path("sites/market-trend-dashboard/dist/data/weekly_market_trends.json")
+DEFAULT_WEEKLY_OUTPUT = TREND_STATIC_DIR / "data" / "weekly_market_trends.json"
 DEFAULT_DISCOVERY_INPUT = Path("reports/trend_discovery.json")
-DEFAULT_DISCOVERY_OUTPUT = Path("sites/market-trend-dashboard/dist/data/trend_discovery.json")
+DEFAULT_DISCOVERY_OUTPUT = TREND_STATIC_DIR / "data" / "trend_discovery.json"
+
+
+def build_unified_site(destination: Path = DEFAULT_STATIC_DIR) -> dict[str, object]:
+    """Assemble portal and tool sources into one deployable static directory."""
+
+    required = (PORTAL_SOURCE, TREND_SOURCE, RESTAURANT_SOURCE)
+    missing = [str(path) for path in required if not path.is_dir()]
+    if missing:
+        raise FileNotFoundError(f"Missing site source directories: {', '.join(missing)}")
+
+    if destination.exists():
+        shutil.rmtree(destination)
+    destination.mkdir(parents=True)
+
+    shutil.copytree(PORTAL_SOURCE, destination, dirs_exist_ok=True)
+    shutil.copytree(TREND_SOURCE, destination / "tools" / "market-trends")
+    shutil.copytree(
+        RESTAURANT_SOURCE,
+        destination / "tools" / "restaurant",
+        ignore=shutil.ignore_patterns("tests", "e2e"),
+    )
+    return {
+        "output": str(destination),
+        "tools": ["comparison", "risk", "report", "market-trends"],
+    }
 
 
 def build_dashboard_data(source: Path, destination: Path) -> dict[str, object]:
@@ -74,6 +108,7 @@ def main() -> None:
     print(
         json.dumps(
             {
+                "site": build_unified_site(),
                 "legacy": build_dashboard_data(args.input, args.output),
                 "weekly": build_weekly_dashboard_data(args.weekly_input, args.weekly_output),
                 "discovery": build_discovery_dashboard_data(

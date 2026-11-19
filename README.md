@@ -1,6 +1,10 @@
-# NYC Restaurant Inspection Data Pipeline
+# Restaurant Intelligence Platform
 
-本项目在两周内建立一条可重复运行、可验证的数据处理流水线，将 NYC Restaurant Inspection Results 转换为可查询的 DuckDB 业务表，为后续统计分析、地理分析和 Dashboard 提供可靠数据。
+本项目把两类证据合并为一个 NYC 餐饮决策平台：公开数据库 pipeline 提供可重复、可验证的餐厅与社区事实；non-dataset market intelligence pipeline 负责趋势发现、证据门槛与跨周监测。统一的 **Restaurant Intelligence** GUI 将 Restaurant Comparison、Inspection Risk Analyzer、Customer Report Generator 和 Market Trend Explorer 组织为独立子页面。
+
+统一站点：<https://nyc-restaurant-market-context.exoticskink4.chatgpt.site>
+
+完整项目框架与技术说明见 [Weekly Progress Report（LaTeX）](reports/weekly_progress_2026-11-18/main.tex)。
 
 ## 当前进度
 
@@ -21,6 +25,7 @@
 | 13 · Market Trend MVP | 本地验证 | Evidence/Signal/Trend schema、方法实验、Dining Out 供给动量与个性化 Trend Card |
 | 14 · Trend Validity Sprint | 本地验证 | 供给语义安全、8 NTA 人工复核、67 条真实 RSS benchmark、Matcha attention/menu spike |
 | 15 · Trend Discovery | 生产可用 MVP | General-feed discovery、12 周真实历史、60 条人工 benchmark、人工晋升、只读 Dashboard |
+| 16 · Unified Portal | 完成 | Restaurant Intelligence 主入口、四个工具子页面、统一导航、可部署静态 bundle 与 LaTeX 周报 |
 
 前三阶段检查结果见 [reports/stages_01_03_completion_report.md](reports/stages_01_03_completion_report.md)。
 阶段 04 检查结果见 [reports/stage04_completion_report.md](reports/stage04_completion_report.md)。
@@ -83,7 +88,32 @@ Snapshot 的 Inspection candidate key；`CAMIS + INSPECTION DATE` 仍不被假�
 - pytest
 - ruff
 - pre-commit
-- Supabase PostgreSQL（可选发布目标）
+- Supabase PostgreSQL、RLS 与 security-invoker views
+- Deno / TypeScript Edge Function
+- HTML、CSS 与 JavaScript ES Modules
+- GitHub Actions 与 OpenAI Sites 静态部署
+
+## Unified Restaurant Intelligence
+
+统一入口由同一个静态部署包提供，四个业务工具分别路由到子页面：
+
+| 子页面 | 入口 | Serving path |
+|---|---|---|
+| Restaurant Comparison | `tools/restaurant/?tool=comparison` | Supabase Edge Function `compare` |
+| Inspection Risk Analyzer | `tools/restaurant/?tool=risk` | Supabase Edge Function `risk` |
+| Customer Report Generator | `tools/restaurant/?tool=report` | Supabase Edge Function `profile` / `compare` |
+| Market Trend Explorer | `tools/market-trends/` | read-only views，失败时显式使用 validated snapshots |
+
+构建并在本地运行完整站点：
+
+```bash
+make trend-dashboard
+make trend-api
+# http://127.0.0.1:8765
+```
+
+`make trend-dashboard` 会从 `portal/`、`trend/` 与仓库根目录 `web/` 组装
+`sites/market-trend-dashboard/dist/`，同时验证并写入三份 trend JSON artifacts。
 
 ## 成功标准
 
@@ -333,7 +363,7 @@ make publish-market-trends    # 幂等发布到 Supabase
 ```
 
 远程原始 Market Trend 表保持 backend-only；浏览器角色只能 SELECT
-`public.market_trend_cards_api` 中已审核发布的卡片。当前 owner-private dashboard 为
+`public.market_trend_cards_api` 中已审核发布的卡片。当前统一 Restaurant Intelligence 站点为
 <https://nyc-restaurant-market-context.exoticskink4.chatgpt.site>。产品口径与发布验证见
 [双侧 Trend Card 文档](docs/two_sided_trend_card.md) 和
 [产品化报告](reports/market_trend_productization_report.md)。

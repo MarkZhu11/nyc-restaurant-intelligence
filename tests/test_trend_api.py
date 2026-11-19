@@ -5,7 +5,11 @@ from pathlib import Path
 
 import pytest
 
-from src.build_trend_dashboard import build_dashboard_data, build_discovery_dashboard_data
+from src.build_trend_dashboard import (
+    build_dashboard_data,
+    build_discovery_dashboard_data,
+    build_unified_site,
+)
 from src.trend_api import resolve_request
 
 
@@ -94,11 +98,28 @@ def test_dashboard_build_copies_manifest_validated_discovery(tmp_path: Path) -> 
 
 
 def test_dashboard_has_four_discovery_monitoring_views() -> None:
-    html = Path("sites/market-trend-dashboard/dist/index.html").read_text(encoding="utf-8")
-    script = Path("sites/market-trend-dashboard/dist/app.js").read_text(encoding="utf-8")
+    trend_root = Path("sites/market-trend-dashboard/dist/tools/market-trends")
+    html = (trend_root / "index.html").read_text(encoding="utf-8")
+    script = (trend_root / "app.js").read_text(encoding="utf-8")
     assert all(
         f'data-view="{view}"' in html
         for view in ("discover", "watchlist", "validated", "monitored")
     )
     assert "trend_discovery_latest_api" in script
     assert "discovery_score" in script
+
+
+def test_unified_site_routes_every_tool(tmp_path: Path) -> None:
+    destination = tmp_path / "site"
+    result = build_unified_site(destination)
+    home = (destination / "index.html").read_text(encoding="utf-8")
+    assert result["tools"] == ["comparison", "risk", "report", "market-trends"]
+    assert "Restaurant Intelligence" in home
+    assert "tools/restaurant/index.html?tool=comparison" in home
+    assert "tools/restaurant/index.html?tool=risk" in home
+    assert "tools/restaurant/index.html?tool=report" in home
+    assert "tools/market-trends/index.html" in home
+    assert not (destination / "architecture.html").exists()
+    assert (destination / "tools" / "restaurant" / "app.js").is_file()
+    assert (destination / "tools" / "market-trends" / "app.js").is_file()
+    assert not (destination / "tools" / "restaurant" / "tests").exists()
