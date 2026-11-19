@@ -15,6 +15,13 @@ import {
   formatRiskObserved,
   riskTone,
 } from "./lib/risk.mjs";
+import {
+  bestIndexes,
+  buildComparisonTakeaways,
+  buildRiskVerdict,
+  isMainDriver,
+  rankRiskDrivers,
+} from "./lib/insights.mjs";
 import { initReportGenerator } from "./report.js";
 
 const config = window.APP_CONFIG ?? {};
@@ -38,6 +45,7 @@ const elements = {
   results: document.querySelector("#comparison-results"),
   dataVersion: document.querySelector("#data-version"),
   cards: document.querySelector("#restaurant-cards"),
+  takeaways: document.querySelector("#comparison-takeaways"),
   metricsTable: document.querySelector("#metrics-table"),
   trendGrid: document.querySelector("#trend-grid"),
   violationGrid: document.querySelector("#violation-grid"),
@@ -62,6 +70,7 @@ const elements = {
   riskConfidence: document.querySelector("#risk-confidence"),
   riskRestaurantName: document.querySelector("#risk-restaurant-name"),
   riskRestaurantDetail: document.querySelector("#risk-restaurant-detail"),
+  riskVerdict: document.querySelector("#risk-verdict"),
   riskComponents: document.querySelector("#risk-components"),
   riskContext: document.querySelector("#risk-context"),
   riskPatterns: document.querySelector("#risk-patterns"),
@@ -304,15 +313,20 @@ function renderRestaurantCards(restaurants) {
     );
 
     const scoreBlock = createElement("div", "latest-score-block");
+    const latestScore = restaurant.latest_scored_score ?? restaurant.latest_score;
     const scoreValue = metricBadge(
-      formatNumber(restaurant.latest_score, { integer: true }),
-      scoreTone(restaurant.latest_score),
+      formatNumber(latestScore, { integer: true }),
+      scoreTone(latestScore),
     );
     scoreValue.classList.add("score-value");
     const scoreCopy = createElement("span", "score-copy");
     scoreCopy.append(
-      createElement("strong", "", "Latest inspection score"),
-      createElement("small", "", formatDate(restaurant.latest_inspection_date)),
+      createElement("strong", "", "Latest scored inspection"),
+      createElement(
+        "small",
+        "",
+        formatDate(restaurant.latest_scored_inspection_date ?? restaurant.latest_inspection_date),
+      ),
     );
     scoreBlock.append(scoreValue, scoreCopy);
 
@@ -357,8 +371,15 @@ function renderComparisonTable(table, restaurants, rows) {
     if (row.help) labelCell.append(createElement("small", "", row.help));
     tr.append(labelCell);
 
-    restaurants.forEach((restaurant) => {
+    const best = row.best
+      ? bestIndexes(restaurants.map((restaurant) => row.best.value(restaurant)), row.best.direction)
+      : [];
+    restaurants.forEach((restaurant, index) => {
       const cell = createElement("td");
+      if (best.includes(index)) {
+        cell.classList.add("is-best");
+        cell.title = "Best value in this selection";
+      }
       const rendered = row.render(restaurant);
       if (rendered instanceof Node) cell.append(rendered);
       else cell.textContent = rendered;
@@ -377,12 +398,27 @@ function renderCoreMetrics(restaurants) {
       render: (r) => metricBadge(r.latest_grade || "—", gradeTone(r.latest_grade)),
     },
     {
-      label: "Latest score",
-      help: "Lower is better",
+      label: "Recent routine average",
+      help: "Up to three latest routine initial inspections · lower is better",
+      best: { value: (r) => r.recent_routine_mean_score, direction: "min" },
       render: (r) => metricBadge(
-        formatNumber(r.latest_score, { integer: true }),
-        scoreTone(r.latest_score),
+        formatNumber(r.recent_routine_mean_score),
+        scoreTone(r.recent_routine_mean_score),
       ),
+    },
+    {
+      label: "Latest scored inspection",
+      help: "Lower is better",
+      best: { value: (r) => r.latest_scored_score ?? r.latest_score, direction: "min" },
+      render: (r) => {
+        const value = r.latest_scored_score ?? r.latest_score;
+        const wrapper = createElement("span", "stacked-value");
+        wrapper.append(
+          metricBadge(formatNumber(value, { integer: true }), scoreTone(value)),
+          createElement("small", "", formatDate(r.latest_scored_inspection_date ?? r.latest_inspection_date)),
+        );
+        return wrapper;
+      },
     },
     {
       label: "Days since last inspection",
@@ -395,7 +431,8 @@ function renderCoreMetrics(restaurants) {
     },
     {
       label: "Critical inspection rate",
-      help: "Events with ≥1 critical violation / all events",
+      help: "Events with ≥1 critical violation / all events · most scored inspections have one",
+      best: { value: (r) => r.critical_inspection_rate, direction: "min" },
       render: (r) => formatPercent(r.critical_inspection_rate),
     },
     {
@@ -406,6 +443,7 @@ function renderCoreMetrics(restaurants) {
     {
       label: "Historical Grade A share",
       help: "A / valid A, B, or C grades",
+      best: { value: (r) => r.grade_a_share, direction: "max" },
       render: (r) => formatPercent(r.grade_a_share),
     },
     {
@@ -413,8 +451,8 @@ function renderCoreMetrics(restaurants) {
       render: (r) => formatOutdoorStatus(r.outdoor_dining_status),
     },
     {
-      label: "Same cuisine + NTA peer group",
-      help: "Descriptive sample size, not a causal benchmark",
+      label: "Same cuisine + NTA peers",
+      help: "Other restaurants in the group · sample size, not a benchmark",
       render: (r) => formatNumber(r.peer_group_size, { integer: true }),
     },
   ]);
@@ -591,6 +629,28 @@ function renderNeighborhoodContext(restaurants) {
   ]);
 }
 
+function renderTakeaways(restaurants) {
+  const { takeaways, cautions } = buildComparisonTakeaways(restaurants);
+  elements.takeaways.replaceChildren();
+  if (takeaways.length === 0 && cautions.length === 0) {
+    elements.takeaways.hidden = true;
+    return;
+  }
+  elements.takeaways.hidden = false;
+  elements.takeaways.append(createElement("h3", "takeaways-title", "At a glance"));
+  const list = createElement("ul", "takeaway-list");
+  takeaways.forEach((text) => list.append(createElement("li", "", text)));
+  elements.takeaways.append(list);
+  if (cautions.length > 0) {
+    const caution = createElement("div", "takeaway-cautions");
+    caution.append(createElement("strong", "", "Read with care"));
+    const cautionList = createElement("ul");
+    cautions.forEach((text) => cautionList.append(createElement("li", "", text)));
+    caution.append(cautionList);
+    elements.takeaways.append(caution);
+  }
+}
+
 function renderDataVersion(version, target = elements.dataVersion) {
   if (!version) {
     target.textContent = "Data version unavailable";
@@ -606,6 +666,7 @@ function renderDataVersion(version, target = elements.dataVersion) {
 function renderComparison(body) {
   const restaurants = body.restaurants ?? [];
   renderDataVersion(body.dataVersion);
+  renderTakeaways(restaurants);
   renderRestaurantCards(restaurants);
   renderCoreMetrics(restaurants);
   renderTrends(restaurants, body.inspections ?? []);
@@ -818,17 +879,31 @@ function setRiskBusy(busy) {
 
 function renderRiskComponents(components, profile) {
   elements.riskComponents.replaceChildren();
-  components.forEach((component) => {
-    const card = createElement("article", `risk-component ${component.available ? "" : "is-unavailable"}`);
+  const ranked = rankRiskDrivers(components);
+  const ordered = [
+    ...ranked,
+    ...components.filter((component) => !ranked.some((driver) => driver.id === component.id)),
+  ];
+  ordered.forEach((component, index) => {
+    const isDriver = component.available && index < 2 && isMainDriver(component);
+    const card = createElement(
+      "article",
+      ["risk-component", component.available ? "" : "is-unavailable", isDriver ? "is-driver" : ""]
+        .filter(Boolean)
+        .join(" "),
+    );
     const heading = createElement("div", "risk-component-heading");
     heading.append(
       createElement("h4", "", component.label),
       createElement(
         "strong",
         "risk-component-points",
-        component.available ? `${component.points} / ${component.maxPoints}` : `— / ${component.maxPoints}`,
+        component.available
+          ? `${formatNumber(component.points)} / ${component.maxPoints}`
+          : "Not enough data",
       ),
     );
+    if (isDriver) heading.prepend(createElement("span", "driver-tag", "Main driver"));
     const track = createElement("progress", "risk-component-track");
     track.max = component.maxPoints;
     track.value = component.available && Number.isFinite(Number(component.points))
@@ -852,13 +927,25 @@ function renderRiskComponents(components, profile) {
 
 function renderRiskContext(profile) {
   elements.riskContext.replaceChildren();
+  const peerCount = Number(profile.peer_restaurant_count);
+  const change = Number(profile.routine_score_change);
   const rows = [
-    ["Latest inspection", `${formatDate(profile.latest_inspection_date)} · ${profile.latest_inspection_type || "Type unavailable"}`],
-    ["Inspection events", formatNumber(profile.inspection_count, { integer: true })],
-    ["Critical events", `${formatNumber(profile.critical_inspection_count, { integer: true })} · ${formatPercent(profile.critical_inspection_rate)}`],
-    ["Repeated codes", formatNumber(profile.repeated_violation_code_count, { integer: true })],
+    ["Latest inspection (any type)", `${formatDate(profile.latest_inspection_date)} · ${profile.latest_inspection_type || "Type unavailable"}`],
+    ["Days since latest inspection", `${formatDays(profile.days_since_last_inspection)} · not scored`],
+    [
+      "Change between last two routine inspections",
+      Number.isFinite(change) && profile.routine_score_change !== null
+        ? `${change > 0 ? "+" : ""}${change} points · not scored (no back-test signal)`
+        : "Fewer than two routine inspections",
+    ],
+    [
+      "Same cuisine in this neighborhood",
+      peerCount >= 5 && profile.peer_routine_mean_score !== null
+        ? `Peer routine average ${formatNumber(profile.peer_routine_mean_score)}; ${formatPercent(profile.peer_share_with_better_average, 0)} of ${peerCount} peers have a better average`
+        : "Fewer than five comparable peers",
+    ],
+    ["Critical inspection rate", `${formatPercent(profile.critical_inspection_rate)} · context only`],
     ["Neighborhood", profile.nta_name || "Not matched"],
-    ["Peer sample", Number(profile.peer_restaurant_count) >= 5 ? `${profile.peer_restaurant_count} other restaurants` : "Below five-restaurant minimum"],
     ["Available evidence weight", `${profile.available_weight ?? 0} of 100`],
     ["Methodology", profile.methodology_version || "Unavailable"],
   ];
@@ -909,7 +996,9 @@ function renderRiskProfile(body) {
   elements.riskScoreArc.setAttribute("stroke-dasharray", `${hasScore ? score : 0} 100`);
   elements.riskScoreRing.setAttribute("aria-label", hasScore ? `Risk score ${score} out of 100` : "Risk score unavailable");
   elements.riskBand.className = `risk-band ${tone}`;
-  elements.riskBand.textContent = `${band} band`;
+  elements.riskBand.textContent = ["unavailable", "insufficient_evidence"].includes(profile.risk_band)
+    ? band
+    : `${band} band`;
   elements.riskConfidence.textContent = `${formatEvidenceConfidence(profile.evidence_confidence)} evidence confidence`;
   elements.riskRestaurantName.textContent = profile.dba || "Unnamed restaurant";
   elements.riskRestaurantDetail.textContent = [
@@ -919,6 +1008,10 @@ function renderRiskProfile(body) {
     profile.zipcode,
     `CAMIS ${profile.camis}`,
   ].filter(Boolean).join(" · ");
+  const verdict = buildRiskVerdict(profile, body.components ?? []);
+  elements.riskVerdict.replaceChildren(
+    ...verdict.lines.map((line, index) => createElement(index === 0 ? "strong" : "span", "", line)),
+  );
   renderRiskComponents(body.components ?? [], profile);
   renderRiskContext(profile);
   renderRiskPatterns(body.violationPatterns ?? []);

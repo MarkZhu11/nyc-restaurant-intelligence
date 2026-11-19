@@ -101,16 +101,31 @@ export function concentrationLabel(value) {
   return "highly concentrated";
 }
 
+function latestScored(restaurant) {
+  return hasNumber(restaurant?.latest_scored_score) ? restaurant.latest_scored_score : restaurant?.latest_score;
+}
+
 export function buildHealthSummary(restaurant, riskProfile) {
   const name = restaurantName(restaurant);
   const summary = [];
-  const grade = restaurant.latest_grade ? `Grade ${restaurant.latest_grade}` : "no current grade";
-  const score = hasNumber(restaurant.latest_score) ? `score ${number(restaurant.latest_score)}` : "score unavailable";
-  summary.push(`${name} has ${grade} with a latest inspection ${score}.`);
-
-  if (hasNumber(riskProfile?.risk_score)) {
+  const gradeValue = restaurant.latest_scored_grade ?? restaurant.latest_grade;
+  const grade = gradeValue ? `Grade ${gradeValue}` : "no current grade";
+  const latest = latestScored(restaurant);
+  const score = hasNumber(latest) ? `score ${number(latest)}` : "score unavailable";
+  summary.push(`${name} has ${grade} with a latest scored inspection ${score}.`);
+  if (hasNumber(restaurant.recent_routine_mean_score)) {
     summary.push(
-      `The rules-based current-state profile is ${number(riskProfile.risk_score)} out of 100 (${riskProfile.risk_band || "unavailable"} band) with ${riskProfile.evidence_confidence || "limited"} evidence confidence.`,
+      `Its last ${number(restaurant.recent_routine_count)} routine inspection${Number(restaurant.recent_routine_count) === 1 ? "" : "s"} averaged ${number(restaurant.recent_routine_mean_score, 1)} points (28 or more is the C range).`,
+    );
+  }
+
+  if (hasNumber(riskProfile?.risk_score) && riskProfile.risk_band === "insufficient_evidence") {
+    summary.push(
+      `The triage score is ${number(riskProfile.risk_score)} out of 100, but the inspection history is too thin to assign a band.`,
+    );
+  } else if (hasNumber(riskProfile?.risk_score)) {
+    summary.push(
+      `The back-tested triage score is ${number(riskProfile.risk_score)} out of 100 (${String(riskProfile.risk_band || "unavailable").replace("_", " ")} band) with ${riskProfile.evidence_confidence || "limited"} evidence confidence.`,
     );
   } else {
     summary.push("The current-state risk profile is unavailable because the required evidence is incomplete.");
@@ -120,7 +135,15 @@ export function buildHealthSummary(restaurant, riskProfile) {
     `${number(restaurant.critical_inspection_count)} of ${number(restaurant.inspection_count)} inspection events contained a critical violation; ${number(restaurant.repeated_violation_code_count)} violation codes repeated across inspections.`,
   );
 
-  if (hasNumber(riskProfile?.peer_restaurant_count) && Number(riskProfile.peer_restaurant_count) >= 5) {
+  if (
+    hasNumber(riskProfile?.peer_restaurant_count)
+    && Number(riskProfile.peer_restaurant_count) >= 5
+    && hasNumber(riskProfile.peer_routine_mean_score)
+  ) {
+    summary.push(
+      `Among ${number(riskProfile.peer_restaurant_count)} other same-cuisine restaurants in the neighborhood, the routine-inspection average is ${number(riskProfile.peer_routine_mean_score, 1)}; ${percent(riskProfile.peer_share_with_better_average)} of them have a better average.`,
+    );
+  } else if (hasNumber(riskProfile?.peer_restaurant_count) && Number(riskProfile.peer_restaurant_count) >= 5) {
     summary.push(
       `Its critical-inspection rate is ${percent(restaurant.critical_inspection_rate)}, compared with ${percent(riskProfile.peer_critical_inspection_rate)} across ${number(riskProfile.peer_restaurant_count)} other same-cuisine restaurants in the NTA.`,
     );
@@ -140,11 +163,15 @@ function extrema(restaurants, key, direction) {
 
 export function buildCompetitorSummary(restaurants) {
   if (!restaurants.length) return [];
-  const summary = [`This report compares ${restaurants.length} active restaurants in the current NYC inspection snapshot.`];
-  const lowestScore = extrema(restaurants, "latest_score", "min");
+  const summary = [`This report compares ${restaurants.length} restaurants from the current NYC inspection snapshot.`];
+  const lowestRoutine = extrema(restaurants, "recent_routine_mean_score", "min");
+  const lowestScore = lowestRoutine ? null : extrema(restaurants, "latest_score", "min");
   const lowestCriticalRate = extrema(restaurants, "critical_inspection_rate", "min");
   const highestGradeShare = extrema(restaurants, "grade_a_share", "max");
 
+  if (lowestRoutine) {
+    summary.push(`${restaurantName(lowestRoutine)} has the lowest recent routine-inspection average in the selected set at ${number(lowestRoutine.recent_routine_mean_score, 1)}; lower scores are better and averages compare like-for-like inspection types.`);
+  }
   if (lowestScore) {
     summary.push(`${restaurantName(lowestScore)} has the lowest latest inspection score in the selected set at ${number(lowestScore.latest_score)}; lower scores are better.`);
   }

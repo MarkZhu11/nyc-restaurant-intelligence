@@ -119,6 +119,8 @@
 
         <div id="result-announcement" class="sr-only" aria-live="polite"></div>
 
+        <section id="comparison-takeaways" class="takeaways" aria-live="polite" hidden></section>
+
         <section aria-labelledby="overview-title">
           <h3 id="overview-title" class="subsection-title">Restaurant overview</h3>
           <div id="restaurant-cards" class="restaurant-cards"></div>
@@ -218,7 +220,7 @@
               <p class="step-label">Risk · Step 1</p>
               <h2 id="risk-picker-title">Choose one restaurant</h2>
             </div>
-            <span class="selection-count">Rules v1</span>
+            <span class="selection-count">Rules v2</span>
           </div>
 
           <div class="search-shell">
@@ -282,9 +284,10 @@
               </div>
               <h3 id="risk-restaurant-name">Restaurant</h3>
               <p id="risk-restaurant-detail"></p>
+              <p id="risk-verdict" class="risk-verdict"></p>
               <p class="risk-disclaimer">
-                This is an explainable current-state triage score, not a prediction of the next
-                inspection and not a statement of food safety.
+                A back-tested triage score for prioritizing review. It does not predict a specific
+                inspection and is not a statement of food safety.
               </p>
             </div>
           </div>
@@ -293,7 +296,7 @@
             <div class="subsection-heading">
               <div>
                 <h3 id="risk-components-title">Why this score</h3>
-                <p>Unavailable signals are excluded from the denominator, never converted to zero risk.</p>
+                <p>Largest contributors first. Missing signals are left out of the denominator, never counted as zero risk.</p>
               </div>
             </div>
             <div id="risk-components" class="risk-components"></div>
@@ -303,7 +306,7 @@
             <div class="subsection-heading">
               <div>
                 <h3 id="risk-context-title">Evidence context</h3>
-                <p>Observed values behind the rule components.</p>
+                <p>Shown for context. Only the four components above are scored.</p>
               </div>
             </div>
             <dl id="risk-context" class="risk-context"></dl>
@@ -322,13 +325,13 @@
           <details class="methodology">
             <summary>Scoring thresholds and limitations</summary>
             <div class="methodology-grid">
-              <div><strong>Latest score · 30 points</strong><p>0–13: 0; 14–27: 15; 28+: 30.</p></div>
-              <div><strong>Trend · 10 points</strong><p>10 only when the latest comparable score worsened.</p></div>
-              <div><strong>Critical history · 20 points</strong><p>0 / 7 / 13 / 20 for 0 / 1 / 2 / 3+ critical inspections.</p></div>
-              <div><strong>Repeated codes · 15 points</strong><p>Five points per repeated code, capped at three.</p></div>
-              <div><strong>Non-A history · 10 points</strong><p>Proportional to the B/C share among valid A/B/C grades.</p></div>
-              <div><strong>Recency gap · 5 points</strong><p>0 through 180 days; 2 through 365; 5 above 365.</p></div>
-              <div><strong>Peer benchmark · 10 points</strong><p>Same cuisine and NTA; requires at least five other restaurants.</p></div>
+              <div><strong>Recent routine average · 45 points</strong><p>Average of up to three latest routine initial inspections; scales linearly to the C threshold of 28.</p></div>
+              <div><strong>Latest scored inspection · 25 points</strong><p>Most recent sanitary inspection with a score, on the same 0–28 scale. Unscored administrative and task-force visits are skipped.</p></div>
+              <div><strong>Non-A grades · 20 points</strong><p>Share of B or C grades among valid A, B, or C grades.</p></div>
+              <div><strong>Recent repeats · 10 points</strong><p>Codes cited in at least two of the last three scored inspections, capped at three.</p></div>
+              <div><strong>Bands</strong><p>Low under 25, Watch under 50, Elevated under 75, High 75+. Shown only with moderate or high evidence.</p></div>
+              <div><strong>Evidence</strong><p>Back-test on 14,717 restaurants: AUC 0.69 for a C-range next routine inspection, versus 0.63 for rules v1.</p></div>
+              <div><strong>Context only</strong><p>Score change, days since inspection, critical rate, and neighborhood peers are shown but not scored; none improved the back-test.</p></div>
               <div><strong>Use limit</strong><p>Prioritize review and questions; do not treat this as a compliance decision.</p></div>
             </div>
           </details>

@@ -3,6 +3,7 @@ const riskBandLabels = {
   watch: "Watch",
   elevated: "Elevated",
   high: "High",
+  insufficient_evidence: "Insufficient evidence",
   unavailable: "Unavailable",
 };
 
@@ -39,8 +40,24 @@ export function formatEvidenceConfidence(value) {
   return "Limited";
 }
 
+function score(value) {
+  return Number(value).toLocaleString("en-US", { maximumFractionDigits: 1 });
+}
+
 export function formatRiskObserved(componentId, profile) {
   switch (componentId) {
+    case "routine_average":
+      return Number(profile.recent_routine_count) > 0
+        ? `Average ${score(profile.recent_routine_mean_score)} across ${profile.recent_routine_count} routine inspection${Number(profile.recent_routine_count) === 1 ? "" : "s"}`
+        : "No routine initial inspection on record";
+    case "latest_scored":
+      return profile.latest_scored_score === null || profile.latest_scored_score === undefined
+        ? "No scored inspection available"
+        : `Score ${profile.latest_scored_score}${profile.latest_scored_grade ? ` · Grade ${profile.latest_scored_grade}` : ""} · ${profile.latest_scored_inspection_type || "type unavailable"}`;
+    case "non_a_share":
+      return `${percent(profile.historical_non_a_rate)} of valid grades were B or C`;
+    case "recent_repeats":
+      return `${profile.recent_repeated_code_count ?? 0} code${Number(profile.recent_repeated_code_count) === 1 ? "" : "s"} repeated in the last three scored inspections`;
     case "latest_score":
       return profile.latest_score === null || profile.latest_score === undefined
         ? "No scored inspection available"

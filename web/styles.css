@@ -2071,3 +2071,92 @@ footer {
     padding-top: 0.1in;
   }
 }
+
+/* Result summaries: each tool leads with one plain-language answer. */
+.takeaways {
+  margin: 0 0 28px;
+  padding: 20px 22px;
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--forest);
+  border-radius: 14px;
+  background: var(--surface);
+}
+
+.takeaways-title {
+  margin: 0 0 10px;
+  font-size: 1.05rem;
+}
+
+.takeaway-list {
+  margin: 0;
+  padding-left: 1.1rem;
+  display: grid;
+  gap: 6px;
+}
+
+.takeaway-cautions {
+  margin-top: 14px;
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: var(--amber-soft);
+  color: #5b3a0c;
+  font-size: 0.92rem;
+}
+
+.takeaway-cautions ul {
+  margin: 6px 0 0;
+  padding-left: 1.1rem;
+}
+
+.comparison-table td.is-best {
+  background: var(--mint);
+  box-shadow: inset 3px 0 0 var(--forest);
+}
+
+.stacked-value {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+}
+
+.stacked-value small {
+  color: var(--muted);
+}
+
+.risk-verdict {
+  display: grid;
+  gap: 4px;
+  margin: 12px 0 0;
+  max-width: 62ch;
+  text-wrap: pretty;
+}
+
+.risk-verdict strong {
+  font-size: 1.08rem;
+}
+
+.risk-verdict span {
+  color: var(--muted);
+}
+
+.risk-component.is-driver {
+  border-color: var(--amber);
+  box-shadow: inset 0 3px 0 var(--amber);
+}
+
+.driver-tag {
+  flex-basis: 100%;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--amber);
+}
+
+.risk-component.is-unavailable .risk-component-points {
+  font-weight: 500;
+  color: var(--muted);
+}
+
+.risk-component.is-driver .risk-component-heading {
+  flex-wrap: wrap;
+}

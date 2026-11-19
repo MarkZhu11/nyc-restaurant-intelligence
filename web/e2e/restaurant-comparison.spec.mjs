@@ -29,6 +29,12 @@ const comparison = {
       address: "59-10 MYRTLE AVENUE",
       latest_grade: "A",
       latest_score: 10,
+      latest_scored_score: 10,
+      latest_scored_grade: "A",
+      latest_scored_inspection_date: "2026-10-15",
+      latest_scored_inspection_type: "Cycle Inspection / Re-inspection",
+      recent_routine_mean_score: 22.5,
+      recent_routine_count: 2,
       latest_inspection_date: "2026-10-15",
       latest_inspection_type: "Cycle Inspection / Re-inspection",
       days_since_last_inspection: 15,
@@ -58,6 +64,12 @@ const comparison = {
       address: "1758 VICTORY BOULEVARD",
       latest_grade: "A",
       latest_score: 13,
+      latest_scored_score: 13,
+      latest_scored_grade: "A",
+      latest_scored_inspection_date: "2025-11-24",
+      latest_scored_inspection_type: "Cycle Inspection / Re-inspection",
+      recent_routine_mean_score: 23,
+      recent_routine_count: 1,
       latest_inspection_date: "2025-11-24",
       latest_inspection_type: "Cycle Inspection / Re-inspection",
       days_since_last_inspection: 340,
@@ -107,37 +119,30 @@ const riskResponse = {
     graded_inspection_count: 2,
     non_a_inspection_count: 0,
     historical_non_a_rate: 0,
-    recent_scored_score: 10,
-    previous_scored_score: 28,
-    recent_score_change: -18,
-    score_trend_comparable: true,
+    recent_repeated_code_count: 1,
+    latest_routine_score: 28,
+    previous_routine_score: 17,
+    routine_score_change: 11,
     peer_restaurant_count: 23,
-    peer_inspection_count: 73,
-    peer_critical_inspection_count: 59,
-    peer_critical_inspection_rate: 0.8082,
-    latest_score_points: 0,
-    score_trend_points: 0,
-    critical_history_points: 20,
-    repeated_violation_points: 10,
-    non_a_history_points: 0,
-    inspection_recency_points: 0,
-    peer_benchmark_points: 10,
-    raw_risk_points: 40,
+    peer_routine_mean_score: 18.17,
+    peer_share_with_better_average: 0.6957,
+    routine_average_points: 36.2,
+    latest_scored_points: 8.9,
+    non_a_share_points: 0,
+    recent_repeat_points: 3.3,
+    raw_risk_points: 48.4,
     available_weight: 100,
-    risk_score: 40,
+    risk_score: 48,
     risk_band: "watch",
     evidence_confidence: "high",
-    methodology_version: "risk_rules_v1_2026_11",
+    methodology_version: "risk_rules_v2_2026_11",
     is_predictive: false,
   },
   components: [
-    { id: "latest_score", label: "Latest inspection score", description: "DOHMH A/B/C score thresholds; lower is better.", points: 0, maxPoints: 30, available: true },
-    { id: "score_trend", label: "Recent score direction", description: "Two comparable scored events.", points: 0, maxPoints: 10, available: true },
-    { id: "critical_history", label: "Critical violation history", description: "Critical inspection events.", points: 20, maxPoints: 20, available: true },
-    { id: "repeated_violations", label: "Repeated violation codes", description: "Repeated codes.", points: 10, maxPoints: 15, available: true },
-    { id: "non_a_history", label: "Historical non-A share", description: "B or C grade share.", points: 0, maxPoints: 10, available: true },
-    { id: "inspection_recency", label: "Inspection recency gap", description: "Monitoring gap.", points: 0, maxPoints: 5, available: true },
-    { id: "peer_benchmark", label: "Cuisine + neighborhood benchmark", description: "Peer critical rate.", points: 10, maxPoints: 10, available: true },
+    { id: "routine_average", label: "Recent routine inspection average", description: "Average of up to three routine initial inspections.", points: 36.2, maxPoints: 45, available: true },
+    { id: "latest_scored", label: "Latest scored inspection", description: "Most recent scored inspection.", points: 8.9, maxPoints: 25, available: true },
+    { id: "non_a_share", label: "Historical non-A grades", description: "B or C grade share.", points: 0, maxPoints: 20, available: true },
+    { id: "recent_repeats", label: "Recently repeated violations", description: "Codes in two of the last three scored inspections.", points: 3.3, maxPoints: 10, available: true },
   ],
   violationPatterns: comparison.violationPatterns.slice(0, 1),
 };
@@ -206,6 +211,10 @@ test("completes the restaurant comparison workflow", async ({ page }) => {
   await expect(cards.getByRole("heading", { name: "JOE & JOHN'S PIZZERIA" })).toBeVisible();
   await expect(cards.getByRole("heading", { name: "JOE & PAT'S" })).toBeVisible();
   await expect(page.locator("#metrics-table").getByText("Critical inspection rate", { exact: true })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "At a glance" })).toBeVisible();
+  await expect(page.locator("#comparison-takeaways")).toContainText("no clear leader on inspections");
+  await expect(page.locator("#comparison-takeaways")).toContainText("fewer than two routine inspections");
+  await expect(page.locator("#metrics-table td.is-best").first()).toBeVisible();
   await expect(page.getByText("Ridgewood", { exact: true }).first()).toBeVisible();
 
   const widths = await page.evaluate(() => ({
@@ -239,11 +248,13 @@ test("completes the explainable inspection risk workflow", async ({ page }) => {
   await page.getByRole("button", { name: "Analyze inspection risk" }).click();
 
   await expect(page.getByRole("heading", { name: "Inspection risk profile" })).toBeVisible();
-  await expect(page.locator("#risk-score-ring")).toHaveAttribute("aria-label", "Risk score 40 out of 100");
+  await expect(page.locator("#risk-score-ring")).toHaveAttribute("aria-label", "Risk score 48 out of 100");
   await expect(page.getByText("Watch band", { exact: true })).toBeVisible();
   await expect(page.getByText("High evidence confidence", { exact: true })).toBeVisible();
-  await expect(page.getByRole("heading", { name: "Critical violation history" })).toBeVisible();
-  await expect(page.locator(".risk-disclaimer")).toContainText("not a prediction of the next inspection");
+  await expect(page.getByRole("heading", { name: "Recent routine inspection average" })).toBeVisible();
+  await expect(page.locator("#risk-verdict")).toContainText("of restaurants in this band scored 28 or more");
+  await expect(page.getByText("Main driver", { exact: true }).first()).toBeVisible();
+  await expect(page.locator(".risk-disclaimer")).toContainText("does not predict a specific inspection");
 
   const widths = await page.evaluate(() => ({
     client: document.documentElement.clientWidth,
@@ -273,7 +284,7 @@ test("generates a restaurant health and risk profile", async ({ page }) => {
 
   await expect(report.getByText("Restaurant Health and Risk Profile", { exact: true })).toBeVisible();
   await expect(report.locator("#generated-report-title")).toHaveText("JOE & JOHN'S PIZZERIA");
-  await expect(report.getByText("40 / 100", { exact: true })).toBeVisible();
+  await expect(report.getByText("48 / 100", { exact: true })).toBeVisible();
   await expect(report.getByRole("heading", { name: "Recent inspection history" })).toBeVisible();
   await expect(report.getByRole("button", { name: "Print / Save as PDF" })).toBeVisible();
 

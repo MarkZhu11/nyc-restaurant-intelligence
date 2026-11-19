@@ -401,7 +401,8 @@ export function initReportGenerator({ functionUrl, requestJson, createElement })
     const snapshot = reportSection("Current snapshot");
     snapshot.append(metricGrid([
       { label: "Latest grade", value: restaurant.latest_grade || "—", note: formatDate(restaurant.latest_inspection_date) },
-      { label: "Latest score", value: formatNumber(restaurant.latest_score, { integer: true }), note: "Lower is better" },
+      { label: "Latest scored inspection", value: formatNumber(restaurant.latest_scored_score ?? restaurant.latest_score, { integer: true }), note: "Lower is better" },
+      { label: "Recent routine average", value: formatNumber(restaurant.recent_routine_mean_score), note: "Up to three routine inspections" },
       { label: "Risk profile", value: risk.risk_score === null ? "—" : `${risk.risk_score} / 100`, note: `${formatRiskBand(risk.risk_band)} · ${formatEvidenceConfidence(risk.evidence_confidence)} confidence` },
       { label: "Critical event rate", value: formatPercent(restaurant.critical_inspection_rate), note: `${restaurant.critical_inspection_count ?? "—"} of ${restaurant.inspection_count ?? "—"} events` },
       { label: "Since inspection", value: formatDays(restaurant.days_since_last_inspection), note: "From source data date" },
@@ -460,7 +461,8 @@ export function initReportGenerator({ functionUrl, requestJson, createElement })
     const headers = ["Metric", ...restaurants.map((restaurant) => restaurant.dba || restaurant.camis)];
     overview.append(reportTable(headers, [
       ["Latest grade", ...restaurants.map((restaurant) => restaurant.latest_grade || "—")],
-      ["Latest score", ...restaurants.map((restaurant) => formatNumber(restaurant.latest_score, { integer: true }))],
+      ["Latest scored inspection", ...restaurants.map((restaurant) => formatNumber(restaurant.latest_scored_score ?? restaurant.latest_score, { integer: true }))],
+      ["Recent routine average", ...restaurants.map((restaurant) => formatNumber(restaurant.recent_routine_mean_score))],
       ["Days since inspection", ...restaurants.map((restaurant) => formatDays(restaurant.days_since_last_inspection))],
       ["Critical-inspection rate", ...restaurants.map((restaurant) => formatPercent(restaurant.critical_inspection_rate))],
       ["Repeated violation codes", ...restaurants.map((restaurant) => formatNumber(restaurant.repeated_violation_code_count, { integer: true }))],
@@ -530,7 +532,7 @@ export function initReportGenerator({ functionUrl, requestJson, createElement })
     anchor.append(definitionGrid([
       ["Restaurant", restaurant.dba || restaurant.camis],
       ["Cuisine", restaurant.cuisine_description || "—"],
-      ["Latest grade / score", `${restaurant.latest_grade || "—"} / ${formatNumber(restaurant.latest_score, { integer: true })}`],
+      ["Latest grade / scored inspection", `${restaurant.latest_scored_grade || restaurant.latest_grade || "—"} / ${formatNumber(restaurant.latest_scored_score ?? restaurant.latest_score, { integer: true })}`],
       ["Same-cuisine peer group", formatNumber(restaurant.peer_group_size, { integer: true })],
       ["Critical-inspection rate", formatPercent(restaurant.critical_inspection_rate)],
       ["Outdoor dining", formatOutdoorStatus(restaurant.outdoor_dining_status)],
