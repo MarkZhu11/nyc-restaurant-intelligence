@@ -1,5 +1,6 @@
 .PHONY: bootstrap tool-versions verify validate pipeline
 .PHONY: enrichment enrichment-geography market-trends attention-signals two-sided-trends weekly-market-trends trend-discovery discovery-history trend-discovery-benchmark audit-trend-discovery
+.PHONY: test-web test-e2e build-web verify-web serve-web
 .PHONY: trend-dashboard trend-api check-supabase publish-supabase publish-enrichment publish-market-trends publish-weekly-market-trends publish-trend-discovery
 
 PYTHON ?= .venv/bin/python
@@ -83,3 +84,17 @@ publish-weekly-market-trends:
 
 publish-trend-discovery:
 	$(PYTHON) -m src.publish_trend_discovery
+
+test-web:
+	npm run test:web
+
+test-e2e:
+	npm run test:e2e
+
+build-web:
+	npm run build:web
+
+verify-web: test-web build-web test-e2e
+
+serve-web:
+	npm run serve:web

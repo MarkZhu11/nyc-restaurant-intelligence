@@ -6,6 +6,9 @@ __pycache__/
 .ruff_cache/
 .coverage
 htmlcov/
+artifacts/
+playwright-report/
+test-results/
 build/
 dist/
 # The Sites dashboard is a buildless static application; its dist directory is source.
