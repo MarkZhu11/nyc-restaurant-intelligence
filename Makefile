@@ -1,5 +1,6 @@
 .PHONY: bootstrap tool-versions verify validate pipeline
 .PHONY: enrichment enrichment-geography market-trends attention-signals two-sided-trends weekly-market-trends trend-discovery discovery-history trend-discovery-benchmark audit-trend-discovery
+.PHONY: public-context public-context-replay
 .PHONY: test-web test-e2e build-web verify-web serve-web
 .PHONY: trend-dashboard trend-api check-supabase publish-supabase publish-enrichment publish-market-trends publish-weekly-market-trends publish-trend-discovery
 
@@ -57,6 +58,12 @@ audit-trend-discovery:
 
 publish-discovery-history:
 	$(PYTHON) -m src.discovery_history_backfill --bundle $${DISCOVERY_HISTORY_BUNDLE:?set DISCOVERY_HISTORY_BUNDLE} --publish
+
+public-context:
+	$(PYTHON) -m src.public_context --extract
+
+public-context-replay:
+	$(PYTHON) -m src.public_context
 
 two-sided-trends:
 	$(PYTHON) -m src.two_sided_trends

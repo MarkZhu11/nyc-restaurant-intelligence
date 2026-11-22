@@ -26,6 +26,7 @@
 | 14 · Trend Validity Sprint | 本地验证 | 供给语义安全、8 NTA 人工复核、67 条真实 RSS benchmark、Matcha attention/menu spike |
 | 15 · Trend Discovery | 生产可用 MVP | General-feed discovery、12 周真实历史、60 条人工 benchmark、人工晋升、只读 Dashboard |
 | 16 · Unified Portal | 完成 | Restaurant Intelligence 主入口、四个工具子页面、统一导航、可部署静态 bundle 与 LaTeX 周报 |
+| 17 · Public Context & Policy | Pipeline + 测试 | 311 食品投诉、SLA 酒牌、NYS 餐饮应税销售、City Record 规则公告、Federal Register、NYC Council Legistar（需 token） |
 
 前三阶段检查结果见 [reports/stages_01_03_completion_report.md](reports/stages_01_03_completion_report.md)。
 阶段 04 检查结果见 [reports/stage04_completion_report.md](reports/stage04_completion_report.md)。
@@ -46,6 +47,15 @@ Stage 01–11 的 core pipeline 只处理一个官方数据源：
 Stage 12 在独立、版本化的 enrichment layer 中加入 NTA、ACS 与 Dining Out；它不改变
 core 三表粒度。Stage 13–15 增加 Market Trend vertical slice、validity spike、自动候选发现
 和 owner-only Dashboard；真实消费需求、预测模型与完整选址评分仍不在当前能力范围内。
+
+Stage 17 在独立的 public context layer 中加入更多免费公开数据与政策层来源（311 食品投诉、
+SLA 酒牌、NYS 餐饮应税销售，以及 City Record、Federal Register、NYC Council 的规则与立法）。
+来源调研、口径和限制见 [docs/public_context_sources.md](docs/public_context_sources.md)：
+
+```bash
+make public-context          # 抓取全部来源并构建
+make public-context-replay   # 用最新的本地来源快照重新构建
+```
 
 ## 数据层
 
