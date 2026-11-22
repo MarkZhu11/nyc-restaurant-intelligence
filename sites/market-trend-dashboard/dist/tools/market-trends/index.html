@@ -12,14 +12,16 @@
   </head>
   <body>
     <a class="skip-link" href="#workspace">Skip to market intelligence workspace</a>
-    <header class="masthead">
+    <header class="appbar">
       <a class="brand" href="../../index.html" aria-label="Restaurant Intelligence home">
-        <span class="brand-mark" aria-hidden="true">GS</span>
-        <span>Restaurant Intelligence / Market Trends</span>
+        <span class="brand-mark" aria-hidden="true">RI</span>
+        <span class="brand-name">Restaurant Intelligence <small>NYC</small></span>
       </a>
-      <nav class="portal-links" aria-label="Platform navigation">
-        <a href="../../index.html">All tools</a>
-        <a href="../restaurant/index.html?tool=comparison">Dataset tools</a>
+      <nav class="tool-switch" aria-label="Platform navigation">
+        <a class="tool-tab" href="../restaurant/index.html?tool=comparison"><span class="tool-tab-index" aria-hidden="true">01</span> Restaurant comparison</a>
+        <a class="tool-tab" href="../restaurant/index.html?tool=risk"><span class="tool-tab-index" aria-hidden="true">02</span> Inspection risk analyzer</a>
+        <a class="tool-tab" href="../restaurant/index.html?tool=report"><span class="tool-tab-index" aria-hidden="true">03</span> Customer report generator</a>
+        <a class="tool-tab is-active" href="./index.html" aria-current="page"><span class="tool-tab-index" aria-hidden="true">04</span> Market trends</a>
       </nav>
       <div class="live-indicator" id="live-indicator"><span aria-hidden="true"></span> Connecting</div>
     </header>
@@ -27,9 +29,9 @@
     <section class="catalog-band" aria-labelledby="workspace-heading">
       <div class="catalog-inner">
         <div>
-          <p class="eyebrow">Discovery + monitoring</p>
-          <h1 id="workspace-heading">Find signals before they become tracked trends.</h1>
-          <p class="catalog-intro">General NYC restaurant feeds surface candidates first. Human-reviewed topics then move into cross-week monitoring.</p>
+          <p class="eyebrow">04 · Market trends · Discovery + monitoring</p>
+          <h1 id="workspace-heading">Which market signals deserve a closer look this week?</h1>
+          <p class="catalog-intro">General NYC restaurant feeds surface candidates first. Human-reviewed topics then move into cross-week monitoring. Attention, supply, menu, and demand are always stated separately.</p>
         </div>
         <div>
           <nav id="workspace-tabs" class="workspace-tabs" aria-label="Market trend workspace">
