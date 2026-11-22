@@ -67,7 +67,20 @@ export function groupBy(rows, key) {
   }, new Map());
 }
 
-export function buildTrendGeometry(rows, width = 360, height = 190, padding = 34) {
+/**
+ * Shared y-domain for small-multiple score charts. Starting at zero and
+ * reaching at least the C threshold keeps the A/B/C grade bands visible and
+ * makes charts for different restaurants directly comparable.
+ */
+export function sharedScoreDomain(rows) {
+  const scores = rows
+    .filter((row) => hasValue(row.score) && Number.isFinite(Number(row.score)))
+    .map((row) => Number(row.score));
+  const top = scores.length ? Math.max(...scores) : 0;
+  return { min: 0, max: Math.max(35, Math.ceil(top / 5) * 5 + 5) };
+}
+
+export function buildTrendGeometry(rows, width = 360, height = 190, padding = 34, domain = null) {
   const usable = rows
     .filter((row) => hasValue(row.score) && Number.isFinite(Number(row.score)))
     .map((row) => ({ ...row, score: Number(row.score) }));
@@ -77,8 +90,8 @@ export function buildTrendGeometry(rows, width = 360, height = 190, padding = 34
   const scores = usable.map((row) => row.score);
   const rawMin = Math.min(...scores);
   const rawMax = Math.max(...scores);
-  const min = Math.max(0, Math.floor(rawMin / 5) * 5 - 5);
-  const max = Math.max(min + 10, Math.ceil(rawMax / 5) * 5 + 5);
+  const min = domain ? domain.min : Math.max(0, Math.floor(rawMin / 5) * 5 - 5);
+  const max = domain ? domain.max : Math.max(min + 10, Math.ceil(rawMax / 5) * 5 + 5);
   const xSpan = width - padding * 2;
   const ySpan = height - padding * 2;
 

@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="referrer" content="strict-origin-when-cross-origin">
-    <meta name="theme-color" content="#0c513f">
+    <meta name="theme-color" content="#14201c">
     <meta
       http-equiv="Content-Security-Policy"
       content="default-src 'self'; connect-src 'self' https://imxisobtuataudxfpuyf.supabase.co; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'"
@@ -18,478 +18,575 @@
     <link rel="stylesheet" href="./styles.css">
   </head>
   <body>
-    <a class="skip-link" href="#comparison-results">Skip to comparison</a>
+    <a class="skip-link" href="#workspace">Skip to workspace</a>
 
-    <header class="site-header">
+    <header class="appbar">
       <a class="brand" href="../../index.html" aria-label="Restaurant Intelligence home">
-        <span class="brand-mark" aria-hidden="true">NYC</span>
-        <span>
-          <strong>Restaurant Intelligence</strong>
-          <small>Inspection & neighborhood data</small>
-        </span>
+        <span class="brand-mark" aria-hidden="true">RI</span>
+        <span class="brand-name">Restaurant Intelligence <small>NYC</small></span>
       </a>
-      <nav class="portal-links" aria-label="Platform navigation">
-        <a href="../../index.html">All tools</a>
-        <a href="../market-trends/index.html">Market trends</a>
-      </nav>
-      <span class="release-pill">Dataset tools</span>
-    </header>
-
-    <main>
-      <section class="hero" aria-labelledby="page-title">
-        <div class="hero-copy">
-          <p class="eyebrow">Evidence before assumptions</p>
-          <h1 id="page-title">Turn inspection history into decisions.</h1>
-          <p class="hero-lede">
-            Compare two to four active NYC restaurants, or examine one restaurant through an
-            explainable risk profile. Every result uses the same validated inspection and
-            neighborhood snapshot, then turn the evidence into a client-ready report.
-          </p>
-        </div>
-        <aside class="hero-note" aria-label="How to read the inspection score">
-          <span class="note-icon" aria-hidden="true">↓</span>
-          <div>
-            <strong>Lower inspection scores are better.</strong>
-            <p>Missing values stay missing. They are never converted to zero.</p>
-          </div>
-        </aside>
-      </section>
-
       <nav class="tool-switch" aria-label="Restaurant intelligence tools">
         <button class="tool-tab is-active" type="button" data-tool="comparison" aria-pressed="true">
-          Restaurant comparison
+          <span class="tool-tab-index" aria-hidden="true">01</span> Restaurant comparison
         </button>
         <button class="tool-tab" type="button" data-tool="risk" aria-pressed="false">
-          Inspection risk analyzer
+          <span class="tool-tab-index" aria-hidden="true">02</span> Inspection risk analyzer
         </button>
         <button class="tool-tab" type="button" data-tool="report" aria-pressed="false">
-          Customer report generator
+          <span class="tool-tab-index" aria-hidden="true">03</span> Customer report generator
         </button>
+        <a class="tool-tab tool-tab-link" href="../market-trends/index.html">
+          <span class="tool-tab-index" aria-hidden="true">04</span> Market trends
+        </a>
       </nav>
+      <a class="appbar-link" href="../../index.html">All tools</a>
+    </header>
 
-      <section id="comparison-tool" class="picker-panel" aria-labelledby="picker-title">
-        <div class="section-heading compact">
-          <div>
-            <p class="step-label">Step 1</p>
-            <h2 id="picker-title">Choose restaurants</h2>
+    <main id="workspace">
+      <!-- ───────────────────────────── 01 · Comparison ───────────────────────────── -->
+      <section id="comparison-tool" class="tool-view" aria-labelledby="comparison-question">
+        <header class="tool-header">
+          <div class="tool-question">
+            <p class="tool-kicker">01 · Restaurant comparison</p>
+            <h1 id="comparison-question">Which of these restaurants has the stronger inspection record?</h1>
           </div>
-          <span id="selection-count" class="selection-count">0 of 4 selected</span>
-        </div>
+          <ul class="reading-rules" aria-label="How to read these numbers">
+            <li><span class="rule-glyph" aria-hidden="true">↓</span> Lower inspection score is better</li>
+            <li><span class="rule-glyph" aria-hidden="true">—</span> Missing stays missing, never zero</li>
+            <li><span class="rule-glyph" aria-hidden="true">n</span> Rates count inspection events</li>
+          </ul>
+        </header>
 
-        <div class="search-shell">
-          <label for="restaurant-search">Search by restaurant name, 8-digit CAMIS, or ZIP code</label>
-          <div class="search-control">
-            <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20">
-              <path d="m21 21-4.35-4.35m2.35-5.15A7.5 7.5 0 1 1 4 11.5a7.5 7.5 0 0 1 15 0Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-            </svg>
-            <input
-              id="restaurant-search"
-              type="search"
-              autocomplete="off"
-              placeholder="Try “Joe's Pizza” or “10001”"
-              aria-controls="search-results"
-              aria-expanded="false"
-            >
-            <span id="search-spinner" class="spinner" hidden aria-label="Searching"></span>
-          </div>
-          <div id="search-results" class="search-results" role="listbox" hidden></div>
-        </div>
-
-        <div id="selected-restaurants" class="selected-restaurants" aria-live="polite">
-          <p class="selection-placeholder">Select at least two restaurants to begin.</p>
-        </div>
-
-        <div class="picker-actions">
-          <p id="picker-message" class="helper-text" aria-live="polite"></p>
-          <button id="compare-button" class="primary-button" type="button" disabled>
-            Compare selected restaurants
-          </button>
-        </div>
-      </section>
-
-      <section id="comparison-results" class="comparison-results" aria-labelledby="results-title" hidden>
-        <div class="section-heading results-heading">
-          <div>
-            <p class="step-label">Step 2</p>
-            <h2 id="results-title">Comparison</h2>
-            <p id="data-version" class="data-version"></p>
-          </div>
-          <button id="change-selection" class="secondary-button" type="button">Change selection</button>
-        </div>
-
-        <div id="result-announcement" class="sr-only" aria-live="polite"></div>
-
-        <section id="comparison-takeaways" class="takeaways" aria-live="polite" hidden></section>
-
-        <section aria-labelledby="overview-title">
-          <h3 id="overview-title" class="subsection-title">Restaurant overview</h3>
-          <div id="restaurant-cards" class="restaurant-cards"></div>
-        </section>
-
-        <section class="result-section" aria-labelledby="metrics-title">
-          <div class="subsection-heading">
-            <div>
-              <h3 id="metrics-title">Core inspection metrics</h3>
-              <p>Rates use inspection events as the denominator, not violation rows.</p>
-            </div>
-          </div>
-          <div class="table-scroll">
-            <table id="metrics-table" class="comparison-table">
-              <thead></thead>
-              <tbody></tbody>
-            </table>
-          </div>
-        </section>
-
-        <section class="result-section" aria-labelledby="trend-title">
-          <div class="subsection-heading">
-            <div>
-              <h3 id="trend-title">Recent inspection score trend</h3>
-              <p>Up to five most recent inspections; only inspections with a score are plotted.</p>
-            </div>
-          </div>
-          <div id="trend-grid" class="trend-grid"></div>
-        </section>
-
-        <section class="result-section" aria-labelledby="violations-title">
-          <div class="subsection-heading">
-            <div>
-              <h3 id="violations-title">Repeated violation patterns</h3>
-              <p>A code appears here only when cited in at least two distinct inspections.</p>
-            </div>
-          </div>
-          <div id="violation-grid" class="violation-grid"></div>
-        </section>
-
-        <section class="result-section" aria-labelledby="neighborhood-title">
-          <div class="subsection-heading">
-            <div>
-              <h3 id="neighborhood-title">Neighborhood context</h3>
-              <p>NTA metrics use 2020 geography and additive 2024 ACS measures.</p>
-            </div>
-          </div>
-          <div class="table-scroll">
-            <table id="neighborhood-table" class="comparison-table">
-              <thead></thead>
-              <tbody></tbody>
-            </table>
-          </div>
-          <p class="income-note">
-            Median household income is intentionally not shown: the source is tract-level and
-            tract medians cannot be summed or averaged into a valid NTA median.
-          </p>
-        </section>
-
-        <details class="methodology">
-          <summary>Metric definitions and limitations</summary>
-          <div class="methodology-grid">
-            <div>
-              <strong>Critical inspection rate</strong>
-              <p>Inspections with at least one critical violation divided by all inspections.</p>
-            </div>
-            <div>
-              <strong>Repeated violation code</strong>
-              <p>The same code cited in two or more distinct inspection events.</p>
-            </div>
-            <div>
-              <strong>Outdoor dining</strong>
-              <p>Confirmed means an auto-accepted entity match. No match does not mean ineligible.</p>
-            </div>
-            <div>
-              <strong>Data scope</strong>
-              <p>The DOHMH source covers active establishments and is not an openings/closures dataset.</p>
-            </div>
-            <div>
-              <strong>Inspection trend</strong>
-              <p>Different inspection programs are plotted but are not labeled as improvement or worsening.</p>
-            </div>
-          </div>
-        </details>
-      </section>
-
-      <section id="error-panel" class="error-panel" role="alert" hidden>
-        <strong>We couldn't load this comparison.</strong>
-        <p id="error-message"></p>
-        <button id="retry-button" class="secondary-button" type="button">Try again</button>
-      </section>
-
-      <section id="risk-tool" class="risk-tool" hidden>
-        <section class="picker-panel" aria-labelledby="risk-picker-title">
-          <div class="section-heading compact">
-            <div>
-              <p class="step-label">Risk · Step 1</p>
-              <h2 id="risk-picker-title">Choose one restaurant</h2>
-            </div>
-            <span class="selection-count">Rules v2</span>
-          </div>
-
-          <div class="search-shell">
-            <label for="risk-search">Search by restaurant name, 8-digit CAMIS, or ZIP code</label>
-            <div class="search-control">
-              <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20">
-                <path d="m21 21-4.35-4.35m2.35-5.15A7.5 7.5 0 1 1 4 11.5a7.5 7.5 0 0 1 15 0Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-              </svg>
-              <input
-                id="risk-search"
-                type="search"
-                autocomplete="off"
-                placeholder="Try “Joe's Pizza” or “50043922”"
-                aria-controls="risk-search-results"
-                aria-expanded="false"
-              >
-              <span id="risk-search-spinner" class="spinner" hidden aria-label="Searching"></span>
-            </div>
-            <div id="risk-search-results" class="search-results" role="listbox" hidden></div>
-          </div>
-
-          <div id="risk-selected" class="selected-restaurants" aria-live="polite">
-            <p class="selection-placeholder">Select one restaurant to calculate its profile.</p>
-          </div>
-
-          <div class="picker-actions">
-            <p id="risk-picker-message" class="helper-text" aria-live="polite"></p>
-            <button id="risk-button" class="primary-button" type="button" disabled>
-              Analyze inspection risk
-            </button>
-          </div>
-        </section>
-
-        <section id="risk-results" class="comparison-results risk-results" aria-labelledby="risk-results-title" hidden>
-          <div class="section-heading results-heading">
-            <div>
-              <p class="step-label">Risk · Step 2</p>
-              <h2 id="risk-results-title">Inspection risk profile</h2>
-              <p id="risk-data-version" class="data-version"></p>
-            </div>
-            <button id="risk-change-selection" class="secondary-button" type="button">Change restaurant</button>
-          </div>
-
-          <div id="risk-announcement" class="sr-only" aria-live="polite"></div>
-
-          <div class="risk-hero">
-            <div id="risk-score-ring" class="risk-score-ring" aria-label="Risk score unavailable">
-              <svg class="risk-score-chart" viewBox="0 0 42 42" aria-hidden="true">
-                <circle class="risk-score-track" cx="21" cy="21" r="15.9155" pathLength="100"></circle>
-                <circle id="risk-score-arc" class="risk-score-arc" cx="21" cy="21" r="15.9155" pathLength="100" stroke-dasharray="0 100"></circle>
-              </svg>
-              <span class="risk-score-copy">
-                <strong id="risk-score-value">—</strong>
-                <small>out of 100</small>
-              </span>
-            </div>
-            <div class="risk-summary">
-              <div class="risk-summary-badges">
-                <span id="risk-band" class="risk-band">Unavailable</span>
-                <span id="risk-confidence" class="confidence-badge">Limited evidence</span>
+        <div class="workspace">
+          <aside class="rail">
+            <section class="picker-panel" aria-labelledby="picker-title">
+              <div class="panel-heading">
+                <div>
+                  <p class="step-label">Step 1 · Inputs</p>
+                  <h2 id="picker-title">Choose restaurants</h2>
+                </div>
+                <span id="selection-count" class="selection-count">0 of 4 selected</span>
               </div>
-              <h3 id="risk-restaurant-name">Restaurant</h3>
-              <p id="risk-restaurant-detail"></p>
-              <p id="risk-verdict" class="risk-verdict"></p>
-              <p class="risk-disclaimer">
-                A back-tested triage score for prioritizing review. It does not predict a specific
-                inspection and is not a statement of food safety.
+
+              <div class="search-shell">
+                <label for="restaurant-search">Search by restaurant name, 8-digit CAMIS, or ZIP code</label>
+                <div class="search-control">
+                  <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18">
+                    <path d="m21 21-4.35-4.35m2.35-5.15A7.5 7.5 0 1 1 4 11.5a7.5 7.5 0 0 1 15 0Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                  </svg>
+                  <input
+                    id="restaurant-search"
+                    type="search"
+                    autocomplete="off"
+                    placeholder="Try “Joe's Pizza” or “10001”"
+                    aria-controls="search-results"
+                    aria-expanded="false"
+                  >
+                  <span id="search-spinner" class="spinner" hidden aria-label="Searching"></span>
+                </div>
+                <div id="search-results" class="search-results" role="listbox" hidden></div>
+              </div>
+
+              <div id="selected-restaurants" class="selected-restaurants" aria-live="polite">
+                <p class="selection-placeholder">Select at least two restaurants to begin.</p>
+              </div>
+
+              <div class="picker-actions">
+                <p id="picker-message" class="helper-text" aria-live="polite"></p>
+                <button id="compare-button" class="primary-button" type="button" disabled>
+                  Compare selected restaurants
+                </button>
+              </div>
+            </section>
+
+            <dl class="rail-sources" aria-label="Evidence used by this tool">
+              <div><dt>Inspections</dt><dd>DOHMH <code>43nn-pn8j</code></dd></div>
+              <div><dt>Geography</dt><dd>2020 NTA <code>9nt8-h7nd</code></dd></div>
+              <div><dt>Demographics</dt><dd>ACS 2024 5-year</dd></div>
+              <div><dt>Outdoor dining</dt><dd>Dining Out NYC <code>fpeh-f7ci</code></dd></div>
+            </dl>
+          </aside>
+
+          <div class="canvas">
+            <section class="empty-canvas" aria-labelledby="comparison-empty-title">
+              <p class="step-label">Step 2 · Evidence</p>
+              <h2 id="comparison-empty-title">Pick two to four restaurants to open the ledger.</h2>
+              <p>
+                Each restaurant gets its own column. Every number below is read from the same validated
+                snapshot, and the snapshot ID is printed on the result so it can be traced later.
               </p>
-            </div>
+              <ol class="preview-list">
+                <li><strong>At a glance</strong><span>A plain-language answer, with cautions when evidence is thin.</span></li>
+                <li><strong>Core inspection metrics</strong><span>Grades, routine averages, critical rate; the best value is marked.</span></li>
+                <li><strong>Score trend</strong><span>Up to five scored inspections per restaurant.</span></li>
+                <li><strong>Repeated violations</strong><span>Codes cited in at least two distinct inspections.</span></li>
+                <li><strong>Neighborhood context</strong><span>NTA density, demographics, and commute mix.</span></li>
+              </ol>
+            </section>
+
+            <section id="comparison-results" class="comparison-results" aria-labelledby="results-title" hidden>
+              <div class="results-heading">
+                <div>
+                  <p class="step-label">Step 2 · Evidence</p>
+                  <h2 id="results-title">Comparison</h2>
+                  <p id="data-version" class="data-version"></p>
+                </div>
+                <button id="change-selection" class="secondary-button" type="button">Change selection</button>
+              </div>
+
+              <div id="result-announcement" class="sr-only" aria-live="polite"></div>
+
+              <section id="comparison-takeaways" class="takeaways" aria-live="polite" hidden></section>
+
+              <section class="result-section" aria-labelledby="overview-title">
+                <div class="subsection-heading">
+                  <h3 id="overview-title">Restaurant overview</h3>
+                </div>
+                <div id="restaurant-cards" class="restaurant-cards"></div>
+              </section>
+
+              <section class="result-section" aria-labelledby="metrics-title">
+                <div class="subsection-heading">
+                  <h3 id="metrics-title">Core inspection metrics</h3>
+                  <p>Rates use inspection events as the denominator, not violation rows.</p>
+                </div>
+                <div class="table-scroll">
+                  <table id="metrics-table" class="comparison-table">
+                    <thead></thead>
+                    <tbody></tbody>
+                  </table>
+                </div>
+              </section>
+
+              <section class="result-section" aria-labelledby="trend-title">
+                <div class="subsection-heading">
+                  <h3 id="trend-title">Recent inspection score trend</h3>
+                  <p>Up to five scored inspections each, on one shared scale. Shaded bands mark grade ranges A (0–13), B (14–27), and C (28+).</p>
+                </div>
+                <div id="trend-grid" class="trend-grid"></div>
+              </section>
+
+              <section class="result-section" aria-labelledby="violations-title">
+                <div class="subsection-heading">
+                  <h3 id="violations-title">Repeated violation patterns</h3>
+                  <p>A code appears here only when cited in at least two distinct inspections.</p>
+                </div>
+                <div id="violation-grid" class="violation-grid"></div>
+              </section>
+
+              <section class="result-section" aria-labelledby="neighborhood-title">
+                <div class="subsection-heading">
+                  <h3 id="neighborhood-title">Neighborhood context</h3>
+                  <p>NTA metrics use 2020 geography and additive 2024 ACS measures.</p>
+                </div>
+                <div class="table-scroll">
+                  <table id="neighborhood-table" class="comparison-table">
+                    <thead></thead>
+                    <tbody></tbody>
+                  </table>
+                </div>
+                <p class="income-note">
+                  Median household income is intentionally not shown: the source is tract-level and
+                  tract medians cannot be summed or averaged into a valid NTA median.
+                </p>
+              </section>
+
+              <details class="methodology">
+                <summary>Metric definitions and limitations</summary>
+                <div class="methodology-grid">
+                  <div>
+                    <strong>Critical inspection rate</strong>
+                    <p>Inspections with at least one critical violation divided by all inspections.</p>
+                  </div>
+                  <div>
+                    <strong>Repeated violation code</strong>
+                    <p>The same code cited in two or more distinct inspection events.</p>
+                  </div>
+                  <div>
+                    <strong>Outdoor dining</strong>
+                    <p>Confirmed means an auto-accepted entity match. No match does not mean ineligible.</p>
+                  </div>
+                  <div>
+                    <strong>Data scope</strong>
+                    <p>The DOHMH source covers active establishments and is not an openings/closures dataset.</p>
+                  </div>
+                  <div>
+                    <strong>Inspection trend</strong>
+                    <p>Different inspection programs are plotted but are not labeled as improvement or worsening.</p>
+                  </div>
+                </div>
+              </details>
+            </section>
+
+            <section id="error-panel" class="error-panel" role="alert" hidden>
+              <strong>We couldn't load this comparison.</strong>
+              <p id="error-message"></p>
+              <button id="retry-button" class="secondary-button" type="button">Try again</button>
+            </section>
           </div>
-
-          <section class="result-section" aria-labelledby="risk-components-title">
-            <div class="subsection-heading">
-              <div>
-                <h3 id="risk-components-title">Why this score</h3>
-                <p>Largest contributors first. Missing signals are left out of the denominator, never counted as zero risk.</p>
-              </div>
-            </div>
-            <div id="risk-components" class="risk-components"></div>
-          </section>
-
-          <section class="result-section risk-context-section" aria-labelledby="risk-context-title">
-            <div class="subsection-heading">
-              <div>
-                <h3 id="risk-context-title">Evidence context</h3>
-                <p>Shown for context. Only the four components above are scored.</p>
-              </div>
-            </div>
-            <dl id="risk-context" class="risk-context"></dl>
-          </section>
-
-          <section class="result-section" aria-labelledby="risk-patterns-title">
-            <div class="subsection-heading">
-              <div>
-                <h3 id="risk-patterns-title">Repeated violation evidence</h3>
-                <p>Up to five codes cited in two or more distinct inspection events.</p>
-              </div>
-            </div>
-            <div id="risk-patterns" class="risk-patterns"></div>
-          </section>
-
-          <details class="methodology">
-            <summary>Scoring thresholds and limitations</summary>
-            <div class="methodology-grid">
-              <div><strong>Recent routine average · 45 points</strong><p>Average of up to three latest routine initial inspections; scales linearly to the C threshold of 28.</p></div>
-              <div><strong>Latest scored inspection · 25 points</strong><p>Most recent sanitary inspection with a score, on the same 0–28 scale. Unscored administrative and task-force visits are skipped.</p></div>
-              <div><strong>Non-A grades · 20 points</strong><p>Share of B or C grades among valid A, B, or C grades.</p></div>
-              <div><strong>Recent repeats · 10 points</strong><p>Codes cited in at least two of the last three scored inspections, capped at three.</p></div>
-              <div><strong>Bands</strong><p>Low under 25, Watch under 50, Elevated under 75, High 75+. Shown only with moderate or high evidence.</p></div>
-              <div><strong>Evidence</strong><p>Back-test on 14,717 restaurants: AUC 0.69 for a C-range next routine inspection, versus 0.63 for rules v1.</p></div>
-              <div><strong>Context only</strong><p>Score change, days since inspection, critical rate, and neighborhood peers are shown but not scored; none improved the back-test.</p></div>
-              <div><strong>Use limit</strong><p>Prioritize review and questions; do not treat this as a compliance decision.</p></div>
-            </div>
-          </details>
-        </section>
-
-        <section id="risk-error-panel" class="error-panel" role="alert" hidden>
-          <strong>We couldn't load this risk profile.</strong>
-          <p id="risk-error-message"></p>
-          <button id="risk-retry-button" class="secondary-button" type="button">Try again</button>
-        </section>
+        </div>
       </section>
 
-      <section id="report-tool" class="report-tool" hidden>
-        <section class="picker-panel" aria-labelledby="report-picker-title">
-          <div class="section-heading compact">
-            <div>
-              <p class="step-label">Report · Step 1</p>
-              <h2 id="report-picker-title">Build a client-ready report</h2>
-            </div>
-            <span id="report-selection-count" class="selection-count">0 of 1 selected</span>
+      <!-- ───────────────────────────── 02 · Risk ───────────────────────────── -->
+      <section id="risk-tool" class="tool-view risk-tool" aria-labelledby="risk-question" hidden>
+        <header class="tool-header">
+          <div class="tool-question">
+            <p class="tool-kicker">02 · Inspection risk analyzer</p>
+            <h1 id="risk-question">Where should a review of this restaurant start?</h1>
           </div>
+          <ul class="reading-rules" aria-label="How to read this score">
+            <li><span class="rule-glyph" aria-hidden="true">4</span> Four back-tested components</li>
+            <li><span class="rule-glyph" aria-hidden="true">—</span> Missing signals leave the denominator</li>
+            <li><span class="rule-glyph" aria-hidden="true">!</span> Triage, not a food-safety verdict</li>
+          </ul>
+        </header>
 
-          <fieldset class="report-type-fieldset">
-            <legend>Choose a report type</legend>
-            <div class="report-type-grid" role="radiogroup" aria-label="Report type">
-              <button class="report-type-option is-active" type="button" role="radio" aria-checked="true" data-report-type="health">
-                <span class="report-type-number">01</span>
-                <strong>Health & Risk Profile</strong>
-                <small>Inspection history, explainable risk, recurring violations, and local context.</small>
-              </button>
-              <button class="report-type-option" type="button" role="radio" aria-checked="false" data-report-type="competitor">
-                <span class="report-type-number">02</span>
-                <strong>Competitor Comparison</strong>
-                <small>Side-by-side inspection and neighborhood metrics for two to four restaurants.</small>
-              </button>
-              <button class="report-type-option" type="button" role="radio" aria-checked="false" data-report-type="neighborhood">
-                <span class="report-type-number">03</span>
-                <strong>Neighborhood Market Profile</strong>
-                <small>Restaurant density, cuisine concentration, demographics, and local benchmarks.</small>
-              </button>
-            </div>
-          </fieldset>
-
-          <fieldset class="report-customization-fieldset">
-            <legend>Customize the report</legend>
-            <div class="report-identity-grid">
-              <label class="report-field" for="report-client-name">
-                <span>Client name <small>Optional</small></span>
-                <input
-                  id="report-client-name"
-                  type="text"
-                  maxlength="80"
-                  autocomplete="organization"
-                  placeholder="Example: Northstar Hospitality"
-                >
-                <small><span id="report-client-count">0</span> / 80 characters</small>
-              </label>
-              <label class="report-field" for="report-analyst-note">
-                <span>Analyst note <small>Optional</small></span>
-                <textarea
-                  id="report-analyst-note"
-                  maxlength="600"
-                  rows="4"
-                  placeholder="Add context, follow-up questions, or a short recommendation boundary."
-                ></textarea>
-                <small><span id="report-note-count">0</span> / 600 characters</small>
-              </label>
-            </div>
-            <div class="report-sections-heading">
-              <div>
-                <strong>Report sections</strong>
-                <small>Select at least one section. Choices are retained separately for each report type.</small>
+        <div class="workspace">
+          <aside class="rail">
+            <section class="picker-panel" aria-labelledby="risk-picker-title">
+              <div class="panel-heading">
+                <div>
+                  <p class="step-label">Step 1 · Input</p>
+                  <h2 id="risk-picker-title">Choose one restaurant</h2>
+                </div>
+                <span class="selection-count">Rules v2</span>
               </div>
-              <button id="report-restore-sections" class="text-button" type="button">Restore all sections</button>
-            </div>
-            <div id="report-section-options" class="report-section-options"></div>
-          </fieldset>
 
-          <div class="search-shell">
-            <label for="report-search">Search by restaurant name, 8-digit CAMIS, or ZIP code</label>
-            <div class="search-control">
-              <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20">
-                <path d="m21 21-4.35-4.35m2.35-5.15A7.5 7.5 0 1 1 4 11.5a7.5 7.5 0 0 1 15 0Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-              </svg>
-              <input
-                id="report-search"
-                type="search"
-                autocomplete="off"
-                placeholder="Select a restaurant to begin"
-                aria-controls="report-search-results"
-                aria-expanded="false"
-              >
-              <span id="report-search-spinner" class="spinner" hidden aria-label="Searching"></span>
-            </div>
-            <div id="report-search-results" class="search-results" role="listbox" hidden></div>
-          </div>
-
-          <div id="report-selected" class="selected-restaurants" aria-live="polite">
-            <p class="selection-placeholder">Select one restaurant for the Health & Risk Profile.</p>
-          </div>
-
-          <div class="picker-actions">
-            <p id="report-picker-message" class="helper-text" aria-live="polite"></p>
-            <button id="report-generate-button" class="primary-button" type="button" disabled>
-              Generate customer report
-            </button>
-          </div>
-        </section>
-
-        <section id="report-output" class="customer-report" aria-labelledby="generated-report-title" hidden>
-          <div class="report-toolbar" data-no-print>
-            <button id="report-change-inputs" class="secondary-button" type="button">Change report inputs</button>
-            <button id="report-print-button" class="primary-button" type="button">Print / Save as PDF</button>
-          </div>
-
-          <article id="report-document" class="report-document">
-            <header class="report-document-header">
-              <div class="report-brand-row">
-                <span class="report-brand-mark">NYC</span>
-                <span>Restaurant Intelligence</span>
-                <span class="report-client-ready">Client report</span>
+              <div class="search-shell">
+                <label for="risk-search">Search by restaurant name, 8-digit CAMIS, or ZIP code</label>
+                <div class="search-control">
+                  <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18">
+                    <path d="m21 21-4.35-4.35m2.35-5.15A7.5 7.5 0 1 1 4 11.5a7.5 7.5 0 0 1 15 0Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                  </svg>
+                  <input
+                    id="risk-search"
+                    type="search"
+                    autocomplete="off"
+                    placeholder="Try “Joe's Pizza” or “50043922”"
+                    aria-controls="risk-search-results"
+                    aria-expanded="false"
+                  >
+                  <span id="risk-search-spinner" class="spinner" hidden aria-label="Searching"></span>
+                </div>
+                <div id="risk-search-results" class="search-results" role="listbox" hidden></div>
               </div>
-              <p id="report-kind-label" class="report-kicker">Restaurant Health and Risk Profile</p>
-              <h2 id="generated-report-title">Customer report</h2>
-              <p id="report-subtitle" class="report-subtitle"></p>
-              <p id="report-client-line" class="report-client-line" hidden></p>
-              <div id="report-meta" class="report-meta"></div>
-            </header>
 
-            <section id="report-summary-section" class="report-section" aria-labelledby="report-summary-title">
-              <h3 id="report-summary-title">Executive summary</h3>
-              <ul id="report-summary" class="report-summary"></ul>
+              <div id="risk-selected" class="selected-restaurants" aria-live="polite">
+                <p class="selection-placeholder">Select one restaurant to calculate its profile.</p>
+              </div>
+
+              <div class="picker-actions">
+                <p id="risk-picker-message" class="helper-text" aria-live="polite"></p>
+                <button id="risk-button" class="primary-button" type="button" disabled>
+                  Analyze inspection risk
+                </button>
+              </div>
             </section>
 
-            <section id="report-analyst-section" class="report-section report-analyst-section" aria-labelledby="report-analyst-title" hidden>
-              <h3 id="report-analyst-title">Analyst note</h3>
-              <p id="report-analyst-note-output" class="report-analyst-note"></p>
+            <dl class="rail-sources" aria-label="How the score is built">
+              <div><dt>Routine average</dt><dd>45 pts</dd></div>
+              <div><dt>Latest scored</dt><dd>25 pts</dd></div>
+              <div><dt>Non-A grades</dt><dd>20 pts</dd></div>
+              <div><dt>Recent repeats</dt><dd>10 pts</dd></div>
+              <div><dt>Back-test</dt><dd>AUC 0.69 · <code>n=14,717</code></dd></div>
+            </dl>
+          </aside>
+
+          <div class="canvas">
+            <section class="empty-canvas" aria-labelledby="risk-empty-title">
+              <p class="step-label">Step 2 · Profile</p>
+              <h2 id="risk-empty-title">One restaurant, one score, and every point accounted for.</h2>
+              <p>
+                The profile shows where the score sits on the four bands, how many points each
+                component contributed, and which signals were missing and therefore left out.
+              </p>
+              <div class="preview-scale" aria-hidden="true">
+                <span class="seg low">Low<small>0–24</small></span>
+                <span class="seg watch">Watch<small>25–49</small></span>
+                <span class="seg elevated">Elevated<small>50–74</small></span>
+                <span class="seg high">High<small>75–100</small></span>
+              </div>
             </section>
 
-            <div id="report-body"></div>
+            <section id="risk-results" class="comparison-results risk-results" aria-labelledby="risk-results-title" hidden>
+              <div class="results-heading">
+                <div>
+                  <p class="step-label">Step 2 · Profile</p>
+                  <h2 id="risk-results-title">Inspection risk profile</h2>
+                  <p id="risk-data-version" class="data-version"></p>
+                </div>
+                <button id="risk-change-selection" class="secondary-button" type="button">Change restaurant</button>
+              </div>
 
-            <footer class="report-document-footer">
-              <p id="report-limitations"></p>
-              <p>Prepared from NYC public administrative data. Missing values remain missing.</p>
-            </footer>
-          </article>
-        </section>
+              <div id="risk-announcement" class="sr-only" aria-live="polite"></div>
 
-        <section id="report-error-panel" class="error-panel" role="alert" hidden>
-          <strong>We couldn't generate this report.</strong>
-          <p id="report-error-message"></p>
-          <button id="report-retry-button" class="secondary-button" type="button">Try again</button>
-        </section>
+              <div class="risk-hero">
+                <div class="risk-summary">
+                  <div class="risk-summary-badges">
+                    <span id="risk-band" class="risk-band">Unavailable</span>
+                    <span id="risk-confidence" class="confidence-badge">Limited evidence</span>
+                  </div>
+                  <h3 id="risk-restaurant-name">Restaurant</h3>
+                  <p id="risk-restaurant-detail" class="risk-detail"></p>
+                </div>
+
+                <div id="risk-score-ring" class="risk-meter" role="img" aria-label="Risk score unavailable">
+                  <div class="risk-meter-value" aria-hidden="true">
+                    <strong id="risk-score-value">—</strong>
+                    <small>/ 100 triage score</small>
+                  </div>
+                  <div class="risk-scale" aria-hidden="true">
+                    <span class="seg low">Low</span>
+                    <span class="seg watch">Watch</span>
+                    <span class="seg elevated">Elevated</span>
+                    <span class="seg high">High</span>
+                    <span class="risk-marker"></span>
+                  </div>
+                  <div class="risk-ticks" aria-hidden="true">
+                    <span>0</span><span>25</span><span>50</span><span>75</span><span>100</span>
+                  </div>
+                </div>
+
+                <p id="risk-verdict" class="risk-verdict"></p>
+                <p class="risk-disclaimer">
+                  A back-tested triage score for prioritizing review. It does not predict a specific
+                  inspection and is not a statement of food safety.
+                </p>
+              </div>
+
+              <section class="result-section" aria-labelledby="risk-components-title">
+                <div class="subsection-heading">
+                  <h3 id="risk-components-title">Why this score</h3>
+                  <p>Largest contributors first. Missing signals are left out of the denominator, never counted as zero risk.</p>
+                </div>
+                <div id="risk-composition" class="risk-composition" aria-hidden="true"></div>
+                <div id="risk-components" class="risk-components"></div>
+              </section>
+
+              <section class="result-section risk-context-section" aria-labelledby="risk-context-title">
+                <div class="subsection-heading">
+                  <h3 id="risk-context-title">Evidence context</h3>
+                  <p>Shown for context. Only the four components above are scored.</p>
+                </div>
+                <dl id="risk-context" class="risk-context"></dl>
+              </section>
+
+              <section class="result-section" aria-labelledby="risk-patterns-title">
+                <div class="subsection-heading">
+                  <h3 id="risk-patterns-title">Repeated violation evidence</h3>
+                  <p>Up to five codes cited in two or more distinct inspection events.</p>
+                </div>
+                <div id="risk-patterns" class="risk-patterns"></div>
+              </section>
+
+              <details class="methodology">
+                <summary>Scoring thresholds and limitations</summary>
+                <div class="methodology-grid">
+                  <div><strong>Recent routine average · 45 points</strong><p>Average of up to three latest routine initial inspections; scales linearly to the C threshold of 28.</p></div>
+                  <div><strong>Latest scored inspection · 25 points</strong><p>Most recent sanitary inspection with a score, on the same 0–28 scale. Unscored administrative and task-force visits are skipped.</p></div>
+                  <div><strong>Non-A grades · 20 points</strong><p>Share of B or C grades among valid A, B, or C grades.</p></div>
+                  <div><strong>Recent repeats · 10 points</strong><p>Codes cited in at least two of the last three scored inspections, capped at three.</p></div>
+                  <div><strong>Bands</strong><p>Low under 25, Watch under 50, Elevated under 75, High 75+. Shown only with moderate or high evidence.</p></div>
+                  <div><strong>Evidence</strong><p>Back-test on 14,717 restaurants: AUC 0.69 for a C-range next routine inspection, versus 0.63 for rules v1.</p></div>
+                  <div><strong>Context only</strong><p>Score change, days since inspection, critical rate, and neighborhood peers are shown but not scored; none improved the back-test.</p></div>
+                  <div><strong>Use limit</strong><p>Prioritize review and questions; do not treat this as a compliance decision.</p></div>
+                </div>
+              </details>
+            </section>
+
+            <section id="risk-error-panel" class="error-panel" role="alert" hidden>
+              <strong>We couldn't load this risk profile.</strong>
+              <p id="risk-error-message"></p>
+              <button id="risk-retry-button" class="secondary-button" type="button">Try again</button>
+            </section>
+          </div>
+        </div>
+      </section>
+
+      <!-- ───────────────────────────── 03 · Report ───────────────────────────── -->
+      <section id="report-tool" class="tool-view report-tool" aria-labelledby="report-question" hidden>
+        <header class="tool-header">
+          <div class="tool-question">
+            <p class="tool-kicker">03 · Customer report generator</p>
+            <h1 id="report-question">What should the client receive, and what should it leave out?</h1>
+          </div>
+          <ul class="reading-rules" aria-label="Report rules">
+            <li><span class="rule-glyph" aria-hidden="true">≡</span> Same validated metrics as the tools</li>
+            <li><span class="rule-glyph" aria-hidden="true">#</span> Snapshot IDs printed on every page</li>
+            <li><span class="rule-glyph" aria-hidden="true">✎</span> Analyst note is clearly labeled</li>
+          </ul>
+        </header>
+
+        <div class="workspace workspace-report">
+          <aside class="rail">
+            <section class="picker-panel" aria-labelledby="report-picker-title">
+              <div class="panel-heading">
+                <div>
+                  <p class="step-label">Step 1 · Configure</p>
+                  <h2 id="report-picker-title">Build a client-ready report</h2>
+                </div>
+                <span id="report-selection-count" class="selection-count">0 of 1 selected</span>
+              </div>
+
+              <fieldset class="report-type-fieldset">
+                <legend>Choose a report type</legend>
+                <div class="report-type-grid" role="radiogroup" aria-label="Report type">
+                  <button class="report-type-option is-active" type="button" role="radio" aria-checked="true" data-report-type="health">
+                    <span class="report-type-number">01</span>
+                    <strong>Health & Risk Profile</strong>
+                    <small>Inspection history, explainable risk, recurring violations, and local context.</small>
+                  </button>
+                  <button class="report-type-option" type="button" role="radio" aria-checked="false" data-report-type="competitor">
+                    <span class="report-type-number">02</span>
+                    <strong>Competitor Comparison</strong>
+                    <small>Side-by-side inspection and neighborhood metrics for two to four restaurants.</small>
+                  </button>
+                  <button class="report-type-option" type="button" role="radio" aria-checked="false" data-report-type="neighborhood">
+                    <span class="report-type-number">03</span>
+                    <strong>Neighborhood Market Profile</strong>
+                    <small>Restaurant density, cuisine concentration, demographics, and local benchmarks.</small>
+                  </button>
+                </div>
+              </fieldset>
+
+              <div class="search-shell">
+                <label for="report-search">Search by restaurant name, 8-digit CAMIS, or ZIP code</label>
+                <div class="search-control">
+                  <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18">
+                    <path d="m21 21-4.35-4.35m2.35-5.15A7.5 7.5 0 1 1 4 11.5a7.5 7.5 0 0 1 15 0Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                  </svg>
+                  <input
+                    id="report-search"
+                    type="search"
+                    autocomplete="off"
+                    placeholder="Select a restaurant to begin"
+                    aria-controls="report-search-results"
+                    aria-expanded="false"
+                  >
+                  <span id="report-search-spinner" class="spinner" hidden aria-label="Searching"></span>
+                </div>
+                <div id="report-search-results" class="search-results" role="listbox" hidden></div>
+              </div>
+
+              <div id="report-selected" class="selected-restaurants" aria-live="polite">
+                <p class="selection-placeholder">Select one restaurant for the Health & Risk Profile.</p>
+              </div>
+
+              <fieldset class="report-customization-fieldset">
+                <legend>Customize the report</legend>
+                <div class="report-identity-grid">
+                  <label class="report-field" for="report-client-name">
+                    <span>Client name <small>Optional</small></span>
+                    <input
+                      id="report-client-name"
+                      type="text"
+                      maxlength="80"
+                      autocomplete="organization"
+                      placeholder="Example: Northstar Hospitality"
+                    >
+                    <small><span id="report-client-count">0</span> / 80 characters</small>
+                  </label>
+                  <label class="report-field" for="report-analyst-note">
+                    <span>Analyst note <small>Optional</small></span>
+                    <textarea
+                      id="report-analyst-note"
+                      maxlength="600"
+                      rows="3"
+                      placeholder="Add context, follow-up questions, or a short recommendation boundary."
+                    ></textarea>
+                    <small><span id="report-note-count">0</span> / 600 characters</small>
+                  </label>
+                </div>
+                <div class="report-sections-heading">
+                  <div>
+                    <strong>Report sections</strong>
+                    <small>Select at least one. Choices are kept per report type.</small>
+                  </div>
+                  <button id="report-restore-sections" class="text-button" type="button">Restore all sections</button>
+                </div>
+                <div id="report-section-options" class="report-section-options"></div>
+              </fieldset>
+
+              <div class="picker-actions">
+                <p id="report-picker-message" class="helper-text" aria-live="polite"></p>
+                <button id="report-generate-button" class="primary-button" type="button" disabled>
+                  Generate customer report
+                </button>
+              </div>
+            </section>
+          </aside>
+
+          <div class="canvas">
+            <section class="empty-canvas empty-paper" aria-labelledby="report-empty-title">
+              <p class="step-label">Step 2 · Preview</p>
+              <h2 id="report-empty-title">The report will be typeset here, ready to print or save as PDF.</h2>
+              <p>
+                It opens with an executive summary, then only the sections you keep. The footer carries
+                the data snapshot and the limits of what the numbers can say.
+              </p>
+              <div class="paper-skeleton" aria-hidden="true">
+                <span class="sk sk-kicker"></span>
+                <span class="sk sk-title"></span>
+                <span class="sk sk-line"></span>
+                <span class="sk sk-block"></span>
+                <span class="sk sk-line short"></span>
+                <span class="sk sk-grid"><i></i><i></i><i></i></span>
+              </div>
+            </section>
+
+            <section id="report-output" class="customer-report" aria-labelledby="generated-report-title" hidden>
+              <div class="report-toolbar" data-no-print>
+                <p class="report-toolbar-label">Preview · Letter size</p>
+                <button id="report-change-inputs" class="secondary-button" type="button">Change report inputs</button>
+                <button id="report-print-button" class="primary-button" type="button">Print / Save as PDF</button>
+              </div>
+
+              <article id="report-document" class="report-document">
+                <header class="report-document-header">
+                  <div class="report-brand-row">
+                    <span class="report-brand-mark">RI</span>
+                    <span>Restaurant Intelligence</span>
+                    <span class="report-client-ready">Client report</span>
+                  </div>
+                  <p id="report-kind-label" class="report-kicker">Restaurant Health and Risk Profile</p>
+                  <h2 id="generated-report-title">Customer report</h2>
+                  <p id="report-subtitle" class="report-subtitle"></p>
+                  <p id="report-client-line" class="report-client-line" hidden></p>
+                  <div id="report-meta" class="report-meta"></div>
+                </header>
+
+                <section id="report-summary-section" class="report-section" aria-labelledby="report-summary-title">
+                  <h3 id="report-summary-title">Executive summary</h3>
+                  <ul id="report-summary" class="report-summary"></ul>
+                </section>
+
+                <section id="report-analyst-section" class="report-section report-analyst-section" aria-labelledby="report-analyst-title" hidden>
+                  <h3 id="report-analyst-title">Analyst note</h3>
+                  <p id="report-analyst-note-output" class="report-analyst-note"></p>
+                </section>
+
+                <div id="report-body"></div>
+
+                <footer class="report-document-footer">
+                  <p id="report-limitations"></p>
+                  <p>Prepared from NYC public administrative data. Missing values remain missing.</p>
+                </footer>
+              </article>
+            </section>
+
+            <section id="report-error-panel" class="error-panel" role="alert" hidden>
+              <strong>We couldn't generate this report.</strong>
+              <p id="report-error-message"></p>
+              <button id="report-retry-button" class="secondary-button" type="button">Try again</button>
+            </section>
+          </div>
+        </div>
       </section>
     </main>
 
-    <footer>
+    <footer class="site-footer">
       <p>NYC Restaurant Intelligence · Public administrative data, presented with explicit limits.</p>
+      <p><a href="../../index.html#lineage">Data lineage</a></p>
     </footer>
 
     <script src="./config.js"></script>

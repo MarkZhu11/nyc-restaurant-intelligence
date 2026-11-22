@@ -8,6 +8,7 @@ import {
   gradeTone,
   groupBy,
   scoreTone,
+  sharedScoreDomain,
 } from "./lib/metrics.mjs";
 import {
   formatEvidenceConfidence,
@@ -64,7 +65,6 @@ const elements = {
   riskResults: document.querySelector("#risk-results"),
   riskDataVersion: document.querySelector("#risk-data-version"),
   riskScoreRing: document.querySelector("#risk-score-ring"),
-  riskScoreArc: document.querySelector("#risk-score-arc"),
   riskScoreValue: document.querySelector("#risk-score-value"),
   riskBand: document.querySelector("#risk-band"),
   riskConfidence: document.querySelector("#risk-confidence"),
@@ -72,6 +72,7 @@ const elements = {
   riskRestaurantDetail: document.querySelector("#risk-restaurant-detail"),
   riskVerdict: document.querySelector("#risk-verdict"),
   riskComponents: document.querySelector("#risk-components"),
+  riskComposition: document.querySelector("#risk-composition"),
   riskContext: document.querySelector("#risk-context"),
   riskPatterns: document.querySelector("#risk-patterns"),
   riskChangeSelection: document.querySelector("#risk-change-selection"),
@@ -258,7 +259,7 @@ function renderSelectedRestaurants() {
   }
 
   state.selected.forEach((restaurant, index) => {
-    const chip = createElement("div", "selected-chip");
+    const chip = createElement("div", `selected-chip series-${index + 1}`);
     const order = createElement("span", "selected-order", index + 1);
     const copy = createElement("span", "selected-copy");
     copy.append(
@@ -464,7 +465,7 @@ function svgElement(tag, attributes = {}) {
   return element;
 }
 
-function renderTrendChart(restaurant, rows, index) {
+function renderTrendChart(restaurant, rows, index, domain) {
   const card = createElement("article", "trend-card");
   card.classList.add(`series-${index + 1}`);
   const heading = createElement("div", "trend-card-heading");
@@ -474,7 +475,7 @@ function renderTrendChart(restaurant, rows, index) {
   );
   card.append(heading);
 
-  const geometry = buildTrendGeometry(rows, 360, 190, 34);
+  const geometry = buildTrendGeometry(rows, 360, 190, 34, domain);
   if (geometry.points.length === 0) {
     card.append(createElement("p", "chart-empty", "No scored inspections are available."));
     return card;
@@ -487,7 +488,23 @@ function renderTrendChart(restaurant, rows, index) {
   });
   svg.classList.add("trend-chart");
 
-  [34, 95, 156].forEach((y) => {
+  const yFor = (value) => 34 + ((geometry.max - value) / (geometry.max - geometry.min)) * 122;
+  [
+    ["A", geometry.min, 13.5, "band-a"],
+    ["B", 13.5, 27.5, "band-b"],
+    ["C", 27.5, geometry.max, "band-c"],
+  ].forEach(([label, low, high, className]) => {
+    const top = yFor(Math.min(high, geometry.max));
+    const bottom = yFor(Math.max(low, geometry.min));
+    if (bottom - top <= 0) return;
+    svg.append(svgElement("rect", { x: 34, y: top, width: 292, height: bottom - top, class: `grade-band ${className}` }));
+    const text = svgElement("text", { x: 340, y: (top + bottom) / 2 + 4, "text-anchor": "middle", class: "band-label" });
+    text.textContent = label;
+    svg.append(text);
+  });
+  [13.5, 27.5].forEach((threshold) => {
+    if (threshold <= geometry.min || threshold >= geometry.max) return;
+    const y = yFor(threshold);
     svg.append(svgElement("line", { x1: 34, x2: 326, y1: y, y2: y, class: "grid-line" }));
   });
 
@@ -556,9 +573,10 @@ function renderTrendChart(restaurant, rows, index) {
 function renderTrends(restaurants, inspections) {
   elements.trendGrid.replaceChildren();
   const grouped = groupBy(inspections, "camis");
+  const domain = sharedScoreDomain(inspections);
   restaurants.forEach((restaurant, index) => {
     elements.trendGrid.append(
-      renderTrendChart(restaurant, grouped.get(String(restaurant.camis)) ?? [], index),
+      renderTrendChart(restaurant, grouped.get(String(restaurant.camis)) ?? [], index, domain),
     );
   });
 }
@@ -656,11 +674,18 @@ function renderDataVersion(version, target = elements.dataVersion) {
     target.textContent = "Data version unavailable";
     return;
   }
-  target.textContent = [
-    `Data as of ${formatDate(version.data_as_of_date)}`,
-    `Core ${version.snapshot_id}`,
-    version.enrichment_id ? `Enrichment ${version.enrichment_id}` : null,
-  ].filter(Boolean).join(" · ");
+  const items = [
+    ["Data as of", formatDate(version.data_as_of_date)],
+    ["Core snapshot", version.snapshot_id],
+    version.enrichment_id ? ["Enrichment", version.enrichment_id] : null,
+  ].filter(Boolean);
+  target.replaceChildren(
+    ...items.map(([label, value]) => {
+      const item = createElement("span", "prov-item");
+      item.append(createElement("span", "prov-label", label), createElement("code", "prov-value", value));
+      return item;
+    }),
+  );
 }
 
 function renderComparison(body) {
@@ -844,7 +869,7 @@ function renderRiskSelection() {
   }
 
   const restaurant = riskState.selected;
-  const chip = createElement("div", "selected-chip risk-selected-chip");
+  const chip = createElement("div", "selected-chip risk-selected-chip series-1");
   const order = createElement("span", "selected-order", "1");
   const copy = createElement("span", "selected-copy");
   copy.append(
@@ -877,8 +902,50 @@ function setRiskBusy(busy) {
     : "Analyze inspection risk";
 }
 
+function renderRiskComposition(components, profile) {
+  elements.riskComposition.replaceChildren();
+  if (components.length === 0) return;
+  const bar = createElement("div", "composition-bar");
+  const legend = createElement("ol", "composition-legend");
+  components.forEach((component, index) => {
+    const max = Number(component.maxPoints) || 0;
+    const points = component.available ? Number(component.points) || 0 : 0;
+    const slot = createElement(
+      "span",
+      `composition-slot slot-${index + 1}${component.available ? "" : " is-unavailable"}`,
+    );
+    slot.style.setProperty("--weight", String(max));
+    const fill = createElement("span", "composition-fill");
+    fill.style.setProperty("--fill", String(max > 0 ? Math.min(100, (points / max) * 100) : 0));
+    slot.append(fill);
+    bar.append(slot);
+
+    const item = createElement("li", `slot-${index + 1}${component.available ? "" : " is-unavailable"}`);
+    item.style.setProperty("--weight", String(max));
+    item.append(
+      createElement("span", "composition-label", component.label),
+      createElement(
+        "span",
+        "composition-points",
+        component.available ? `${formatNumber(component.points)} of ${max}` : `— of ${max}`,
+      ),
+    );
+    legend.append(item);
+  });
+  const weight = Number(profile.available_weight);
+  const caption = createElement(
+    "p",
+    "composition-caption",
+    Number.isFinite(weight) && weight < 100
+      ? `Each block is one component, sized by its maximum points and filled by what this restaurant earned. Hatched blocks lacked evidence, so the score is rescaled over the remaining ${weight} points.`
+      : "Each block is one component, sized by its maximum points and filled by what this restaurant earned. Earned points add up to the raw score.",
+  );
+  elements.riskComposition.append(bar, legend, caption);
+}
+
 function renderRiskComponents(components, profile) {
   elements.riskComponents.replaceChildren();
+  renderRiskComposition(components, profile);
   const ranked = rankRiskDrivers(components);
   const ordered = [
     ...ranked,
@@ -993,7 +1060,8 @@ function renderRiskProfile(body) {
 
   renderDataVersion(body.dataVersion, elements.riskDataVersion);
   elements.riskScoreValue.textContent = hasScore ? String(score) : "—";
-  elements.riskScoreArc.setAttribute("stroke-dasharray", `${hasScore ? score : 0} 100`);
+  elements.riskScoreRing.style.setProperty("--score", String(hasScore ? Math.max(0, Math.min(100, score)) : 0));
+  elements.riskScoreRing.dataset.state = hasScore ? tone : "empty";
   elements.riskScoreRing.setAttribute("aria-label", hasScore ? `Risk score ${score} out of 100` : "Risk score unavailable");
   elements.riskBand.className = `risk-band ${tone}`;
   elements.riskBand.textContent = ["unavailable", "insufficient_evidence"].includes(profile.risk_band)
@@ -1035,7 +1103,7 @@ async function analyzeRisk() {
   }
   riskState.lastAnalyzedId = riskState.selected.camis;
   setRiskBusy(true);
-  elements.riskPickerMessage.textContent = "Applying seven transparent rules to the available evidence…";
+  elements.riskPickerMessage.textContent = "Applying four back-tested components to the available evidence…";
   try {
     const url = new URL(functionUrl);
     url.searchParams.set("action", "risk");

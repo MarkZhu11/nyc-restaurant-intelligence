@@ -10,6 +10,7 @@ import {
   gradeTone,
   groupBy,
   scoreTone,
+  sharedScoreDomain,
 } from "../lib/metrics.mjs";
 
 test("formatters keep missing data visible instead of coercing it to zero", () => {
@@ -59,4 +60,16 @@ test("groupBy returns stable restaurant event groups", () => {
 
   assert.equal(grouped.get("1").length, 2);
   assert.equal(grouped.get("2").length, 1);
+});
+
+test("shared score domain keeps grade bands visible and charts comparable", () => {
+  const rows = [{ score: 12 }, { score: null }, { score: 41 }];
+  assert.deepEqual(sharedScoreDomain(rows), { min: 0, max: 50 });
+  assert.deepEqual(sharedScoreDomain([{ score: 4 }]), { min: 0, max: 35 });
+
+  const domain = { min: 0, max: 40 };
+  const low = buildTrendGeometry([{ score: 10 }], 300, 160, 30, domain);
+  const high = buildTrendGeometry([{ score: 30 }], 300, 160, 30, domain);
+  assert.equal(low.max, 40);
+  assert.ok(high.points[0].y < low.points[0].y);
 });
