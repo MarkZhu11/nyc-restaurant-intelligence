@@ -289,10 +289,17 @@ async function analyzeRisk(
   });
   const versionParams = new URLSearchParams({ select: "*", limit: "1" });
 
-  const [profiles, violationPatterns, versions] = await Promise.all([
+  const complaintParams = new URLSearchParams({
+    select: "*",
+    camis: `eq.${camis[0]}`,
+    limit: "1",
+  });
+
+  const [profiles, violationPatterns, versions, complaints] = await Promise.all([
     fetchView("api_restaurant_risk_profile", profileParams, environment),
     fetchView("api_restaurant_violation_patterns", patternParams, environment),
     fetchView("api_data_version", versionParams, environment),
+    fetchOptionalView("api_restaurant_311_summary", complaintParams, environment),
   ]);
 
   const profile = profiles[0];
@@ -305,7 +312,93 @@ async function analyzeRisk(
     profile,
     components: riskComponents(profile),
     violationPatterns,
+    // null when the 311 layer is not deployed; summary is null when the layer is loaded
+    // but no complaint is matched to this restaurant.
+    complaints311: complaints === null ? null : { available: true, summary: complaints[0] ?? null },
   });
+}
+
+// The 311 layer is optional context: if its views are not deployed or fail, the risk
+// profile still loads and the UI says the complaint layer is unavailable.
+async function fetchOptionalView(
+  view: string,
+  params: URLSearchParams,
+  environment: { projectUrl: string; serviceRoleKey: string },
+): Promise<JsonRecord[] | null> {
+  try {
+    return await fetchView(view, params, environment);
+  } catch (error) {
+    console.warn(`Optional view ${view} unavailable`, error instanceof Error ? error.message : error);
+    return null;
+  }
+}
+
+const NTA_CODE = /^[A-Z]{2}\d{2,4}$/;
+
+function parseTriageLimit(value: string | null): number {
+  const parsed = Number.parseInt(value ?? "25", 10);
+  if (!Number.isFinite(parsed)) return 25;
+  return Math.min(Math.max(parsed, 1), 100);
+}
+
+// Ranked restaurants inside one 2020 NTA (risk score, then evidence, then routine
+// average), plus that NTA's summary row and the 311 complaint context.
+async function neighborhoodTriage(
+  requestUrl: URL,
+  environment: { projectUrl: string; serviceRoleKey: string },
+): Promise<Response> {
+  const nta = (requestUrl.searchParams.get("nta") ?? "").trim().toUpperCase();
+  if (!NTA_CODE.test(nta)) {
+    throw new ApiError(400, "Neighborhood triage requires a 2020 NTA code such as MN0303.");
+  }
+  const limit = parseTriageLimit(requestUrl.searchParams.get("limit"));
+  const triageParams = new URLSearchParams({
+    select: "*",
+    nta_code: `eq.${nta}`,
+    order: "nta_rank.asc",
+    limit: String(limit),
+  });
+  const summaryParams = new URLSearchParams({ select: "*", nta_code: `eq.${nta}`, limit: "1" });
+  const versionParams = new URLSearchParams({ select: "*", limit: "1" });
+
+  const [restaurants, summaries, versions] = await Promise.all([
+    fetchView("api_nta_risk_triage", triageParams, environment),
+    fetchView("api_nta_risk_summary", summaryParams, environment),
+    fetchView("api_data_version", versionParams, environment),
+  ]);
+  if (!summaries[0]) {
+    throw new ApiError(404, "No rated restaurants were found for this neighborhood.");
+  }
+
+  return jsonResponse({
+    dataVersion: versions[0] ?? null,
+    neighborhood: summaries[0],
+    restaurants,
+    limit,
+  });
+}
+
+// Every NTA with rated restaurants, ranked by the expected share of C-range next
+// routine inspections (NTAs with fewer than 20 rated restaurants are listed unranked).
+async function listNeighborhoods(
+  environment: { projectUrl: string; serviceRoleKey: string },
+): Promise<Response> {
+  const params = new URLSearchParams({
+    select:
+      "nta_code,nta_name,restaurants,rated_restaurants,high,elevated,watch,low," +
+      "high_or_elevated_share,median_risk_score,expected_c_range_rate," +
+      "expected_c_range_restaurants," +
+      "expected_c_range_in_top_25,restaurants_with_311_365d,complaints_311_365d," +
+      "illness_311_365d,complaints_311_per_100_restaurants,nta_risk_rank,methodology_version",
+    order: "nta_risk_rank.asc.nullslast,nta_name.asc",
+    limit: "400",
+  });
+  const versionParams = new URLSearchParams({ select: "*", limit: "1" });
+  const [neighborhoods, versions] = await Promise.all([
+    fetchView("api_nta_risk_summary", params, environment),
+    fetchView("api_data_version", versionParams, environment),
+  ]);
+  return jsonResponse({ dataVersion: versions[0] ?? null, neighborhoods });
 }
 
 async function getRestaurantProfile(
@@ -524,6 +617,12 @@ Deno.serve(async (request: Request): Promise<Response> => {
     }
     if (action === "outdoor_candidates") {
       return finish(await getOutdoorCandidates(requestUrl, environment));
+    }
+    if (action === "triage") {
+      return finish(await neighborhoodTriage(requestUrl, environment));
+    }
+    if (action === "neighborhoods") {
+      return finish(await listNeighborhoods(environment));
     }
     throw new ApiError(400, "Unknown action.");
   } catch (error) {

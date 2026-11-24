@@ -120,6 +120,9 @@ Risk Score 是经过 as-of 回测的分诊指标，不是对某次检查的预�
 non-A share 20、recent repeats 10。在 14,717 家餐厅上的 AUC 为 0.69（v1 约 0.63）；证据不足时
 不显示风险等级。公式、回测与 v1 问题见 [docs/risk_score_methodology.md](docs/risk_score_methodology.md)：
 
+**社区排序与 311 投诉**：每个 2020 NTA 内的餐厅风险排序和社区整体排名，附 NYC 311 餐饮投诉作为背景信息。
+311 在回测中没有提升 AUC（+0.001，不显著），因此不计分。见 [docs/neighborhood_triage_and_311.md](docs/neighborhood_triage_and_311.md)。
+
 ```bash
 python -m src.risk_backtest --snapshot data/staging/<snapshot_id>
 ```

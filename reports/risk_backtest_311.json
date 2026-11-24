@@ -1,0 +1,234 @@
+{
+  "methodology_version": "risk_backtest_311_v1_2026_11",
+  "snapshot": "20261104T160158Z",
+  "complaints_run": "20261124T205509Z__20261104T160158Z",
+  "complaints_first_day": "2021-01-01",
+  "complaints_last_day": "2026-11-23",
+  "restaurants_in_v2_backtest": 14717,
+  "restaurants_with_full_311_lookback": 14588,
+  "full_sample_v2_auc_c_range": 0.688,
+  "evaluable_restaurants": 14588,
+  "coverage": {
+    "share_with_complaint_365d": 0.2224,
+    "restaurants_with_complaint_365d": 3244,
+    "share_with_complaint_730d": 0.343,
+    "mean_complaints_365d_among_complained": 1.878
+  },
+  "single_feature_auc": {
+    "v2": {
+      "c_range": 0.686,
+      "non_a": 0.7007
+    },
+    "complaints_365d": {
+      "c_range": 0.5292,
+      "non_a": 0.526
+    },
+    "hygiene_365d": {
+      "c_range": 0.5175,
+      "non_a": 0.5161
+    },
+    "illness_365d": {
+      "c_range": 0.508,
+      "non_a": 0.507
+    },
+    "complaints_730d": {
+      "c_range": 0.5303,
+      "non_a": 0.5252
+    }
+  },
+  "outcome_rates": {
+    "all": {
+      "with_complaint": {
+        "restaurants": 3244,
+        "c_range_rate": 0.2256,
+        "non_a_rate": 0.4538
+      },
+      "without": {
+        "restaurants": 11344,
+        "c_range_rate": 0.1748,
+        "non_a_rate": 0.3828
+      }
+    },
+    "within_v2_band": {
+      "low": {
+        "with_complaint": {
+          "restaurants": 450,
+          "c_range_rate": 0.0867,
+          "non_a_rate": 0.2156
+        },
+        "without": {
+          "restaurants": 1751,
+          "c_range_rate": 0.0588,
+          "non_a_rate": 0.165
+        }
+      },
+      "watch": {
+        "with_complaint": {
+          "restaurants": 1143,
+          "c_range_rate": 0.1426,
+          "non_a_rate": 0.3325
+        },
+        "without": {
+          "restaurants": 4626,
+          "c_range_rate": 0.1226,
+          "non_a_rate": 0.2974
+        }
+      },
+      "elevated": {
+        "with_complaint": {
+          "restaurants": 986,
+          "c_range_rate": 0.285,
+          "non_a_rate": 0.5385
+        },
+        "without": {
+          "restaurants": 3350,
+          "c_range_rate": 0.2266,
+          "non_a_rate": 0.4842
+        }
+      },
+      "high": {
+        "with_complaint": {
+          "restaurants": 665,
+          "c_range_rate": 0.3744,
+          "non_a_rate": 0.6977
+        },
+        "without": {
+          "restaurants": 1617,
+          "c_range_rate": 0.3426,
+          "non_a_rate": 0.6524
+        }
+      }
+    }
+  },
+  "cross_validated_logistic": {
+    "c_range": {
+      "auc": {
+        "v2_only": 0.6857,
+        "v2_plus_311": 0.6867,
+        "v2_plus_311_categories": 0.686
+      },
+      "gain_vs_v2_only": {
+        "v2_plus_311": {
+          "mean_gain": 0.001,
+          "ci95_low": -0.0004,
+          "ci95_high": 0.0023,
+          "share_positive": 0.926
+        },
+        "v2_plus_311_categories": {
+          "mean_gain": 0.0003,
+          "ci95_low": -0.001,
+          "ci95_high": 0.0017,
+          "share_positive": 0.684
+        }
+      }
+    },
+    "non_a": {
+      "auc": {
+        "v2_only": 0.7006,
+        "v2_plus_311": 0.7012,
+        "v2_plus_311_categories": 0.701
+      },
+      "gain_vs_v2_only": {
+        "v2_plus_311": {
+          "mean_gain": 0.0006,
+          "ci95_low": -0.0003,
+          "ci95_high": 0.0016,
+          "share_positive": 0.868
+        },
+        "v2_plus_311_categories": {
+          "mean_gain": 0.0004,
+          "ci95_low": -0.0005,
+          "ci95_high": 0.0014,
+          "share_positive": 0.78
+        }
+      }
+    }
+  },
+  "out_of_time": {
+    "cutoff_target_date": "2026-05-08",
+    "train_restaurants": 8734,
+    "test_restaurants": 5854,
+    "c_range": {
+      "auc": {
+        "v2_only": 0.667,
+        "v2_plus_311": 0.6663,
+        "v2_plus_311_categories": 0.6663
+      },
+      "standardized_coefficients": {
+        "v2_only": {
+          "intercept": -1.8374,
+          "v2": 0.7291
+        },
+        "v2_plus_311": {
+          "intercept": -1.8376,
+          "v2": 0.7278,
+          "complaints_365d": 0.0526,
+          "complaints_730d": -0.0483
+        },
+        "v2_plus_311_categories": {
+          "intercept": -1.8377,
+          "v2": 0.7297,
+          "hygiene_365d": 0.035,
+          "illness_365d": 0.0302,
+          "complaints_730d": -0.0417
+        }
+      }
+    },
+    "non_a": {
+      "auc": {
+        "v2_only": 0.6745,
+        "v2_plus_311": 0.6743,
+        "v2_plus_311_categories": 0.6746
+      },
+      "standardized_coefficients": {
+        "v2_only": {
+          "intercept": -0.6517,
+          "v2": 0.8388
+        },
+        "v2_plus_311": {
+          "intercept": -0.6518,
+          "v2": 0.836,
+          "complaints_365d": 0.0945,
+          "complaints_730d": -0.0712
+        },
+        "v2_plus_311_categories": {
+          "intercept": -0.6519,
+          "v2": 0.8389,
+          "hygiene_365d": 0.0438,
+          "illness_365d": 0.0387,
+          "complaints_730d": -0.0409
+        }
+      }
+    }
+  },
+  "additive_rule_candidates": {
+    "v2_plus_5_points": {
+      "c_range": 0.6869,
+      "non_a": 0.7014
+    },
+    "v2_plus_10_points": {
+      "c_range": 0.6869,
+      "non_a": 0.7012
+    },
+    "v2_plus_15_points": {
+      "c_range": 0.6863,
+      "non_a": 0.7003
+    }
+  },
+  "decision": {
+    "rule": "add to score only if CV AUC gain >= 0.005 and bootstrap 95% CI > 0",
+    "c_range_gain": {
+      "mean_gain": 0.001,
+      "ci95_low": -0.0004,
+      "ci95_high": 0.0023,
+      "share_positive": 0.926
+    },
+    "add_311_to_score": false,
+    "recommendation": "Keep 311 as a displayed context layer; it does not justify a score change."
+  },
+  "limitations": [
+    "Same single-snapshot, survivor-biased sample as the v2 back-test.",
+    "311 complaints are unverified reports; matching drops shared addresses.",
+    "Additive rule weights were chosen on the same data and are optimistic."
+  ]
+}

@@ -1,0 +1,62 @@
+{
+  "methodology_version": "complaints_311_v1_2026_11",
+  "raw_run_id": "20261124T205509Z",
+  "restaurant_snapshot_id": "20261104T160158Z",
+  "enrichment_id": "20261110T031004Z",
+  "window_start": "2021-01-01",
+  "window_end_exclusive": "2026-11-25",
+  "complaints": 85707,
+  "by_complaint_type": {
+    "Food Establishment": 68976,
+    "Food Poisoning": 16731
+  },
+  "by_category": {
+    "hygiene": 56944,
+    "illness": 16731,
+    "other": 12032
+  },
+  "top_descriptors": {
+    "Rodents/Insects/Garbage": 23142,
+    "1 or 2": 13763,
+    "Food Spoiled": 5620,
+    "Pet/Animal": 5533,
+    "Letter Grading": 4462,
+    "Bare Hands in Contact w/ Food": 4061,
+    "Food Contaminated": 3787,
+    "No Permit or License": 3240,
+    "3 or More": 2968,
+    "Food Contains Foreign Object": 2570,
+    "Kitchen/Food Prep Area": 2398,
+    "Food Worker Hygiene": 2333,
+    "Toilet Facility": 1956,
+    "Food Temperature": 1872,
+    "Odor": 1793,
+    "Food Protection": 1296,
+    "Food Preparation Location": 737,
+    "Permit/License/Certificate": 608,
+    "Dishwashing/Utensils": 530,
+    "Handwashing": 520,
+    "Food Worker Activity": 413,
+    "Facility Construction": 391,
+    "Allergy Information": 258,
+    "Ventilation": 253,
+    "Food Worker Illness": 227
+  },
+  "with_address_key": 83834,
+  "with_bbl": 82594,
+  "matched_complaints": 59870,
+  "match_rate": 0.6985,
+  "match_method_counts": {
+    "address": 54832,
+    "bbl_unique": 5038
+  },
+  "ambiguous_matched_complaints": 9940,
+  "restaurants_with_any_match": 20700,
+  "restaurants_with_complaint_365d": 9137,
+  "restaurants_in_snapshot": 31422,
+  "limitations": [
+    "311 complaints are unverified resident reports, not confirmed violations.",
+    "Matching uses geocoded address and tax lot; complaints at shared addresses are flagged and excluded from back-test features.",
+    "Complaints filed before a restaurant's first inspection are ignored because the address may have had a different operator."
+  ]
+}
