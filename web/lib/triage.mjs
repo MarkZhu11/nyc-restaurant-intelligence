@@ -32,10 +32,11 @@ export function sortNeighborhoodsByName(neighborhoods) {
   );
 }
 
-// "Visiting the top N" sentence, using the back-test band outcome rates.
-export function describeTriageLift(neighborhood, listed) {
+// "Visiting the top N" sentence, using the back-test band outcome rates. The server's
+// expected_c_range_in_top_25 always covers the top 25 (or every rated restaurant).
+export function describeTriageLift(neighborhood) {
   const rated = count(neighborhood.rated_restaurants);
-  const top = Math.min(count(listed), rated, 25);
+  const top = Math.min(rated, 25);
   const expectedTop = Number(neighborhood.expected_c_range_in_top_25);
   const rate = Number(neighborhood.expected_c_range_rate);
   if (!top || !Number.isFinite(expectedTop) || !Number.isFinite(rate)) {

@@ -30,10 +30,20 @@ def database(tmp_path_factory: pytest.TempPathFactory) -> Iterator[str]:
         routine = "Cycle Inspection / Initial Inspection"
         _restaurant(connection, "10000003")
         _inspection(connection, "10000003", "2025-01-10", routine, 40, None, ("04L", "08A"))
-        _inspection(connection, "10000003", "2025-02-10", "Cycle Inspection / Re-inspection", 30, "C", ("04L", "08A"))
+        _inspection(
+            connection,
+            "10000003",
+            "2025-02-10",
+            "Cycle Inspection / Re-inspection",
+            30,
+            "C",
+            ("04L", "08A"),
+        )
         _inspection(connection, "10000003", "2026-03-01", routine, 35, None, ("04L",))
         _seed_complaints(connection)
-        assert connection.execute("select public.refresh_restaurant_risk_current()").fetchone()[0] >= 8
+        assert (
+            connection.execute("select public.refresh_restaurant_risk_current()").fetchone()[0] >= 8
+        )
     yield server.get_uri()
 
 
@@ -55,7 +65,8 @@ def _seed_complaints(connection) -> None:
     for key, day, kind, descriptor, category in rows:
         connection.execute(
             "insert into public.complaints_311 (complaint_run_id, unique_key, created_date, "
-            "created_day, complaint_type, descriptor, category) values (%s, %s, %s, %s, %s, %s, %s)",
+            "created_day, complaint_type, descriptor, category) "
+            "values (%s, %s, %s, %s, %s, %s, %s)",
             (RUN, key, day, day, kind, descriptor, category),
         )
     for key, camis, candidates in (
@@ -80,7 +91,8 @@ def _rows(database: str, query: str, params=()) -> list[dict]:
 
 def test_311_summary_windows_and_operator_floor(database: str) -> None:
     summary = {
-        row["camis"]: row for row in _rows(database, "select * from public.api_restaurant_311_summary")
+        row["camis"]: row
+        for row in _rows(database, "select * from public.api_restaurant_311_summary")
     }
     worst = summary["10000003"]
     assert worst["complaints_90d"] == 1
@@ -156,7 +168,15 @@ def test_publish_build_round_trip(database: str, tmp_path, monkeypatch) -> None:
         ]
     )
     restaurants = pd.DataFrame(
-        [{"camis": "10000003", "building": "1", "street": "MAIN ST", "zipcode": "11101", "bbl": None}]
+        [
+            {
+                "camis": "10000003",
+                "building": "1",
+                "street": "MAIN ST",
+                "zipcode": "11101",
+                "bbl": None,
+            }
+        ]
     )
     matches = match_complaints(complaints, restaurants)
     build_dir = tmp_path / f"20261125T000000Z__{SNAPSHOT}"
@@ -185,6 +205,7 @@ def test_publish_build_round_trip(database: str, tmp_path, monkeypatch) -> None:
     assert publish.refresh_triage_mart(database_url="unused") >= 8
     with psycopg.connect(database) as connection:
         connection.execute(
-            "delete from public.loaded_complaint_runs where complaint_run_id = %s", (build_dir.name,)
+            "delete from public.loaded_complaint_runs where complaint_run_id = %s",
+            (build_dir.name,),
         )
         connection.commit()

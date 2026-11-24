@@ -283,6 +283,28 @@
               </div>
             </section>
 
+            <section class="picker-panel triage-picker" aria-labelledby="triage-picker-title">
+              <div class="panel-heading">
+                <div>
+                  <p class="step-label">Or start from a neighborhood</p>
+                  <h2 id="triage-picker-title">Rank one neighborhood</h2>
+                </div>
+                <span class="selection-count">2020 NTA</span>
+              </div>
+              <div class="search-shell">
+                <label for="triage-nta">Neighborhood (ranked by expected C-range share)</label>
+                <select id="triage-nta" class="triage-select" disabled>
+                  <option value="">Loading neighborhoods…</option>
+                </select>
+              </div>
+              <div class="picker-actions">
+                <p id="triage-message" class="helper-text" aria-live="polite"></p>
+                <button id="triage-button" class="primary-button" type="button" disabled>
+                  Show ranked list
+                </button>
+              </div>
+            </section>
+
             <dl class="rail-sources" aria-label="How the score is built">
               <div><dt>Routine average</dt><dd>45 pts</dd></div>
               <div><dt>Latest scored</dt><dd>25 pts</dd></div>
@@ -306,6 +328,38 @@
                 <span class="seg elevated">Elevated<small>50–74</small></span>
                 <span class="seg high">High<small>75–100</small></span>
               </div>
+            </section>
+
+            <section id="risk-triage" class="comparison-results risk-triage" aria-labelledby="risk-triage-title" hidden>
+              <div class="results-heading">
+                <div>
+                  <p class="step-label">Neighborhood triage list</p>
+                  <h2 id="risk-triage-title">Where to look first in this neighborhood</h2>
+                  <p id="triage-data-version" class="data-version"></p>
+                </div>
+              </div>
+              <p id="triage-summary" class="triage-summary"></p>
+              <dl id="triage-stats" class="risk-context triage-stats"></dl>
+              <div class="table-scroll">
+                <table class="comparison-table triage-table">
+                  <thead>
+                    <tr>
+                      <th scope="col">#</th>
+                      <th scope="col">Restaurant</th>
+                      <th scope="col">Score</th>
+                      <th scope="col">Band · evidence</th>
+                      <th scope="col">311 · last 12 months</th>
+                      <th scope="col">Open</th>
+                    </tr>
+                  </thead>
+                  <tbody id="triage-rows"></tbody>
+                </table>
+              </div>
+              <p class="triage-disclaimer">
+                Ranked by risk score, then evidence, then recent routine average. 311 counts are
+                unverified resident complaints shown for context only: in the back-test they did not
+                improve the score (AUC gain +0.001, not significant).
+              </p>
             </section>
 
             <section id="risk-results" class="comparison-results risk-results" aria-labelledby="risk-results-title" hidden>
@@ -369,6 +423,16 @@
                   <p>Shown for context. Only the four components above are scored.</p>
                 </div>
                 <dl id="risk-context" class="risk-context"></dl>
+              </section>
+
+              <section class="result-section risk-311-section" aria-labelledby="risk-311-title">
+                <div class="subsection-heading">
+                  <h3 id="risk-311-title">311 food complaints</h3>
+                  <p>Unverified resident reports matched by address. Context only, not scored.</p>
+                </div>
+                <p id="risk-311-headline" class="risk-311-headline"></p>
+                <dl id="risk-311" class="risk-context"></dl>
+                <ol id="risk-311-recent" class="risk-311-recent"></ol>
               </section>
 
               <section class="result-section" aria-labelledby="risk-patterns-title">

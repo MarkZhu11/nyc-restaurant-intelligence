@@ -35,11 +35,10 @@ test("neighborhood labels show rank only when ranked", () => {
 test("triage lift compares the ranked list with a random pick", () => {
   const sentence = describeTriageLift(
     { rated_restaurants: 549, expected_c_range_in_top_25: 8.8, expected_c_range_rate: 0.1815 },
-    25,
   );
   assert.match(sentence, /top 25 should find about 8\.8 C-range inspections, versus 4\.5/);
   assert.match(
-    describeTriageLift({ rated_restaurants: 12, expected_c_range_in_top_25: 3, expected_c_range_rate: 0.25 }, 12),
+    describeTriageLift({ rated_restaurants: 12, expected_c_range_in_top_25: 3, expected_c_range_rate: 0.25 }),
     /All 12 rated restaurants fit/,
   );
 });
