@@ -162,6 +162,61 @@ const profileResponse = {
   violationPatterns: riskResponse.violationPatterns,
 };
 
+const neighborhoodSummary = {
+  nta_code: "MN0303",
+  nta_name: "East Village",
+  restaurants: 786,
+  rated_restaurants: 549,
+  high: 81,
+  elevated: 140,
+  watch: 263,
+  low: 65,
+  expected_c_range_rate: 0.1815,
+  expected_c_range_in_top_25: 8.8,
+  restaurants_with_311_365d: 170,
+  complaints_311_365d: 340,
+  complaints_311_per_100_restaurants: 43.26,
+  nta_risk_rank: 120,
+};
+
+const triageResponse = {
+  dataVersion: riskResponse.dataVersion,
+  neighborhood: neighborhoodSummary,
+  limit: 25,
+  restaurants: [
+    {
+      nta_rank: 1,
+      camis: "50147088",
+      dba: "UTSHOB",
+      boro: "Manhattan",
+      address: "130 1 AVENUE",
+      cuisine_description: "Bangladeshi",
+      risk_score: 100,
+      risk_band: "high",
+      evidence_confidence: "high",
+      complaints_365d: 2,
+      hygiene_365d: 2,
+      illness_365d: 0,
+      complaints_shared_address: false,
+    },
+    {
+      nta_rank: 2,
+      camis: "50072700",
+      dba: "MAMA FINA'S",
+      boro: "Manhattan",
+      address: "167 AVENUE A",
+      cuisine_description: "Filipino",
+      risk_score: 100,
+      risk_band: "high",
+      evidence_confidence: "high",
+      complaints_365d: 0,
+      hygiene_365d: 0,
+      illness_365d: 0,
+      complaints_shared_address: false,
+    },
+  ],
+};
+
 async function installApiMock(page, { failFirstComparison = false } = {}) {
   let comparisonCalls = 0;
   await page.route("**/functions/v1/restaurant-comparison**", async (route) => {
@@ -173,6 +228,16 @@ async function installApiMock(page, { failFirstComparison = false } = {}) {
 
     if (url.searchParams.get("action") === "risk") {
       await route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify(riskResponse) });
+      return;
+    }
+
+    if (url.searchParams.get("action") === "neighborhoods") {
+      await route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({ dataVersion: riskResponse.dataVersion, neighborhoods: [neighborhoodSummary] }) });
+      return;
+    }
+
+    if (url.searchParams.get("action") === "triage") {
+      await route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify(triageResponse) });
       return;
     }
 
@@ -354,4 +419,30 @@ test("reuses profile data for a neighborhood market report", async ({ page }) =>
   await expect(report.getByText("66,747", { exact: true })).toBeVisible();
   await expect(report.getByText("4.2", { exact: true }).first()).toBeVisible();
   await expect(report.getByRole("heading", { name: "Interpretation boundaries" })).toBeVisible();
+});
+
+test("ranks one neighborhood and opens a restaurant from the list", async ({ page }) => {
+  await installApiMock(page);
+  await page.goto("/");
+  await page.getByRole("button", { name: "Inspection risk analyzer" }).click();
+
+  const select = page.getByLabel(/Neighborhood \(ranked/);
+  await expect(select).toBeEnabled();
+  await select.selectOption("MN0303");
+  await page.getByRole("button", { name: "Show ranked list" }).click();
+
+  await expect(page.getByRole("heading", { name: "Where to look first in this neighborhood" })).toBeVisible();
+  await expect(page.locator("#triage-summary")).toContainText("about 8.8 C-range inspections, versus 4.5");
+  await expect(page.locator("#triage-rows tr")).toHaveCount(2);
+  await expect(page.locator("#triage-rows")).toContainText("2 complaints (2 hygiene)");
+
+  await page.getByRole("button", { name: "Open risk profile for UTSHOB" }).click();
+  await expect(page.getByRole("heading", { name: "Inspection risk profile" })).toBeVisible();
+  await expect(page.locator("#risk-311-headline")).toContainText("311 complaint layer is not loaded yet.");
+
+  const widths = await page.evaluate(() => ({
+    client: document.documentElement.clientWidth,
+    scroll: document.documentElement.scrollWidth,
+  }));
+  expect(widths.scroll).toBe(widths.client);
 });
