@@ -21,6 +21,8 @@
 --                          it, low if the upper bound is below it, otherwise
 --                          typical; insufficient_sample below 30 restaurants.
 --   candidate              restaurant in the NTA with no Dining Out match at all.
+--   sidewalk / roadway     outdoor restaurants holding a Sidewalk or Roadway license
+--                          (a restaurant can hold both).
 --
 -- Compliance (sidewalk width, clear path, roadway rules, zoning, landmarks) is
 -- not assessed yet. The check catalogue and an empty per-restaurant result table
@@ -143,11 +145,18 @@ match_rollup as (
     select
         m.camis,
         bool_or(m.review_status = 'auto_accepted') as has_accepted_match,
-        bool_or(m.review_status = 'needs_review') as has_review_match
+        bool_or(m.review_status = 'needs_review') as has_review_match,
+        bool_or(m.review_status = 'auto_accepted' and l.license_type ilike 'sidewalk%')
+            as has_sidewalk_license,
+        bool_or(m.review_status = 'auto_accepted' and l.license_type ilike 'roadway%')
+            as has_roadway_license
     from public.restaurant_dining_out_matches m
     join data_version v
       on m.restaurant_snapshot_id = v.snapshot_id
      and m.enrichment_id = v.enrichment_id
+    left join public.dining_out_locations l
+      on l.enrichment_id = m.enrichment_id
+     and l.location_id = m.location_id
     group by m.camis
 )
 select
@@ -162,7 +171,9 @@ select
         when coalesce(mr.has_accepted_match, false) then 'outdoor'
         when coalesce(mr.has_review_match, false) then 'pending_review'
         else 'none'
-    end as outdoor_status
+    end as outdoor_status,
+    coalesce(mr.has_sidewalk_license, false) as has_sidewalk_license,
+    coalesce(mr.has_roadway_license, false) as has_roadway_license
 from public.bridge_restaurant_nta2020 b
 join data_version v
   on b.restaurant_snapshot_id = v.snapshot_id
@@ -188,7 +199,9 @@ with nta_counts as (
         count(*) as restaurant_count,
         count(*) filter (where s.outdoor_status = 'outdoor') as outdoor_count,
         count(*) filter (where s.outdoor_status = 'pending_review') as pending_review_count,
-        count(*) filter (where s.outdoor_status = 'none') as candidate_count
+        count(*) filter (where s.outdoor_status = 'none') as candidate_count,
+        count(*) filter (where s.has_sidewalk_license) as sidewalk_outdoor_count,
+        count(*) filter (where s.has_roadway_license) as roadway_outdoor_count
     from public.api_outdoor_dining_restaurant_status s
     group by s.snapshot_id, s.enrichment_id, s.data_as_of_date, s.nta_code
 ),
@@ -260,6 +273,8 @@ select
     outdoor_count,
     pending_review_count,
     candidate_count,
+    sidewalk_outdoor_count,
+    roadway_outdoor_count,
     round(penetration::numeric, 4) as penetration,
     round(penetration_lower_95::numeric, 4) as penetration_lower_95,
     round(penetration_upper_95::numeric, 4) as penetration_upper_95,

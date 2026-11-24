@@ -140,8 +140,10 @@ export function initOutdoorAnalyzer({ functionUrl, requestJson, createElement })
       [`${nta.borough ?? "Borough"} rate`, formatPercent(nta.borough_penetration)],
       ["Restaurants", formatNumber(nta.restaurant_count, { integer: true })],
       ["With outdoor license", formatNumber(nta.outdoor_count, { integer: true })],
+      ["Sidewalk / roadway", `${formatNumber(nta.sidewalk_outdoor_count, { integer: true })} / ${formatNumber(nta.roadway_outdoor_count, { integer: true })}`],
       ["Without any match", formatNumber(nta.candidate_count, { integer: true })],
       ["Match pending review", formatNumber(nta.pending_review_count, { integer: true })],
+      ["Outdoor vs. borough", formatPercent(Number(nta.penetration) - Number(nta.borough_penetration))],
     ];
     for (const [label, value] of rows) {
       const wrapper = createElement("div");

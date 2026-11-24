@@ -55,6 +55,7 @@ def _restaurant(
     cuisine: str = "Pizza",
     status: str = "matched",
     outdoor: str | None = None,
+    license_type: str = "Sidewalk",
     inspections: tuple[tuple[str, str | None], ...] = (("2026-06-01", "A"),),
 ) -> None:
     connection.execute(
@@ -78,9 +79,9 @@ def _restaurant(
     if outdoor:
         location_id = (camis * 8)[:64]
         connection.execute(
-            "insert into public.dining_out_locations (enrichment_id, location_id, is_active, "
-            "nta_code, nta_match_status) values (%s, %s, true, %s, 'matched')",
-            (ENRICHMENT, location_id, nta),
+            "insert into public.dining_out_locations (enrichment_id, location_id, license_type, "
+            "is_active, nta_code, nta_match_status) values (%s, %s, %s, true, %s, 'matched')",
+            (ENRICHMENT, location_id, license_type, nta),
         )
         connection.execute(
             "insert into public.restaurant_dining_out_matches values "
@@ -115,6 +116,7 @@ def _seed(connection) -> None:
             lon=LON,
             cuisine="Italian" if index < 15 else "Pizza",
             outdoor="auto_accepted",
+            license_type="Sidewalk" if index < 12 else "Roadway",
         )
     _restaurant(connection, "10010000", "MN0301", lat=LAT, lon=LON, outdoor="needs_review")
     # Candidate right next to the outdoor cluster, Italian, latest grade B after an A.
@@ -178,6 +180,7 @@ def test_nta_counts_and_tiers(database: str) -> None:
     assert (dense["restaurant_count"], dense["outdoor_count"]) == (40, 20)
     assert (dense["pending_review_count"], dense["candidate_count"]) == (1, 19)
     assert float(dense["penetration"]) == 0.5
+    assert (dense["sidewalk_outdoor_count"], dense["roadway_outdoor_count"]) == (12, 8)
     # City: 21 outdoor of 105 matched restaurants.
     assert float(dense["city_penetration"]) == pytest.approx(21 / 105, abs=1e-4)
     assert dense["penetration_tier"] == "high"

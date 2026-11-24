@@ -106,7 +106,11 @@ def load_local_database(uri: str, snapshot_dir: Path, enrichment_dir: Path) -> d
                 cursor.execute("set session_replication_role = replica")
                 for table in ("restaurants", "inspections"):
                     counts[table] = _copy(
-                        cursor, duck, table, CORE_COLUMNS[table], transform.artifacts[table]
+                        cursor,
+                        duck,
+                        table,
+                        CORE_COLUMNS[table],
+                        transform.artifacts[f"{table}.parquet"],
                     )
                 for table in ENRICHMENT_TABLES:
                     file_name = manifest["artifacts"][table]["file_name"]
@@ -309,6 +313,8 @@ def summarize(uri: str, provenance: dict[str, Any], csv_dir: Path) -> dict[str, 
                         "restaurant_count",
                         "outdoor_count",
                         "candidate_count",
+                        "sidewalk_outdoor_count",
+                        "roadway_outdoor_count",
                         "penetration",
                         "penetration_lower_95",
                         "penetration_index",

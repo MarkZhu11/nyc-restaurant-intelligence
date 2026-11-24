@@ -383,6 +383,8 @@ async function getOutdoorOverview(
       "outdoor_count",
       "pending_review_count",
       "candidate_count",
+      "sidewalk_outdoor_count",
+      "roadway_outdoor_count",
       "penetration",
       "penetration_lower_95",
       "penetration_upper_95",
