@@ -40,7 +40,16 @@ def bundle(tmp_path: Path) -> tuple[Path, Path]:
     lon = np.where(cluster, -73.99, -73.95) + rng.normal(0, 0.0004, n)
     cuisine = np.where(rng.random(n) < 0.5, "Italian", "Coffee/Tea")
     _write(
-        pd.DataFrame({"camis": camis, "cuisine_description": cuisine, "bin": None}),
+        pd.DataFrame(
+            {
+                "camis": camis,
+                "cuisine_description": cuisine,
+                "bin": None,
+                "building": [str(index) for index in range(n)],
+                "street": "MAIN ST",
+                "zipcode": "10001",
+            }
+        ),
         snapshot / "restaurants.parquet",
     )
     _write(

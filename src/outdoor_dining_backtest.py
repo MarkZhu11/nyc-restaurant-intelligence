@@ -15,6 +15,9 @@ Features are computed only from licenses issued before T and inspections before 
                        excluded), shrunk the same way;
 * ``grade_a``          latest A/B/C grade before T is A;
 * ``tenure_years``     years since the first inspection on record before T;
+* ``peers_250m``       outdoor restaurants (at T) within 250 m;
+* ``shared_address``   five or more restaurants share the address (food hall, mall,
+                       airport), a proxy for no street frontage of its own;
 * ``same_site``        an outdoor restaurant at T within 10 m or in the same BIN (a shared
                        building or a probable license-matching error).
 
@@ -45,9 +48,14 @@ from src.risk_backtest import auc
 
 OUTPUT_PATH = Path("reports/outdoor_dining_backtest.json")
 CUISINE_PRIOR = 20.0
+SHARED_ADDRESS_MIN = 5
+INDEX_CAP = 3.0
 HORIZON_DAYS = 180
 FEATURES = (
     "peers_100m",
+    "peers_250m",
+    "closeness",
+    "shared_address",
     "cuisine_rate",
     "nta_rate",
     "nta_cuisine_rate",
@@ -56,7 +64,13 @@ FEATURES = (
     "same_site",
 )
 # Components of the candidate score, each scaled to 0..1 before weighting.
-COMPONENTS = ("block_cluster", "cuisine_fit", "neighborhood_rate", "operating_record")
+COMPONENTS = (
+    "street_cluster",
+    "cuisine_fit",
+    "neighborhood_cuisine_fit",
+    "neighborhood_rate",
+    "storefront",
+)
 PEER_CAP = 5
 
 
@@ -92,8 +106,9 @@ def _connect(snapshot_dir: Path, enrichment_dir: Path) -> duckdb.DuckDBPyConnect
         create table base as
         select
             r.camis,
-            r.cuisine_description as cuisine,
+            coalesce(nullif(trim(r.cuisine_description), ''), 'Unknown') as cuisine,
             nullif(trim(r.bin), '') as bin,
+            upper(concat_ws('|', trim(r.building), trim(r.street), trim(r.zipcode))) as address_key,
             b.nta_code,
             b.latitude,
             b.longitude,
@@ -207,8 +222,13 @@ def build_features(
         near as (
             select camis,
                    count(*) filter (where meters <= 100) as peers_100m,
+                   count(*) filter (where meters <= 250) as peers_250m,
                    min(meters) as nearest_m
             from pairs group by camis
+        ),
+        address as (
+            select address_key, count(*) as restaurants_at_address
+            from base group by address_key
         ),
         same_bin as (
             select distinct u.camis
@@ -225,7 +245,12 @@ def build_features(
             u.nta_code,
             u.cuisine,
             coalesce(near.peers_100m, 0)::double as peers_100m,
+            coalesce(near.peers_250m, 0)::double as peers_250m,
             near.nearest_m,
+            -coalesce(near.nearest_m, 500) as closeness,
+            city.rate as city_rate,
+            (coalesce(a.restaurants_at_address, 1) >= {SHARED_ADDRESS_MIN})::int::double
+                as shared_address,
             (c.k + {CUISINE_PRIOR} * city.rate) / (c.n + {CUISINE_PRIOR}) as cuisine_rate,
             nta.rate as nta_rate,
             -- same NTA and cuisine, self excluded (self is not outdoor at T)
@@ -240,6 +265,7 @@ def build_features(
         from universe u
         cross join city
         left join near using (camis)
+        left join address a on a.address_key = u.address_key
         left join same_bin sb using (camis)
         left join cuisine c using (cuisine)
         left join nta using (nta_code)
@@ -250,15 +276,24 @@ def build_features(
     ).fetchdf()
 
 
-def components(features: pd.DataFrame, caps: dict[str, float]) -> pd.DataFrame:
-    """Scale the score components to 0..1 with fixed caps (missing stays missing)."""
+def _index(rate: pd.Series, city: pd.Series) -> pd.Series:
+    """Rate relative to the city rate at the same cutoff, capped and scaled to 0..1."""
 
+    return np.minimum(rate / city, INDEX_CAP) / INDEX_CAP
+
+
+def components(features: pd.DataFrame) -> pd.DataFrame:
+    """Score components on 0..1. Rates are indexed to the city rate so the scale does not
+    drift as overall adoption grows; missing stays missing."""
+
+    city = features["city_rate"]
     return pd.DataFrame(
         {
-            "block_cluster": np.minimum(features["peers_100m"], PEER_CAP) / PEER_CAP,
-            "cuisine_fit": np.minimum(features["cuisine_rate"] / caps["cuisine_rate"], 1.0),
-            "neighborhood_rate": np.minimum(features["nta_rate"] / caps["nta_rate"], 1.0),
-            "operating_record": features["grade_a"],
+            "street_cluster": np.minimum(features["peers_250m"], PEER_CAP) / PEER_CAP,
+            "cuisine_fit": _index(features["cuisine_rate"], city),
+            "neighborhood_cuisine_fit": _index(features["nta_cuisine_rate"], city),
+            "neighborhood_rate": _index(features["nta_rate"], city),
+            "storefront": 1 - features["shared_address"],
         },
         index=features.index,
     )
@@ -324,11 +359,7 @@ def evaluate(
     frames = {cutoff: build_features(connection, cutoff, horizon_days) for cutoff in cutoffs}
     train_cutoff = cutoffs[0]
     train = frames[train_cutoff]
-    caps = {
-        "cuisine_rate": float(train["cuisine_rate"].quantile(0.95)),
-        "nta_rate": float(train["nta_rate"].quantile(0.95)),
-    }
-    train_components = components(train, caps)
+    train_components = components(train)
     complete = train_components.notna().all(axis=1)
     beta = fit_logistic(
         train_components[complete][list(COMPONENTS)].to_numpy(dtype=float),
@@ -340,7 +371,7 @@ def evaluate(
     results = []
     for cutoff, frame in frames.items():
         outcome = frame["adopted"]
-        scored = score(components(frame, caps), points)
+        scored = score(components(frame), points)
         clean = frame["same_site"] == 0
         results.append(
             {
@@ -359,6 +390,10 @@ def evaluate(
                 "adoption_rate_same_site": round(float(outcome[frame["same_site"] == 1].mean()), 4)
                 if (frame["same_site"] == 1).any()
                 else None,
+                "component_auc": {
+                    name: None if (value := auc(column, outcome)) is None else round(value, 3)
+                    for name, column in components(frame).items()
+                },
                 "adoption_rate_by_score_band": {
                     band: round(float(outcome[mask].mean()), 4) if mask.any() else None
                     for band, mask in (
@@ -380,8 +415,9 @@ def evaluate(
     )
     return {
         "horizon_days": horizon_days,
-        "caps": {key: round(value, 4) for key, value in caps.items()},
-        "peer_cap": PEER_CAP,
+        "index_cap": INDEX_CAP,
+        "peer_cap_250m": PEER_CAP,
+        "shared_address_min": SHARED_ADDRESS_MIN,
         "logistic_coefficients_on_0_1_components": {
             key: round(value, 4) for key, value in coefficients.items()
         },
