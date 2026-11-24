@@ -278,19 +278,32 @@
   "index_cap": 3.0,
   "peer_cap_250m": 5,
   "shared_address_min": 5,
+  "shared_address_factor": 0.5,
   "logistic_coefficients_on_0_1_components": {
     "street_cluster": 1.0818,
     "cuisine_fit": 2.012,
     "neighborhood_cuisine_fit": 0.3369,
-    "neighborhood_rate": 1.1721,
-    "storefront": 7.7011
+    "neighborhood_rate": 1.1721
   },
-  "suggested_points": {
-    "street_cluster": 10,
-    "cuisine_fit": 15,
-    "neighborhood_cuisine_fit": 5,
-    "neighborhood_rate": 10,
-    "storefront": 60
+  "schemes": {
+    "fitted": {
+      "street_cluster": 25,
+      "cuisine_fit": 45,
+      "neighborhood_cuisine_fit": 5,
+      "neighborhood_rate": 25
+    },
+    "fixed_equal": {
+      "street_cluster": 25,
+      "cuisine_fit": 25,
+      "neighborhood_cuisine_fit": 25,
+      "neighborhood_rate": 25
+    },
+    "fixed_local": {
+      "street_cluster": 25,
+      "cuisine_fit": 25,
+      "neighborhood_cuisine_fit": 30,
+      "neighborhood_rate": 20
+    }
   },
   "results": [
     {
@@ -311,33 +324,120 @@
         "tenure_years": 0.502,
         "same_site": 0.525
       },
-      "score_auc": 0.835,
-      "score_auc_excluding_same_site": 0.833,
-      "capture": [
-        {
-          "top_share": 0.05,
-          "adoption_rate": 0.0886,
-          "lift": 5.55
-        },
-        {
-          "top_share": 0.1,
-          "adoption_rate": 0.0706,
-          "lift": 4.43
-        }
-      ],
-      "adoption_rate_same_site": 0.078,
       "component_auc": {
         "street_cluster": 0.722,
         "cuisine_fit": 0.74,
         "neighborhood_cuisine_fit": 0.778,
-        "neighborhood_rate": 0.767,
-        "storefront": 0.533
+        "neighborhood_rate": 0.767
       },
-      "adoption_rate_by_score_band": {
-        "0-24": 0.0,
-        "25-49": 0.0,
-        "50-74": 0.0066,
-        "75-100": 0.0473
+      "shared_address": {
+        "restaurants": 1440,
+        "adoption_rate": 0.0
+      },
+      "adoption_rate_same_site": 0.078,
+      "schemes": {
+        "fitted": {
+          "score_auc": 0.834,
+          "score_auc_excluding_same_site": 0.832,
+          "capture": [
+            {
+              "top_share": 0.05,
+              "adoption_rate": 0.0877,
+              "lift": 5.49
+            },
+            {
+              "top_share": 0.1,
+              "adoption_rate": 0.0738,
+              "lift": 4.62
+            }
+          ],
+          "bands": {
+            "0-24": {
+              "restaurants": 13889,
+              "adoption_rate": 0.0031
+            },
+            "25-49": {
+              "restaurants": 5637,
+              "adoption_rate": 0.0225
+            },
+            "50-74": {
+              "restaurants": 2295,
+              "adoption_rate": 0.0536
+            },
+            "75-100": {
+              "restaurants": 555,
+              "adoption_rate": 0.1153
+            }
+          }
+        },
+        "fixed_equal": {
+          "score_auc": 0.826,
+          "score_auc_excluding_same_site": 0.824,
+          "capture": [
+            {
+              "top_share": 0.05,
+              "adoption_rate": 0.085,
+              "lift": 5.33
+            },
+            {
+              "top_share": 0.1,
+              "adoption_rate": 0.0675,
+              "lift": 4.23
+            }
+          ],
+          "bands": {
+            "0-24": {
+              "restaurants": 14251,
+              "adoption_rate": 0.0033
+            },
+            "25-49": {
+              "restaurants": 4439,
+              "adoption_rate": 0.0239
+            },
+            "50-74": {
+              "restaurants": 2842,
+              "adoption_rate": 0.0443
+            },
+            "75-100": {
+              "restaurants": 844,
+              "adoption_rate": 0.0924
+            }
+          }
+        },
+        "fixed_local": {
+          "score_auc": 0.826,
+          "score_auc_excluding_same_site": 0.824,
+          "capture": [
+            {
+              "top_share": 0.05,
+              "adoption_rate": 0.0832,
+              "lift": 5.21
+            },
+            {
+              "top_share": 0.1,
+              "adoption_rate": 0.0671,
+              "lift": 4.2
+            }
+          ],
+          "bands": {
+            "0-24": {
+              "restaurants": 14409,
+              "adoption_rate": 0.0038
+            },
+            "25-49": {
+              "restaurants": 4289,
+              "adoption_rate": 0.0231
+            },
+            "50-74": {
+              "restaurants": 2838,
+              "adoption_rate": 0.0451
+            },
+            "75-100": {
+              "restaurants": 840,
+              "adoption_rate": 0.0893
+            }
+          }
+        }
       }
     },
     {
@@ -358,33 +458,120 @@
         "tenure_years": 0.539,
         "same_site": 0.528
       },
-      "score_auc": 0.821,
-      "score_auc_excluding_same_site": 0.819,
-      "capture": [
-        {
-          "top_share": 0.05,
-          "adoption_rate": 0.198,
-          "lift": 5.68
-        },
-        {
-          "top_share": 0.1,
-          "adoption_rate": 0.149,
-          "lift": 4.28
-        }
-      ],
-      "adoption_rate_same_site": 0.1436,
       "component_auc": {
         "street_cluster": 0.713,
         "cuisine_fit": 0.742,
         "neighborhood_cuisine_fit": 0.774,
-        "neighborhood_rate": 0.756,
-        "storefront": 0.532
+        "neighborhood_rate": 0.756
       },
-      "adoption_rate_by_score_band": {
-        "0-24": 0.0007,
-        "25-49": 0.0286,
-        "50-74": 0.0144,
-        "75-100": 0.0967
+      "shared_address": {
+        "restaurants": 1521,
+        "adoption_rate": 0.0013
+      },
+      "adoption_rate_same_site": 0.1436,
+      "schemes": {
+        "fitted": {
+          "score_auc": 0.82,
+          "score_auc_excluding_same_site": 0.817,
+          "capture": [
+            {
+              "top_share": 0.05,
+              "adoption_rate": 0.2039,
+              "lift": 5.85
+            },
+            {
+              "top_share": 0.1,
+              "adoption_rate": 0.155,
+              "lift": 4.45
+            }
+          ],
+          "bands": {
+            "0-24": {
+              "restaurants": 13489,
+              "adoption_rate": 0.0084
+            },
+            "25-49": {
+              "restaurants": 6559,
+              "adoption_rate": 0.0386
+            },
+            "50-74": {
+              "restaurants": 2669,
+              "adoption_rate": 0.1015
+            },
+            "75-100": {
+              "restaurants": 833,
+              "adoption_rate": 0.2209
+            }
+          }
+        },
+        "fixed_equal": {
+          "score_auc": 0.811,
+          "score_auc_excluding_same_site": 0.808,
+          "capture": [
+            {
+              "top_share": 0.05,
+              "adoption_rate": 0.1912,
+              "lift": 5.48
+            },
+            {
+              "top_share": 0.1,
+              "adoption_rate": 0.1389,
+              "lift": 3.98
+            }
+          ],
+          "bands": {
+            "0-24": {
+              "restaurants": 14769,
+              "adoption_rate": 0.0095
+            },
+            "25-49": {
+              "restaurants": 4570,
+              "adoption_rate": 0.044
+            },
+            "50-74": {
+              "restaurants": 2927,
+              "adoption_rate": 0.0847
+            },
+            "75-100": {
+              "restaurants": 1284,
+              "adoption_rate": 0.1807
+            }
+          }
+        },
+        "fixed_local": {
+          "score_auc": 0.812,
+          "score_auc_excluding_same_site": 0.808,
+          "capture": [
+            {
+              "top_share": 0.05,
+              "adoption_rate": 0.1903,
+              "lift": 5.46
+            },
+            {
+              "top_share": 0.1,
+              "adoption_rate": 0.1406,
+              "lift": 4.03
+            }
+          ],
+          "bands": {
+            "0-24": {
+              "restaurants": 14811,
+              "adoption_rate": 0.0095
+            },
+            "25-49": {
+              "restaurants": 4493,
+              "adoption_rate": 0.0438
+            },
+            "50-74": {
+              "restaurants": 2949,
+              "adoption_rate": 0.0848
+            },
+            "75-100": {
+              "restaurants": 1297,
+              "adoption_rate": 0.1804
+            }
+          }
+        }
       }
     },
     {
@@ -405,33 +592,120 @@
         "tenure_years": 0.525,
         "same_site": 0.531
       },
-      "score_auc": 0.804,
-      "score_auc_excluding_same_site": 0.802,
-      "capture": [
-        {
-          "top_share": 0.05,
-          "adoption_rate": 0.2647,
-          "lift": 5.11
-        },
-        {
-          "top_share": 0.1,
-          "adoption_rate": 0.2116,
-          "lift": 4.09
-        }
-      ],
-      "adoption_rate_same_site": 0.156,
       "component_auc": {
         "street_cluster": 0.706,
         "cuisine_fit": 0.727,
         "neighborhood_cuisine_fit": 0.769,
-        "neighborhood_rate": 0.751,
-        "storefront": 0.53
+        "neighborhood_rate": 0.751
       },
-      "adoption_rate_by_score_band": {
-        "0-24": 0.0059,
-        "25-49": 0.0455,
-        "50-74": 0.0203,
-        "75-100": 0.1283
+      "shared_address": {
+        "restaurants": 1580,
+        "adoption_rate": 0.007
+      },
+      "adoption_rate_same_site": 0.156,
+      "schemes": {
+        "fitted": {
+          "score_auc": 0.804,
+          "score_auc_excluding_same_site": 0.801,
+          "capture": [
+            {
+              "top_share": 0.05,
+              "adoption_rate": 0.2689,
+              "lift": 5.19
+            },
+            {
+              "top_share": 0.1,
+              "adoption_rate": 0.2112,
+              "lift": 4.08
+            }
+          ],
+          "bands": {
+            "0-24": {
+              "restaurants": 13704,
+              "adoption_rate": 0.0149
+            },
+            "25-49": {
+              "restaurants": 6104,
+              "adoption_rate": 0.0528
+            },
+            "50-74": {
+              "restaurants": 3201,
+              "adoption_rate": 0.1337
+            },
+            "75-100": {
+              "restaurants": 1092,
+              "adoption_rate": 0.2692
+            }
+          }
+        },
+        "fixed_equal": {
+          "score_auc": 0.798,
+          "score_auc_excluding_same_site": 0.795,
+          "capture": [
+            {
+              "top_share": 0.05,
+              "adoption_rate": 0.2523,
+              "lift": 4.87
+            },
+            {
+              "top_share": 0.1,
+              "adoption_rate": 0.2046,
+              "lift": 3.95
+            }
+          ],
+          "bands": {
+            "0-24": {
+              "restaurants": 13917,
+              "adoption_rate": 0.016
+            },
+            "25-49": {
+              "restaurants": 5217,
+              "adoption_rate": 0.0489
+            },
+            "50-74": {
+              "restaurants": 3347,
+              "adoption_rate": 0.1174
+            },
+            "75-100": {
+              "restaurants": 1620,
+              "adoption_rate": 0.2333
+            }
+          }
+        },
+        "fixed_local": {
+          "score_auc": 0.798,
+          "score_auc_excluding_same_site": 0.796,
+          "capture": [
+            {
+              "top_share": 0.05,
+              "adoption_rate": 0.2556,
+              "lift": 4.94
+            },
+            {
+              "top_share": 0.1,
+              "adoption_rate": 0.2091,
+              "lift": 4.04
+            }
+          ],
+          "bands": {
+            "0-24": {
+              "restaurants": 14006,
+              "adoption_rate": 0.0159
+            },
+            "25-49": {
+              "restaurants": 5188,
+              "adoption_rate": 0.049
+            },
+            "50-74": {
+              "restaurants": 3263,
+              "adoption_rate": 0.1192
+            },
+            "75-100": {
+              "restaurants": 1644,
+              "adoption_rate": 0.2324
+            }
+          }
+        }
       }
     }
   ],
