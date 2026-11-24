@@ -126,8 +126,9 @@ def test_evaluate_recovers_cluster_signal(bundle) -> None:
     report = evaluate(connection, [date(2025, 10, 1), date(2025, 11, 1)], 90)
     fit = report["results"][0]
     assert fit["feature_auc"]["peers_100m"] > 0.6
-    assert fit["score_auc"] > 0.6
-    assert sum(report["suggested_points"].values()) == 100
+    assert fit["schemes"]["fitted"]["score_auc"] > 0.6
+    assert sum(report["schemes"]["fitted"].values()) == 100
+    assert set(report["schemes"]) == {"fitted", "fixed_equal", "fixed_local"}
 
 
 def test_points_normalization_drops_negative_coefficients() -> None:

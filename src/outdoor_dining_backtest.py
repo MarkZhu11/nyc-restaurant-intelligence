@@ -69,8 +69,8 @@ COMPONENTS = (
     "cuisine_fit",
     "neighborhood_cuisine_fit",
     "neighborhood_rate",
-    "storefront",
 )
+SHARED_ADDRESS_FACTOR = 0.5
 PEER_CAP = 5
 
 
@@ -293,7 +293,6 @@ def components(features: pd.DataFrame) -> pd.DataFrame:
             "cuisine_fit": _index(features["cuisine_rate"], city),
             "neighborhood_cuisine_fit": _index(features["nta_cuisine_rate"], city),
             "neighborhood_rate": _index(features["nta_rate"], city),
-            "storefront": 1 - features["shared_address"],
         },
         index=features.index,
     )
@@ -351,6 +350,45 @@ def capture(values: pd.Series, outcome: pd.Series, share: float) -> dict[str, fl
     return {"top_share": share, "adoption_rate": round(rate, 4), "lift": round(rate / base, 2)}
 
 
+FIXED_SCHEMES = {
+    "fixed_equal": {
+        "street_cluster": 25,
+        "cuisine_fit": 25,
+        "neighborhood_cuisine_fit": 25,
+        "neighborhood_rate": 25,
+    },
+    "fixed_local": {
+        "street_cluster": 25,
+        "cuisine_fit": 25,
+        "neighborhood_cuisine_fit": 30,
+        "neighborhood_rate": 20,
+    },
+}
+
+
+def gated_score(frame: pd.DataFrame, points: dict[str, int]) -> pd.Series:
+    """Weighted score, halved for shared-address venues (a gate, not a weighted point:
+    almost every restaurant passes it, so as a weight it swamps the ranking)."""
+
+    raw = score(components(frame), points)
+    return (raw * np.where(frame["shared_address"] == 1, SHARED_ADDRESS_FACTOR, 1.0)).round(1)
+
+
+def _bands(scored: pd.Series, outcome: pd.Series) -> dict[str, dict[str, float | int | None]]:
+    result = {}
+    for band, mask in (
+        ("0-24", scored < 25),
+        ("25-49", (scored >= 25) & (scored < 50)),
+        ("50-74", (scored >= 50) & (scored < 75)),
+        ("75-100", scored >= 75),
+    ):
+        result[band] = {
+            "restaurants": int(mask.sum()),
+            "adoption_rate": round(float(outcome[mask].mean()), 4) if mask.any() else None,
+        }
+    return result
+
+
 def evaluate(
     connection: duckdb.DuckDBPyConnection,
     cutoffs: list[date],
@@ -359,52 +397,52 @@ def evaluate(
     frames = {cutoff: build_features(connection, cutoff, horizon_days) for cutoff in cutoffs}
     train_cutoff = cutoffs[0]
     train = frames[train_cutoff]
-    train_components = components(train)
-    complete = train_components.notna().all(axis=1)
+    train_components = components(train)[list(COMPONENTS)]
+    complete = train_components.notna().all(axis=1) & (train["shared_address"] == 0)
     beta = fit_logistic(
-        train_components[complete][list(COMPONENTS)].to_numpy(dtype=float),
+        train_components[complete].to_numpy(dtype=float),
         train.loc[complete, "adopted"].to_numpy(dtype=float),
     )
     coefficients = dict(zip(COMPONENTS, (float(value) for value in beta[1:]), strict=True))
-    points = points_from_coefficients(coefficients)
+    schemes = {"fitted": points_from_coefficients(coefficients), **FIXED_SCHEMES}
 
     results = []
     for cutoff, frame in frames.items():
         outcome = frame["adopted"]
-        scored = score(components(frame), points)
-        clean = frame["same_site"] == 0
-        results.append(
-            {
-                "cutoff": cutoff.isoformat(),
-                "role": "fit" if cutoff == train_cutoff else "holdout",
-                "restaurants": int(len(frame)),
-                "adopters": int(outcome.sum()),
-                "base_rate": round(float(outcome.mean()), 4),
-                "feature_auc": {
-                    name: None if (value := auc(frame[name], outcome)) is None else round(value, 3)
-                    for name in FEATURES
-                },
+        shared = frame["shared_address"] == 1
+        entry: dict[str, Any] = {
+            "cutoff": cutoff.isoformat(),
+            "role": "fit" if cutoff == train_cutoff else "holdout",
+            "restaurants": int(len(frame)),
+            "adopters": int(outcome.sum()),
+            "base_rate": round(float(outcome.mean()), 4),
+            "feature_auc": {
+                name: None if (value := auc(frame[name], outcome)) is None else round(value, 3)
+                for name in FEATURES
+            },
+            "component_auc": {
+                name: None if (value := auc(column, outcome)) is None else round(value, 3)
+                for name, column in components(frame).items()
+            },
+            "shared_address": {
+                "restaurants": int(shared.sum()),
+                "adoption_rate": round(float(outcome[shared].mean()), 4) if shared.any() else None,
+            },
+            "adoption_rate_same_site": round(float(outcome[frame["same_site"] == 1].mean()), 4)
+            if (frame["same_site"] == 1).any()
+            else None,
+            "schemes": {},
+        }
+        for name, points in schemes.items():
+            scored = gated_score(frame, points)
+            clean = frame["same_site"] == 0
+            entry["schemes"][name] = {
                 "score_auc": round(auc(scored, outcome) or 0, 3),
                 "score_auc_excluding_same_site": round(auc(scored[clean], outcome[clean]) or 0, 3),
                 "capture": [capture(scored.fillna(-1), outcome, share) for share in (0.05, 0.1)],
-                "adoption_rate_same_site": round(float(outcome[frame["same_site"] == 1].mean()), 4)
-                if (frame["same_site"] == 1).any()
-                else None,
-                "component_auc": {
-                    name: None if (value := auc(column, outcome)) is None else round(value, 3)
-                    for name, column in components(frame).items()
-                },
-                "adoption_rate_by_score_band": {
-                    band: round(float(outcome[mask].mean()), 4) if mask.any() else None
-                    for band, mask in (
-                        ("0-24", scored < 25),
-                        ("25-49", (scored >= 25) & (scored < 50)),
-                        ("50-74", (scored >= 50) & (scored < 75)),
-                        ("75-100", scored >= 75),
-                    )
-                },
+                "bands": _bands(scored, outcome),
             }
-        )
+        results.append(entry)
     top_cuisines = (
         frames[cutoffs[-1]]
         .groupby("cuisine")
@@ -418,10 +456,11 @@ def evaluate(
         "index_cap": INDEX_CAP,
         "peer_cap_250m": PEER_CAP,
         "shared_address_min": SHARED_ADDRESS_MIN,
+        "shared_address_factor": SHARED_ADDRESS_FACTOR,
         "logistic_coefficients_on_0_1_components": {
             key: round(value, 4) for key, value in coefficients.items()
         },
-        "suggested_points": points,
+        "schemes": schemes,
         "results": results,
         "cuisine_rates_latest_cutoff": top_cuisines.round(4).to_dict("records"),
     }
