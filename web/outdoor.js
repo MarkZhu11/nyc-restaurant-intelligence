@@ -1,6 +1,12 @@
-import { formatDate, formatNumber, formatPercent, gradeTone } from "./lib/metrics.mjs";
+import { formatDate, formatNumber, formatPercent } from "./lib/metrics.mjs";
 import {
+  adoptionTone,
   barPercent,
+  candidateFlags,
+  formatAdoptionBand,
+  formatScore,
+  scoreComponentInfo,
+  scoreComponents,
   boroughOptions,
   candidateEvidence,
   candidatesCsv,
@@ -12,6 +18,12 @@ import {
   tierCounts,
   tierTone,
 } from "./lib/outdoor.mjs";
+
+function formatPoints(value) {
+  if (!Number.isFinite(value)) return "—";
+  const points = value * 100;
+  return `${points >= 0 ? "+" : "−"}${Math.abs(points).toFixed(1)} pts`;
+}
 
 export function initOutdoorAnalyzer({ functionUrl, requestJson, createElement }) {
   const elements = {
@@ -31,6 +43,7 @@ export function initOutdoorAnalyzer({ functionUrl, requestJson, createElement })
     candidatesNote: document.querySelector("#outdoor-candidates-note"),
     candidatesBody: document.querySelector("#outdoor-candidates tbody"),
     compliance: document.querySelector("#outdoor-compliance"),
+    scoring: document.querySelector("#outdoor-scoring"),
     exportButton: document.querySelector("#outdoor-export"),
     errorPanel: document.querySelector("#outdoor-error-panel"),
     errorMessage: document.querySelector("#outdoor-error-message"),
@@ -143,7 +156,7 @@ export function initOutdoorAnalyzer({ functionUrl, requestJson, createElement })
       ["Sidewalk / roadway", `${formatNumber(nta.sidewalk_outdoor_count, { integer: true })} / ${formatNumber(nta.roadway_outdoor_count, { integer: true })}`],
       ["Without any match", formatNumber(nta.candidate_count, { integer: true })],
       ["Match pending review", formatNumber(nta.pending_review_count, { integer: true })],
-      ["Outdoor vs. borough", formatPercent(Number(nta.penetration) - Number(nta.borough_penetration))],
+      ["Outdoor vs. borough", formatPoints(Number(nta.penetration) - Number(nta.borough_penetration))],
     ];
     for (const [label, value] of rows) {
       const wrapper = createElement("div");
@@ -165,6 +178,30 @@ export function initOutdoorAnalyzer({ functionUrl, requestJson, createElement })
     }
   }
 
+  function scoreCell(candidate) {
+    const cell = createElement("td", "outdoor-score-cell");
+    const head = createElement("div", "outdoor-score-head");
+    head.append(
+      createElement("strong", "outdoor-score-value", formatScore(candidate.adoption_score)),
+      createElement("span", `metric-badge ${adoptionTone(candidate.adoption_band)}`, formatAdoptionBand(candidate.adoption_band)),
+    );
+    const bar = createElement("div", "outdoor-score-bar");
+    const components = scoreComponents(candidate);
+    const gate = candidate.shared_address_venue ? 0.5 : 1;
+    components.forEach((component, index) => {
+      const segment = createElement("span", `outdoor-score-segment outdoor-series-${index + 1}`);
+      segment.style.width = `${Math.max(0, Number(component.points ?? 0) * gate)}%`;
+      segment.title = `${component.label}: ${Number(component.points ?? 0).toFixed(1)} of ${component.maxPoints}`;
+      bar.append(segment);
+    });
+    bar.setAttribute(
+      "aria-label",
+      components.map((component) => `${component.label} ${Number(component.points ?? 0).toFixed(0)} of ${component.maxPoints}`).join(", "),
+    );
+    cell.append(head, bar);
+    return cell;
+  }
+
   function renderCandidates(body) {
     const { candidates, nta, candidateLimit } = body;
     state.candidates = candidates;
@@ -173,13 +210,13 @@ export function initOutdoorAnalyzer({ functionUrl, requestJson, createElement })
     const total = Number(nta.candidate_count ?? shown);
     elements.candidatesNote.textContent =
       `Showing ${formatNumber(shown, { integer: true })} of ${formatNumber(total, { integer: true })}` +
-      `${shown < total && shown >= candidateLimit ? ` (first ${candidateLimit})` : ""}. Ordered by outdoor restaurants within 100 m, ` +
-      "then by how common outdoor seating is for the same cuisine here. This is an ordering, not a score.";
+      `${shown < total && shown >= candidateLimit ? ` (highest ${candidateLimit} scores)` : ""}, ordered by adoption score. ` +
+      "Hover the bar for each component's points.";
 
     if (shown === 0) {
       const row = createElement("tr");
       const cell = createElement("td", "", "Every restaurant here already has a Dining Out license or a match under review.");
-      cell.colSpan = 6;
+      cell.colSpan = 5;
       row.append(cell);
       elements.candidatesBody.append(row);
       return;
@@ -193,15 +230,42 @@ export function initOutdoorAnalyzer({ functionUrl, requestJson, createElement })
         createElement("strong", "", candidate.dba ?? candidate.camis),
         createElement("small", "", `${candidate.address ?? "—"} · CAMIS ${candidate.camis}`),
       );
-      const grade = createElement("td");
-      grade.append(createElement("span", `metric-badge ${gradeTone(candidate.latest_grade)}`, candidate.latest_grade || "—"));
-      const nearby = createElement("td", "", formatNumber(candidate.nearby_outdoor_count_100m, { integer: true }));
-      const why = createElement("td", "outdoor-why", candidateEvidence(candidate).join("; "));
+      const why = createElement("td", "outdoor-why");
+      why.append(createElement("span", "", candidateEvidence(candidate).join("; ")));
+      for (const flag of candidateFlags(candidate)) {
+        why.append(createElement("span", `outdoor-flag outdoor-flag-${flag.id}`, flag.label));
+      }
       const compliance = createElement("td");
       compliance.append(createElement("span", "metric-badge", formatCompliance(candidate.compliance_status)));
-      row.append(name, createElement("td", "", candidate.cuisine_description ?? "—"), grade, nearby, why, compliance);
+      row.append(scoreCell(candidate), name, createElement("td", "", candidate.cuisine_description ?? "—"), why, compliance);
       elements.candidatesBody.append(row);
     }
+    renderScoring(candidates[0]);
+  }
+
+  function renderScoring(sample) {
+    elements.scoring.replaceChildren();
+    const components = sample ? scoreComponents(sample) : [];
+    const items = components.length
+      ? components
+      : Object.entries(scoreComponentInfo).map(([id, info]) => ({ id, ...info, maxPoints: null }));
+    items.forEach((component, index) => {
+      const item = createElement("li");
+      const title = createElement("div", "outdoor-scoring-title");
+      title.append(
+        createElement("span", `outdoor-score-swatch outdoor-series-${index + 1}`),
+        createElement("strong", "", component.label),
+        createElement("span", "outdoor-scoring-points", component.maxPoints === null ? "" : `${component.maxPoints} pts`),
+      );
+      item.append(title, createElement("p", "", component.description));
+      elements.scoring.append(item);
+    });
+    const gate = createElement("li", "outdoor-scoring-gate");
+    gate.append(
+      createElement("strong", "", "Shared address gate"),
+      createElement("p", "", "Five or more restaurants at one address (food hall, mall, airport): the score is halved. These adopted at under 1%."),
+    );
+    elements.scoring.append(gate);
   }
 
   function renderCompliance() {

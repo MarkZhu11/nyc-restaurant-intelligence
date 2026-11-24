@@ -189,7 +189,13 @@ def _write_csv(rows: list[dict[str, Any]], path: Path) -> None:
             return
         writer = csv.DictWriter(handle, fieldnames=list(rows[0]))
         writer.writeheader()
-        writer.writerows(rows)
+        for row in rows:
+            writer.writerow(
+                {
+                    key: json.dumps(value) if isinstance(value, (list, dict)) else value
+                    for key, value in row.items()
+                }
+            )
 
 
 def summarize(uri: str, provenance: dict[str, Any], csv_dir: Path) -> dict[str, Any]:
@@ -203,8 +209,8 @@ def summarize(uri: str, provenance: dict[str, Any], csv_dir: Path) -> dict[str, 
             connection,
             "select * from public.api_outdoor_dining_candidates "
             "where nta_penetration_tier = 'high' "
-            "order by nta_code, nearby_outdoor_count_100m desc, "
-            "same_cuisine_nta_outdoor_share desc nulls last, dba",
+            "order by nta_code, adoption_score desc nulls last, "
+            "nearby_outdoor_count_250m desc, dba",
         )
         kpi = {
             row["nta_code"]: row
@@ -267,11 +273,14 @@ def summarize(uri: str, provenance: dict[str, Any], csv_dir: Path) -> dict[str, 
         "dba",
         "address",
         "cuisine_description",
-        "latest_grade",
-        "latest_inspection_date",
-        "nearby_outdoor_count_100m",
+        "adoption_score",
+        "adoption_band",
+        "nearby_outdoor_count_250m",
         "nearest_outdoor_meters",
         "same_cuisine_nta_outdoor_share",
+        "cuisine_city_outdoor_rate",
+        "shared_address_venue",
+        "possible_same_site",
         "compliance_status",
     )
     return {
@@ -301,6 +310,15 @@ def summarize(uri: str, provenance: dict[str, Any], csv_dir: Path) -> dict[str, 
             "candidates_with_outdoor_peer_within_100m": sum(
                 1 for row in candidates if row["nearby_outdoor_count_100m"] > 0
             ),
+            "candidates_by_adoption_band": {
+                band: sum(1 for row in candidates if row["adoption_band"] == band)
+                for band in ("very_high", "high", "moderate", "low", "unavailable")
+            },
+            "flagged_possible_same_site": sum(1 for row in candidates if row["possible_same_site"]),
+            "flagged_shared_address_venue": sum(
+                1 for row in candidates if row["shared_address_venue"]
+            ),
+            "flagged_stale_record": sum(1 for row in candidates if row["stale_record"]),
         },
         "top_high_penetration_ntas": [
             {

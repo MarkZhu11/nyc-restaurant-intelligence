@@ -56,13 +56,14 @@ def _restaurant(
     status: str = "matched",
     outdoor: str | None = None,
     license_type: str = "Sidewalk",
+    building: str | None = None,
     inspections: tuple[tuple[str, str | None], ...] = (("2026-06-01", "A"),),
 ) -> None:
     connection.execute(
         "insert into public.restaurants (snapshot_id, camis, dba, boro, building, street, "
         "cuisine_description, record_date, source_row_count) "
-        "values (%s, %s, %s, 'Manhattan', '1', 'MAIN STREET', %s, '2026-10-30', 1)",
-        (SNAPSHOT, camis, f"R{camis}", cuisine),
+        "values (%s, %s, %s, 'Manhattan', %s, 'MAIN STREET', %s, '2026-10-30', 1)",
+        (SNAPSHOT, camis, f"R{camis}", building or camis, cuisine),
     )
     connection.execute(
         "insert into public.bridge_restaurant_nta2020 values (%s, %s, %s, %s, %s, %s, %s)",
@@ -145,7 +146,9 @@ def _seed(connection) -> None:
 
     # BK0101: 5 restaurants only.
     for index in range(5):
-        _restaurant(connection, f"3000{index:04d}", "BK0101", lat=40.70, lon=-73.95)
+        _restaurant(
+            connection, f"3000{index:04d}", "BK0101", lat=40.70, lon=-73.95, building="FOOD HALL"
+        )
 
     # One compliance result for one candidate.
     connection.execute(
@@ -289,3 +292,36 @@ def test_edge_function_validates_outdoor_actions() -> None:
     assert 'fetchView("api_outdoor_dining_nta"' in source
     assert 'fetchView("api_outdoor_dining_candidates"' in source
     assert 'fetchView("ref_outdoor_dining_compliance_checks"' in source
+
+
+def test_adoption_score_components_and_gate(database: str) -> None:
+    rows = {
+        row["camis"]: row
+        for row in _rows(database, "select * from public.api_outdoor_dining_candidates")
+    }
+    near = rows["10020000"]
+    others = [row for camis, row in rows.items() if row["nta_code"] == "MN0301"]
+    assert near["adoption_score"] == max(row["adoption_score"] for row in others)
+    assert near["adoption_band"] in {"high", "very_high"}
+    assert [item["id"] for item in near["score_components"]] != []
+    assert {item["id"] for item in near["score_components"]} == {
+        "street_cluster",
+        "cuisine_fit",
+        "neighborhood_cuisine_fit",
+        "neighborhood_rate",
+    }
+    assert sum(item["maxPoints"] for item in near["score_components"]) == 100
+    points = sum(item["points"] for item in near["score_components"])
+    assert float(near["adoption_score"]) == pytest.approx(points, abs=0.3)
+    assert near["shared_address_venue"] is False
+    assert near["score_version"] == "outdoor_adoption_v1_2026_11"
+
+    hall = rows["30000000"]
+    assert hall["restaurants_at_address"] == 5
+    assert hall["shared_address_venue"] is True
+    hall_points = sum(item["points"] for item in hall["score_components"])
+    assert float(hall["adoption_score"]) == pytest.approx(hall_points * 0.5, abs=0.3)
+
+    # Within 10 m of an outdoor restaurant: flagged as a possible shared site.
+    assert near["possible_same_site"] is True  # about 1 m from an outdoor point
+    assert rows["10030000"]["possible_same_site"] is False

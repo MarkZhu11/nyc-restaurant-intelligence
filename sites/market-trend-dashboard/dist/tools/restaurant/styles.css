@@ -2746,3 +2746,104 @@ main {
 .outdoor-table th.metric-name {
   min-width: 190px;
 }
+
+.outdoor-score-cell {
+  min-width: 150px;
+}
+
+.outdoor-score-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.outdoor-score-value {
+  min-width: 2ch;
+  font-size: 20px;
+  font-variant-numeric: tabular-nums;
+}
+
+.outdoor-score-bar {
+  display: flex;
+  width: 100%;
+  height: 6px;
+  overflow: hidden;
+  border-radius: 3px;
+  background: var(--surface-3);
+}
+
+.outdoor-score-segment,
+.outdoor-score-swatch {
+  display: block;
+  height: 100%;
+}
+
+.outdoor-score-swatch {
+  width: 10px;
+  height: 10px;
+  border-radius: 2px;
+}
+
+.outdoor-series-1 { background: var(--series-1); }
+.outdoor-series-2 { background: var(--series-2); }
+.outdoor-series-3 { background: var(--series-3); }
+.outdoor-series-4 { background: var(--series-4); }
+
+.outdoor-why {
+  display: grid;
+  gap: 4px;
+}
+
+.outdoor-flag {
+  justify-self: start;
+  padding: 1px 6px;
+  border-radius: 4px;
+  color: var(--watch);
+  background: var(--watch-soft);
+  font-size: 12px;
+}
+
+.outdoor-scoring {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 10px;
+  margin: 0 0 10px;
+  padding: 0;
+  list-style: none;
+}
+
+.outdoor-scoring li {
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface-2);
+}
+
+.outdoor-scoring p {
+  margin: 4px 0 0;
+  color: var(--ink-2);
+  font-size: 13px;
+}
+
+.outdoor-scoring-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.outdoor-scoring-points {
+  margin-left: auto;
+  color: var(--muted);
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+
+.outdoor-scoring-gate {
+  border-style: dashed !important;
+}
+
+.outdoor-scoring-evidence {
+  color: var(--muted);
+  font-size: 13px;
+}

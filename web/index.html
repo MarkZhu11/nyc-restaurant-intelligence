@@ -595,7 +595,7 @@
           </div>
           <ul class="reading-rules" aria-label="How to read this tool">
             <li><span class="rule-glyph" aria-hidden="true">±</span> Tiers use a 95% interval against the city rate</li>
-            <li><span class="rule-glyph" aria-hidden="true">S</span> Supply only, no demand evidence</li>
+            <li><span class="rule-glyph" aria-hidden="true">S</span> Score is back-tested, supply only</li>
             <li><span class="rule-glyph" aria-hidden="true">?</span> Sidewalk compliance not yet assessed</li>
           </ul>
         </header>
@@ -652,7 +652,7 @@
               </p>
               <ol class="preview-list">
                 <li><strong>Neighborhood rate</strong><span>Outdoor share, its 95% interval, and the city and borough rates.</span></li>
-                <li><strong>Candidates</strong><span>Restaurants with no Dining Out match, ordered by outdoor peers within 100 m.</span></li>
+                <li><strong>Candidates</strong><span>Restaurants with no Dining Out match, ranked by a back-tested adoption score.</span></li>
                 <li><strong>Compliance gaps</strong><span>The checks that still need sidewalk, street and zoning data.</span></li>
               </ol>
             </section>
@@ -674,23 +674,42 @@
               <section class="result-section" aria-labelledby="outdoor-candidates-title">
                 <div class="subsection-heading">
                   <h3 id="outdoor-candidates-title">Restaurants without outdoor dining</h3>
-                  <p id="outdoor-candidates-note">Ordered by outdoor restaurants within 100 m, then by how common outdoor seating is for the same cuisine here. This is an ordering, not a score.</p>
+                  <p id="outdoor-candidates-note">Ordered by adoption score.</p>
                 </div>
                 <div class="table-scroll">
                   <table id="outdoor-candidates" class="comparison-table outdoor-table">
                     <thead>
                       <tr>
+                        <th scope="col">Adoption score</th>
                         <th scope="col">Restaurant</th>
                         <th scope="col">Cuisine</th>
-                        <th scope="col">Grade</th>
-                        <th scope="col">Outdoor within 100 m</th>
-                        <th scope="col">Why it is listed</th>
+                        <th scope="col">Evidence and flags</th>
                         <th scope="col">Compliance</th>
                       </tr>
                     </thead>
                     <tbody></tbody>
                   </table>
                 </div>
+              </section>
+
+              <section class="result-section" aria-labelledby="outdoor-scoring-title">
+                <div class="subsection-heading">
+                  <h3 id="outdoor-scoring-title">How the adoption score works</h3>
+                  <p>
+                    The score ranks how closely a restaurant resembles the ones that went on to get a
+                    Dining Out license. It does not say the storefront is eligible, that customers want
+                    it, or that it would pay off.
+                  </p>
+                </div>
+                <ul id="outdoor-scoring" class="outdoor-scoring"></ul>
+                <p id="outdoor-scoring-evidence" class="outdoor-scoring-evidence">
+                  Back-test: features measured at a cutoff date, outcome = a Dining Out license issued in
+                  the next 180 days. Weights fitted at 2025-10-01 and checked at 2026-01-01 and 2026-04-01
+                  (AUC 0.82 and 0.80). At 2026-04-01 the four bands adopted at 1.5%, 5.3%, 13.4% and 26.9%,
+                  against 5.2% overall. "Same cuisine here" is the strongest single signal but overlaps the
+                  other two rates, so it adds only 5 points. Inspection grade did not help (AUC 0.51) and is
+                  not scored.
+                </p>
               </section>
 
               <section class="result-section" aria-labelledby="outdoor-compliance-title">
@@ -707,7 +726,8 @@
                   <div><strong>Restaurants</strong><p>Distinct CAMIS spatially matched to the 2020 NTA, the same count as the neighborhood KPI mart.</p></div>
                   <div><strong>Outdoor</strong><p>At least one auto-accepted match to an active Dining Out NYC license. Matches pending review are left out of both lists.</p></div>
                   <div><strong>Tier</strong><p>Wilson 95% interval of the neighborhood rate against the city rate. Under 30 restaurants is too few to tier.</p></div>
-                  <div><strong>Peers within 100 m</strong><p>Straight-line distance between geocoded points, not block faces or sidewalk length.</p></div>
+                  <div><strong>Distances</strong><p>Straight-line distance between geocoded points, not block faces or sidewalk length.</p></div>
+                  <div><strong>Flags</strong><p>An outdoor restaurant within 10 m or in the same building may mean a missed license match. No inspection in two years may mean the place has closed.</p></div>
                   <div><strong>Not demand</strong><p>Supply only. No foot traffic, weather, revenue, rent or customer data is used.</p></div>
                   <div><strong>Not eligibility</strong><p>Sidewalk width, clearances, roadway rules, zoning and landmark review are not checked yet.</p></div>
                 </div>

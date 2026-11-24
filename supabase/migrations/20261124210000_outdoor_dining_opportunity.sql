@@ -294,131 +294,310 @@ grant select on table public.api_outdoor_dining_nta to service_role;
 
 comment on view public.api_outdoor_dining_nta is
     'Outdoor dining penetration per 2020 NTA with Wilson 95% bounds and a tier against the citywide rate. Supply-side only.';
-
--- Restaurants with no Dining Out match, with the peer evidence used to order them.
+-- Restaurants with no Dining Out match, scored by how closely they resemble the
+-- restaurants that adopted outdoor dining in the as-of back-test
+-- (src/outdoor_dining_backtest.py, reports/outdoor_dining_backtest.json).
+--
+-- Adoption score 0-100 = sum of component points / points of available components.
+-- Every component is on 0..1:
+--   street_cluster            outdoor restaurants within 250 m, capped at 5
+--   cuisine_fit               citywide outdoor rate of the cuisine / city rate, capped at 3x
+--   neighborhood_cuisine_fit  same cuisine in the same NTA / city rate, capped at 3x
+--   neighborhood_rate         NTA outdoor rate / city rate, capped at 3x
+-- Gate: the score is halved when 5+ restaurants share the address (food hall, mall,
+-- airport); those venues rarely have street frontage of their own.
+-- Cuisine rates are shrunk toward the city (or NTA) rate with a prior of 20
+-- restaurants. The score ranks likelihood of adopting; it is not eligibility,
+-- demand or profitability.
+--
+-- Points 25/45/5/25 are the logistic fit at cutoff 2025-10-01 (180-day horizon).
+-- Holdouts: AUC 0.820 (2026-01-01) and 0.804 (2026-04-01); top 5% adopt at 5.2-5.9x
+-- the base rate; bands 0-24/25-49/50-74/75-100 adopted at 1.5%/5.3%/13.4%/26.9%
+-- against a 5.2% base rate at 2026-04-01. Same-cuisine-here has the best single AUC
+-- (0.77) but overlaps cuisine fit and neighborhood rate, so the fit gives it 5 points.
 create or replace view public.api_outdoor_dining_candidates
 with (security_invoker = true)
 as
-with outdoor_points as (
-    select s.camis, s.latitude, s.longitude
-    from public.api_outdoor_dining_restaurant_status s
-    where s.outdoor_status = 'outdoor'
-      and s.latitude is not null
-      and s.longitude is not null
+with score_weights as (
+    select *
+    from (values
+        ('street_cluster', 25),
+        ('cuisine_fit', 45),
+        ('neighborhood_cuisine_fit', 5),
+        ('neighborhood_rate', 25)
+    ) as weight (component_id, max_points)
 ),
-nta_cuisine as (
+status as (
     select
-        s.nta_code,
-        r.cuisine_description,
-        count(*) as cuisine_restaurant_count,
-        count(*) filter (where s.outdoor_status = 'outdoor') as cuisine_outdoor_count
+        s.*,
+        coalesce(nullif(trim(r.cuisine_description), ''), 'Unknown') as cuisine_group,
+        upper(concat_ws('|', trim(r.building), trim(r.street), trim(r.zipcode))) as address_key
     from public.api_outdoor_dining_restaurant_status s
     join public.restaurants r
       on r.snapshot_id = s.snapshot_id
      and r.camis = s.camis
-    group by s.nta_code, r.cuisine_description
+),
+city as (
+    select avg((outdoor_status = 'outdoor')::int)::double precision as city_rate from status
+),
+outdoor_points as (
+    select camis, latitude, longitude
+    from status
+    where outdoor_status = 'outdoor'
+      and latitude is not null
+      and longitude is not null
+),
+cuisine as (
+    select
+        cuisine_group,
+        count(*) as cuisine_restaurant_count,
+        count(*) filter (where outdoor_status = 'outdoor') as cuisine_outdoor_count
+    from status
+    group by cuisine_group
+),
+nta_cuisine as (
+    select
+        nta_code,
+        cuisine_group,
+        count(*) as cuisine_restaurant_count,
+        count(*) filter (where outdoor_status = 'outdoor') as cuisine_outdoor_count
+    from status
+    group by nta_code, cuisine_group
+),
+address as (
+    select address_key, count(*) as restaurants_at_address
+    from status
+    group by address_key
+),
+-- Buildings with an outdoor restaurant; BINs like 1000000 are placeholders.
+outdoor_bins as (
+    select distinct nullif(trim(r.bin), '') as bin
+    from status s
+    join public.restaurants r
+      on r.snapshot_id = s.snapshot_id
+     and r.camis = s.camis
+    where s.outdoor_status = 'outdoor'
+      and nullif(trim(r.bin), '') is not null
+      and trim(r.bin) !~ '^[1-5]000000$'
 ),
 check_count as (
     select count(*) as total_checks from public.ref_outdoor_dining_compliance_checks
+),
+candidate as (
+    select
+        s.snapshot_id,
+        s.enrichment_id,
+        s.data_as_of_date,
+        s.nta_code,
+        nta.nta_name,
+        nta.borough,
+        nta.penetration as nta_penetration,
+        nta.penetration_tier as nta_penetration_tier,
+        s.camis,
+        r.dba,
+        r.boro,
+        nullif(concat_ws(' ', r.building, r.street), '') as address,
+        r.zipcode,
+        r.bin,
+        r.cuisine_description,
+        r.not_yet_inspected,
+        latest.inspection_date as latest_inspection_date,
+        latest.action as latest_action,
+        graded.grade as latest_grade,
+        case
+            when latest.inspection_date is null then null
+            else s.data_as_of_date - latest.inspection_date
+        end as days_since_last_inspection,
+        coalesce(nearby.nearby_outdoor_count_100m, 0) as nearby_outdoor_count_100m,
+        coalesce(nearby.nearby_outdoor_count_250m, 0) as nearby_outdoor_count_250m,
+        round(nearby.nearest_outdoor_meters::numeric, 0) as nearest_outdoor_meters,
+        nc.cuisine_restaurant_count as same_cuisine_nta_restaurant_count,
+        nc.cuisine_outdoor_count as same_cuisine_nta_outdoor_count,
+        round(
+            nc.cuisine_outdoor_count::numeric / nullif(nc.cuisine_restaurant_count, 0),
+            4
+        ) as same_cuisine_nta_outdoor_share,
+        c.cuisine_restaurant_count as cuisine_city_restaurant_count,
+        c.cuisine_outdoor_count as cuisine_city_outdoor_count,
+        city.city_rate,
+        (c.cuisine_outdoor_count + 20 * city.city_rate)
+            / (c.cuisine_restaurant_count + 20) as cuisine_rate_shrunk,
+        -- the candidate itself is in nc and is not outdoor, so n - 1 excludes it
+        (nc.cuisine_outdoor_count + 20 * nta.penetration::double precision)
+            / (nc.cuisine_restaurant_count - 1 + 20) as nta_cuisine_rate_shrunk,
+        nta.penetration::double precision as nta_rate,
+        coalesce(a.restaurants_at_address, 1) as restaurants_at_address,
+        (
+            coalesce(nearby.nearest_outdoor_meters, 1e9) <= 10
+            or ob.bin is not null
+        ) as possible_same_site,
+        compliance.assessed_count,
+        compliance.pass_count,
+        compliance.fail_count,
+        check_count.total_checks
+    from status s
+    join public.restaurants r
+      on r.snapshot_id = s.snapshot_id
+     and r.camis = s.camis
+    join public.api_outdoor_dining_nta nta
+      on nta.nta_code = s.nta_code
+    cross join city
+    cross join check_count
+    left join cuisine c on c.cuisine_group = s.cuisine_group
+    left join nta_cuisine nc
+      on nc.nta_code = s.nta_code
+     and nc.cuisine_group = s.cuisine_group
+    left join address a on a.address_key = s.address_key
+    left join outdoor_bins ob on ob.bin = nullif(trim(r.bin), '')
+    left join lateral (
+        select i.inspection_date, i.action
+        from public.inspections i
+        where i.snapshot_id = s.snapshot_id
+          and i.camis = s.camis
+          and i.inspection_date > date '1901-01-01'
+        order by i.inspection_date desc, i.inspection_id desc
+        limit 1
+    ) latest on true
+    left join lateral (
+        select i.grade
+        from public.inspections i
+        where i.snapshot_id = s.snapshot_id
+          and i.camis = s.camis
+          and i.grade in ('A', 'B', 'C')
+        order by i.inspection_date desc, i.inspection_id desc
+        limit 1
+    ) graded on true
+    left join lateral (
+        select
+            count(*) filter (where d.meters <= 100) as nearby_outdoor_count_100m,
+            count(*) filter (where d.meters <= 250) as nearby_outdoor_count_250m,
+            min(d.meters) as nearest_outdoor_meters
+        from (
+            select
+                2 * 6371000 * asin(sqrt(
+                    power(sin(radians(p.latitude - s.latitude) / 2), 2)
+                    + cos(radians(s.latitude)) * cos(radians(p.latitude))
+                    * power(sin(radians(p.longitude - s.longitude) / 2), 2)
+                )) as meters
+            from outdoor_points p
+            -- About 500 m box; nearest_outdoor_meters is null beyond it.
+            where s.latitude is not null
+              and p.latitude between s.latitude - 0.0045 and s.latitude + 0.0045
+              and p.longitude between s.longitude - 0.006 and s.longitude + 0.006
+        ) d
+    ) nearby on true
+    left join lateral (
+        select
+            count(*) as assessed_count,
+            count(*) filter (where f.result = 'pass') as pass_count,
+            count(*) filter (where f.result = 'fail') as fail_count
+        from public.fact_outdoor_dining_compliance f
+        where f.restaurant_snapshot_id = s.snapshot_id
+          and f.camis = s.camis
+    ) compliance on true
+    where s.outdoor_status = 'none'
+),
+component_values as (
+    select
+        candidate.camis,
+        w.component_id,
+        w.max_points,
+        case w.component_id
+            when 'street_cluster' then
+                case when candidate.nearby_outdoor_count_250m is null then null
+                     else least(candidate.nearby_outdoor_count_250m, 5) / 5.0 end
+            when 'cuisine_fit' then
+                least(candidate.cuisine_rate_shrunk / nullif(candidate.city_rate, 0), 3) / 3
+            when 'neighborhood_cuisine_fit' then
+                least(candidate.nta_cuisine_rate_shrunk / nullif(candidate.city_rate, 0), 3) / 3
+            when 'neighborhood_rate' then
+                least(candidate.nta_rate / nullif(candidate.city_rate, 0), 3) / 3
+        end::double precision as value
+    from candidate
+    cross join score_weights w
+),
+scored as (
+    select
+        camis,
+        100 * sum(value * max_points) filter (where value is not null)
+            / nullif(sum(max_points) filter (where value is not null), 0) as weighted_score,
+        jsonb_agg(
+            jsonb_build_object(
+                'id', component_id,
+                'value', round(value::numeric, 3),
+                'points', round((value * max_points)::numeric, 1),
+                'maxPoints', max_points,
+                'available', value is not null
+            )
+            order by max_points desc, component_id
+        ) as score_components
+    from component_values
+    where max_points > 0
+    group by camis
 )
 select
-    s.snapshot_id,
-    s.enrichment_id,
-    s.data_as_of_date,
-    s.nta_code,
-    nta.nta_name,
-    nta.borough,
-    nta.penetration as nta_penetration,
-    nta.penetration_tier as nta_penetration_tier,
-    s.camis,
-    r.dba,
-    r.boro,
-    nullif(concat_ws(' ', r.building, r.street), '') as address,
-    r.zipcode,
-    r.cuisine_description,
-    r.not_yet_inspected,
-    latest.inspection_date as latest_inspection_date,
-    latest.action as latest_action,
-    graded.grade as latest_grade,
+    candidate.snapshot_id,
+    candidate.enrichment_id,
+    candidate.data_as_of_date,
+    candidate.nta_code,
+    candidate.nta_name,
+    candidate.borough,
+    candidate.nta_penetration,
+    candidate.nta_penetration_tier,
+    candidate.camis,
+    candidate.dba,
+    candidate.boro,
+    candidate.address,
+    candidate.zipcode,
+    candidate.cuisine_description,
+    candidate.not_yet_inspected,
+    candidate.latest_inspection_date,
+    candidate.latest_action,
+    candidate.latest_grade,
+    candidate.days_since_last_inspection,
+    candidate.nearby_outdoor_count_100m,
+    candidate.nearby_outdoor_count_250m,
+    candidate.nearest_outdoor_meters,
+    candidate.same_cuisine_nta_restaurant_count,
+    candidate.same_cuisine_nta_outdoor_count,
+    candidate.same_cuisine_nta_outdoor_share,
+    candidate.cuisine_city_restaurant_count,
+    candidate.cuisine_city_outdoor_count,
+    round(candidate.cuisine_rate_shrunk::numeric, 4) as cuisine_city_outdoor_rate,
+    round(candidate.city_rate::numeric, 4) as city_penetration,
+    candidate.restaurants_at_address,
+    candidate.possible_same_site,
+    coalesce(candidate.days_since_last_inspection > 730, false) as stale_record,
+    candidate.restaurants_at_address >= 5 as shared_address_venue,
+    final.adoption_score,
     case
-        when latest.inspection_date is null then null
-        else s.data_as_of_date - latest.inspection_date
-    end as days_since_last_inspection,
-    coalesce(nearby.nearby_outdoor_count_100m, 0) as nearby_outdoor_count_100m,
-    round(nearby.nearest_outdoor_meters::numeric, 0) as nearest_outdoor_meters,
-    nc.cuisine_restaurant_count as same_cuisine_nta_restaurant_count,
-    nc.cuisine_outdoor_count as same_cuisine_nta_outdoor_count,
-    round(
-        nc.cuisine_outdoor_count::numeric / nullif(nc.cuisine_restaurant_count, 0),
-        4
-    ) as same_cuisine_nta_outdoor_share,
+        when final.adoption_score is null then 'unavailable'
+        when final.adoption_score >= 75 then 'very_high'
+        when final.adoption_score >= 50 then 'high'
+        when final.adoption_score >= 25 then 'moderate'
+        else 'low'
+    end as adoption_band,
+    scored.score_components,
+    'outdoor_adoption_v1_2026_11'::text as score_version,
     case
-        when compliance.assessed_count = 0 then 'not_assessed'
-        when compliance.fail_count > 0 then 'likely_ineligible'
-        when compliance.pass_count = check_count.total_checks then 'likely_eligible'
+        when candidate.assessed_count = 0 then 'not_assessed'
+        when candidate.fail_count > 0 then 'likely_ineligible'
+        when candidate.pass_count = candidate.total_checks then 'likely_eligible'
         else 'partially_assessed'
     end as compliance_status,
-    compliance.assessed_count as compliance_checks_assessed,
-    check_count.total_checks as compliance_checks_total
-from public.api_outdoor_dining_restaurant_status s
-join public.restaurants r
-  on r.snapshot_id = s.snapshot_id
- and r.camis = s.camis
-join public.api_outdoor_dining_nta nta
-  on nta.nta_code = s.nta_code
-left join nta_cuisine nc
-  on nc.nta_code = s.nta_code
- and nc.cuisine_description is not distinct from r.cuisine_description
-cross join check_count
-left join lateral (
-    select i.inspection_date, i.action
-    from public.inspections i
-    where i.snapshot_id = s.snapshot_id
-      and i.camis = s.camis
-      and i.inspection_date > date '1901-01-01'
-    order by i.inspection_date desc, i.inspection_id desc
-    limit 1
-) latest on true
-left join lateral (
-    select i.grade
-    from public.inspections i
-    where i.snapshot_id = s.snapshot_id
-      and i.camis = s.camis
-      and i.grade in ('A', 'B', 'C')
-    order by i.inspection_date desc, i.inspection_id desc
-    limit 1
-) graded on true
-left join lateral (
-    select
-        count(*) filter (where d.meters <= 100) as nearby_outdoor_count_100m,
-        min(d.meters) as nearest_outdoor_meters
-    from (
-        select
-            2 * 6371000 * asin(sqrt(
-                power(sin(radians(p.latitude - s.latitude) / 2), 2)
-                + cos(radians(s.latitude)) * cos(radians(p.latitude))
-                * power(sin(radians(p.longitude - s.longitude) / 2), 2)
-            )) as meters
-        from outdoor_points p
-        -- About 500 m box; nearest_outdoor_meters is null beyond it.
-        where s.latitude is not null
-          and p.latitude between s.latitude - 0.0045 and s.latitude + 0.0045
-          and p.longitude between s.longitude - 0.006 and s.longitude + 0.006
-    ) d
-) nearby on true
-left join lateral (
-    select
-        count(*) as assessed_count,
-        count(*) filter (where f.result = 'pass') as pass_count,
-        count(*) filter (where f.result = 'fail') as fail_count
-    from public.fact_outdoor_dining_compliance f
-    where f.restaurant_snapshot_id = s.snapshot_id
-      and f.camis = s.camis
-) compliance on true
-where s.outdoor_status = 'none';
+    candidate.assessed_count as compliance_checks_assessed,
+    candidate.total_checks as compliance_checks_total
+from candidate
+left join scored using (camis)
+cross join lateral (
+    select round((
+        scored.weighted_score
+        * case when candidate.restaurants_at_address >= 5 then 0.5 else 1 end
+    )::numeric, 1) as adoption_score
+) final;
 
 revoke all on table public.api_outdoor_dining_candidates from public, anon, authenticated;
 grant select on table public.api_outdoor_dining_candidates to service_role;
 
 comment on view public.api_outdoor_dining_candidates is
-    'Restaurants without any Dining Out NYC match, with nearby-outdoor and same-cuisine peer evidence. Compliance is not_assessed until fact_outdoor_dining_compliance has rows.';
+    'Restaurants without any Dining Out NYC match, with a back-tested 0-100 adoption score, its components, peer evidence and data-quality flags. Compliance is not_assessed until fact_outdoor_dining_compliance has rows.';

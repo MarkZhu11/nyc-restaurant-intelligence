@@ -87,9 +87,11 @@ export function barPercent(value, maxValue) {
 // Plain-language list of the evidence that puts a candidate near the top.
 export function candidateEvidence(candidate) {
   const notes = [];
-  const nearby = Number(candidate.nearby_outdoor_count_100m ?? 0);
+  const has250 = candidate.nearby_outdoor_count_250m !== undefined && candidate.nearby_outdoor_count_250m !== null;
+  const nearby = Number((has250 ? candidate.nearby_outdoor_count_250m : candidate.nearby_outdoor_count_100m) ?? 0);
+  const radius = has250 ? 250 : 100;
   if (nearby > 0) {
-    notes.push(`${nearby} outdoor ${nearby === 1 ? "restaurant" : "restaurants"} within 100 m`);
+    notes.push(`${nearby} outdoor ${nearby === 1 ? "restaurant" : "restaurants"} within ${radius} m`);
   } else if (candidate.nearest_outdoor_meters !== null && candidate.nearest_outdoor_meters !== undefined) {
     notes.push(`nearest outdoor restaurant about ${Math.round(Number(candidate.nearest_outdoor_meters))} m away`);
   } else {
@@ -131,4 +133,78 @@ export function candidatesCsv(candidates, nta) {
     [nta?.nta_code, ...columns.map((column) => candidate[column])].map(escape).join(","),
   );
   return [header, ...rows].join("\n");
+}
+
+// Adoption score (outdoor_adoption_v1). Components and points come from the view.
+const adoptionBandLabels = {
+  very_high: "Very high",
+  high: "High",
+  moderate: "Moderate",
+  low: "Low",
+  unavailable: "Unavailable",
+};
+
+export const scoreComponentInfo = {
+  street_cluster: {
+    label: "Street cluster",
+    description: "Outdoor restaurants within 250 m; five or more earns full points.",
+  },
+  cuisine_fit: {
+    label: "Cuisine fit",
+    description: "How often this cuisine has outdoor seating citywide, against the city rate; 3× earns full points.",
+  },
+  neighborhood_cuisine_fit: {
+    label: "Same cuisine here",
+    description: "Outdoor share of the same cuisine in this neighborhood, against the city rate; 3× earns full points.",
+  },
+  neighborhood_rate: {
+    label: "Neighborhood rate",
+    description: "Outdoor share of all restaurants in this neighborhood, against the city rate; 3× earns full points.",
+  },
+};
+
+export function formatAdoptionBand(value) {
+  return adoptionBandLabels[value] ?? "Unavailable";
+}
+
+export function adoptionTone(value) {
+  if (value === "very_high" || value === "high") return "positive";
+  if (value === "moderate") return "warning";
+  return "neutral";
+}
+
+export function formatScore(value) {
+  const numeric = Number(value);
+  if (value === null || value === undefined || !Number.isFinite(numeric)) return "—";
+  return String(Math.round(numeric));
+}
+
+export function scoreComponents(candidate) {
+  const components = Array.isArray(candidate.score_components) ? candidate.score_components : [];
+  return components.map((component) => ({
+    ...component,
+    label: scoreComponentInfo[component.id]?.label ?? component.id,
+    description: scoreComponentInfo[component.id]?.description ?? "",
+  }));
+}
+
+// Data-quality and gate flags shown next to the score.
+export function candidateFlags(candidate) {
+  const flags = [];
+  if (candidate.shared_address_venue) {
+    flags.push({
+      id: "shared_address",
+      label: `Shared address (${candidate.restaurants_at_address} restaurants): score halved`,
+    });
+  }
+  if (candidate.possible_same_site) {
+    flags.push({
+      id: "same_site",
+      label: "Outdoor restaurant within 10 m or in the same building: check for a missed license match",
+    });
+  }
+  if (candidate.stale_record) {
+    flags.push({ id: "stale", label: "No inspection in over two years: may have closed" });
+  }
+  return flags;
 }
