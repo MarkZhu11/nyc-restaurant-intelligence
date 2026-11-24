@@ -17,7 +17,7 @@ pgserver = pytest.importorskip("pgserver")
 psycopg = pytest.importorskip("psycopg")
 
 from src.neighborhood_opportunity import build_report  # noqa: E402
-from src.publish_neighborhood_opportunity import publish_report  # noqa: E402
+from src.publish_neighborhood_opportunity import write_report  # noqa: E402
 from tests.test_neighborhood_opportunity import _config, _inputs  # noqa: E402
 
 ROOT = Path(__file__).parents[1]
@@ -39,8 +39,10 @@ def database(tmp_path_factory: pytest.TempPathFactory) -> Iterator[str]:
 def test_publish_is_idempotent_and_readable_by_anon(database: str) -> None:
     report = build_report(_inputs(), _config(), datetime(2026, 11, 24, tzinfo=UTC))
     report = json.loads(json.dumps(report, default=str))
-    first = publish_report(report, database, sslmode="disable")
-    second = publish_report(report, database, sslmode="disable")
+    with psycopg.connect(database) as connection, connection.cursor() as cursor:
+        first = write_report(cursor, report)
+    with psycopg.connect(database) as connection, connection.cursor() as cursor:
+        second = write_report(cursor, report)
     assert not first.already_published and second.already_published
     assert first.run_id == second.run_id
 
