@@ -1,0 +1,105 @@
+// Product language for the neighborhood triage list and the 311 complaint layer.
+// 311 complaints are unverified resident reports: they are shown next to the score,
+// never added to it (reports/risk_backtest_311.json: CV AUC gain +0.001, CI includes 0).
+
+const NTA_CODE = /^[A-Z]{2}\d{2,4}$/;
+
+export function isNtaCode(value) {
+  return typeof value === "string" && NTA_CODE.test(value.trim().toUpperCase());
+}
+
+function count(value) {
+  const numeric = Number(value);
+  return Number.isFinite(numeric) ? numeric : 0;
+}
+
+function plural(value, singular, pluralForm = `${singular}s`) {
+  return `${value} ${value === 1 ? singular : pluralForm}`;
+}
+
+export function neighborhoodOptionLabel(neighborhood) {
+  const name = neighborhood.nta_name || neighborhood.nta_code;
+  const rated = count(neighborhood.rated_restaurants);
+  const rank = neighborhood.nta_risk_rank;
+  return rank === null || rank === undefined
+    ? `${name} · ${plural(rated, "rated restaurant")} · unranked`
+    : `${name} · #${rank} · ${plural(rated, "rated restaurant")}`;
+}
+
+export function sortNeighborhoodsByName(neighborhoods) {
+  return [...neighborhoods].sort((a, b) =>
+    String(a.nta_name || a.nta_code).localeCompare(String(b.nta_name || b.nta_code), "en-US"),
+  );
+}
+
+// "Visiting the top N" sentence, using the back-test band outcome rates.
+export function describeTriageLift(neighborhood, listed) {
+  const rated = count(neighborhood.rated_restaurants);
+  const top = Math.min(count(listed), rated, 25);
+  const expectedTop = Number(neighborhood.expected_c_range_in_top_25);
+  const rate = Number(neighborhood.expected_c_range_rate);
+  if (!top || !Number.isFinite(expectedTop) || !Number.isFinite(rate)) {
+    return "Expected outcomes are unavailable for this neighborhood.";
+  }
+  const random = rate * top;
+  if (top >= rated) {
+    return `All ${rated} rated restaurants fit in one visit list, so ranking changes the order, not the coverage.`;
+  }
+  return `Based on the back-test, visiting the top ${top} should find about ${expectedTop.toFixed(1)} C-range inspections, versus ${random.toFixed(1)} for ${top} restaurants picked at random.`;
+}
+
+export function complaintCountLabel(row) {
+  const total = count(row.complaints_365d);
+  if (total === 0) return "None in 12 months";
+  const parts = [];
+  if (count(row.hygiene_365d)) parts.push(`${row.hygiene_365d} hygiene`);
+  if (count(row.illness_365d)) parts.push(`${row.illness_365d} illness`);
+  const detail = parts.length ? ` (${parts.join(", ")})` : "";
+  const shared = row.complaints_shared_address || row.shared_address ? " · shared address" : "";
+  return `${plural(total, "complaint")}${detail}${shared}`;
+}
+
+// complaints311 is the Edge Function field: null when the layer is not deployed,
+// { available: true, summary: null } when no complaint is matched.
+export function summarizeComplaints(complaints311) {
+  if (!complaints311 || !complaints311.available) {
+    return {
+      state: "unavailable",
+      headline: "311 complaint layer is not loaded yet.",
+      rows: [],
+      recent: [],
+    };
+  }
+  const summary = complaints311.summary;
+  if (!summary) {
+    return {
+      state: "none",
+      headline: "No 311 food complaints matched to this address.",
+      rows: [],
+      recent: [],
+    };
+  }
+  const last12 = count(summary.complaints_365d);
+  const headline = last12 === 0
+    ? `311: no food complaints in the 12 months before ${summary.complaints_as_of}; ${plural(count(summary.complaints_total), "older complaint")} on record.`
+    : `311: ${plural(last12, "food complaint")} in the 12 months before ${summary.complaints_as_of}.`;
+  return {
+    state: last12 > 0 ? "recent" : "older",
+    headline,
+    rows: [
+      ["Last 90 days", String(count(summary.complaints_90d))],
+      ["Last 12 months", String(last12)],
+      ["Hygiene (pests, food handling, temperature…)", String(count(summary.hygiene_365d))],
+      ["Food poisoning reports", String(count(summary.illness_365d))],
+      ["Other (permits, grade posting…)", String(count(summary.other_365d))],
+      ["Most recent complaint", summary.last_complaint_date || "—"],
+      [
+        "Address match",
+        summary.shared_address
+          ? "Shared with other restaurants at this address; complaints may belong to a neighbor"
+          : "Unique to this restaurant",
+      ],
+    ],
+    recent: Array.isArray(summary.recent_complaints) ? summary.recent_complaints : [],
+  };
+}

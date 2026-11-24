@@ -204,6 +204,8 @@ def nta_summary(
             "high_or_elevated_share": round(float(group.band.isin(["high", "elevated"]).mean()), 4),
             "median_risk_score": float(group.risk_score.median()),
             "expected_c_range_rate": round(float(group.expected_c.mean()), 4),
+            # Workload view: how many C-range next inspections to expect in the NTA.
+            "expected_c_range_restaurants": round(float(group.expected_c.sum()), 1),
             "top_budget": len(top),
             "expected_c_range_in_top_budget": round(float(top.expected_c.sum()), 1),
             "expected_c_range_random_budget": round(float(group.expected_c.mean() * len(top)), 1),
