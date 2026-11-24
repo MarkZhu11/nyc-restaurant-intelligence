@@ -9,7 +9,7 @@ const destination = join(root, "dist");
 await rm(destination, { force: true, recursive: true });
 await mkdir(join(destination, "lib"), { recursive: true });
 
-for (const file of ["app.js", "report.js", "config.js", "favicon.svg", "index.html", "styles.css"]) {
+for (const file of ["app.js", "report.js", "outdoor.js", "config.js", "favicon.svg", "index.html", "styles.css"]) {
   await cp(join(source, file), join(destination, file));
 }
 await cp(join(source, "lib"), join(destination, "lib"), { recursive: true });

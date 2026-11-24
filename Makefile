@@ -1,5 +1,5 @@
 .PHONY: bootstrap tool-versions verify validate pipeline
-.PHONY: enrichment enrichment-geography market-trends attention-signals two-sided-trends weekly-market-trends trend-discovery discovery-history trend-discovery-benchmark audit-trend-discovery
+.PHONY: enrichment enrichment-geography market-trends outdoor-dining attention-signals two-sided-trends weekly-market-trends trend-discovery discovery-history trend-discovery-benchmark audit-trend-discovery
 .PHONY: test-web test-e2e build-web verify-web serve-web
 .PHONY: trend-dashboard trend-api check-supabase publish-supabase publish-enrichment publish-market-trends publish-weekly-market-trends publish-trend-discovery
 
@@ -36,6 +36,11 @@ enrichment-geography:
 
 market-trends:
 	$(PYTHON) -m src.market_trends
+
+# Runs the production outdoor-dining views on a local snapshot (embedded Postgres).
+# Usage: make outdoor-dining SNAPSHOT_DIR=data/staging/<id> ENRICHMENT_DIR=data/enrichment/staging/<id>
+outdoor-dining:
+	$(PYTHON) -m src.outdoor_dining_opportunity --snapshot $(SNAPSHOT_DIR) --enrichment $(ENRICHMENT_DIR)
 
 attention-signals:
 	$(PYTHON) -m src.attention_signals
