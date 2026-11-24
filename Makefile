@@ -2,6 +2,7 @@
 .PHONY: enrichment enrichment-geography market-trends attention-signals two-sided-trends weekly-market-trends trend-discovery discovery-history trend-discovery-benchmark audit-trend-discovery
 .PHONY: test-web test-e2e build-web verify-web serve-web
 .PHONY: neighborhood-opportunity publish-neighborhood-opportunity
+.PHONY: complaints-311 risk-backtest-311 neighborhood-triage publish-complaints-311
 .PHONY: trend-dashboard trend-api check-supabase publish-supabase publish-enrichment publish-market-trends publish-weekly-market-trends publish-trend-discovery
 
 PYTHON ?= .venv/bin/python
@@ -105,3 +106,15 @@ verify-web: test-web build-web test-e2e
 
 serve-web:
 	npm run serve:web
+
+complaints-311:
+	$(PYTHON) -m src.complaints_311 --extract --build --snapshot $${SNAPSHOT:?set SNAPSHOT} --enrichment $${ENRICHMENT:?set ENRICHMENT}
+
+risk-backtest-311:
+	$(PYTHON) -m src.risk_backtest_311 --snapshot $${SNAPSHOT:?set SNAPSHOT} --complaints $${COMPLAINTS:?set COMPLAINTS}
+
+neighborhood-triage:
+	$(PYTHON) -m src.neighborhood_triage --snapshot $${SNAPSHOT:?set SNAPSHOT} --enrichment $${ENRICHMENT:?set ENRICHMENT} --complaints $${COMPLAINTS:?set COMPLAINTS}
+
+publish-complaints-311:
+	$(PYTHON) -m src.publish_complaints_311 --build $${COMPLAINTS:?set COMPLAINTS}

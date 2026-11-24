@@ -24,6 +24,7 @@ import {
   rankRiskDrivers,
 } from "./lib/insights.mjs";
 import { initReportGenerator } from "./report.js";
+import { initNeighborhoodTriage } from "./triage.js";
 
 const config = window.APP_CONFIG ?? {};
 const functionUrl = config.SUPABASE_URL
@@ -98,6 +99,7 @@ const riskState = {
 };
 
 let reportGenerator;
+let neighborhoodTriage;
 
 function createElement(tag, className, text) {
   const element = document.createElement(tag);
@@ -1083,6 +1085,7 @@ function renderRiskProfile(body) {
   renderRiskComponents(body.components ?? [], profile);
   renderRiskContext(profile);
   renderRiskPatterns(body.violationPatterns ?? []);
+  neighborhoodTriage?.renderComplaints(body.complaints311 ?? null);
   elements.riskErrorPanel.hidden = true;
   elements.riskResults.hidden = false;
   elements.riskAnnouncement.textContent = `Risk profile loaded for ${profile.dba || profile.camis}: score ${hasScore ? score : "unavailable"}.`;
@@ -1120,6 +1123,17 @@ async function analyzeRisk() {
 }
 
 reportGenerator = initReportGenerator({ functionUrl, requestJson, createElement });
+neighborhoodTriage = initNeighborhoodTriage({
+  functionUrl,
+  requestJson,
+  createElement,
+  renderDataVersion,
+  onAnalyze: (restaurant) => {
+    riskState.selected = restaurant;
+    renderRiskSelection();
+    analyzeRisk();
+  },
+});
 
 elements.toolTabs.forEach((tab) => {
   tab.addEventListener("click", () => switchTool(tab.dataset.tool));
