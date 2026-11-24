@@ -132,7 +132,8 @@ def build_features(snapshot_dir: Path) -> pd.DataFrame:
             group by camis
         )
         select
-            t.camis, t.target_score, b.prior_scored_count, b.latest_scored, b.gap_days,
+            t.camis, t.target_date, t.target_score, b.prior_scored_count, b.latest_scored,
+            b.gap_days,
             b.critical_rate, b.critical_count, b.non_a_share,
             r.routine_average, r.routine_change,
             coalesce(rp.recent_repeats, 0) as recent_repeats
@@ -144,7 +145,7 @@ def build_features(snapshot_dir: Path) -> pd.DataFrame:
         order by t.camis
         """
     ).fetchdf()
-    numeric = [column for column in features.columns if column != "camis"]
+    numeric = [column for column in features.columns if column not in ("camis", "target_date")]
     features[numeric] = features[numeric].astype("float64")
     return features
 
