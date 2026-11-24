@@ -26,6 +26,7 @@
 | 14 · Trend Validity Sprint | 本地验证 | 供给语义安全、8 NTA 人工复核、67 条真实 RSS benchmark、Matcha attention/menu spike |
 | 15 · Trend Discovery | 生产可用 MVP | General-feed discovery、12 周真实历史、60 条人工 benchmark、人工晋升、只读 Dashboard |
 | 16 · Unified Portal | 完成 | Restaurant Intelligence 主入口、四个工具子页面、统一导航、可部署静态 bundle 与 LaTeX 周报 |
+| 17 · Neighborhood Opportunity v1 | 供给侧 MVP | 197 个居住型 NTA 可调权重排名、相似社区菜系缺口、新开店回测、Supabase 发布与门户 06 页面，见 [docs/neighborhood_opportunity.md](docs/neighborhood_opportunity.md) |
 
 前三阶段检查结果见 [reports/stages_01_03_completion_report.md](reports/stages_01_03_completion_report.md)。
 阶段 04 检查结果见 [reports/stage04_completion_report.md](reports/stage04_completion_report.md)。
@@ -103,6 +104,7 @@ Snapshot 的 Inspection candidate key；`CAMIS + INSPECTION DATE` 仍不被假�
 | Inspection Risk Analyzer | `tools/restaurant/?tool=risk` | Supabase Edge Function `risk` |
 | Customer Report Generator | `tools/restaurant/?tool=report` | Supabase Edge Function `profile` / `compare` |
 | Market Trend Explorer | `tools/market-trends/` | read-only views，失败时显式使用 validated snapshots |
+| Neighborhood Opportunity | `tools/neighborhood/` | `neighborhood_opportunity_latest_api`，失败时使用 validated snapshot |
 
 构建并在本地运行完整站点：
 

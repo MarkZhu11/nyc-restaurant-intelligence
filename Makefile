@@ -1,6 +1,7 @@
 .PHONY: bootstrap tool-versions verify validate pipeline
 .PHONY: enrichment enrichment-geography market-trends attention-signals two-sided-trends weekly-market-trends trend-discovery discovery-history trend-discovery-benchmark audit-trend-discovery
 .PHONY: test-web test-e2e build-web verify-web serve-web
+.PHONY: neighborhood-opportunity publish-neighborhood-opportunity
 .PHONY: trend-dashboard trend-api check-supabase publish-supabase publish-enrichment publish-market-trends publish-weekly-market-trends publish-trend-discovery
 
 PYTHON ?= .venv/bin/python
@@ -60,6 +61,12 @@ publish-discovery-history:
 
 two-sided-trends:
 	$(PYTHON) -m src.two_sided_trends
+
+neighborhood-opportunity:
+	$(PYTHON) -m src.neighborhood_opportunity
+
+publish-neighborhood-opportunity:
+	$(PYTHON) -m src.publish_neighborhood_opportunity
 
 trend-dashboard:
 	$(PYTHON) -m src.build_trend_dashboard
