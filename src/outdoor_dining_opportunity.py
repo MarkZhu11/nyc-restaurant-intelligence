@@ -20,6 +20,7 @@ import argparse
 import csv
 import json
 import tempfile
+import time
 from datetime import UTC, date, datetime
 from decimal import Decimal
 from pathlib import Path
@@ -220,6 +221,21 @@ def summarize(uri: str, provenance: dict[str, Any], csv_dir: Path) -> dict[str, 
                 "from public.mart_nta_restaurant_kpi",
             )
         }
+        # Latency of the two API reads on the largest NTA, as a serving sanity check.
+        largest = max(ntas, key=lambda row: row["restaurant_count"])["nta_code"] if ntas else None
+        timings: dict[str, float] = {}
+        for name, query in (
+            ("nta_view_ms", "select * from public.api_outdoor_dining_nta"),
+            (
+                "largest_nta_candidates_ms",
+                f"select * from public.api_outdoor_dining_candidates where nta_code = '{largest}' "
+                "order by adoption_score desc nulls last limit 200",
+            ),
+        ):
+            started = time.perf_counter()
+            connection.execute(query).fetchall()
+            timings[name] = round((time.perf_counter() - started) * 1000, 1)
+        timings["largest_nta"] = largest
         checks = _query(
             connection,
             "select check_id, label, applies_to, candidate_data_source, data_status "
@@ -288,6 +304,7 @@ def summarize(uri: str, provenance: dict[str, Any], csv_dir: Path) -> dict[str, 
         "method": "supabase/migrations/20261124210000_outdoor_dining_opportunity.sql",
         "provenance": provenance,
         "data_as_of_date": ntas[0]["data_as_of_date"] if ntas else None,
+        "serving_timings": timings,
         "city": {
             "nta_count": len(ntas),
             "restaurant_count": restaurant_total,
