@@ -275,22 +275,22 @@
     "latest_issue_date": "2026-11-06"
   },
   "horizon_days": 180,
-  "caps": {
-    "cuisine_rate": 0.0476,
-    "nta_rate": 0.0383
-  },
-  "peer_cap": 5,
+  "index_cap": 3.0,
+  "peer_cap_250m": 5,
+  "shared_address_min": 5,
   "logistic_coefficients_on_0_1_components": {
-    "block_cluster": 1.8207,
-    "cuisine_fit": 2.0754,
-    "neighborhood_rate": 1.8557,
-    "operating_record": 0.1079
+    "street_cluster": 1.0818,
+    "cuisine_fit": 2.012,
+    "neighborhood_cuisine_fit": 0.3369,
+    "neighborhood_rate": 1.1721,
+    "storefront": 7.7011
   },
   "suggested_points": {
-    "block_cluster": 30,
-    "cuisine_fit": 40,
-    "neighborhood_rate": 30,
-    "operating_record": 0
+    "street_cluster": 10,
+    "cuisine_fit": 15,
+    "neighborhood_cuisine_fit": 5,
+    "neighborhood_rate": 10,
+    "storefront": 60
   },
   "results": [
     {
@@ -301,6 +301,9 @@
       "base_rate": 0.016,
       "feature_auc": {
         "peers_100m": 0.623,
+        "peers_250m": 0.722,
+        "closeness": 0.77,
+        "shared_address": 0.467,
         "cuisine_rate": 0.741,
         "nta_rate": 0.767,
         "nta_cuisine_rate": 0.781,
@@ -308,26 +311,33 @@
         "tenure_years": 0.502,
         "same_site": 0.525
       },
-      "score_auc": 0.821,
-      "score_auc_excluding_same_site": 0.819,
+      "score_auc": 0.835,
+      "score_auc_excluding_same_site": 0.833,
       "capture": [
         {
           "top_share": 0.05,
-          "adoption_rate": 0.0948,
-          "lift": 5.94
+          "adoption_rate": 0.0886,
+          "lift": 5.55
         },
         {
           "top_share": 0.1,
-          "adoption_rate": 0.0711,
-          "lift": 4.45
+          "adoption_rate": 0.0706,
+          "lift": 4.43
         }
       ],
       "adoption_rate_same_site": 0.078,
+      "component_auc": {
+        "street_cluster": 0.722,
+        "cuisine_fit": 0.74,
+        "neighborhood_cuisine_fit": 0.778,
+        "neighborhood_rate": 0.767,
+        "storefront": 0.533
+      },
       "adoption_rate_by_score_band": {
-        "0-24": 0.0059,
-        "25-49": 0.0315,
-        "50-74": 0.0867,
-        "75-100": 0.18
+        "0-24": 0.0,
+        "25-49": 0.0,
+        "50-74": 0.0066,
+        "75-100": 0.0473
       }
     },
     {
@@ -338,6 +348,9 @@
       "base_rate": 0.0349,
       "feature_auc": {
         "peers_100m": 0.621,
+        "peers_250m": 0.713,
+        "closeness": 0.753,
+        "shared_address": 0.468,
         "cuisine_rate": 0.742,
         "nta_rate": 0.756,
         "nta_cuisine_rate": 0.775,
@@ -345,26 +358,33 @@
         "tenure_years": 0.539,
         "same_site": 0.528
       },
-      "score_auc": 0.812,
-      "score_auc_excluding_same_site": 0.808,
+      "score_auc": 0.821,
+      "score_auc_excluding_same_site": 0.819,
       "capture": [
         {
           "top_share": 0.05,
-          "adoption_rate": 0.2048,
-          "lift": 5.87
+          "adoption_rate": 0.198,
+          "lift": 5.68
         },
         {
           "top_share": 0.1,
-          "adoption_rate": 0.1507,
-          "lift": 4.32
+          "adoption_rate": 0.149,
+          "lift": 4.28
         }
       ],
       "adoption_rate_same_site": 0.1436,
+      "component_auc": {
+        "street_cluster": 0.713,
+        "cuisine_fit": 0.742,
+        "neighborhood_cuisine_fit": 0.774,
+        "neighborhood_rate": 0.756,
+        "storefront": 0.532
+      },
       "adoption_rate_by_score_band": {
-        "0-24": 0.0094,
-        "25-49": 0.0509,
-        "50-74": 0.1427,
-        "75-100": 0.2688
+        "0-24": 0.0007,
+        "25-49": 0.0286,
+        "50-74": 0.0144,
+        "75-100": 0.0967
       }
     },
     {
@@ -375,6 +395,9 @@
       "base_rate": 0.0518,
       "feature_auc": {
         "peers_100m": 0.653,
+        "peers_250m": 0.708,
+        "closeness": 0.734,
+        "shared_address": 0.47,
         "cuisine_rate": 0.727,
         "nta_rate": 0.751,
         "nta_cuisine_rate": 0.77,
@@ -382,26 +405,33 @@
         "tenure_years": 0.525,
         "same_site": 0.531
       },
-      "score_auc": 0.795,
-      "score_auc_excluding_same_site": 0.792,
+      "score_auc": 0.804,
+      "score_auc_excluding_same_site": 0.802,
       "capture": [
         {
           "top_share": 0.05,
-          "adoption_rate": 0.2506,
-          "lift": 4.84
+          "adoption_rate": 0.2647,
+          "lift": 5.11
         },
         {
           "top_share": 0.1,
-          "adoption_rate": 0.2075,
-          "lift": 4.01
+          "adoption_rate": 0.2116,
+          "lift": 4.09
         }
       ],
       "adoption_rate_same_site": 0.156,
+      "component_auc": {
+        "street_cluster": 0.706,
+        "cuisine_fit": 0.727,
+        "neighborhood_cuisine_fit": 0.769,
+        "neighborhood_rate": 0.751,
+        "storefront": 0.53
+      },
       "adoption_rate_by_score_band": {
-        "0-24": 0.0109,
-        "25-49": 0.0431,
-        "50-74": 0.1126,
-        "75-100": 0.2817
+        "0-24": 0.0059,
+        "25-49": 0.0455,
+        "50-74": 0.0203,
+        "75-100": 0.1283
       }
     }
   ],
