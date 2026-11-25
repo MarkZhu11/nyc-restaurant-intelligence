@@ -23,7 +23,17 @@
   增加 source runs、candidate/alias/mention、event cluster、weekly metric、evaluation、
   promotion log 与候选卡片投影，原始表全部 backend-only。
 - `058_create_trend_discovery_serving.sql`：指向 SELECT-only、security-invoker 的 Discovery
-  latest/history serving views。两条 Discovery migration 已通过 remote dry-run，尚未应用。
+  latest/history serving views。两条 Discovery migration 已于 2026-11-18 通过 remote dry-run 后应用到生产，并有只读审计
+  `reports/supabase_trend_discovery_audit.json`。
+- `052`–`056`：Market Trend serving view、浏览器 SELECT-only 授权、load-marker 索引，以及周度
+  multi-trend 平台与四个只读 API view。
+- `059_risk_rules_v2.sql`：Inspection Risk Score v2（见 `docs/risk_score_methodology.md`）。
+- `060_outdoor_dining_opportunity.sql`：Outdoor Dining Opportunity v1 的 NTA/candidate views 与
+  compliance slot。
+- `061_outdoor_dining_candidates_mart.sql`：预计算的 outdoor candidate mart（修复 MN0502 超时）。
+
+`052` 之后的文件都只是 `\ir` 指向 `supabase/migrations/` 中的正式 migration；以后者为准。
+311 社区排序 migration（`20261124220000`）只存在于 `supabase/migrations/`。
 
 Validation runner 会先建立只读 TEMP context/Raw tables，再执行这些 queries；正式数据库
 不会被修改。

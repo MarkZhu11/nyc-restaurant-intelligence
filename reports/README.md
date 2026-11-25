@@ -1,5 +1,12 @@
 # Reports
 
+Final internship deliverables (25 Nov 2026):
+
+- `Gateway_Solutions_NYC_Restaurant_Intelligence_Final_Summary.pdf`: mentor-facing project summary,
+  rendered from the `.md` file of the same name with `make final-summary`.
+- `mentor_questions.md`: prioritized decisions needed from the mentor, with defaults.
+- Architecture diagram sources and exports: `docs/architecture/`.
+
 Generated and reviewed profiling outputs are stored here:
 
 - `raw_profile.md` / `raw_profile.json`: full-snapshot quality metrics.

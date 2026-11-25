@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="300" viewBox="0 0 1600 300" font-family="Inter, 'DejaVu Sans', Arial, sans-serif">
+<defs><marker id='arrow' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='7' markerHeight='7' orient='auto'><path d='M0,0 L10,5 L0,10 z' fill='#5B6B82'/></marker></defs>
+<rect width="1600" height="300" fill="#FFFFFF"/>
+<rect x="35.0" y="24" width="172" height="96" rx="7" fill="#F4F7FB" stroke="#1F3A5F" stroke-width="1.5"/>
+<rect x="35.0" y="24" width="172" height="28" rx="7" fill="#1F3A5F"/>
+<text x="45.0" y="43" font-size="13" font-weight="600" fill="#FFFFFF">1  External sources</text>
+<text x="45.0" y="74" font-size="11.5" fill="#1E2733">6 public datasets</text>
+<text x="45.0" y="92" font-size="11.5" fill="#1E2733">RSS, news and menu pages</text>
+<line x1="209.0" y1="72.0" x2="227.0" y2="72.0" stroke="#5B6B82" stroke-width="1.5" marker-end="url(#arrow)"/>
+<rect x="229.0" y="24" width="172" height="96" rx="7" fill="#F4F7FB" stroke="#1F3A5F" stroke-width="1.5"/>
+<rect x="229.0" y="24" width="172" height="28" rx="7" fill="#1F3A5F"/>
+<text x="239.0" y="43" font-size="13" font-weight="600" fill="#FFFFFF">2  Ingestion</text>
+<text x="239.0" y="74" font-size="11.5" fill="#1E2733">SHA-256 checked snapshots</text>
+<text x="239.0" y="92" font-size="11.5" fill="#1E2733">Per-source run status</text>
+<line x1="403.0" y1="72.0" x2="421.0" y2="72.0" stroke="#5B6B82" stroke-width="1.5" marker-end="url(#arrow)"/>
+<rect x="423.0" y="24" width="172" height="96" rx="7" fill="#F4F7FB" stroke="#1F3A5F" stroke-width="1.5"/>
+<rect x="423.0" y="24" width="172" height="28" rx="7" fill="#1F3A5F"/>
+<text x="433.0" y="43" font-size="13" font-weight="600" fill="#FFFFFF">3  Validation</text>
+<text x="433.0" y="74" font-size="11.5" fill="#1E2733">37 checks, reconciliation</text>
+<text x="433.0" y="92" font-size="11.5" fill="#1E2733">Entity match, 3-level dedup</text>
+<line x1="597.0" y1="72.0" x2="615.0" y2="72.0" stroke="#5B6B82" stroke-width="1.5" marker-end="url(#arrow)"/>
+<rect x="617.0" y="24" width="172" height="96" rx="7" fill="#F4F7FB" stroke="#1F3A5F" stroke-width="1.5"/>
+<rect x="617.0" y="24" width="172" height="28" rx="7" fill="#1F3A5F"/>
+<text x="627.0" y="43" font-size="13" font-weight="600" fill="#FFFFFF">4  Storage</text>
+<text x="627.0" y="74" font-size="11.5" fill="#1E2733">Local DuckDB + Parquet</text>
+<text x="627.0" y="92" font-size="11.5" fill="#1E2733">Supabase Postgres, RLS</text>
+<line x1="791.0" y1="72.0" x2="809.0" y2="72.0" stroke="#5B6B82" stroke-width="1.5" marker-end="url(#arrow)"/>
+<rect x="811.0" y="24" width="172" height="96" rx="7" fill="#F4F7FB" stroke="#1F3A5F" stroke-width="1.5"/>
+<rect x="811.0" y="24" width="172" height="28" rx="7" fill="#1F3A5F"/>
+<text x="821.0" y="43" font-size="13" font-weight="600" fill="#FFFFFF">5  Analytics</text>
+<text x="821.0" y="74" font-size="11.5" fill="#1E2733">Comparison, Risk, Outdoor</text>
+<text x="821.0" y="92" font-size="11.5" fill="#1E2733">Trend MVP (prototype)</text>
+<line x1="985.0" y1="72.0" x2="1003.0" y2="72.0" stroke="#5B6B82" stroke-width="1.5" marker-end="url(#arrow)"/>
+<rect x="1005.0" y="24" width="172" height="96" rx="7" fill="#EFF7F2" stroke="#2F6F4F" stroke-width="1.5"/>
+<rect x="1005.0" y="24" width="172" height="28" rx="7" fill="#1F3A5F"/>
+<text x="1015.0" y="43" font-size="13" font-weight="600" fill="#FFFFFF">6  Serving</text>
+<text x="1015.0" y="74" font-size="11.5" fill="#1E2733">Edge Function (8 actions)</text>
+<text x="1015.0" y="92" font-size="11.5" fill="#1E2733">Read-only REST views</text>
+<line x1="1179.0" y1="72.0" x2="1197.0" y2="72.0" stroke="#5B6B82" stroke-width="1.5" marker-end="url(#arrow)"/>
+<rect x="1199.0" y="24" width="172" height="96" rx="7" fill="#F4F7FB" stroke="#1F3A5F" stroke-width="1.5"/>
+<rect x="1199.0" y="24" width="172" height="28" rx="7" fill="#1F3A5F"/>
+<text x="1209.0" y="43" font-size="13" font-weight="600" fill="#FFFFFF">7  Frontend</text>
+<text x="1209.0" y="74" font-size="11.5" fill="#1E2733">Static portal, 4 tools</text>
+<text x="1209.0" y="92" font-size="11.5" fill="#1E2733">Trend Explorer + fallback</text>
+<line x1="1373.0" y1="72.0" x2="1391.0" y2="72.0" stroke="#5B6B82" stroke-width="1.5" marker-end="url(#arrow)"/>
+<rect x="1393.0" y="24" width="172" height="96" rx="7" fill="#FFF9EC" stroke="#B7791F" stroke-width="1.5" stroke-dasharray="6 4"/>
+<rect x="1393.0" y="24" width="172" height="28" rx="7" fill="#1F3A5F"/>
+<text x="1403.0" y="43" font-size="13" font-weight="600" fill="#FFFFFF">8  Users</text>
+<text x="1403.0" y="74" font-size="11.5" fill="#1E2733">Consultant / new owner</text>
+<text x="1403.0" y="92" font-size="11.5" fill="#1E2733">(to be confirmed)</text>
+<rect x="35.0" y="150" width="1530.0" height="36" rx="6" fill="#F4F7FB" stroke="#1F3A5F" stroke-width="1.3"/>
+<text x="49.0" y="173" font-size="12.5" font-weight="600" fill="#1F3A5F">Public-data path</text>
+<text x="205.0" y="173" font-size="12" fill="#1E2733">DOHMH + NTA + ACS + Dining Out + 311  →  snapshot  →  transform/validate  →  DuckDB  →  Supabase  →  Edge Function  →  Comparison, Risk, Report, Outdoor</text>
+<rect x="35.0" y="196" width="1530.0" height="36" rx="6" fill="#FFF9EC" stroke="#B7791F" stroke-width="1.3" stroke-dasharray="6 4"/>
+<text x="49.0" y="219" font-size="12.5" font-weight="600" fill="#1F3A5F">Market-signal path</text>
+<text x="205.0" y="219" font-size="12" fill="#1E2733">General and topic RSS + menu pages  →  dedup + candidates  →  private trend schema  →  read-only views  →  Trend Explorer (review queue, no demand data)</text>
+<rect x="35.0" y="242" width="1530.0" height="36" rx="6" fill="#FDF1F1" stroke="#B23B3B" stroke-width="1.3" stroke-dasharray="6 4"/>
+<text x="49.0" y="265" font-size="12.5" font-weight="600" fill="#1F3A5F">Operations</text>
+<text x="205.0" y="265" font-size="12" fill="#1E2733">CI green on every push.  Weekly refresh configured but failing (missing secret).  Deploys and core refresh are manual.</text>
+</svg>

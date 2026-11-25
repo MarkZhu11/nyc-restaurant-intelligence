@@ -26,6 +26,9 @@
 | 14 · Trend Validity Sprint | 本地验证 | 供给语义安全、8 NTA 人工复核、67 条真实 RSS benchmark、Matcha attention/menu spike |
 | 15 · Trend Discovery | 生产可用 MVP | General-feed discovery、12 周真实历史、60 条人工 benchmark、人工晋升、只读 Dashboard |
 | 16 · Unified Portal | 完成 | Restaurant Intelligence 主入口、四个工具子页面、统一导航、可部署静态 bundle 与 LaTeX 周报 |
+| 17 · Risk v2 + 311 triage | 完成 | Risk rules v2（回测 AUC 0.69）、NTA 内风险排序、311 投诉作为背景（不计分） |
+| 18 · Outdoor Dining v1 | 完成 | NTA 渗透率分层、回测 adoption score（holdout AUC 0.80–0.82）、预计算 candidate mart |
+| 19 · Final summary | 完成 | Mentor 总结 PDF、mentor 问题清单与主架构图（见 `reports/` 与 `docs/architecture/`） |
 
 前三阶段检查结果见 [reports/stages_01_03_completion_report.md](reports/stages_01_03_completion_report.md)。
 阶段 04 检查结果见 [reports/stage04_completion_report.md](reports/stage04_completion_report.md)。
@@ -392,6 +395,9 @@ make weekly-market-trends
 make publish-weekly-market-trends
 ```
 
+> 2026-11-25 状态：workflow 已在默认分支上，但唯一一次定时运行（2026-11-23）在 publish 步骤失败，
+> 原因是仓库 secret `SUPABASE_DB_URL` 尚未配置；因此 2026-11-15 之后没有新的周度数据。
+
 版本化的 GitHub Actions workflow 每周一运行，但只有在代码进入默认分支并配置
 `SUPABASE_DB_URL` repository secret 后才会实际启用。规则和可选开源模型的边界、首个真实
 周度运行结果见 [周度平台文档](docs/weekly_market_trends.md) 与
@@ -407,6 +413,9 @@ make trend-dashboard
 make trend-api                         # /api/v1/discovery
 make publish-trend-discovery           # 仅在远程 schema 获授权后
 ```
+
+当前状态（2026-11-25）：这是一个人工审核的候选队列，不是自动趋势发现；目前 2 个候选、0 个
+validated trend，且每周刷新尚未成功运行（见上文 workflow 状态）。
 
 首个真实 general-feed 运行抓取 85 篇文档，22 篇通过相关性，4/5 feeds 成功；只产生
 `Opening`（watching）和 `Doughnut Shop`（new candidate）两个待审核候选，0 个 validated
