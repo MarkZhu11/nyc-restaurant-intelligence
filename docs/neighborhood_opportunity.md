@@ -76,7 +76,7 @@ enrichment ID、ACS 年份和每个输入文件的 hash。
 
 ## Supabase
 
-Migration `20261124230000_neighborhood_opportunity.sql`（索引 `sql/061_…`）：
+Migration `20261125070000_neighborhood_opportunity.sql`（索引 `sql/062_…`）：
 
 - `private_neighborhood_opportunity.runs`：每次发布一行，`run_id` = artifact 的 SHA-256，保存完整 artifact。
 - `private_neighborhood_opportunity.nta_scores`、`nta_cuisine_cells`：同一份数字的关系表，方便 SQL 分析。

@@ -1,7 +1,8 @@
 .PHONY: bootstrap tool-versions verify validate pipeline
-.PHONY: enrichment enrichment-geography market-trends attention-signals two-sided-trends weekly-market-trends trend-discovery discovery-history trend-discovery-benchmark audit-trend-discovery
+.PHONY: enrichment enrichment-geography market-trends outdoor-dining attention-signals two-sided-trends weekly-market-trends trend-discovery discovery-history trend-discovery-benchmark audit-trend-discovery
 .PHONY: test-web test-e2e build-web verify-web serve-web
 .PHONY: neighborhood-opportunity publish-neighborhood-opportunity
+.PHONY: architecture-diagram final-summary
 .PHONY: complaints-311 risk-backtest-311 neighborhood-triage publish-complaints-311
 .PHONY: trend-dashboard trend-api check-supabase publish-supabase publish-enrichment publish-market-trends publish-weekly-market-trends publish-trend-discovery
 
@@ -38,6 +39,11 @@ enrichment-geography:
 
 market-trends:
 	$(PYTHON) -m src.market_trends
+
+# Runs the production outdoor-dining views on a local snapshot (embedded Postgres).
+# Usage: make outdoor-dining SNAPSHOT_DIR=data/staging/<id> ENRICHMENT_DIR=data/enrichment/staging/<id>
+outdoor-dining:
+	$(PYTHON) -m src.outdoor_dining_opportunity --snapshot $(SNAPSHOT_DIR) --enrichment $(ENRICHMENT_DIR)
 
 attention-signals:
 	$(PYTHON) -m src.attention_signals
@@ -118,3 +124,11 @@ neighborhood-triage:
 
 publish-complaints-311:
 	$(PYTHON) -m src.publish_complaints_311 --build $${COMPLAINTS:?set COMPLAINTS}
+
+# Master architecture diagram (Draw.io, SVG, PNG) and the final mentor summary PDF.
+# PNG export needs cairosvg; the PDF needs the markdown package and Chrome or Chromium.
+architecture-diagram:
+	$(PYTHON) scripts/build_architecture_diagram.py
+
+final-summary: architecture-diagram
+	$(PYTHON) scripts/build_final_summary_pdf.py

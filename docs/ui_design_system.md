@@ -31,6 +31,35 @@ traceable.
    that uses a serif headline and a paper sheet, because it is the one thing
    that leaves the workspace.
 
+## Interaction details
+
+Shared by the comparison, risk, and report tools (`web/search.js`,
+`web/lib/search-ui.mjs`):
+
+- **Search is a keyboard combobox.** ↑/↓/Home/End move through results, Enter
+  adds the highlighted (or first) result, Esc closes and then clears. The
+  matching part of each name is highlighted. An empty result explains what to
+  try instead (part of the name, an 8-digit CAMIS, a ZIP code).
+- **Recently viewed.** Focusing an empty search box offers the last six
+  restaurants used in any tool. They are stored in `localStorage` on this
+  device only.
+- **`/` focuses search** for the tool on screen (not while typing).
+- **The inputs explain the disabled button.** With one restaurant selected
+  the rail says "Add one more restaurant to compare"; at four it says the
+  maximum is reached.
+- **Stale results are flagged.** If the selection changes after a result was
+  computed, a sticky banner names what the result still shows, the result
+  dims, and one button re-runs it.
+- **Shareable links.** The address bar always reflects what is on screen:
+  `?tool=comparison&camis=a,b` and `?tool=risk&camis=a` reopen and re-run the
+  same result. "Copy link" copies it; snapshot IDs copy on click.
+- **Loading feedback.** While a result loads, a progress line runs above the
+  canvas and the previous content dims instead of jumping.
+- **Focus follows the result.** After a result loads, focus moves to its
+  heading so keyboard and screen-reader users land on the answer.
+- **Column hover.** Hovering a comparison table highlights that restaurant's
+  column, so one restaurant can be read top to bottom.
+
 ## Tokens
 
 Defined at the top of `web/styles.css` and mirrored in

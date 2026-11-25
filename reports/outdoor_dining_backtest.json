@@ -1,0 +1,839 @@
+{
+  "diagnostics": {
+    "accepted_matches_by_issue_month": [
+      {
+        "month": "2024-10",
+        "license_type": "Roadway",
+        "licenses": 3
+      },
+      {
+        "month": "2024-10",
+        "license_type": "Sidewalk",
+        "licenses": 1
+      },
+      {
+        "month": "2024-11",
+        "license_type": "Roadway",
+        "licenses": 3
+      },
+      {
+        "month": "2024-11",
+        "license_type": "Sidewalk",
+        "licenses": 4
+      },
+      {
+        "month": "2024-12",
+        "license_type": "Roadway",
+        "licenses": 5
+      },
+      {
+        "month": "2024-12",
+        "license_type": "Sidewalk",
+        "licenses": 7
+      },
+      {
+        "month": "2025-01",
+        "license_type": "Roadway",
+        "licenses": 3
+      },
+      {
+        "month": "2025-01",
+        "license_type": "Sidewalk",
+        "licenses": 6
+      },
+      {
+        "month": "2025-02",
+        "license_type": "Roadway",
+        "licenses": 1
+      },
+      {
+        "month": "2025-02",
+        "license_type": "Sidewalk",
+        "licenses": 8
+      },
+      {
+        "month": "2025-03",
+        "license_type": "Roadway",
+        "licenses": 7
+      },
+      {
+        "month": "2025-03",
+        "license_type": "Sidewalk",
+        "licenses": 7
+      },
+      {
+        "month": "2025-04",
+        "license_type": "Roadway",
+        "licenses": 15
+      },
+      {
+        "month": "2025-04",
+        "license_type": "Sidewalk",
+        "licenses": 13
+      },
+      {
+        "month": "2025-05",
+        "license_type": "Roadway",
+        "licenses": 37
+      },
+      {
+        "month": "2025-05",
+        "license_type": "Sidewalk",
+        "licenses": 10
+      },
+      {
+        "month": "2025-06",
+        "license_type": "Roadway",
+        "licenses": 38
+      },
+      {
+        "month": "2025-06",
+        "license_type": "Sidewalk",
+        "licenses": 5
+      },
+      {
+        "month": "2025-07",
+        "license_type": "Roadway",
+        "licenses": 32
+      },
+      {
+        "month": "2025-07",
+        "license_type": "Sidewalk",
+        "licenses": 7
+      },
+      {
+        "month": "2025-08",
+        "license_type": "Roadway",
+        "licenses": 63
+      },
+      {
+        "month": "2025-08",
+        "license_type": "Sidewalk",
+        "licenses": 9
+      },
+      {
+        "month": "2025-09",
+        "license_type": "Roadway",
+        "licenses": 10
+      },
+      {
+        "month": "2025-10",
+        "license_type": "Roadway",
+        "licenses": 71
+      },
+      {
+        "month": "2025-10",
+        "license_type": "Sidewalk",
+        "licenses": 7
+      },
+      {
+        "month": "2025-11",
+        "license_type": "Roadway",
+        "licenses": 10
+      },
+      {
+        "month": "2025-11",
+        "license_type": "Sidewalk",
+        "licenses": 6
+      },
+      {
+        "month": "2025-12",
+        "license_type": "Sidewalk",
+        "licenses": 15
+      },
+      {
+        "month": "2026-01",
+        "license_type": "Roadway",
+        "licenses": 42
+      },
+      {
+        "month": "2026-01",
+        "license_type": "Sidewalk",
+        "licenses": 22
+      },
+      {
+        "month": "2026-02",
+        "license_type": "Roadway",
+        "licenses": 39
+      },
+      {
+        "month": "2026-02",
+        "license_type": "Sidewalk",
+        "licenses": 60
+      },
+      {
+        "month": "2026-03",
+        "license_type": "Roadway",
+        "licenses": 72
+      },
+      {
+        "month": "2026-03",
+        "license_type": "Sidewalk",
+        "licenses": 115
+      },
+      {
+        "month": "2026-04",
+        "license_type": "Roadway",
+        "licenses": 91
+      },
+      {
+        "month": "2026-04",
+        "license_type": "Sidewalk",
+        "licenses": 132
+      },
+      {
+        "month": "2026-05",
+        "license_type": "Roadway",
+        "licenses": 98
+      },
+      {
+        "month": "2026-05",
+        "license_type": "Sidewalk",
+        "licenses": 211
+      },
+      {
+        "month": "2026-06",
+        "license_type": "Roadway",
+        "licenses": 40
+      },
+      {
+        "month": "2026-06",
+        "license_type": "Sidewalk",
+        "licenses": 152
+      },
+      {
+        "month": "2026-07",
+        "license_type": "Roadway",
+        "licenses": 67
+      },
+      {
+        "month": "2026-07",
+        "license_type": "Sidewalk",
+        "licenses": 366
+      },
+      {
+        "month": "2026-08",
+        "license_type": "Roadway",
+        "licenses": 31
+      },
+      {
+        "month": "2026-08",
+        "license_type": "Sidewalk",
+        "licenses": 289
+      },
+      {
+        "month": "2026-09",
+        "license_type": "Roadway",
+        "licenses": 35
+      },
+      {
+        "month": "2026-09",
+        "license_type": "Sidewalk",
+        "licenses": 115
+      },
+      {
+        "month": "2026-10",
+        "license_type": "Roadway",
+        "licenses": 16
+      },
+      {
+        "month": "2026-10",
+        "license_type": "Sidewalk",
+        "licenses": 73
+      },
+      {
+        "month": "2026-11",
+        "license_type": "Roadway",
+        "licenses": 2
+      },
+      {
+        "month": "2026-11",
+        "license_type": "Sidewalk",
+        "licenses": 7
+      }
+    ],
+    "licenses_by_type_status": [
+      {
+        "license_type": "Sidewalk",
+        "license_status": "Issued",
+        "is_active": true,
+        "count": 1689
+      },
+      {
+        "license_type": "Roadway",
+        "license_status": "Issued",
+        "is_active": true,
+        "count": 849
+      },
+      {
+        "license_type": "Sidewalk",
+        "license_status": "Issued",
+        "is_active": false,
+        "count": 1
+      }
+    ],
+    "latest_issue_date": "2026-11-06"
+  },
+  "horizon_days": 180,
+  "index_cap": 3.0,
+  "peer_cap_250m": 5,
+  "shared_address_min": 5,
+  "shared_address_factor": 0.5,
+  "logistic_coefficients_on_0_1_components": {
+    "street_cluster": 1.0818,
+    "cuisine_fit": 2.012,
+    "neighborhood_cuisine_fit": 0.3369,
+    "neighborhood_rate": 1.1721
+  },
+  "schemes": {
+    "fitted": {
+      "street_cluster": 25,
+      "cuisine_fit": 45,
+      "neighborhood_cuisine_fit": 5,
+      "neighborhood_rate": 25
+    },
+    "fixed_equal": {
+      "street_cluster": 25,
+      "cuisine_fit": 25,
+      "neighborhood_cuisine_fit": 25,
+      "neighborhood_rate": 25
+    },
+    "fixed_local": {
+      "street_cluster": 25,
+      "cuisine_fit": 25,
+      "neighborhood_cuisine_fit": 30,
+      "neighborhood_rate": 20
+    }
+  },
+  "results": [
+    {
+      "cutoff": "2025-10-01",
+      "role": "fit",
+      "restaurants": 22376,
+      "adopters": 357,
+      "base_rate": 0.016,
+      "feature_auc": {
+        "peers_100m": 0.623,
+        "peers_250m": 0.722,
+        "closeness": 0.77,
+        "shared_address": 0.467,
+        "cuisine_rate": 0.741,
+        "nta_rate": 0.767,
+        "nta_cuisine_rate": 0.781,
+        "grade_a": 0.514,
+        "tenure_years": 0.502,
+        "same_site": 0.525
+      },
+      "component_auc": {
+        "street_cluster": 0.722,
+        "cuisine_fit": 0.74,
+        "neighborhood_cuisine_fit": 0.778,
+        "neighborhood_rate": 0.767
+      },
+      "shared_address": {
+        "restaurants": 1440,
+        "adoption_rate": 0.0
+      },
+      "adoption_rate_same_site": 0.078,
+      "schemes": {
+        "fitted": {
+          "score_auc": 0.834,
+          "score_auc_excluding_same_site": 0.832,
+          "capture": [
+            {
+              "top_share": 0.05,
+              "adoption_rate": 0.0877,
+              "lift": 5.49
+            },
+            {
+              "top_share": 0.1,
+              "adoption_rate": 0.0738,
+              "lift": 4.62
+            }
+          ],
+          "bands": {
+            "0-24": {
+              "restaurants": 13889,
+              "adoption_rate": 0.0031
+            },
+            "25-49": {
+              "restaurants": 5637,
+              "adoption_rate": 0.0225
+            },
+            "50-74": {
+              "restaurants": 2295,
+              "adoption_rate": 0.0536
+            },
+            "75-100": {
+              "restaurants": 555,
+              "adoption_rate": 0.1153
+            }
+          }
+        },
+        "fixed_equal": {
+          "score_auc": 0.826,
+          "score_auc_excluding_same_site": 0.824,
+          "capture": [
+            {
+              "top_share": 0.05,
+              "adoption_rate": 0.085,
+              "lift": 5.33
+            },
+            {
+              "top_share": 0.1,
+              "adoption_rate": 0.0675,
+              "lift": 4.23
+            }
+          ],
+          "bands": {
+            "0-24": {
+              "restaurants": 14251,
+              "adoption_rate": 0.0033
+            },
+            "25-49": {
+              "restaurants": 4439,
+              "adoption_rate": 0.0239
+            },
+            "50-74": {
+              "restaurants": 2842,
+              "adoption_rate": 0.0443
+            },
+            "75-100": {
+              "restaurants": 844,
+              "adoption_rate": 0.0924
+            }
+          }
+        },
+        "fixed_local": {
+          "score_auc": 0.826,
+          "score_auc_excluding_same_site": 0.824,
+          "capture": [
+            {
+              "top_share": 0.05,
+              "adoption_rate": 0.0832,
+              "lift": 5.21
+            },
+            {
+              "top_share": 0.1,
+              "adoption_rate": 0.0671,
+              "lift": 4.2
+            }
+          ],
+          "bands": {
+            "0-24": {
+              "restaurants": 14409,
+              "adoption_rate": 0.0038
+            },
+            "25-49": {
+              "restaurants": 4289,
+              "adoption_rate": 0.0231
+            },
+            "50-74": {
+              "restaurants": 2838,
+              "adoption_rate": 0.0451
+            },
+            "75-100": {
+              "restaurants": 840,
+              "adoption_rate": 0.0893
+            }
+          }
+        }
+      }
+    },
+    {
+      "cutoff": "2026-01-01",
+      "role": "holdout",
+      "restaurants": 23550,
+      "adopters": 821,
+      "base_rate": 0.0349,
+      "feature_auc": {
+        "peers_100m": 0.621,
+        "peers_250m": 0.713,
+        "closeness": 0.753,
+        "shared_address": 0.468,
+        "cuisine_rate": 0.742,
+        "nta_rate": 0.756,
+        "nta_cuisine_rate": 0.775,
+        "grade_a": 0.512,
+        "tenure_years": 0.539,
+        "same_site": 0.528
+      },
+      "component_auc": {
+        "street_cluster": 0.713,
+        "cuisine_fit": 0.742,
+        "neighborhood_cuisine_fit": 0.774,
+        "neighborhood_rate": 0.756
+      },
+      "shared_address": {
+        "restaurants": 1521,
+        "adoption_rate": 0.0013
+      },
+      "adoption_rate_same_site": 0.1436,
+      "schemes": {
+        "fitted": {
+          "score_auc": 0.82,
+          "score_auc_excluding_same_site": 0.817,
+          "capture": [
+            {
+              "top_share": 0.05,
+              "adoption_rate": 0.2039,
+              "lift": 5.85
+            },
+            {
+              "top_share": 0.1,
+              "adoption_rate": 0.155,
+              "lift": 4.45
+            }
+          ],
+          "bands": {
+            "0-24": {
+              "restaurants": 13489,
+              "adoption_rate": 0.0084
+            },
+            "25-49": {
+              "restaurants": 6559,
+              "adoption_rate": 0.0386
+            },
+            "50-74": {
+              "restaurants": 2669,
+              "adoption_rate": 0.1015
+            },
+            "75-100": {
+              "restaurants": 833,
+              "adoption_rate": 0.2209
+            }
+          }
+        },
+        "fixed_equal": {
+          "score_auc": 0.811,
+          "score_auc_excluding_same_site": 0.808,
+          "capture": [
+            {
+              "top_share": 0.05,
+              "adoption_rate": 0.1912,
+              "lift": 5.48
+            },
+            {
+              "top_share": 0.1,
+              "adoption_rate": 0.1389,
+              "lift": 3.98
+            }
+          ],
+          "bands": {
+            "0-24": {
+              "restaurants": 14769,
+              "adoption_rate": 0.0095
+            },
+            "25-49": {
+              "restaurants": 4570,
+              "adoption_rate": 0.044
+            },
+            "50-74": {
+              "restaurants": 2927,
+              "adoption_rate": 0.0847
+            },
+            "75-100": {
+              "restaurants": 1284,
+              "adoption_rate": 0.1807
+            }
+          }
+        },
+        "fixed_local": {
+          "score_auc": 0.812,
+          "score_auc_excluding_same_site": 0.808,
+          "capture": [
+            {
+              "top_share": 0.05,
+              "adoption_rate": 0.1903,
+              "lift": 5.46
+            },
+            {
+              "top_share": 0.1,
+              "adoption_rate": 0.1406,
+              "lift": 4.03
+            }
+          ],
+          "bands": {
+            "0-24": {
+              "restaurants": 14811,
+              "adoption_rate": 0.0095
+            },
+            "25-49": {
+              "restaurants": 4493,
+              "adoption_rate": 0.0438
+            },
+            "50-74": {
+              "restaurants": 2949,
+              "adoption_rate": 0.0848
+            },
+            "75-100": {
+              "restaurants": 1297,
+              "adoption_rate": 0.1804
+            }
+          }
+        }
+      }
+    },
+    {
+      "cutoff": "2026-04-01",
+      "role": "holdout",
+      "restaurants": 24101,
+      "adopters": 1248,
+      "base_rate": 0.0518,
+      "feature_auc": {
+        "peers_100m": 0.653,
+        "peers_250m": 0.708,
+        "closeness": 0.734,
+        "shared_address": 0.47,
+        "cuisine_rate": 0.727,
+        "nta_rate": 0.751,
+        "nta_cuisine_rate": 0.77,
+        "grade_a": 0.512,
+        "tenure_years": 0.525,
+        "same_site": 0.531
+      },
+      "component_auc": {
+        "street_cluster": 0.706,
+        "cuisine_fit": 0.727,
+        "neighborhood_cuisine_fit": 0.769,
+        "neighborhood_rate": 0.751
+      },
+      "shared_address": {
+        "restaurants": 1580,
+        "adoption_rate": 0.007
+      },
+      "adoption_rate_same_site": 0.156,
+      "schemes": {
+        "fitted": {
+          "score_auc": 0.804,
+          "score_auc_excluding_same_site": 0.801,
+          "capture": [
+            {
+              "top_share": 0.05,
+              "adoption_rate": 0.2689,
+              "lift": 5.19
+            },
+            {
+              "top_share": 0.1,
+              "adoption_rate": 0.2112,
+              "lift": 4.08
+            }
+          ],
+          "bands": {
+            "0-24": {
+              "restaurants": 13704,
+              "adoption_rate": 0.0149
+            },
+            "25-49": {
+              "restaurants": 6104,
+              "adoption_rate": 0.0528
+            },
+            "50-74": {
+              "restaurants": 3201,
+              "adoption_rate": 0.1337
+            },
+            "75-100": {
+              "restaurants": 1092,
+              "adoption_rate": 0.2692
+            }
+          }
+        },
+        "fixed_equal": {
+          "score_auc": 0.798,
+          "score_auc_excluding_same_site": 0.795,
+          "capture": [
+            {
+              "top_share": 0.05,
+              "adoption_rate": 0.2523,
+              "lift": 4.87
+            },
+            {
+              "top_share": 0.1,
+              "adoption_rate": 0.2046,
+              "lift": 3.95
+            }
+          ],
+          "bands": {
+            "0-24": {
+              "restaurants": 13917,
+              "adoption_rate": 0.016
+            },
+            "25-49": {
+              "restaurants": 5217,
+              "adoption_rate": 0.0489
+            },
+            "50-74": {
+              "restaurants": 3347,
+              "adoption_rate": 0.1174
+            },
+            "75-100": {
+              "restaurants": 1620,
+              "adoption_rate": 0.2333
+            }
+          }
+        },
+        "fixed_local": {
+          "score_auc": 0.798,
+          "score_auc_excluding_same_site": 0.796,
+          "capture": [
+            {
+              "top_share": 0.05,
+              "adoption_rate": 0.2556,
+              "lift": 4.94
+            },
+            {
+              "top_share": 0.1,
+              "adoption_rate": 0.2091,
+              "lift": 4.04
+            }
+          ],
+          "bands": {
+            "0-24": {
+              "restaurants": 14006,
+              "adoption_rate": 0.0159
+            },
+            "25-49": {
+              "restaurants": 5188,
+              "adoption_rate": 0.049
+            },
+            "50-74": {
+              "restaurants": 3263,
+              "adoption_rate": 0.1192
+            },
+            "75-100": {
+              "restaurants": 1644,
+              "adoption_rate": 0.2324
+            }
+          }
+        }
+      }
+    }
+  ],
+  "cuisine_rates_latest_cutoff": [
+    {
+      "cuisine": "American",
+      "restaurants": 4079,
+      "cuisine_rate": 0.0419
+    },
+    {
+      "cuisine": "Chinese",
+      "restaurants": 2060,
+      "cuisine_rate": 0.0026
+    },
+    {
+      "cuisine": "Coffee/Tea",
+      "restaurants": 1949,
+      "cuisine_rate": 0.0162
+    },
+    {
+      "cuisine": "Pizza",
+      "restaurants": 1462,
+      "cuisine_rate": 0.0169
+    },
+    {
+      "cuisine": "Latin American",
+      "restaurants": 1008,
+      "cuisine_rate": 0.0092
+    },
+    {
+      "cuisine": "Mexican",
+      "restaurants": 1000,
+      "cuisine_rate": 0.015
+    },
+    {
+      "cuisine": "Japanese",
+      "restaurants": 947,
+      "cuisine_rate": 0.0128
+    },
+    {
+      "cuisine": "Bakery Products/Desserts",
+      "restaurants": 852,
+      "cuisine_rate": 0.0141
+    },
+    {
+      "cuisine": "Italian",
+      "restaurants": 799,
+      "cuisine_rate": 0.1241
+    },
+    {
+      "cuisine": "Caribbean",
+      "restaurants": 682,
+      "cuisine_rate": 0.0021
+    },
+    {
+      "cuisine": "Chicken",
+      "restaurants": 678,
+      "cuisine_rate": 0.0007
+    },
+    {
+      "cuisine": "Donuts",
+      "restaurants": 506,
+      "cuisine_rate": 0.0047
+    },
+    {
+      "cuisine": "Juice, Smoothies, Fruit Salads",
+      "restaurants": 485,
+      "cuisine_rate": 0.003
+    },
+    {
+      "cuisine": "Hamburgers",
+      "restaurants": 454,
+      "cuisine_rate": 0.0053
+    },
+    {
+      "cuisine": "Asian/Asian Fusion",
+      "restaurants": 421,
+      "cuisine_rate": 0.0034
+    },
+    {
+      "cuisine": "Sandwiches",
+      "restaurants": 405,
+      "cuisine_rate": 0.0128
+    },
+    {
+      "cuisine": "Spanish",
+      "restaurants": 397,
+      "cuisine_rate": 0.0223
+    },
+    {
+      "cuisine": "Korean",
+      "restaurants": 387,
+      "cuisine_rate": 0.0086
+    },
+    {
+      "cuisine": "Frozen Desserts",
+      "restaurants": 344,
+      "cuisine_rate": 0.0041
+    },
+    {
+      "cuisine": "Other",
+      "restaurants": 338,
+      "cuisine_rate": 0.0042
+    },
+    {
+      "cuisine": "Thai",
+      "restaurants": 317,
+      "cuisine_rate": 0.0247
+    },
+    {
+      "cuisine": "Jewish/Kosher",
+      "restaurants": 301,
+      "cuisine_rate": 0.0199
+    },
+    {
+      "cuisine": "Tex-Mex",
+      "restaurants": 293,
+      "cuisine_rate": 0.0111
+    },
+    {
+      "cuisine": "Indian",
+      "restaurants": 278,
+      "cuisine_rate": 0.005
+    },
+    {
+      "cuisine": "Mediterranean",
+      "restaurants": 261,
+      "cuisine_rate": 0.0773
+    }
+  ]
+}

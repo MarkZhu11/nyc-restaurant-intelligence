@@ -16,6 +16,7 @@ import {
   reportSections,
   reportTypeConfig,
 } from "./lib/report.mjs";
+import { attachRestaurantSearch } from "./search.js";
 
 export function initReportGenerator({ functionUrl, requestJson, createElement }) {
   const elements = {
@@ -57,8 +58,6 @@ export function initReportGenerator({ functionUrl, requestJson, createElement })
   const state = {
     type: "health",
     selected: [],
-    searchTimer: null,
-    searchController: null,
     lastBody: null,
     previousTitle: null,
     enabledSections: Object.fromEntries(
@@ -71,11 +70,6 @@ export function initReportGenerator({ functionUrl, requestJson, createElement })
 
   function config() {
     return reportTypeConfig(state.type);
-  }
-
-  function closeSearchResults() {
-    elements.searchResults.hidden = true;
-    elements.search.setAttribute("aria-expanded", "false");
   }
 
   function enabledSections() {
@@ -139,6 +133,7 @@ export function initReportGenerator({ functionUrl, requestJson, createElement })
         state.selected = state.selected.filter((candidate) => candidate.camis !== restaurant.camis);
         invalidateReport();
         renderSelected();
+        elements.search.focus({ preventScroll: true });
       });
       chip.append(order, copy, remove);
       elements.selected.append(chip);
@@ -153,9 +148,7 @@ export function initReportGenerator({ functionUrl, requestJson, createElement })
     }
     invalidateReport();
     state.selected.push(restaurant);
-    elements.search.value = "";
     elements.pickerMessage.textContent = "";
-    closeSearchResults();
     renderSelected();
     if (state.selected.length < config().min) elements.search.focus();
     else elements.generateButton.focus();
@@ -188,70 +181,6 @@ export function initReportGenerator({ functionUrl, requestJson, createElement })
 
   function updateCustomizationCount(input, output) {
     output.textContent = String(input.value.length);
-  }
-
-  function renderSearchResults(restaurants) {
-    elements.searchResults.replaceChildren();
-    const available = restaurants.filter(
-      (restaurant) => !state.selected.some((selected) => selected.camis === restaurant.camis),
-    );
-    if (available.length === 0) {
-      elements.searchResults.append(
-        createElement("p", "search-empty", "No matching restaurants found in the current snapshot."),
-      );
-    } else {
-      available.forEach((restaurant) => {
-        const button = createElement("button", "search-result");
-        button.type = "button";
-        button.setAttribute("role", "option");
-        const primary = createElement("span", "result-primary");
-        primary.append(
-          createElement("strong", "", restaurant.dba || "Unnamed restaurant"),
-          createElement("span", "result-grade", restaurant.boro || "NYC"),
-        );
-        const detail = [
-          restaurant.cuisine_description,
-          restaurant.boro,
-          restaurant.zipcode,
-          `CAMIS ${restaurant.camis}`,
-        ].filter(Boolean).join(" · ");
-        button.append(primary, createElement("span", "result-detail", detail));
-        button.addEventListener("click", () => selectRestaurant(restaurant));
-        elements.searchResults.append(button);
-      });
-    }
-    elements.searchResults.hidden = false;
-    elements.search.setAttribute("aria-expanded", "true");
-  }
-
-  async function runSearch() {
-    const query = elements.search.value.trim();
-    if (query.length < 2) {
-      closeSearchResults();
-      return;
-    }
-    if (!functionUrl) {
-      showError("The frontend is missing its Supabase project URL.");
-      return;
-    }
-    state.searchController?.abort();
-    state.searchController = new AbortController();
-    elements.searchSpinner.hidden = false;
-    try {
-      const url = new URL(functionUrl);
-      url.searchParams.set("action", "search");
-      url.searchParams.set("q", query);
-      url.searchParams.set("limit", "12");
-      const body = await requestJson(url, { signal: state.searchController.signal });
-      renderSearchResults(body.restaurants ?? []);
-    } catch (error) {
-      if (error.name !== "AbortError") {
-        elements.searchResults.replaceChildren(createElement("p", "search-empty", error.message || "Search failed."));
-        elements.searchResults.hidden = false;
-      }
-    } finally {
-      elements.searchSpinner.hidden = true;
-    }
   }
 
   function changeType(type) {
@@ -622,15 +551,16 @@ export function initReportGenerator({ functionUrl, requestJson, createElement })
     invalidateReport();
     renderSectionOptions();
   });
-  elements.search.addEventListener("input", () => {
-    window.clearTimeout(state.searchTimer);
-    state.searchTimer = window.setTimeout(runSearch, 280);
-  });
-  elements.search.addEventListener("keydown", (event) => {
-    if (event.key === "Escape") closeSearchResults();
-  });
-  document.addEventListener("click", (event) => {
-    if (!event.target.closest("#report-tool .search-shell")) closeSearchResults();
+  const search = attachRestaurantSearch({
+    input: elements.search,
+    results: elements.searchResults,
+    spinner: elements.searchSpinner,
+    functionUrl,
+    requestJson,
+    createElement,
+    isExcluded: (restaurant) => state.selected.some((selected) => selected.camis === restaurant.camis),
+    onSelect: selectRestaurant,
+    onMissingUrl: () => showError("The frontend is missing its Supabase project URL."),
   });
   elements.generateButton.addEventListener("click", generateReport);
   elements.retryButton.addEventListener("click", generateReport);
@@ -654,5 +584,5 @@ export function initReportGenerator({ functionUrl, requestJson, createElement })
   updateCustomizationCount(elements.clientName, elements.clientCount);
   updateCustomizationCount(elements.analystNote, elements.noteCount);
   renderSelected();
-  return { focus: () => elements.search.focus({ preventScroll: true }) };
+  return { focus: () => search.focus() };
 }

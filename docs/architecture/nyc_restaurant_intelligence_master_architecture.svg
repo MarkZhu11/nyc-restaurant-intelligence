@@ -1,0 +1,451 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2680" height="1505" viewBox="0 0 2680 1505" font-family="Inter, 'DejaVu Sans', Arial, sans-serif">
+<defs><marker id='arrow' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='7' markerHeight='7' orient='auto'><path d='M0,0 L10,5 L0,10 z' fill='#5B6B82'/></marker></defs>
+<rect width="2680" height="1505" fill="#FFFFFF"/>
+<text x="40" y="64" font-size="26" font-weight="700" fill="#1F3A5F">NYC Restaurant Intelligence Platform: master architecture</text>
+<text x="40" y="88" font-size="13.5" fill="#5B6B82">Gateway Solutions, Project 3. Repository state on main 46eea93, 2026-11-25. Box status is taken from code, migrations, CI runs and open pull requests, not from plans.</text>
+<rect x="40.0" y="102.0" width="26" height="14" rx="3" fill="#F4F7FB" stroke="#1F3A5F" stroke-width="1.4"/>
+<text x="73.0" y="113.0" font-size="11.5" fill="#1E2733">Active / verified</text>
+<rect x="210.2" y="102.0" width="26" height="14" rx="3" fill="#EFF7F2" stroke="#2F6F4F" stroke-width="1.4"/>
+<text x="243.2" y="113.0" font-size="11.5" fill="#1E2733">Security control</text>
+<rect x="373.8" y="102.0" width="26" height="14" rx="3" fill="#FFF9EC" stroke="#B7791F" stroke-width="1.4" stroke-dasharray="6 4"/>
+<text x="406.8" y="113.0" font-size="11.5" fill="#1E2733">Prototype / partial</text>
+<rect x="557.2" y="102.0" width="26" height="14" rx="3" fill="#F4F4F5" stroke="#9AA3AF" stroke-width="1.4" stroke-dasharray="2 3"/>
+<text x="590.2" y="113.0" font-size="11.5" fill="#1E2733">Planned / evaluated / not merged</text>
+<rect x="826.4" y="102.0" width="26" height="14" rx="3" fill="#FDF1F1" stroke="#B23B3B" stroke-width="1.4" stroke-dasharray="6 4"/>
+<text x="859.4" y="113.0" font-size="11.5" fill="#1E2733">Configured but failing</text>
+<line x1="1029.6" y1="109.0" x2="1059.6" y2="109.0" stroke="#5B6B82" stroke-width="1.3" marker-end="url(#arrow)"/>
+<text x="1067.6" y="113.0" font-size="11.5" fill="#1E2733">Data flow</text>
+<rect x="32.0" y="132.0" width="306" height="1143.0" rx="8" fill="#FAFBFC" stroke="#E3E7EE"/>
+<rect x="32.0" y="132.0" width="306" height="40" rx="8" fill="#1F3A5F"/>
+<text x="44.0" y="157.0" font-size="13.5" font-weight="600" fill="#FFFFFF">1  External sources</text>
+<rect x="362.0" y="132.0" width="306" height="1143.0" rx="8" fill="#FAFBFC" stroke="#E3E7EE"/>
+<rect x="362.0" y="132.0" width="306" height="40" rx="8" fill="#1F3A5F"/>
+<text x="374.0" y="157.0" font-size="13.5" font-weight="600" fill="#FFFFFF">2  Ingestion and extraction</text>
+<rect x="692.0" y="132.0" width="306" height="1143.0" rx="8" fill="#FAFBFC" stroke="#E3E7EE"/>
+<rect x="692.0" y="132.0" width="306" height="40" rx="8" fill="#1F3A5F"/>
+<text x="704.0" y="157.0" font-size="13.5" font-weight="600" fill="#FFFFFF">3  Validation and entity resolution</text>
+<rect x="1022.0" y="132.0" width="306" height="1143.0" rx="8" fill="#FAFBFC" stroke="#E3E7EE"/>
+<rect x="1022.0" y="132.0" width="306" height="40" rx="8" fill="#1F3A5F"/>
+<text x="1034.0" y="157.0" font-size="13.5" font-weight="600" fill="#FFFFFF">4  Storage and database layers</text>
+<rect x="1352.0" y="132.0" width="306" height="1143.0" rx="8" fill="#FAFBFC" stroke="#E3E7EE"/>
+<rect x="1352.0" y="132.0" width="306" height="40" rx="8" fill="#1F3A5F"/>
+<text x="1364.0" y="157.0" font-size="13.5" font-weight="600" fill="#FFFFFF">5  Analytics and trend intelligence</text>
+<rect x="1682.0" y="132.0" width="306" height="1143.0" rx="8" fill="#FAFBFC" stroke="#E3E7EE"/>
+<rect x="1682.0" y="132.0" width="306" height="40" rx="8" fill="#1F3A5F"/>
+<text x="1694.0" y="157.0" font-size="13.5" font-weight="600" fill="#FFFFFF">6  Serving, API and security boundary</text>
+<rect x="2012.0" y="132.0" width="306" height="1143.0" rx="8" fill="#FAFBFC" stroke="#E3E7EE"/>
+<rect x="2012.0" y="132.0" width="306" height="40" rx="8" fill="#1F3A5F"/>
+<text x="2024.0" y="157.0" font-size="13.5" font-weight="600" fill="#FFFFFF">7  Frontend applications</text>
+<rect x="2342.0" y="132.0" width="306" height="1143.0" rx="8" fill="#FAFBFC" stroke="#E3E7EE"/>
+<rect x="2342.0" y="132.0" width="306" height="40" rx="8" fill="#1F3A5F"/>
+<text x="2354.0" y="157.0" font-size="13.5" font-weight="600" fill="#FFFFFF">8  End users and business outputs</text>
+<text x="42.0" y="200.0" font-size="10" font-weight="600" letter-spacing="0.8" fill="#5B6B82">PUBLIC DATASETS</text>
+<text x="42.0" y="683.0" font-size="10" font-weight="600" letter-spacing="0.8" fill="#5B6B82">NON-DATASET EVIDENCE</text>
+<text x="42.0" y="1071.0" font-size="10" font-weight="600" letter-spacing="0.8" fill="#5B6B82">EVALUATED, DISABLED OR NOT MERGED</text>
+<text x="1032.0" y="200.0" font-size="10" font-weight="600" letter-spacing="0.8" fill="#5B6B82">LOCAL (OWNER&#x27;S MACHINE)</text>
+<text x="1032.0" y="412.0" font-size="10" font-weight="600" letter-spacing="0.8" fill="#5B6B82">PUBLISHERS</text>
+<text x="1032.0" y="544.0" font-size="10" font-weight="600" letter-spacing="0.8" fill="#5B6B82">SUPABASE POSTGRESQL</text>
+<text x="1362.0" y="200.0" font-size="10" font-weight="600" letter-spacing="0.8" fill="#5B6B82">RESTAURANT ANALYTICS (SQL VIEWS)</text>
+<text x="1362.0" y="698.0" font-size="10" font-weight="600" letter-spacing="0.8" fill="#5B6B82">MARKET TREND INTELLIGENCE (PYTHON)</text>
+<path d="M330.0,236.0 H340.0 V214.0 H369.0" fill="none" stroke="#5B6B82" stroke-width="1.2" stroke-opacity="0.85" marker-end="url(#arrow)"/>
+<path d="M330.0,346.0 H344.0 V389.0 H369.0" fill="none" stroke="#5B6B82" stroke-width="1.2" stroke-opacity="0.85" marker-end="url(#arrow)"/>
+<path d="M330.0,442.0 H348.0 V389.0 H369.0" fill="none" stroke="#5B6B82" stroke-width="1.2" stroke-opacity="0.85" marker-end="url(#arrow)"/>
+<path d="M330.0,522.0 H352.0 V389.0 H369.0" fill="none" stroke="#5B6B82" stroke-width="1.2" stroke-opacity="0.85" marker-end="url(#arrow)"/>
+<path d="M330.0,602.0 H356.0 V484.0 H369.0" fill="none" stroke="#5B6B82" stroke-width="1.2" stroke-opacity="0.85" marker-end="url(#arrow)"/>
+<path d="M330.0,719.0 H360.0 V564.0 H369.0" fill="none" stroke="#5B6B82" stroke-width="1.2" stroke-opacity="0.85" marker-end="url(#arrow)"/>
+<path d="M330.0,830.0 H342.0 V674.0 H369.0" fill="none" stroke="#5B6B82" stroke-width="1.2" stroke-opacity="0.85" marker-end="url(#arrow)"/>
+<path d="M330.0,910.0 H346.0 V754.0 H369.0" fill="none" stroke="#5B6B82" stroke-width="1.2" stroke-opacity="0.85" marker-end="url(#arrow)"/>
+<path d="M330.0,1005.0 H350.0 V754.0 H369.0" fill="none" stroke="#5B6B82" stroke-width="1.2" stroke-opacity="0.85" marker-end="url(#arrow)"/>
+<path d="M660.0,214.0 H670.0 V214.0 H699.0" fill="none" stroke="#5B6B82" stroke-width="1.2" stroke-opacity="0.85" marker-end="url(#arrow)"/>
+<path d="M660.0,389.0 H674.0 V514.0 H699.0" fill="none" stroke="#5B6B82" stroke-width="1.2" stroke-opacity="0.85" marker-end="url(#arrow)"/>
+<path d="M660.0,484.0 H678.0 V514.0 H699.0" fill="none" stroke="#5B6B82" stroke-width="1.2" stroke-opacity="0.85" marker-end="url(#arrow)"/>
+<path d="M660.0,564.0 H682.0 V624.0 H699.0" fill="none" stroke="#5B6B82" stroke-width="1.2" stroke-opacity="0.85" marker-end="url(#arrow)"/>
+<path d="M660.0,674.0 H686.0 V624.0 H699.0" fill="none" stroke="#5B6B82" stroke-width="1.2" stroke-opacity="0.85" marker-end="url(#arrow)"/>
+<path d="M660.0,754.0 H690.0 V719.0 H699.0" fill="none" stroke="#5B6B82" stroke-width="1.2" stroke-opacity="0.85" marker-end="url(#arrow)"/>
+<path d="M990.0,214.0 H1000.0 V236.0 H1029.0" fill="none" stroke="#5B6B82" stroke-width="1.2" stroke-opacity="0.85" marker-end="url(#arrow)"/>
+<path d="M990.0,309.0 H1004.0 V331.0 H1029.0" fill="none" stroke="#5B6B82" stroke-width="1.2" stroke-opacity="0.85" marker-end="url(#arrow)"/>
+<path d="M990.0,514.0 H1008.0 V236.0 H1029.0" fill="none" stroke="#5B6B82" stroke-width="1.2" stroke-opacity="0.85" marker-end="url(#arrow)"/>
+<path d="M990.0,719.0 H1012.0 V770.0 H1029.0" fill="none" stroke="#5B6B82" stroke-width="1.2" stroke-opacity="0.85" marker-end="url(#arrow)"/>
+<path d="M1320.0,580.0 H1330.0 V236.0 H1359.0" fill="none" stroke="#5B6B82" stroke-width="1.2" stroke-opacity="0.85" marker-end="url(#arrow)"/>
+<path d="M1320.0,580.0 H1334.0 V316.0 H1359.0" fill="none" stroke="#5B6B82" stroke-width="1.2" stroke-opacity="0.85" marker-end="url(#arrow)"/>
+<path d="M1320.0,675.0 H1338.0 V411.0 H1359.0" fill="none" stroke="#5B6B82" stroke-width="1.2" stroke-opacity="0.85" marker-end="url(#arrow)"/>
+<path d="M1320.0,675.0 H1342.0 V506.0 H1359.0" fill="none" stroke="#5B6B82" stroke-width="1.2" stroke-opacity="0.85" marker-end="url(#arrow)"/>
+<path d="M1320.0,770.0 H1346.0 V734.0 H1359.0" fill="none" stroke="#5B6B82" stroke-width="1.2" stroke-opacity="0.85" marker-end="url(#arrow)"/>
+<path d="M1320.0,770.0 H1350.0 V829.0 H1359.0" fill="none" stroke="#5B6B82" stroke-width="1.2" stroke-opacity="0.85" marker-end="url(#arrow)"/>
+<path d="M1320.0,770.0 H1332.0 V909.0 H1359.0" fill="none" stroke="#5B6B82" stroke-width="1.2" stroke-opacity="0.85" marker-end="url(#arrow)"/>
+<path d="M1650.0,236.0 H1660.0 V214.0 H1689.0" fill="none" stroke="#5B6B82" stroke-width="1.2" stroke-opacity="0.85" marker-end="url(#arrow)"/>
+<path d="M1650.0,316.0 H1664.0 V214.0 H1689.0" fill="none" stroke="#5B6B82" stroke-width="1.2" stroke-opacity="0.85" marker-end="url(#arrow)"/>
+<path d="M1650.0,411.0 H1668.0 V214.0 H1689.0" fill="none" stroke="#5B6B82" stroke-width="1.2" stroke-opacity="0.85" marker-end="url(#arrow)"/>
+<path d="M1650.0,506.0 H1672.0 V214.0 H1689.0" fill="none" stroke="#5B6B82" stroke-width="1.2" stroke-opacity="0.85" marker-end="url(#arrow)"/>
+<path d="M1650.0,829.0 H1676.0 V419.0 H1689.0" fill="none" stroke="#5B6B82" stroke-width="1.2" stroke-opacity="0.85" marker-end="url(#arrow)"/>
+<path d="M1650.0,909.0 H1680.0 V419.0 H1689.0" fill="none" stroke="#5B6B82" stroke-width="1.2" stroke-opacity="0.85" marker-end="url(#arrow)"/>
+<path d="M1650.0,734.0 H1662.0 V624.0 H1689.0" fill="none" stroke="#5B6B82" stroke-width="1.2" stroke-opacity="0.85" marker-end="url(#arrow)"/>
+<path d="M1980.0,214.0 H1990.0 V389.0 H2019.0" fill="none" stroke="#5B6B82" stroke-width="1.2" stroke-opacity="0.85" marker-end="url(#arrow)"/>
+<path d="M1980.0,419.0 H1994.0 V499.0 H2019.0" fill="none" stroke="#5B6B82" stroke-width="1.2" stroke-opacity="0.85" marker-end="url(#arrow)"/>
+<path d="M1980.0,624.0 H1998.0 V499.0 H2019.0" fill="none" stroke="#5B6B82" stroke-width="1.2" stroke-opacity="0.85" marker-end="url(#arrow)"/>
+<path d="M2310.0,389.0 H2320.0 V294.0 H2349.0" fill="none" stroke="#5B6B82" stroke-width="1.2" stroke-opacity="0.85" marker-end="url(#arrow)"/>
+<path d="M2310.0,389.0 H2324.0 V404.0 H2349.0" fill="none" stroke="#5B6B82" stroke-width="1.2" stroke-opacity="0.85" marker-end="url(#arrow)"/>
+<path d="M2310.0,499.0 H2328.0 V404.0 H2349.0" fill="none" stroke="#5B6B82" stroke-width="1.2" stroke-opacity="0.85" marker-end="url(#arrow)"/>
+<line x1="960.0" y1="269.0" x2="960.0" y2="280.0" stroke="#5B6B82" stroke-width="1.2" marker-end="url(#arrow)"/>
+<line x1="1290.0" y1="291.0" x2="1290.0" y2="302.0" stroke="#5B6B82" stroke-width="1.2" marker-end="url(#arrow)"/>
+<line x1="1290.0" y1="386.0" x2="1290.0" y2="419.0" stroke="#5B6B82" stroke-width="1.2" marker-end="url(#arrow)"/>
+<line x1="1290.0" y1="518.0" x2="1290.0" y2="551.0" stroke="#5B6B82" stroke-width="1.2" marker-end="url(#arrow)"/>
+<rect x="40.0" y="1303.0" width="2600.0" height="162.0" rx="8" fill="#FAFBFC" stroke="#E3E7EE"/>
+<rect x="40.0" y="1303.0" width="2600.0" height="40" rx="8" fill="#3B4A5E"/>
+<text x="56.0" y="1328.0" font-size="13.5" font-weight="600" fill="#FFFFFF">Orchestration, quality and operations (cross-cutting)</text>
+<rect x="40.0" y="208.0" width="290.0" height="98.0" rx="6" fill="#F4F7FB" stroke="#1F3A5F" stroke-width="1.4"/>
+<rect x="40.0" y="208.0" width="4" height="98.0" rx="2" fill="#1F3A5F"/>
+<text x="53.0" y="229.0" font-size="12.5" font-weight="600" fill="#1E2733">NYC DOHMH Restaurant Inspections</text>
+<text x="53.0" y="248.0" font-size="11" fill="#5B6B82">NYC Open Data 43nn-pn8j, full CSV export</text>
+<text x="53.0" y="263.0" font-size="11" fill="#5B6B82">Core source: restaurants, inspections,</text>
+<text x="53.0" y="278.0" font-size="11" fill="#5B6B82">violations</text>
+<text x="53.0" y="293.0" font-size="11" fill="#5B6B82">Snapshot 2026-11-04: 294,707 rows</text>
+<rect x="40.0" y="318.0" width="290.0" height="84.0" rx="6" fill="#F4F7FB" stroke="#1F3A5F" stroke-width="1.4"/>
+<rect x="40.0" y="318.0" width="4" height="84.0" rx="2" fill="#1F3A5F"/>
+<text x="53.0" y="339.0" font-size="12.5" font-weight="600" fill="#1E2733">NTA 2020 boundaries + tract-to-NTA</text>
+<text x="53.0" y="355.0" font-size="12.5" font-weight="600" fill="#1E2733">crosswalk</text>
+<text x="53.0" y="374.0" font-size="11" fill="#5B6B82">NYC Open Data 9nt8-h7nd and hm78-6dwm</text>
+<text x="53.0" y="389.0" font-size="11" fill="#5B6B82">262 NTAs, 2,327 census tracts</text>
+<rect x="40.0" y="414.0" width="290.0" height="68.0" rx="6" fill="#F4F7FB" stroke="#1F3A5F" stroke-width="1.4"/>
+<rect x="40.0" y="414.0" width="4" height="68.0" rx="2" fill="#1F3A5F"/>
+<text x="53.0" y="435.0" font-size="12.5" font-weight="600" fill="#1E2733">ACS 2024 5-year estimates</text>
+<text x="53.0" y="454.0" font-size="11" fill="#5B6B82">US Census API (key required)</text>
+<text x="53.0" y="469.0" font-size="11" fill="#5B6B82">Tract estimates with margins of error</text>
+<rect x="40.0" y="494.0" width="290.0" height="68.0" rx="6" fill="#F4F7FB" stroke="#1F3A5F" stroke-width="1.4"/>
+<rect x="40.0" y="494.0" width="4" height="68.0" rx="2" fill="#1F3A5F"/>
+<text x="53.0" y="515.0" font-size="12.5" font-weight="600" fill="#1E2733">Dining Out NYC licenses</text>
+<text x="53.0" y="534.0" font-size="11" fill="#5B6B82">NYC Open Data fpeh-f7ci, 2,539 rows</text>
+<text x="53.0" y="549.0" font-size="11" fill="#5B6B82">Supply activity and outdoor dining</text>
+<rect x="40.0" y="574.0" width="290.0" height="83.0" rx="6" fill="#F4F7FB" stroke="#1F3A5F" stroke-width="1.4"/>
+<rect x="40.0" y="574.0" width="4" height="83.0" rx="2" fill="#1F3A5F"/>
+<text x="53.0" y="595.0" font-size="12.5" font-weight="600" fill="#1E2733">NYC 311 food complaints</text>
+<text x="53.0" y="614.0" font-size="11" fill="#5B6B82">erm2-nwe9: Food Establishment, Food Poisoning</text>
+<text x="53.0" y="629.0" font-size="11" fill="#5B6B82">85,707 rows, 2021-01 to 2026-11</text>
+<text x="53.0" y="644.0" font-size="11" fill="#5B6B82">Context only, not used in any score</text>
+<rect x="40.0" y="691.0" width="290.0" height="99.0" rx="6" fill="#F4F7FB" stroke="#1F3A5F" stroke-width="1.4"/>
+<rect x="40.0" y="691.0" width="4" height="99.0" rx="2" fill="#1F3A5F"/>
+<text x="53.0" y="712.0" font-size="12.5" font-weight="600" fill="#1E2733">General RSS discovery frame (5</text>
+<text x="53.0" y="728.0" font-size="12.5" font-weight="600" fill="#1E2733">feeds)</text>
+<text x="53.0" y="747.0" font-size="11" fill="#5B6B82">Eater NY, Gothamist, What Now New York,</text>
+<text x="53.0" y="762.0" font-size="11" fill="#5B6B82">Secret NYC, QSR Magazine</text>
+<text x="53.0" y="777.0" font-size="11" fill="#5B6B82">Not bound to any topic or query</text>
+<rect x="40.0" y="802.0" width="290.0" height="68.0" rx="6" fill="#F4F7FB" stroke="#1F3A5F" stroke-width="1.4"/>
+<rect x="40.0" y="802.0" width="4" height="68.0" rx="2" fill="#1F3A5F"/>
+<text x="53.0" y="823.0" font-size="12.5" font-weight="600" fill="#1E2733">Topic RSS monitoring frame (6 feeds)</text>
+<text x="53.0" y="842.0" font-size="11" fill="#5B6B82">Google News RSS x3, Secret NYC search x3</text>
+<text x="53.0" y="857.0" font-size="11" fill="#5B6B82">Matcha cafes, Omakase, Korean fried chicken</text>
+<rect x="40.0" y="882.0" width="290.0" height="83.0" rx="6" fill="#FFF9EC" stroke="#B7791F" stroke-width="1.4" stroke-dasharray="6 4"/>
+<rect x="40.0" y="882.0" width="4" height="83.0" rx="2" fill="#B7791F"/>
+<text x="53.0" y="903.0" font-size="12.5" font-weight="600" fill="#1E2733">Historical general frame</text>
+<text x="53.0" y="922.0" font-size="11" fill="#5B6B82">Google News RSS, 2 fixed general queries</text>
+<text x="53.0" y="937.0" font-size="11" fill="#5B6B82">12-week backfill 2026-08-24 to 2026-11-15</text>
+<text x="53.0" y="952.0" font-size="11" fill="#5B6B82">Not comparable with the live frame</text>
+<rect x="40.0" y="977.0" width="290.0" height="68.0" rx="6" fill="#FFF9EC" stroke="#B7791F" stroke-width="1.4" stroke-dasharray="6 4"/>
+<rect x="40.0" y="977.0" width="4" height="68.0" rx="2" fill="#B7791F"/>
+<text x="53.0" y="998.0" font-size="12.5" font-weight="600" fill="#1E2733">Official menu pages (4)</text>
+<text x="53.0" y="1017.0" font-size="11" fill="#5B6B82">Matcha spike only, one snapshot</text>
+<text x="53.0" y="1032.0" font-size="11" fill="#5B6B82">No menu adoption history</text>
+<rect x="40.0" y="1079.0" width="290.0" height="98.0" rx="6" fill="#F4F4F5" stroke="#9AA3AF" stroke-width="1.4" stroke-dasharray="2 3"/>
+<rect x="40.0" y="1079.0" width="4" height="98.0" rx="2" fill="#9AA3AF"/>
+<text x="53.0" y="1100.0" font-size="12.5" font-weight="600" fill="#4B5563">Evaluated, not active</text>
+<text x="53.0" y="1119.0" font-size="11" fill="#6B7280">GDELT: stopped, 0.5 completeness</text>
+<text x="53.0" y="1134.0" font-size="11" fill="#6B7280">Google Trends: no API access yet</text>
+<text x="53.0" y="1149.0" font-size="11" fill="#6B7280">What Now search RSS: HTTP 429</text>
+<text x="53.0" y="1164.0" font-size="11" fill="#6B7280">Open-source LLM endpoint: not configured</text>
+<rect x="40.0" y="1189.0" width="290.0" height="68.0" rx="6" fill="#F4F4F5" stroke="#9AA3AF" stroke-width="1.4" stroke-dasharray="2 3"/>
+<rect x="40.0" y="1189.0" width="4" height="68.0" rx="2" fill="#9AA3AF"/>
+<text x="53.0" y="1210.0" font-size="12.5" font-weight="600" fill="#4B5563">Open PR #5 (not merged)</text>
+<text x="53.0" y="1229.0" font-size="11" fill="#6B7280">NYS liquor licenses, NYS taxable sales,</text>
+<text x="53.0" y="1244.0" font-size="11" fill="#6B7280">City Record, Federal Register, Legistar</text>
+<rect x="370.0" y="186.0" width="290.0" height="83.0" rx="6" fill="#F4F7FB" stroke="#1F3A5F" stroke-width="1.4"/>
+<rect x="370.0" y="186.0" width="4" height="83.0" rx="2" fill="#1F3A5F"/>
+<text x="383.0" y="207.0" font-size="12.5" font-weight="600" fill="#1E2733">Immutable snapshot extract</text>
+<text x="383.0" y="226.0" font-size="11" fill="#5B6B82">src/extract.py: retries, SHA-256, metadata</text>
+<text x="383.0" y="241.0" font-size="11" fill="#5B6B82">Built in a hidden .incomplete folder,</text>
+<text x="383.0" y="256.0" font-size="11" fill="#5B6B82">then published atomically, never overwritten</text>
+<rect x="370.0" y="281.0" width="290.0" height="68.0" rx="6" fill="#F4F7FB" stroke="#1F3A5F" stroke-width="1.4"/>
+<rect x="370.0" y="281.0" width="4" height="68.0" rx="2" fill="#1F3A5F"/>
+<text x="383.0" y="302.0" font-size="12.5" font-weight="600" fill="#1E2733">API sampling and raw profile</text>
+<text x="383.0" y="321.0" font-size="11" fill="#5B6B82">sample_api.py, profile.py</text>
+<text x="383.0" y="336.0" font-size="11" fill="#5B6B82">27-column source contract, fail-closed</text>
+<rect x="370.0" y="361.0" width="290.0" height="83.0" rx="6" fill="#F4F7FB" stroke="#1F3A5F" stroke-width="1.4"/>
+<rect x="370.0" y="361.0" width="4" height="83.0" rx="2" fill="#1F3A5F"/>
+<text x="383.0" y="382.0" font-size="12.5" font-weight="600" fill="#1E2733">Enrichment extract</text>
+<text x="383.0" y="401.0" font-size="11" fill="#5B6B82">src/enrichment.py --extract</text>
+<text x="383.0" y="416.0" font-size="11" fill="#5B6B82">NTA polygons, crosswalk, ACS, Dining Out</text>
+<text x="383.0" y="431.0" font-size="11" fill="#5B6B82">Versioned bundle with manifest hashes</text>
+<rect x="370.0" y="456.0" width="290.0" height="68.0" rx="6" fill="#F4F7FB" stroke="#1F3A5F" stroke-width="1.4"/>
+<rect x="370.0" y="456.0" width="4" height="68.0" rx="2" fill="#1F3A5F"/>
+<text x="383.0" y="477.0" font-size="12.5" font-weight="600" fill="#1E2733">311 complaints extract</text>
+<text x="383.0" y="496.0" font-size="11" fill="#5B6B82">src/complaints_311.py --extract</text>
+<text x="383.0" y="511.0" font-size="11" fill="#5B6B82">Row count checked before and after paging</text>
+<rect x="370.0" y="536.0" width="290.0" height="98.0" rx="6" fill="#F4F7FB" stroke="#1F3A5F" stroke-width="1.4"/>
+<rect x="370.0" y="536.0" width="4" height="98.0" rx="2" fill="#1F3A5F"/>
+<text x="383.0" y="557.0" font-size="12.5" font-weight="600" fill="#1E2733">Discovery ingestion</text>
+<text x="383.0" y="576.0" font-size="11" fill="#5B6B82">discovery_ingestion.py,</text>
+<text x="383.0" y="591.0" font-size="11" fill="#5B6B82">candidate_weekly_metrics.py --extract</text>
+<text x="383.0" y="606.0" font-size="11" fill="#5B6B82">Per-source status, sampling completeness,</text>
+<text x="383.0" y="621.0" font-size="11" fill="#5B6B82">sampling-frame ID and hash</text>
+<rect x="370.0" y="646.0" width="290.0" height="68.0" rx="6" fill="#F4F7FB" stroke="#1F3A5F" stroke-width="1.4"/>
+<rect x="370.0" y="646.0" width="4" height="68.0" rx="2" fill="#1F3A5F"/>
+<text x="383.0" y="667.0" font-size="12.5" font-weight="600" fill="#1E2733">Weekly monitoring extract</text>
+<text x="383.0" y="686.0" font-size="11" fill="#5B6B82">weekly_market_trends.py --extract</text>
+<text x="383.0" y="701.0" font-size="11" fill="#5B6B82">Completed Monday-Sunday week only</text>
+<rect x="370.0" y="726.0" width="290.0" height="68.0" rx="6" fill="#FFF9EC" stroke="#B7791F" stroke-width="1.4" stroke-dasharray="6 4"/>
+<rect x="370.0" y="726.0" width="4" height="68.0" rx="2" fill="#B7791F"/>
+<text x="383.0" y="747.0" font-size="12.5" font-weight="600" fill="#1E2733">History backfill and attention spike</text>
+<text x="383.0" y="766.0" font-size="11" fill="#5B6B82">discovery_history_backfill.py</text>
+<text x="383.0" y="781.0" font-size="11" fill="#5B6B82">attention_signals.py (RSS + menu pages)</text>
+<rect x="700.0" y="186.0" width="290.0" height="83.0" rx="6" fill="#F4F7FB" stroke="#1F3A5F" stroke-width="1.4"/>
+<rect x="700.0" y="186.0" width="4" height="83.0" rx="2" fill="#1F3A5F"/>
+<text x="713.0" y="207.0" font-size="12.5" font-weight="600" fill="#1E2733">Transform</text>
+<text x="713.0" y="226.0" font-size="11" fill="#5B6B82">Typed staging to 3 clean Parquet tables</text>
+<text x="713.0" y="241.0" font-size="11" fill="#5B6B82">Quality issues, quarantine, row lineage</text>
+<text x="713.0" y="256.0" font-size="11" fill="#5B6B82">Raw-to-clean reconciliation gate</text>
+<rect x="700.0" y="281.0" width="290.0" height="98.0" rx="6" fill="#F4F7FB" stroke="#1F3A5F" stroke-width="1.4"/>
+<rect x="700.0" y="281.0" width="4" height="98.0" rx="2" fill="#1F3A5F"/>
+<text x="713.0" y="302.0" font-size="12.5" font-weight="600" fill="#1E2733">Transactional load and validation</text>
+<text x="713.0" y="321.0" font-size="11" fill="#5B6B82">load.py: manifest gate, one DuckDB</text>
+<text x="713.0" y="336.0" font-size="11" fill="#5B6B82">transaction, idempotent rerun</text>
+<text x="713.0" y="351.0" font-size="11" fill="#5B6B82">validate.py: 37/37 independent checks</text>
+<text x="713.0" y="366.0" font-size="11" fill="#5B6B82">Lineage reviewed for 6 real restaurants</text>
+<rect x="700.0" y="391.0" width="290.0" height="83.0" rx="6" fill="#F4F7FB" stroke="#1F3A5F" stroke-width="1.4"/>
+<rect x="700.0" y="391.0" width="4" height="83.0" rx="2" fill="#1F3A5F"/>
+<text x="713.0" y="412.0" font-size="12.5" font-weight="600" fill="#1E2733">Keys and identity rules</text>
+<text x="713.0" y="431.0" font-size="11" fill="#5B6B82">CAMIS kept as string (ADR 0001)</text>
+<text x="713.0" y="446.0" font-size="11" fill="#5B6B82">Inspection key: CAMIS + date + type</text>
+<text x="713.0" y="461.0" font-size="11" fill="#5B6B82">1900-01-01 means not yet inspected</text>
+<rect x="700.0" y="486.0" width="290.0" height="98.0" rx="6" fill="#F4F7FB" stroke="#1F3A5F" stroke-width="1.4"/>
+<rect x="700.0" y="486.0" width="4" height="98.0" rx="2" fill="#1F3A5F"/>
+<text x="713.0" y="507.0" font-size="12.5" font-weight="600" fill="#1E2733">Geographic and entity matching</text>
+<text x="713.0" y="526.0" font-size="11" fill="#5B6B82">Point-in-polygon to NTA: 99.96% matched</text>
+<text x="713.0" y="541.0" font-size="11" fill="#5B6B82">Dining Out: auto_accepted / needs_review</text>
+<text x="713.0" y="556.0" font-size="11" fill="#5B6B82">311: exact address or single-CAMIS BBL,</text>
+<text x="713.0" y="571.0" font-size="11" fill="#5B6B82">69.9% matched; food halls left unmatched</text>
+<rect x="700.0" y="596.0" width="290.0" height="83.0" rx="6" fill="#F4F7FB" stroke="#1F3A5F" stroke-width="1.4"/>
+<rect x="700.0" y="596.0" width="4" height="83.0" rx="2" fill="#1F3A5F"/>
+<text x="713.0" y="617.0" font-size="12.5" font-weight="600" fill="#1E2733">Document and event deduplication</text>
+<text x="713.0" y="636.0" font-size="11" fill="#5B6B82">Canonical URL + content hash + exact title</text>
+<text x="713.0" y="651.0" font-size="11" fill="#5B6B82">TF-IDF / character-trigram candidates</text>
+<text x="713.0" y="666.0" font-size="11" fill="#5B6B82">Event clusters: type, date, trigram, entity</text>
+<rect x="700.0" y="691.0" width="290.0" height="99.0" rx="6" fill="#F4F7FB" stroke="#1F3A5F" stroke-width="1.4"/>
+<rect x="700.0" y="691.0" width="4" height="99.0" rx="2" fill="#1F3A5F"/>
+<text x="713.0" y="712.0" font-size="12.5" font-weight="600" fill="#1E2733">Candidate extraction and</text>
+<text x="713.0" y="728.0" font-size="12.5" font-weight="600" fill="#1E2733">normalization</text>
+<text x="713.0" y="747.0" font-size="11" fill="#5B6B82">Taxonomy aliases, 6 candidate types</text>
+<text x="713.0" y="762.0" font-size="11" fill="#5B6B82">Unknown n-grams need 2+ deduped documents</text>
+<text x="713.0" y="777.0" font-size="11" fill="#5B6B82">Rules only; optional LLM path is off</text>
+<rect x="1030.0" y="208.0" width="290.0" height="83.0" rx="6" fill="#F4F7FB" stroke="#1F3A5F" stroke-width="1.4"/>
+<rect x="1030.0" y="208.0" width="4" height="83.0" rx="2" fill="#1F3A5F"/>
+<text x="1043.0" y="229.0" font-size="12.5" font-weight="600" fill="#1E2733">Immutable files</text>
+<text x="1043.0" y="248.0" font-size="11" fill="#5B6B82">data/raw: CSV + snapshot metadata</text>
+<text x="1043.0" y="263.0" font-size="11" fill="#5B6B82">data/staging: Parquet + manifests</text>
+<text x="1043.0" y="278.0" font-size="11" fill="#5B6B82">data/enrichment, data/discovery bundles</text>
+<rect x="1030.0" y="303.0" width="290.0" height="83.0" rx="6" fill="#F4F7FB" stroke="#1F3A5F" stroke-width="1.4"/>
+<rect x="1030.0" y="303.0" width="4" height="83.0" rx="2" fill="#1F3A5F"/>
+<text x="1043.0" y="324.0" font-size="12.5" font-weight="600" fill="#1E2733">Local DuckDB and reports</text>
+<text x="1043.0" y="343.0" font-size="11" fill="#5B6B82">nyc_restaurant_inspections.duckdb</text>
+<text x="1043.0" y="358.0" font-size="11" fill="#5B6B82">market_trends.duckdb</text>
+<text x="1043.0" y="373.0" font-size="11" fill="#5B6B82">reports/*.json evidence artifacts</text>
+<rect x="1030.0" y="420.0" width="290.0" height="98.0" rx="6" fill="#F4F7FB" stroke="#1F3A5F" stroke-width="1.4"/>
+<rect x="1030.0" y="420.0" width="4" height="98.0" rx="2" fill="#1F3A5F"/>
+<text x="1043.0" y="441.0" font-size="12.5" font-weight="600" fill="#1E2733">Idempotent publishers</text>
+<text x="1043.0" y="460.0" font-size="11" fill="#5B6B82">publish_supabase, publish_enrichment,</text>
+<text x="1043.0" y="475.0" font-size="11" fill="#5B6B82">publish_complaints_311, publish_*_trends</text>
+<text x="1043.0" y="490.0" font-size="11" fill="#5B6B82">One transaction, COPY, commit marker;</text>
+<text x="1043.0" y="505.0" font-size="11" fill="#5B6B82">same artifact again = verify only</text>
+<rect x="1030.0" y="552.0" width="290.0" height="83.0" rx="6" fill="#F4F7FB" stroke="#1F3A5F" stroke-width="1.4"/>
+<rect x="1030.0" y="552.0" width="4" height="83.0" rx="2" fill="#1F3A5F"/>
+<text x="1043.0" y="573.0" font-size="12.5" font-weight="600" fill="#1E2733">Core and enrichment tables (RLS on)</text>
+<text x="1043.0" y="592.0" font-size="11" fill="#5B6B82">restaurants, inspections, violations</text>
+<text x="1043.0" y="607.0" font-size="11" fill="#5B6B82">ref_nta2020, fact_acs_tract, dining_out_*</text>
+<text x="1043.0" y="622.0" font-size="11" fill="#5B6B82">mart_nta_restaurant_kpi, loaded_* markers</text>
+<rect x="1030.0" y="647.0" width="290.0" height="83.0" rx="6" fill="#F4F7FB" stroke="#1F3A5F" stroke-width="1.4"/>
+<rect x="1030.0" y="647.0" width="4" height="83.0" rx="2" fill="#1F3A5F"/>
+<text x="1043.0" y="668.0" font-size="12.5" font-weight="600" fill="#1E2733">Serving marts</text>
+<text x="1043.0" y="687.0" font-size="11" fill="#5B6B82">mart_restaurant_risk_current (+311)</text>
+<text x="1043.0" y="702.0" font-size="11" fill="#5B6B82">mart_outdoor_dining_candidates</text>
+<text x="1043.0" y="717.0" font-size="11" fill="#5B6B82">Rebuilt by refresh_serving_marts.py</text>
+<rect x="1030.0" y="742.0" width="290.0" height="83.0" rx="6" fill="#F4F7FB" stroke="#1F3A5F" stroke-width="1.4"/>
+<rect x="1030.0" y="742.0" width="4" height="83.0" rx="2" fill="#1F3A5F"/>
+<text x="1043.0" y="763.0" font-size="12.5" font-weight="600" fill="#1E2733">private_market_trends schema</text>
+<text x="1043.0" y="782.0" font-size="11" fill="#5B6B82">Source documents, observations, weekly runs</text>
+<text x="1043.0" y="797.0" font-size="11" fill="#5B6B82">Discovery candidates, metrics, evaluations</text>
+<text x="1043.0" y="812.0" font-size="11" fill="#5B6B82">Promotion log, published cards</text>
+<rect x="1030.0" y="837.0" width="290.0" height="68.0" rx="6" fill="#F4F4F5" stroke="#9AA3AF" stroke-width="1.4" stroke-dasharray="2 3"/>
+<rect x="1030.0" y="837.0" width="4" height="68.0" rx="2" fill="#9AA3AF"/>
+<text x="1043.0" y="858.0" font-size="12.5" font-weight="600" fill="#4B5563">fact_outdoor_dining_compliance</text>
+<text x="1043.0" y="877.0" font-size="11" fill="#6B7280">Table exists but is empty</text>
+<text x="1043.0" y="892.0" font-size="11" fill="#6B7280">No compliance data loaded</text>
+<rect x="1360.0" y="208.0" width="290.0" height="68.0" rx="6" fill="#F4F7FB" stroke="#1F3A5F" stroke-width="1.4"/>
+<rect x="1360.0" y="208.0" width="4" height="68.0" rx="2" fill="#1F3A5F"/>
+<text x="1373.0" y="229.0" font-size="12.5" font-weight="600" fill="#1E2733">Restaurant comparison</text>
+<text x="1373.0" y="248.0" font-size="11" fill="#5B6B82">2-4 restaurants, last 5 inspections</text>
+<text x="1373.0" y="263.0" font-size="11" fill="#5B6B82">Repeated violations, NTA and ACS peers</text>
+<rect x="1360.0" y="288.0" width="290.0" height="83.0" rx="6" fill="#F4F7FB" stroke="#1F3A5F" stroke-width="1.4"/>
+<rect x="1360.0" y="288.0" width="4" height="83.0" rx="2" fill="#1F3A5F"/>
+<text x="1373.0" y="309.0" font-size="12.5" font-weight="600" fill="#1E2733">Inspection Risk Score v2</text>
+<text x="1373.0" y="328.0" font-size="11" fill="#5B6B82">Routine avg 45, latest 25, non-A 20,</text>
+<text x="1373.0" y="343.0" font-size="11" fill="#5B6B82">repeat codes 10 (0-100 triage index)</text>
+<text x="1373.0" y="358.0" font-size="11" fill="#5B6B82">As-of back-test AUC 0.69, n = 14,717</text>
+<rect x="1360.0" y="383.0" width="290.0" height="83.0" rx="6" fill="#F4F7FB" stroke="#1F3A5F" stroke-width="1.4"/>
+<rect x="1360.0" y="383.0" width="4" height="83.0" rx="2" fill="#1F3A5F"/>
+<text x="1373.0" y="404.0" font-size="12.5" font-weight="600" fill="#1E2733">Neighborhood triage + 311 context</text>
+<text x="1373.0" y="423.0" font-size="11" fill="#5B6B82">Risk order within each 2020 NTA</text>
+<text x="1373.0" y="438.0" font-size="11" fill="#5B6B82">188 of 221 NTAs ranked</text>
+<text x="1373.0" y="453.0" font-size="11" fill="#5B6B82">311 added +0.001 AUC, so not scored</text>
+<rect x="1360.0" y="478.0" width="290.0" height="83.0" rx="6" fill="#F4F7FB" stroke="#1F3A5F" stroke-width="1.4"/>
+<rect x="1360.0" y="478.0" width="4" height="83.0" rx="2" fill="#1F3A5F"/>
+<text x="1373.0" y="499.0" font-size="12.5" font-weight="600" fill="#1E2733">Outdoor Dining Opportunity v1</text>
+<text x="1373.0" y="518.0" font-size="11" fill="#5B6B82">NTA penetration tier (Wilson 95% CI)</text>
+<text x="1373.0" y="533.0" font-size="11" fill="#5B6B82">Adoption score 0-100, holdout AUC 0.80-0.82</text>
+<text x="1373.0" y="548.0" font-size="11" fill="#5B6B82">Supply side only; compliance not assessed</text>
+<rect x="1360.0" y="573.0" width="290.0" height="99.0" rx="6" fill="#F4F4F5" stroke="#9AA3AF" stroke-width="1.4" stroke-dasharray="2 3"/>
+<rect x="1360.0" y="573.0" width="4" height="99.0" rx="2" fill="#9AA3AF"/>
+<text x="1373.0" y="594.0" font-size="12.5" font-weight="600" fill="#4B5563">Neighborhood Opportunity v1 (PR #7,</text>
+<text x="1373.0" y="610.0" font-size="12.5" font-weight="600" fill="#4B5563">open)</text>
+<text x="1373.0" y="629.0" font-size="11" fill="#6B7280">Location ranking and cuisine supply gaps</text>
+<text x="1373.0" y="644.0" font-size="11" fill="#6B7280">Openings cluster in saturated NTAs (1.59x),</text>
+<text x="1373.0" y="659.0" font-size="11" fill="#6B7280">not in gap cells (0.40x)</text>
+<rect x="1360.0" y="706.0" width="290.0" height="83.0" rx="6" fill="#FFF9EC" stroke="#B7791F" stroke-width="1.4" stroke-dasharray="6 4"/>
+<rect x="1360.0" y="706.0" width="4" height="83.0" rx="2" fill="#B7791F"/>
+<text x="1373.0" y="727.0" font-size="12.5" font-weight="600" fill="#1E2733">Two-sided Trend Card MVP</text>
+<text x="1373.0" y="746.0" font-size="11" fill="#5B6B82">Supply: all Dining Out licenses in NTA</text>
+<text x="1373.0" y="761.0" font-size="11" fill="#5B6B82">Attention: RSS; menu: 4 pages, 1 snapshot</text>
+<text x="1373.0" y="776.0" font-size="11" fill="#5B6B82">Demand = null, so insufficient_evidence</text>
+<rect x="1360.0" y="801.0" width="290.0" height="68.0" rx="6" fill="#FFF9EC" stroke="#B7791F" stroke-width="1.4" stroke-dasharray="6 4"/>
+<rect x="1360.0" y="801.0" width="4" height="68.0" rx="2" fill="#B7791F"/>
+<text x="1373.0" y="822.0" font-size="12.5" font-weight="600" fill="#1E2733">Weekly topic monitoring (3 topics)</text>
+<text x="1373.0" y="841.0" font-size="11" fill="#5B6B82">Rule-backed observations per week</text>
+<text x="1373.0" y="856.0" font-size="11" fill="#5B6B82">1 live week; persistence needs 12 weeks</text>
+<rect x="1360.0" y="881.0" width="290.0" height="83.0" rx="6" fill="#FFF9EC" stroke="#B7791F" stroke-width="1.4" stroke-dasharray="6 4"/>
+<rect x="1360.0" y="881.0" width="4" height="83.0" rx="2" fill="#B7791F"/>
+<text x="1373.0" y="902.0" font-size="12.5" font-weight="600" fill="#1E2733">Discovery review queue</text>
+<text x="1373.0" y="921.0" font-size="11" fill="#5B6B82">Discovery Score ranks; evidence coverage</text>
+<text x="1373.0" y="936.0" font-size="11" fill="#5B6B82">is separate. 2 candidates, 0 validated</text>
+<text x="1373.0" y="951.0" font-size="11" fill="#5B6B82">Human promotion via CLI only</text>
+<rect x="1360.0" y="976.0" width="290.0" height="83.0" rx="6" fill="#EFF7F2" stroke="#2F6F4F" stroke-width="1.4"/>
+<rect x="1360.0" y="976.0" width="4" height="83.0" rx="2" fill="#2F6F4F"/>
+<text x="1373.0" y="997.0" font-size="12.5" font-weight="600" fill="#1E2733">Decision gates</text>
+<text x="1373.0" y="1016.0" font-size="11" fill="#5B6B82">Unknown demand: no opportunity claim</text>
+<text x="1373.0" y="1031.0" font-size="11" fill="#5B6B82">Thin evidence: no risk band shown</text>
+<text x="1373.0" y="1046.0" font-size="11" fill="#5B6B82">Missing components leave the denominator</text>
+<rect x="1690.0" y="186.0" width="290.0" height="98.0" rx="6" fill="#F4F7FB" stroke="#1F3A5F" stroke-width="1.4"/>
+<rect x="1690.0" y="186.0" width="4" height="98.0" rx="2" fill="#1F3A5F"/>
+<text x="1703.0" y="207.0" font-size="12.5" font-weight="600" fill="#1E2733">Edge Function restaurant-comparison</text>
+<text x="1703.0" y="226.0" font-size="11" fill="#5B6B82">Deno, GET only, validated inputs</text>
+<text x="1703.0" y="241.0" font-size="11" fill="#5B6B82">search, compare, risk, profile, outdoor,</text>
+<text x="1703.0" y="256.0" font-size="11" fill="#5B6B82">outdoor_candidates, triage, neighborhoods</text>
+<text x="1703.0" y="271.0" font-size="11" fill="#5B6B82">Cache headers, X-Request-ID, Server-Timing</text>
+<rect x="1690.0" y="296.0" width="290.0" height="83.0" rx="6" fill="#EFF7F2" stroke="#2F6F4F" stroke-width="1.4"/>
+<rect x="1690.0" y="296.0" width="4" height="83.0" rx="2" fill="#2F6F4F"/>
+<text x="1703.0" y="317.0" font-size="12.5" font-weight="600" fill="#1E2733">Service-role boundary</text>
+<text x="1703.0" y="336.0" font-size="11" fill="#5B6B82">Service-role key only in Supabase runtime</text>
+<text x="1703.0" y="351.0" font-size="11" fill="#5B6B82">api_* views: security_invoker,</text>
+<text x="1703.0" y="366.0" font-size="11" fill="#5B6B82">SELECT granted to service_role only</text>
+<rect x="1690.0" y="391.0" width="290.0" height="98.0" rx="6" fill="#F4F7FB" stroke="#1F3A5F" stroke-width="1.4"/>
+<rect x="1690.0" y="391.0" width="4" height="98.0" rx="2" fill="#1F3A5F"/>
+<text x="1703.0" y="412.0" font-size="12.5" font-weight="600" fill="#1E2733">Browser REST views (publishable key)</text>
+<text x="1703.0" y="431.0" font-size="11" fill="#5B6B82">market_trend_catalog / latest / history /</text>
+<text x="1703.0" y="446.0" font-size="11" fill="#5B6B82">evidence_api, market_trend_cards_api,</text>
+<text x="1703.0" y="461.0" font-size="11" fill="#5B6B82">trend_discovery_latest / history_api</text>
+<text x="1703.0" y="476.0" font-size="11" fill="#5B6B82">SELECT only, published rows only</text>
+<rect x="1690.0" y="501.0" width="290.0" height="83.0" rx="6" fill="#EFF7F2" stroke="#2F6F4F" stroke-width="1.4"/>
+<rect x="1690.0" y="501.0" width="4" height="83.0" rx="2" fill="#2F6F4F"/>
+<text x="1703.0" y="522.0" font-size="12.5" font-weight="600" fill="#1E2733">Row Level Security and grants</text>
+<text x="1703.0" y="541.0" font-size="11" fill="#5B6B82">RLS enabled on every table</text>
+<text x="1703.0" y="556.0" font-size="11" fill="#5B6B82">anon / authenticated: no table grants</text>
+<text x="1703.0" y="571.0" font-size="11" fill="#5B6B82">auto_expose_new_tables = false</text>
+<rect x="1690.0" y="596.0" width="290.0" height="83.0" rx="6" fill="#F4F7FB" stroke="#1F3A5F" stroke-width="1.4"/>
+<rect x="1690.0" y="596.0" width="4" height="83.0" rx="2" fill="#1F3A5F"/>
+<text x="1703.0" y="617.0" font-size="12.5" font-weight="600" fill="#1E2733">Static fallback and local API</text>
+<text x="1703.0" y="636.0" font-size="11" fill="#5B6B82">Manifest-validated JSON in the bundle</text>
+<text x="1703.0" y="651.0" font-size="11" fill="#5B6B82">Labelled as snapshot if live API fails</text>
+<text x="1703.0" y="666.0" font-size="11" fill="#5B6B82">src/trend_api.py on 127.0.0.1:8765</text>
+<rect x="2020.0" y="186.0" width="290.0" height="83.0" rx="6" fill="#F4F7FB" stroke="#1F3A5F" stroke-width="1.4"/>
+<rect x="2020.0" y="186.0" width="4" height="83.0" rx="2" fill="#1F3A5F"/>
+<text x="2033.0" y="207.0" font-size="12.5" font-weight="600" fill="#1E2733">Static site bundle</text>
+<text x="2033.0" y="226.0" font-size="11" fill="#5B6B82">HTML, CSS, JavaScript ES modules</text>
+<text x="2033.0" y="241.0" font-size="11" fill="#5B6B82">sites/market-trend-dashboard/dist</text>
+<text x="2033.0" y="256.0" font-size="11" fill="#5B6B82">Hosted on OpenAI Sites, manual republish</text>
+<rect x="2020.0" y="281.0" width="290.0" height="68.0" rx="6" fill="#F4F7FB" stroke="#1F3A5F" stroke-width="1.4"/>
+<rect x="2020.0" y="281.0" width="4" height="68.0" rx="2" fill="#1F3A5F"/>
+<text x="2033.0" y="302.0" font-size="12.5" font-weight="600" fill="#1E2733">Portal home</text>
+<text x="2033.0" y="321.0" font-size="11" fill="#5B6B82">Question-led entry to each tool</text>
+<text x="2033.0" y="336.0" font-size="11" fill="#5B6B82">Evidence paths and data lineage</text>
+<rect x="2020.0" y="361.0" width="290.0" height="98.0" rx="6" fill="#F4F7FB" stroke="#1F3A5F" stroke-width="1.4"/>
+<rect x="2020.0" y="361.0" width="4" height="98.0" rx="2" fill="#1F3A5F"/>
+<text x="2033.0" y="382.0" font-size="12.5" font-weight="600" fill="#1E2733">Restaurant tools</text>
+<text x="2033.0" y="401.0" font-size="11" fill="#5B6B82">01 Comparison</text>
+<text x="2033.0" y="416.0" font-size="11" fill="#5B6B82">02 Inspection Risk + neighborhood triage</text>
+<text x="2033.0" y="431.0" font-size="11" fill="#5B6B82">03 Customer Report (3 templates, PDF)</text>
+<text x="2033.0" y="446.0" font-size="11" fill="#5B6B82">05 Outdoor Dining (NTA deep links)</text>
+<rect x="2020.0" y="471.0" width="290.0" height="68.0" rx="6" fill="#F4F7FB" stroke="#1F3A5F" stroke-width="1.4"/>
+<rect x="2020.0" y="471.0" width="4" height="68.0" rx="2" fill="#1F3A5F"/>
+<text x="2033.0" y="492.0" font-size="12.5" font-weight="600" fill="#1E2733">Market Trend Explorer</text>
+<text x="2033.0" y="511.0" font-size="11" fill="#5B6B82">Discover, Watchlist, Validated, Monitored</text>
+<text x="2033.0" y="526.0" font-size="11" fill="#5B6B82">5-minute refresh, live vs snapshot label</text>
+<rect x="2020.0" y="551.0" width="290.0" height="83.0" rx="6" fill="#F4F7FB" stroke="#1F3A5F" stroke-width="1.4"/>
+<rect x="2020.0" y="551.0" width="4" height="83.0" rx="2" fill="#1F3A5F"/>
+<text x="2033.0" y="572.0" font-size="12.5" font-weight="600" fill="#1E2733">Interaction states</text>
+<text x="2033.0" y="591.0" font-size="11" fill="#5B6B82">Loading, empty, error, stale-result notices</text>
+<text x="2033.0" y="606.0" font-size="11" fill="#5B6B82">Keyboard search, shareable links,</text>
+<text x="2033.0" y="621.0" font-size="11" fill="#5B6B82">desktop and mobile layouts (E2E tested)</text>
+<rect x="2020.0" y="646.0" width="290.0" height="68.0" rx="6" fill="#F4F4F5" stroke="#9AA3AF" stroke-width="1.4" stroke-dasharray="2 3"/>
+<rect x="2020.0" y="646.0" width="4" height="68.0" rx="2" fill="#9AA3AF"/>
+<text x="2033.0" y="667.0" font-size="12.5" font-weight="600" fill="#4B5563">Not built yet</text>
+<text x="2033.0" y="686.0" font-size="11" fill="#6B7280">06 Neighborhood Opportunity page (PR #7)</text>
+<text x="2033.0" y="701.0" font-size="11" fill="#6B7280">No login, Supabase Auth or client isolation</text>
+<rect x="2350.0" y="186.0" width="290.0" height="68.0" rx="6" fill="#FFF9EC" stroke="#B7791F" stroke-width="1.4" stroke-dasharray="6 4"/>
+<rect x="2350.0" y="186.0" width="4" height="68.0" rx="2" fill="#B7791F"/>
+<text x="2363.0" y="207.0" font-size="12.5" font-weight="600" fill="#1E2733">Target users (to confirm)</text>
+<text x="2363.0" y="226.0" font-size="11" fill="#5B6B82">Gateway consultant or analyst</text>
+<text x="2363.0" y="241.0" font-size="11" fill="#5B6B82">New restaurant owner or entrepreneur</text>
+<rect x="2350.0" y="266.0" width="290.0" height="98.0" rx="6" fill="#F4F7FB" stroke="#1F3A5F" stroke-width="1.4"/>
+<rect x="2350.0" y="266.0" width="4" height="98.0" rx="2" fill="#1F3A5F"/>
+<text x="2363.0" y="287.0" font-size="12.5" font-weight="600" fill="#1E2733">Decisions supported now</text>
+<text x="2363.0" y="306.0" font-size="11" fill="#5B6B82">Compare competitors&#x27; inspection records</text>
+<text x="2363.0" y="321.0" font-size="11" fill="#5B6B82">Prioritize restaurants for review</text>
+<text x="2363.0" y="336.0" font-size="11" fill="#5B6B82">Find likely outdoor-dining adopters</text>
+<text x="2363.0" y="351.0" font-size="11" fill="#5B6B82">Describe a neighborhood&#x27;s context</text>
+<rect x="2350.0" y="376.0" width="290.0" height="83.0" rx="6" fill="#F4F7FB" stroke="#1F3A5F" stroke-width="1.4"/>
+<rect x="2350.0" y="376.0" width="4" height="83.0" rx="2" fill="#1F3A5F"/>
+<text x="2363.0" y="397.0" font-size="12.5" font-weight="600" fill="#1E2733">Deliverables</text>
+<text x="2363.0" y="416.0" font-size="11" fill="#5B6B82">Client report (print to PDF)</text>
+<text x="2363.0" y="431.0" font-size="11" fill="#5B6B82">Triage lists and candidate CSVs</text>
+<text x="2363.0" y="446.0" font-size="11" fill="#5B6B82">Evidence-linked trend review queue</text>
+<rect x="2350.0" y="471.0" width="290.0" height="83.0" rx="6" fill="#F4F4F5" stroke="#9AA3AF" stroke-width="1.4" stroke-dasharray="2 3"/>
+<rect x="2350.0" y="471.0" width="4" height="83.0" rx="2" fill="#9AA3AF"/>
+<text x="2363.0" y="492.0" font-size="12.5" font-weight="600" fill="#4B5563">Not supported yet</text>
+<text x="2363.0" y="511.0" font-size="11" fill="#6B7280">Demand-backed trend or opportunity calls</text>
+<text x="2363.0" y="526.0" font-size="11" fill="#6B7280">Site selection with rent or foot traffic</text>
+<text x="2363.0" y="541.0" font-size="11" fill="#6B7280">Outdoor seating eligibility (compliance)</text>
+<rect x="56.0" y="1355.0" width="624.0" height="98.0" rx="6" fill="#F4F7FB" stroke="#1F3A5F" stroke-width="1.4"/>
+<rect x="56.0" y="1355.0" width="4" height="98.0" rx="2" fill="#1F3A5F"/>
+<text x="69.0" y="1376.0" font-size="12.5" font-weight="600" fill="#1E2733">GitHub Actions: Quality (every push and PR)</text>
+<text x="69.0" y="1395.0" font-size="11" fill="#5B6B82">pytest 167 passed / 2 skipped, ruff lint + format</text>
+<text x="69.0" y="1410.0" font-size="11" fill="#5B6B82">39 web unit tests, deno check, production build</text>
+<text x="69.0" y="1425.0" font-size="11" fill="#5B6B82">Playwright E2E 26 passed (desktop + mobile)</text>
+<text x="69.0" y="1440.0" font-size="11" fill="#5B6B82">Green on main 46eea93 (2026-11-25)</text>
+<rect x="704.0" y="1355.0" width="624.0" height="98.0" rx="6" fill="#FDF1F1" stroke="#B23B3B" stroke-width="1.4" stroke-dasharray="6 4"/>
+<rect x="704.0" y="1355.0" width="4" height="98.0" rx="2" fill="#B23B3B"/>
+<text x="717.0" y="1376.0" font-size="12.5" font-weight="600" fill="#1E2733">GitHub Actions: Weekly market trends</text>
+<text x="717.0" y="1395.0" font-size="11" fill="#5B6B82">Monday 11:00 UTC: extract, test, publish</text>
+<text x="717.0" y="1410.0" font-size="11" fill="#5B6B82">Only scheduled run (2026-11-23) failed at</text>
+<text x="717.0" y="1425.0" font-size="11" fill="#5B6B82">publish: SUPABASE_DB_URL secret not set</text>
+<text x="717.0" y="1440.0" font-size="11" fill="#5B6B82">No new weekly data since 2026-11-15</text>
+<rect x="1352.0" y="1355.0" width="624.0" height="98.0" rx="6" fill="#F4F7FB" stroke="#1F3A5F" stroke-width="1.4"/>
+<rect x="1352.0" y="1355.0" width="4" height="98.0" rx="2" fill="#1F3A5F"/>
+<text x="1365.0" y="1376.0" font-size="12.5" font-weight="600" fill="#1E2733">Make targets and manual deployment</text>
+<text x="1365.0" y="1395.0" font-size="11" fill="#5B6B82">make pipeline, enrichment, verify, trend-dashboard</text>
+<text x="1365.0" y="1410.0" font-size="11" fill="#5B6B82">supabase db push (dry-run first), functions deploy</text>
+<text x="1365.0" y="1425.0" font-size="11" fill="#5B6B82">Site republished by hand from local dist/</text>
+<text x="1365.0" y="1440.0" font-size="11" fill="#5B6B82">Core and enrichment refresh is manual</text>
+<rect x="2000.0" y="1355.0" width="624.0" height="98.0" rx="6" fill="#F4F4F5" stroke="#9AA3AF" stroke-width="1.4" stroke-dasharray="2 3"/>
+<rect x="2000.0" y="1355.0" width="4" height="98.0" rx="2" fill="#9AA3AF"/>
+<text x="2013.0" y="1376.0" font-size="12.5" font-weight="600" fill="#4B5563">Missing operations</text>
+<text x="2013.0" y="1395.0" font-size="11" fill="#6B7280">No monitoring, alerting or uptime SLA</text>
+<text x="2013.0" y="1410.0" font-size="11" fill="#6B7280">No scheduled core or enrichment refresh</text>
+<text x="2013.0" y="1425.0" font-size="11" fill="#6B7280">One owner holds every credential</text>
+<text x="2013.0" y="1440.0" font-size="11" fill="#6B7280">Remote state not auditable from CI</text>
+</svg>
