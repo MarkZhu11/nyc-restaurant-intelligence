@@ -7,7 +7,7 @@
     <meta name="theme-color" content="#14201c">
     <meta
       http-equiv="Content-Security-Policy"
-      content="default-src 'self'; connect-src 'self' https://imxisobtuataudxfpuyf.supabase.co; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'"
+      content="default-src 'self'; connect-src 'self' https://imxisobtuataudxfpuyf.supabase.co; img-src 'self' data: https://*.basemaps.cartocdn.com; style-src 'self'; script-src 'self'; font-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'"
     >
     <meta
       name="description"
@@ -15,7 +15,9 @@
     >
     <title>Operational Tools · Restaurant Intelligence</title>
     <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="./vendor/leaflet/leaflet.css" data-leaflet-css>
     <link rel="stylesheet" href="./styles.css">
+    <link rel="stylesheet" href="./viz.css">
   </head>
   <body>
     <a class="skip-link" href="#workspace">Skip to workspace</a>
@@ -158,6 +160,25 @@
                   <h3 id="overview-title">Restaurant overview</h3>
                 </div>
                 <div id="restaurant-cards" class="restaurant-cards"></div>
+              </section>
+
+              <section class="result-section" aria-labelledby="comparison-map-title">
+                <div class="subsection-heading">
+                  <h3 id="comparison-map-title">Where they are</h3>
+                  <p>Numbered pins match the columns. Each restaurant's 2020 neighborhood (NTA) is outlined. Click a pin for details.</p>
+                </div>
+                <div class="map-layout">
+                  <div id="comparison-map" class="map-frame"></div>
+                  <div id="comparison-map-side" class="map-side"></div>
+                </div>
+              </section>
+
+              <section class="result-section" aria-labelledby="comparison-charts-title">
+                <div class="subsection-heading">
+                  <h3 id="comparison-charts-title">Key metrics side by side</h3>
+                  <p>Each panel has its own scale. Bars are in column colour and every value is printed; missing stays empty.</p>
+                </div>
+                <div id="comparison-charts"></div>
               </section>
 
               <section class="result-section" aria-labelledby="metrics-title">
@@ -344,6 +365,11 @@
                 <span class="seg elevated">Elevated<small>50–74</small></span>
                 <span class="seg high">High<small>75–100</small></span>
               </div>
+              <div class="empty-map">
+                <p class="step-label">Or pick a neighborhood on the map</p>
+                <div id="risk-overview-map" class="map-frame"></div>
+                <div id="risk-overview-legend" class="map-legend-row"></div>
+              </div>
             </section>
 
             <section id="risk-triage" class="comparison-results risk-triage" aria-labelledby="risk-triage-title" hidden>
@@ -356,6 +382,15 @@
               </div>
               <p id="triage-summary" class="triage-summary"></p>
               <dl id="triage-stats" class="risk-context triage-stats"></dl>
+              <div class="triage-bands-block">
+                <p class="map-side-heading">Rated restaurants by risk band</p>
+                <div id="triage-bands"></div>
+              </div>
+              <div class="triage-map-block">
+                <div id="triage-map" class="map-frame map-frame-tall"></div>
+                <p id="triage-map-note" class="map-note" aria-live="polite"></p>
+                <div id="triage-map-legend" class="map-legend-row"></div>
+              </div>
               <div class="table-scroll">
                 <table class="comparison-table triage-table">
                   <thead>
@@ -431,6 +466,14 @@
                   inspection and is not a statement of food safety.
                 </p>
               </div>
+
+              <section class="result-section" aria-labelledby="risk-map-title">
+                <div class="subsection-heading">
+                  <h3 id="risk-map-title">Location</h3>
+                  <p id="risk-map-note">The pin uses the band colour; the restaurant's 2020 neighborhood is outlined.</p>
+                </div>
+                <div id="risk-map" class="map-frame map-frame-short"></div>
+              </section>
 
               <section class="result-section" aria-labelledby="risk-components-title">
                 <div class="subsection-heading">
@@ -728,6 +771,15 @@
           </aside>
 
           <div class="canvas">
+            <section id="outdoor-map-section" class="outdoor-map-section" aria-labelledby="outdoor-map-title">
+              <div class="subsection-heading">
+                <h3 id="outdoor-map-title">Outdoor dining penetration by neighborhood</h3>
+                <p id="outdoor-map-note">Share of each neighborhood's restaurants with an active Dining Out NYC license. Click a neighborhood to list its candidates.</p>
+              </div>
+              <div id="outdoor-map" class="map-frame map-frame-tall"></div>
+              <div id="outdoor-map-legend" class="map-legend-row"></div>
+            </section>
+
             <section id="outdoor-empty" class="empty-canvas" aria-labelledby="outdoor-empty-title">
               <p class="step-label">Step 2 · Candidates</p>
               <h2 id="outdoor-empty-title">Pick a neighborhood to list restaurants without an outdoor license.</h2>

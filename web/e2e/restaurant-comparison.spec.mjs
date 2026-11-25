@@ -27,6 +27,9 @@ const comparison = {
     {
       ...searchResults[0],
       address: "59-10 MYRTLE AVENUE",
+      latitude: 40.7004,
+      longitude: -73.9036,
+      nta_code: "QN0502",
       latest_grade: "A",
       latest_score: 10,
       latest_scored_score: 10,
@@ -62,6 +65,8 @@ const comparison = {
     {
       ...searchResults[1],
       address: "1758 VICTORY BOULEVARD",
+      latitude: 40.6131,
+      longitude: -74.1235,
       latest_grade: "A",
       latest_score: 13,
       latest_scored_score: 13,
@@ -241,6 +246,17 @@ async function installApiMock(page, { failFirstComparison = false } = {}) {
       return;
     }
 
+    if (url.searchParams.get("action") === "locations") {
+      const known = { 50043922: [40.7004, -73.9036], 50061281: [40.6131, -74.1235] };
+      const locations = url.searchParams.get("camis").split(",").map((camis) => ({
+        camis,
+        latitude: known[camis]?.[0] ?? null,
+        longitude: known[camis]?.[1] ?? null,
+      }));
+      await route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({ snapshotId: "20261104T160158Z", locations }) });
+      return;
+    }
+
     if (url.searchParams.get("action") === "profile") {
       await route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify(profileResponse) });
       return;
@@ -282,6 +298,14 @@ test("completes the restaurant comparison workflow", async ({ page }) => {
   await expect(page.locator("#metrics-table td.is-best").first()).toBeVisible();
   await expect(page.getByText("Ridgewood", { exact: true }).first()).toBeVisible();
 
+  // Map: one numbered pin per restaurant, plus the straight-line distance between them.
+  await expect(page.locator("#comparison-map .map-pin")).toHaveCount(2);
+  await expect(page.locator("#comparison-map .map-pin").first()).toHaveText("1");
+  await expect(page.locator("#comparison-map-side")).toContainText("Straight-line distance");
+  await expect(page.locator("#comparison-map-side")).toContainText("1 ↔ 2");
+  await expect(page.locator("#comparison-charts .viz-panel")).toHaveCount(6);
+  await expect(page.locator("#comparison-charts .viz-panel").first()).toContainText("10 · lowest");
+
   const widths = await page.evaluate(() => ({
     client: document.documentElement.clientWidth,
     scroll: document.documentElement.scrollWidth,
@@ -320,6 +344,8 @@ test("completes the explainable inspection risk workflow", async ({ page }) => {
   await expect(page.locator("#risk-verdict")).toContainText("of restaurants in this band scored 28 or more");
   await expect(page.getByText("Main driver", { exact: true }).first()).toBeVisible();
   await expect(page.locator(".risk-disclaimer")).toContainText("does not predict a specific inspection");
+  await expect(page.locator("#risk-map .map-pin")).toHaveText("48");
+  await expect(page.locator("#risk-map-note")).toContainText("59-10 MYRTLE AVENUE");
 
   const widths = await page.evaluate(() => ({
     client: document.documentElement.clientWidth,
@@ -435,6 +461,8 @@ test("ranks one neighborhood and opens a restaurant from the list", async ({ pag
   await expect(page.locator("#triage-summary")).toContainText("about 8.8 C-range inspections, versus 4.5");
   await expect(page.locator("#triage-rows tr")).toHaveCount(2);
   await expect(page.locator("#triage-rows")).toContainText("2 complaints (2 hygiene)");
+  await expect(page.locator("#triage-bands .viz-stack-bar")).toBeVisible();
+  await expect(page.locator("#triage-map-note")).not.toHaveText("Locating ranked restaurants…");
 
   await page.getByRole("button", { name: "Open risk profile for UTSHOB" }).click();
   await expect(page.getByRole("heading", { name: "Inspection risk profile" })).toBeVisible();

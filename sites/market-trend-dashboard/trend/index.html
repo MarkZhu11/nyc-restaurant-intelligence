@@ -9,6 +9,7 @@
     />
     <title>Market Trends · Restaurant Intelligence</title>
     <link rel="stylesheet" href="./styles.css" />
+    <link rel="stylesheet" href="../restaurant/viz.css" />
   </head>
   <body>
     <a class="skip-link" href="#workspace">Skip to market intelligence workspace</a>
@@ -106,6 +107,21 @@
           <p>Each panel preserves its own geography, time window, and evidence limits.</p>
         </div>
         <div id="signal-grid" class="signal-grid"></div>
+      </section>
+
+      <section class="two-column signal-visuals" aria-label="Signal direction and geography">
+        <div class="panel">
+          <p class="eyebrow">Direction of each signal</p>
+          <h2>Change against its own baseline</h2>
+          <div id="signal-direction" class="signal-direction"></div>
+          <p class="viz-caption">Bars start at zero and are scaled to the largest measured change. "Not measured" stays empty: it is never drawn as zero.</p>
+        </div>
+        <div class="panel">
+          <p class="eyebrow">Geography</p>
+          <h2 id="geo-heading">Where this card applies</h2>
+          <div id="geo-locator" class="report-map trend-locator"></div>
+          <p id="geo-caption" class="viz-caption"></p>
+        </div>
       </section>
 
       <section class="history-panel" aria-labelledby="history-heading">

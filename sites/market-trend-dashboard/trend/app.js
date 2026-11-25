@@ -526,9 +526,90 @@ function renderMonitoringCard(wrapper) {
     `${card.evidence?.length || 0} linked source records`;
   document.querySelector("#card-meta").textContent =
     `Card ${String(card.card_id || "unpublished").slice(0, 10)} · ${label(card.freshness_status || "snapshot")}`;
+  renderSignalVisuals(card);
   monitoringHistory(card.trend_id || card.entity.key, card.geography.code)
     .then(historyChart)
     .catch(() => historyChart([]));
+}
+
+// Shared chart and map builders live with the restaurant tools; both pages
+// are deployed side by side under tools/.
+let sharedVisuals = null;
+function loadSharedVisuals() {
+  sharedVisuals ??= Promise.all([
+    import("../restaurant/charts.js"),
+    import("../restaurant/map.js"),
+  ]).then(([charts, map]) => ({ ...charts, ...map }));
+  return sharedVisuals;
+}
+
+const signedPercent = (value) =>
+  value == null || !Number.isFinite(Number(value))
+    ? "Not measured"
+    : `${Number(value) > 0 ? "+" : ""}${Math.round(Number(value) * 100)}%`;
+
+function signalDirectionRows(card) {
+  const supply = card.supply_activity;
+  const attention = card.attention_momentum || {};
+  const menu = card.menu_adoption;
+  const search = card.search_intent_momentum;
+  const attentionChange = attention.observed_growth ?? attention.observed_mention_change ?? attention.value ?? null;
+  const supplyChange = supply?.growth ?? supply?.supply_momentum ?? null;
+  const searchChange = search?.growth ?? search?.value ?? null;
+  return [
+    { label: "Supply activity", value: supplyChange, display: signedPercent(supplyChange), note: supply?.scope },
+    { label: "Media attention", value: attentionChange, display: signedPercent(attentionChange), note: attention.scope },
+    { label: "Menu adoption", value: menu?.change ?? null, display: signedPercent(menu?.change), note: menu?.scope },
+    { label: "Search intent", value: searchChange, display: signedPercent(searchChange), note: search?.scope },
+    { label: "Consumer demand", value: null, display: "Not measured", note: "No transaction, reservation or foot-traffic data." },
+  ];
+}
+
+async function renderSignalVisuals(card) {
+  const direction = document.querySelector("#signal-direction");
+  const locator = document.querySelector("#geo-locator");
+  const caption = document.querySelector("#geo-caption");
+  if (!direction || !locator) return;
+  try {
+    const visuals = await loadSharedVisuals();
+    direction.replaceChildren(
+      visuals.buildDivergingBars(signalDirectionRows(card), { label: "Signal change against baseline" }),
+    );
+    const boundaries = await visuals.loadNtaBoundaries();
+    const geography = card.geography || {};
+    const isNta = /^[A-Z]{2}\d{4}$/.test(String(geography.code || ""));
+    const tracked = [
+      ...new Set(
+        STATE.latest
+          .filter((row) => row.trend_id === (card.trend_id || STATE.selected))
+          .map((row) => row.geography_id)
+          .filter((code) => /^[A-Z]{2}\d{4}$/.test(String(code || ""))),
+      ),
+    ];
+    const names = new Map(boundaries.features.map((feature) => [feature.properties.nta_code, feature.properties.nta_name]));
+    locator.replaceChildren(
+      visuals.buildLocatorSvg({
+        boundaries,
+        focusCodes: isNta ? [geography.code] : tracked,
+        city: !isNta,
+        zoomToFocus: isNta,
+        width: 560,
+        label: `Geography: ${geography.name || geography.code || "unknown"}`,
+      }),
+    );
+    document.querySelector("#geo-heading").textContent = isNta
+      ? `${geography.name} (${geography.code})`
+      : `${geography.name || "New York City"}, citywide`;
+    caption.textContent = isNta
+      ? "Shaded: the 2020 NTA this card measures. Supply counts use this boundary; media attention remains NYC-wide."
+      : tracked.length
+        ? `This card covers the whole city. Also published at neighborhood level: ${tracked.map((code) => `${names.get(code) || code} (${code})`).join(", ")} (shaded).`
+        : "This card covers the whole city; no neighborhood-level card is published for this topic yet.";
+  } catch {
+    direction.textContent = "Charts could not be loaded.";
+    locator.replaceChildren();
+    caption.textContent = "The neighborhood map could not be loaded.";
+  }
 }
 
 function renderMonitoring() {

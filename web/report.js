@@ -17,6 +17,10 @@ import {
   reportTypeConfig,
 } from "./lib/report.mjs";
 import { attachRestaurantSearch } from "./search.js";
+import { SERIES_COLORS, TONE_COLORS, restaurantPoint } from "./lib/geo.mjs";
+import { riskTone } from "./lib/risk.mjs";
+import { buildLocatorSvg, loadNtaBoundaries } from "./map.js";
+import { buildMetricSmallMultiples, buildScoreHistory } from "./charts.js";
 
 export function initReportGenerator({ functionUrl, requestJson, createElement }) {
   const elements = {
@@ -301,6 +305,43 @@ export function initReportGenerator({ functionUrl, requestJson, createElement })
     if (enabledSections().has(sectionId)) parent.append(section);
   }
 
+  // Print-safe locator: SVG drawn from the bundled NTA outlines, no map tiles.
+  function locationSection(title, intro, { restaurants, focusCodes, colors, zoomToFocus = true }) {
+    const section = reportSection(title, intro);
+    const figure = createElement("figure", "report-map");
+    const placeholder = createElement("p", "report-map-status", "Drawing map…");
+    figure.append(placeholder);
+    const caption = createElement("figcaption", "report-map-caption");
+    section.append(figure, caption);
+    const points = restaurants.map((restaurant, index) => ({
+      point: restaurantPoint(restaurant),
+      label: restaurants.length > 1 ? String(index + 1) : "●",
+      color: colors[index],
+    }));
+    loadNtaBoundaries()
+      .then((boundaries) => {
+        figure.replaceChildren(buildLocatorSvg({
+          boundaries,
+          focusCodes,
+          points,
+          zoomToFocus,
+          label: `${title}: ${restaurants.map((restaurant) => restaurant.dba || restaurant.camis).join(", ")}`,
+        }));
+      })
+      .catch(() => {
+        placeholder.textContent = "The neighborhood boundaries could not be loaded, so the map is omitted.";
+      });
+    const missing = restaurants.filter((restaurant, index) => !points[index].point);
+    caption.textContent = [
+      restaurants.length > 1
+        ? `${restaurants.map((restaurant, index) => `${index + 1} ${restaurant.dba || restaurant.camis}${restaurant.nta_name ? ` (${restaurant.nta_name})` : ""}`).join(" · ")}.`
+        : null,
+      "Shaded: matched 2020 NTA. Outlines: NYC DCP 2020 Neighborhood Tabulation Areas.",
+      missing.length ? `No geocoded point: ${missing.map((restaurant) => restaurant.dba || restaurant.camis).join(", ")}.` : null,
+    ].filter(Boolean).join(" ");
+    return section;
+  }
+
   function renderPatterns(patterns) {
     const list = createElement("ol", "report-pattern-list");
     if (patterns.length === 0) {
@@ -348,7 +389,14 @@ export function initReportGenerator({ functionUrl, requestJson, createElement })
       ]),
     ));
 
-    const history = reportSection("Recent inspection history", "Up to five most recent scored or recorded inspection events.");
+    const location = locationSection("Location", [restaurant.address, restaurant.boro, restaurant.zipcode].filter(Boolean).join(", ") || null, {
+      restaurants: [restaurant],
+      focusCodes: [restaurant.nta_code],
+      colors: [TONE_COLORS[riskTone(risk.risk_band)] ?? TONE_COLORS.neutral],
+    });
+
+    const history = reportSection("Recent inspection history", "Up to five most recent scored or recorded inspection events. Shaded bands mark grade ranges A (0–13), B (14–27) and C (28+).");
+    history.append(buildScoreHistory(body.inspections ?? [], { label: "Inspection score history" }));
     history.append(reportTable(
       ["Date", "Inspection type", "Score", "Grade", "Critical violations"],
       (body.inspections ?? []).map((inspection) => [
@@ -373,6 +421,7 @@ export function initReportGenerator({ functionUrl, requestJson, createElement })
       ["Outdoor dining penetration", formatPercent(restaurant.outdoor_dining_penetration)],
     ]));
     appendEnabled(elements.body, "snapshot", snapshot);
+    appendEnabled(elements.body, "location", location);
     appendEnabled(elements.body, "drivers", drivers);
     appendEnabled(elements.body, "history", history);
     appendEnabled(elements.body, "patterns", patterns);
@@ -386,8 +435,25 @@ export function initReportGenerator({ functionUrl, requestJson, createElement })
     renderCustomization();
     elements.body.replaceChildren();
 
+    const location = locationSection("Location map", "Numbered points follow the column order of the tables below.", {
+      restaurants,
+      focusCodes: restaurants.map((restaurant) => restaurant.nta_code),
+      colors: SERIES_COLORS,
+    });
+
     const overview = reportSection("Inspection comparison", "Rates use inspection events as the denominator.");
-    const headers = ["Metric", ...restaurants.map((restaurant) => restaurant.dba || restaurant.camis)];
+    const names = restaurants.map((restaurant) => restaurant.dba || restaurant.camis);
+    const scoreMax = Math.max(35, ...restaurants.map((restaurant) => Number(restaurant.latest_scored_score ?? restaurant.latest_score) || 0), ...restaurants.map((restaurant) => Number(restaurant.recent_routine_mean_score) || 0));
+    overview.append(buildMetricSmallMultiples({
+      names,
+      metrics: [
+        { label: "Latest scored inspection", note: "Lower is better", values: restaurants.map((restaurant) => restaurant.latest_scored_score ?? restaurant.latest_score), format: (value) => formatNumber(value, { integer: true }), max: scoreMax, lowerIsBetter: true },
+        { label: "Recent routine average", note: "Lower is better", values: restaurants.map((restaurant) => restaurant.recent_routine_mean_score), format: (value) => formatNumber(value), max: scoreMax, lowerIsBetter: true },
+        { label: "Critical-inspection rate", note: "Lower is better", values: restaurants.map((restaurant) => restaurant.critical_inspection_rate), format: (value) => formatPercent(value), max: 1, lowerIsBetter: true },
+        { label: "Grade A share", note: "Higher is better", values: restaurants.map((restaurant) => restaurant.grade_a_share), format: (value) => formatPercent(value), max: 1 },
+      ],
+    }));
+    const headers = ["Metric", ...names];
     overview.append(reportTable(headers, [
       ["Latest grade", ...restaurants.map((restaurant) => restaurant.latest_grade || "—")],
       ["Latest scored inspection", ...restaurants.map((restaurant) => formatNumber(restaurant.latest_scored_score ?? restaurant.latest_score, { integer: true }))],
@@ -425,6 +491,7 @@ export function initReportGenerator({ functionUrl, requestJson, createElement })
       cards.append(card);
     });
     evidence.append(cards);
+    appendEnabled(elements.body, "location", location);
     appendEnabled(elements.body, "inspection", overview);
     appendEnabled(elements.body, "neighborhood", neighborhood);
     appendEnabled(elements.body, "patterns", evidence);
@@ -446,6 +513,13 @@ export function initReportGenerator({ functionUrl, requestJson, createElement })
       { label: "NTA critical rate", value: formatPercent(restaurant.nta_critical_inspection_rate), note: "Inspection-event denominator" },
       { label: "Outdoor penetration", value: formatPercent(restaurant.outdoor_dining_penetration), note: "Accepted matches only" },
     ]));
+
+    const location = locationSection("Neighborhood map", `${restaurant.nta_name || "The matched NTA"} is shaded within ${restaurant.boro || "its borough"}; the point is the anchor restaurant.`, {
+      restaurants: [restaurant],
+      focusCodes: [restaurant.nta_code],
+      colors: [SERIES_COLORS[0]],
+      zoomToFocus: false,
+    });
 
     const demographics = reportSection("Population and commute context", "Additive ACS measures aggregated to the matched NTA.");
     demographics.append(definitionGrid([
@@ -477,6 +551,7 @@ export function initReportGenerator({ functionUrl, requestJson, createElement })
     ].forEach((note) => list.append(createElement("li", "", note)));
     interpretation.append(list);
     appendEnabled(elements.body, "market", market);
+    appendEnabled(elements.body, "location", location);
     appendEnabled(elements.body, "demographics", demographics);
     appendEnabled(elements.body, "anchor", anchor);
     appendEnabled(elements.body, "boundaries", interpretation);

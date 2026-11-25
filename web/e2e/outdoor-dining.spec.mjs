@@ -99,11 +99,20 @@ test("lists above-rate neighborhoods and scored candidates", async ({ page }) =>
   const requested = [];
   await page.route("**/functions/v1/restaurant-comparison**", async (route) => {
     const url = new URL(route.request().url());
-    requested.push(url.searchParams.get("action"));
+    const action = url.searchParams.get("action");
+    requested.push(action);
     const body =
-      url.searchParams.get("action") === "outdoor"
+      action === "outdoor"
         ? { dataVersion, ntas, complianceChecks }
-        : { dataVersion, nta: ntas[0], candidates, candidateLimit: 200 };
+        : action === "locations"
+          ? {
+              locations: url.searchParams.get("camis").split(",").map((camis, index) => ({
+                camis,
+                latitude: 40.787 + index * 0.002,
+                longitude: -73.975,
+              })),
+            }
+          : { dataVersion, nta: ntas[0], candidates, candidateLimit: 200 };
     await route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify(body) });
   });
 
@@ -127,6 +136,8 @@ test("lists above-rate neighborhoods and scored candidates", async ({ page }) =>
   await expect(rows.nth(1)).toContainText("score halved");
   await expect(page.locator("#outdoor-scoring li")).toHaveCount(5);
   await expect(page.locator("#outdoor-compliance li")).toHaveCount(1);
-  expect(requested).toEqual(["outdoor", "outdoor_candidates"]);
+  await expect(page.locator("#outdoor-map-note")).toContainText("2 of 2 candidates mapped");
+  await expect(page.locator("#outdoor-map-legend")).toContainText("Candidate pins: adoption band");
+  expect(requested).toEqual(["outdoor", "outdoor_candidates", "locations"]);
   await expect(page).toHaveURL(/nta=MN0702/);
 });

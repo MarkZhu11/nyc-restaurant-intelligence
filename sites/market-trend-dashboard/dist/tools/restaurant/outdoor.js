@@ -18,6 +18,15 @@ import {
   tierCounts,
   tierTone,
 } from "./lib/outdoor.mjs";
+import { RAMPS, TONE_COLORS, buildChoroplethScale } from "./lib/geo.mjs";
+import { buildLegend, createMap } from "./map.js";
+
+const ADOPTION_PIN_COLORS = {
+  very_high: "#0f5b45",
+  high: "#3f8a6a",
+  moderate: TONE_COLORS.warning,
+  low: "#939b96",
+};
 
 function formatPoints(value) {
   if (!Number.isFinite(value)) return "—";
@@ -25,7 +34,7 @@ function formatPoints(value) {
   return `${points >= 0 ? "+" : "−"}${Math.abs(points).toFixed(1)} pts`;
 }
 
-export function initOutdoorAnalyzer({ functionUrl, requestJson, createElement }) {
+export function initOutdoorAnalyzer({ functionUrl, requestJson, createElement, locations }) {
   const elements = {
     borough: document.querySelector("#outdoor-borough"),
     tier: document.querySelector("#outdoor-tier"),
@@ -48,7 +57,11 @@ export function initOutdoorAnalyzer({ functionUrl, requestJson, createElement })
     errorPanel: document.querySelector("#outdoor-error-panel"),
     errorMessage: document.querySelector("#outdoor-error-message"),
     retryButton: document.querySelector("#outdoor-retry-button"),
+    map: document.querySelector("#outdoor-map"),
+    mapNote: document.querySelector("#outdoor-map-note"),
+    mapLegend: document.querySelector("#outdoor-map-legend"),
   };
+  let map = null;
 
   const state = {
     loaded: false,
@@ -268,6 +281,85 @@ export function initOutdoorAnalyzer({ functionUrl, requestJson, createElement })
     elements.scoring.append(gate);
   }
 
+  function renderMap() {
+    if (!elements.map) return;
+    map ??= createMap(elements.map, { ariaLabel: "Outdoor dining penetration map" });
+    const byCode = new Map(state.ntas.map((nta) => [nta.nta_code, nta]));
+    const tiered = state.ntas.filter((nta) => nta.penetration_tier !== "insufficient_sample");
+    const scale = buildChoroplethScale(tiered.map((nta) => nta.penetration), {
+      ramp: RAMPS.green,
+      format: (value) => formatPercent(value, 0),
+    });
+    map.setChoropleth({
+      valueFor(code) {
+        const nta = byCode.get(code);
+        return nta && nta.penetration_tier !== "insufficient_sample" ? nta.penetration : null;
+      },
+      colorFor: scale.colorFor,
+      tooltip(code) {
+        const nta = byCode.get(code);
+        if (!nta) return "No restaurants in the snapshot";
+        return `${formatPercent(nta.penetration)} outdoor (${formatNumber(nta.outdoor_count, { integer: true })} of ${formatNumber(nta.restaurant_count, { integer: true })}) · ${formatTier(nta.penetration_tier)}`;
+      },
+      onSelect(code) {
+        if (byCode.has(code)) selectNta(code);
+      },
+    });
+    elements.mapLegend.replaceChildren(buildLegend({
+      title: "Share of restaurants with a Dining Out license",
+      items: [...scale.legend, { color: "#eeeee8", label: "Under 30 restaurants or none" }],
+      note: "Quantile classes. Darker means outdoor dining is more common.",
+    }));
+    fitBorough();
+  }
+
+  function fitBorough() {
+    if (!map) return;
+    const borough = elements.borough.value;
+    if (state.selected?.nta_code) return;
+    if (borough === "all") map.showCity();
+    else map.ready.then(() => map.fitNtas(map.ntaCodes(borough), { maxZoom: 13 })).catch(() => {});
+  }
+
+  async function renderCandidatePins(nta, candidates, signal) {
+    if (!map) return;
+    map.highlightNtas([nta.nta_code], { fit: true });
+    map.setPins([], { fit: false });
+    if (candidates.length === 0 || !locations) return;
+    elements.mapNote.textContent = "Locating candidates…";
+    const points = await locations.lookup(candidates.map((candidate) => candidate.camis), { signal });
+    const pins = candidates.map((candidate) => ({
+      id: candidate.camis,
+      point: points.get(String(candidate.camis)) ?? null,
+      color: ADOPTION_PIN_COLORS[candidate.adoption_band] ?? TONE_COLORS.neutral,
+      radius: candidate.adoption_band === "very_high" ? 7 : 5.5,
+      title: `${candidate.dba ?? candidate.camis} · score ${formatScore(candidate.adoption_score)}`,
+      lines: [
+        candidate.address,
+        candidate.cuisine_description,
+        `Adoption score ${formatScore(candidate.adoption_score)} · ${formatAdoptionBand(candidate.adoption_band)}`,
+        candidateEvidence(candidate).join("; "),
+      ],
+    }));
+    const located = pins.filter((pin) => pin.point).length;
+    map.setPins(pins, { includeNtas: [nta.nta_code], maxZoom: 16 });
+    elements.mapNote.textContent = located
+      ? `${nta.nta_name}: ${located} of ${candidates.length} candidates mapped, coloured by adoption band. Click another neighborhood to switch.`
+      : locations.listPinsAvailable === false
+        ? `${nta.nta_name} is outlined. Candidate pins need the updated data service (the locations action) to be deployed.`
+        : `${nta.nta_name} is outlined; none of the listed candidates has a geocoded point.`;
+    const legendItems = [
+      { color: ADOPTION_PIN_COLORS.very_high, label: "Very high" },
+      { color: ADOPTION_PIN_COLORS.high, label: "High" },
+      { color: ADOPTION_PIN_COLORS.moderate, label: "Moderate" },
+      { color: ADOPTION_PIN_COLORS.low, label: "Low" },
+    ];
+    const pinLegend = buildLegend({ title: "Candidate pins: adoption band", items: legendItems, shape: "dot" });
+    pinLegend.dataset.role = "pins";
+    elements.mapLegend.querySelector('[data-role="pins"]')?.remove();
+    elements.mapLegend.prepend(pinLegend);
+  }
+
   function renderCompliance() {
     elements.compliance.replaceChildren();
     for (const check of state.complianceChecks) {
@@ -304,6 +396,7 @@ export function initOutdoorAnalyzer({ functionUrl, requestJson, createElement })
         renderCitySummary();
         renderNtaList();
         renderCompliance();
+        renderMap();
       })
       .catch((error) => {
         elements.citySummary.textContent = "";
@@ -339,6 +432,7 @@ export function initOutdoorAnalyzer({ functionUrl, requestJson, createElement })
       const locationUrl = new URL(window.location.href);
       locationUrl.searchParams.set("nta", code);
       window.history.replaceState({}, "", locationUrl);
+      await renderCandidatePins(body.nta, body.candidates ?? [], state.controller.signal);
     } catch (error) {
       if (error.name === "AbortError") return;
       showError(error.message || "Candidates could not be loaded.", () => selectNta(code));
@@ -358,6 +452,12 @@ export function initOutdoorAnalyzer({ functionUrl, requestJson, createElement })
   for (const control of [elements.borough, elements.tier]) {
     control.addEventListener("change", renderNtaList);
   }
+  elements.borough.addEventListener("change", () => {
+    const borough = elements.borough.value;
+    if (!map) return;
+    if (borough === "all") map.showCity();
+    else map.ready.then(() => map.fitNtas(map.ntaCodes(borough), { maxZoom: 13 })).catch(() => {});
+  });
   elements.query.addEventListener("input", renderNtaList);
   elements.exportButton.addEventListener("click", exportCsv);
   elements.retryButton.addEventListener("click", () => state.retry?.());
