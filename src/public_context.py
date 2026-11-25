@@ -1,9 +1,8 @@
-"""Ingest free public complaint, licensing, sales and restaurant-policy sources.
+"""Ingest free public licensing, sales and restaurant-policy sources.
 
 Stage 17 adds a versioned "public context" layer next to the core inspection mart and the
 Stage 12 enrichment. It reaches every source through an official API:
 
-* NYC 311 food-establishment and food-poisoning complaints (NYC Open Data ``erm2-nwe9``)
 * NYS Liquor Authority active licenses (NY Open Data ``9s3h-dpkz``)
 * NYS taxable sales for restaurants and other eating places (NY Open Data ``ny73-2j3u``)
 * City Record Online agency-rule notices (NYC Open Data ``dg92-zbpx``)
@@ -11,8 +10,8 @@ Stage 12 enrichment. It reaches every source through an official API:
 * NYC Council Legistar Web API (token-gated; skipped explicitly without a token)
 
 Extract writes an immutable bundle with per-file hashes; build re-verifies the hashes and
-writes normalized Parquet artifacts. Complaint and license links to restaurants keep their
-method and review status, and policy documents keep the keyword evidence that made them
+writes normalized Parquet artifacts. License links to restaurants keep their method and
+review status, and policy documents keep the keyword evidence that made them
 restaurant-relevant, so every derived number stays traceable to an official record.
 """
 
@@ -68,46 +67,8 @@ STREET_SUFFIXES = {
     "TPKE": "TURNPIKE",
 }
 STREET_DIRECTIONS = {"E": "EAST", "W": "WEST", "N": "NORTH", "S": "SOUTH"}
-COMPLAINT_CATEGORIES = {
-    "Rodents/Insects/Garbage": "pest_sanitation",
-    "Pet/Animal": "pest_sanitation",
-    "Sewage": "pest_sanitation",
-    "Odor": "pest_sanitation",
-    "Pesticide": "pest_sanitation",
-    "Toxic Chemical/Material": "pest_sanitation",
-    "Food Spoiled": "food_handling",
-    "Food Contaminated": "food_handling",
-    "Bare Hands in Contact w/ Food": "food_handling",
-    "Food Contains Foreign Object": "food_handling",
-    "Food Temperature": "food_handling",
-    "Food Protection": "food_handling",
-    "Food Worker Hygiene": "food_handling",
-    "Food Worker Activity": "food_handling",
-    "Food Worker Illness": "food_handling",
-    "Food Preparation Location": "food_handling",
-    "Milk Not Pasteurized": "food_handling",
-    "Kitchen/Food Prep Area": "facility",
-    "Toilet Facility": "facility",
-    "Dishwashing/Utensils": "facility",
-    "Handwashing": "facility",
-    "Facility Construction": "facility",
-    "Ventilation": "facility",
-    "Plumbing": "facility",
-    "Water": "facility",
-    "Lighting": "facility",
-    "No Permit or License": "permit_license",
-    "Permit/License/Certificate": "permit_license",
-    "Letter Grading": "letter_grade_or_signage",
-    "Sign": "letter_grade_or_signage",
-    "Sodium Warning": "letter_grade_or_signage",
-    "Allergy Information": "letter_grade_or_signage",
-}
 ARTIFACTS = (
     "policy_documents",
-    "food_complaints_311",
-    "food_complaints_zip_month",
-    "restaurant_311_complaint_links",
-    "restaurant_311_summary",
     "sla_licenses",
     "sla_food_service_zip_summary",
     "restaurant_liquor_license_matches",
@@ -134,58 +95,6 @@ POLICY_COLUMNS = (
     "relevance_score",
     "relevance_tier",
     "is_restaurant_relevant",
-)
-COMPLAINT_COLUMNS = (
-    "run_id",
-    "unique_key",
-    "created_at",
-    "closed_at",
-    "created_month",
-    "complaint_type",
-    "descriptor",
-    "complaint_category",
-    "location_type",
-    "zipcode",
-    "borough",
-    "bbl",
-    "building",
-    "street",
-    "address_key",
-    "latitude",
-    "longitude",
-    "status",
-    "community_board",
-    "council_district",
-    "resolution_description",
-)
-COMPLAINT_ZIP_MONTH_COLUMNS = (
-    "run_id",
-    "zipcode",
-    "created_month",
-    "complaint_category",
-    "complaint_count",
-)
-COMPLAINT_LINK_COLUMNS = (
-    "run_id",
-    "restaurant_snapshot_id",
-    "unique_key",
-    "camis",
-    "match_method",
-    "review_status",
-    "candidate_count",
-)
-RESTAURANT_311_SUMMARY_COLUMNS = (
-    "run_id",
-    "restaurant_snapshot_id",
-    "camis",
-    "as_of_date",
-    "complaints_365d",
-    "food_poisoning_365d",
-    "pest_sanitation_365d",
-    "food_handling_365d",
-    "complaints_window",
-    "window_days",
-    "last_complaint_date",
 )
 SLA_COLUMNS = (
     "run_id",
@@ -335,7 +244,7 @@ def _alnum(value: Any) -> str:
 
 
 def normalize_street(value: Any) -> str:
-    """Canonical street text so DOHMH, 311 and SLA spellings compare equal."""
+    """Canonical street text so DOHMH and SLA address spellings compare equal."""
 
     text = _text(value)
     if not text:
@@ -371,13 +280,6 @@ def address_key(building: Any, street: Any, zipcode: Any) -> str | None:
     if not building_key or not street_key or len(zip_key) != 5:
         return None
     return f"{building_key}|{street_key}|{zip_key}"
-
-
-def _normalize_bbl(value: Any) -> str | None:
-    digits = re.sub(r"\D", "", str(value)) if value not in (None, "") else ""
-    if len(digits) != 10 or digits[1:] == "0" * 9:
-        return None
-    return digits
 
 
 def _normalize_name(value: Any) -> str:
@@ -921,179 +823,17 @@ def build_policy_documents(
     return unique
 
 
-# ---------------------------------------------------------------------------
-# 311 complaints
-# ---------------------------------------------------------------------------
-
-
-def complaint_category(complaint_type: str | None, descriptor: str | None) -> str:
-    if complaint_type == "Food Poisoning":
-        return "food_poisoning"
-    return COMPLAINT_CATEGORIES.get(descriptor or "", "other")
-
-
-def build_complaints(rows: list[dict[str, Any]], run_id: str) -> list[dict[str, Any]]:
-    complaints: list[dict[str, Any]] = []
-    seen: set[str] = set()
-    for row in rows:
-        key = _text(row.get("unique_key"))
-        created = _timestamp(row.get("created_date"))
-        if not key or not created:
-            raise PublicContextError("311 row is missing unique_key or created_date")
-        if key in seen:
-            raise PublicContextError(f"Duplicate 311 unique_key: {key}")
-        seen.add(key)
-        building, street = split_address(row.get("incident_address"))
-        if not street:
-            street = _text(row.get("street_name"))
-        zipcode = (_alnum(row.get("incident_zip")) or "")[:5] or None
-        complaint_type = _text(row.get("complaint_type"))
-        descriptor = _text(row.get("descriptor"))
-        complaints.append(
-            {
-                "run_id": run_id,
-                "unique_key": key,
-                "created_at": created,
-                "closed_at": _timestamp(row.get("closed_date")),
-                "created_month": created[:7],
-                "complaint_type": complaint_type,
-                "descriptor": descriptor,
-                "complaint_category": complaint_category(complaint_type, descriptor),
-                "location_type": _text(row.get("location_type")),
-                "zipcode": zipcode,
-                "borough": (_text(row.get("borough")) or "").title() or None,
-                "bbl": _normalize_bbl(row.get("bbl")),
-                "building": building,
-                "street": normalize_street(street) or None,
-                "address_key": address_key(building, street, zipcode),
-                "latitude": _float(row.get("latitude")),
-                "longitude": _float(row.get("longitude")),
-                "status": _text(row.get("status")),
-                "community_board": _text(row.get("community_board")),
-                "council_district": _text(row.get("council_district")),
-                "resolution_description": _text(row.get("resolution_description")),
-            }
-        )
-    return complaints
-
-
-def build_complaint_zip_month(
-    complaints: list[dict[str, Any]], run_id: str
-) -> list[dict[str, Any]]:
-    counts = Counter(
-        (item["zipcode"], item["created_month"], item["complaint_category"])
-        for item in complaints
-        if item["zipcode"]
-    )
-    return [
-        {
-            "run_id": run_id,
-            "zipcode": zipcode,
-            "created_month": month,
-            "complaint_category": category,
-            "complaint_count": count,
-        }
-        for (zipcode, month, category), count in sorted(counts.items())
-    ]
-
-
-def _restaurant_indexes(
+def _restaurants_by_address(
     restaurants: list[dict[str, Any]],
-) -> tuple[dict[str, list[dict[str, Any]]], dict[str, list[dict[str, Any]]]]:
+) -> dict[str, list[dict[str, Any]]]:
     by_address: dict[str, list[dict[str, Any]]] = defaultdict(list)
-    by_bbl: dict[str, list[dict[str, Any]]] = defaultdict(list)
     for restaurant in restaurants:
         key = address_key(
             restaurant.get("building"), restaurant.get("street"), restaurant.get("zipcode")
         )
         if key:
             by_address[key].append(restaurant)
-        bbl = _normalize_bbl(restaurant.get("bbl"))
-        if bbl:
-            by_bbl[bbl].append(restaurant)
-    return by_address, by_bbl
-
-
-def link_complaints_to_restaurants(
-    complaints: list[dict[str, Any]],
-    restaurants: list[dict[str, Any]],
-    *,
-    run_id: str,
-    restaurant_snapshot_id: str,
-) -> tuple[list[dict[str, Any]], dict[str, int]]:
-    """Attribute a complaint to a CAMIS only when the address or BBL is unambiguous."""
-
-    by_address, by_bbl = _restaurant_indexes(restaurants)
-    links: list[dict[str, Any]] = []
-    audit: Counter[str] = Counter()
-    for complaint in complaints:
-        candidates = by_address.get(complaint["address_key"] or "", [])
-        method = "address_exact"
-        if not candidates and complaint["bbl"]:
-            candidates = by_bbl.get(complaint["bbl"], [])
-            method = "bbl_unique"
-        if not candidates:
-            audit["unmatched"] += 1
-            continue
-        unique_camis = sorted({str(item["camis"]) for item in candidates})
-        if len(unique_camis) > 1:
-            audit[f"{method.split('_')[0]}_ambiguous"] += 1
-            continue
-        audit[method] += 1
-        links.append(
-            {
-                "run_id": run_id,
-                "restaurant_snapshot_id": restaurant_snapshot_id,
-                "unique_key": complaint["unique_key"],
-                "camis": unique_camis[0],
-                "match_method": method,
-                "review_status": "auto_accepted",
-                "candidate_count": 1,
-            }
-        )
-    return links, dict(sorted(audit.items()))
-
-
-def build_restaurant_complaint_summary(
-    complaints: list[dict[str, Any]],
-    links: list[dict[str, Any]],
-    *,
-    run_id: str,
-    restaurant_snapshot_id: str,
-    as_of: date,
-    window_days: int,
-) -> list[dict[str, Any]]:
-    by_key = {item["unique_key"]: item for item in complaints}
-    recent_cutoff = as_of - timedelta(days=365)
-    summary: dict[str, dict[str, Any]] = {}
-    for link in links:
-        complaint = by_key[link["unique_key"]]
-        created = date.fromisoformat(complaint["created_at"][:10])
-        row = summary.setdefault(
-            link["camis"],
-            {
-                "run_id": run_id,
-                "restaurant_snapshot_id": restaurant_snapshot_id,
-                "camis": link["camis"],
-                "as_of_date": as_of,
-                "complaints_365d": 0,
-                "food_poisoning_365d": 0,
-                "pest_sanitation_365d": 0,
-                "food_handling_365d": 0,
-                "complaints_window": 0,
-                "window_days": window_days,
-                "last_complaint_date": None,
-            },
-        )
-        row["complaints_window"] += 1
-        if created >= recent_cutoff:
-            row["complaints_365d"] += 1
-            category = complaint["complaint_category"]
-            if category in {"food_poisoning", "pest_sanitation", "food_handling"}:
-                row[f"{category}_365d"] += 1
-        if row["last_complaint_date"] is None or created > row["last_complaint_date"]:
-            row["last_complaint_date"] = created
-    return [summary[camis] for camis in sorted(summary)]
+    return by_address
 
 
 # ---------------------------------------------------------------------------
@@ -1183,7 +923,7 @@ def match_licenses_to_restaurants(
 ) -> tuple[list[dict[str, Any]], dict[str, int]]:
     """Match food-service licenses on exact address, then confirm with the trade name."""
 
-    by_address, _ = _restaurant_indexes(restaurants)
+    by_address = _restaurants_by_address(restaurants)
     matches: list[dict[str, Any]] = []
     audit: Counter[str] = Counter()
     for item in licenses:
@@ -1345,34 +1085,15 @@ def build_public_context(
 
     try:
         policies = build_policy_documents(payloads, config, run_id)
-        complaints = build_complaints(payloads.get("food_complaints_311", []), run_id)
-        complaint_zip_month = build_complaint_zip_month(complaints, run_id)
         licenses = build_sla_licenses(
             payloads.get("sla_active_licenses", []), config, run_id, as_of
         )
         sla_zip = build_sla_zip_summary(licenses, run_id, as_of)
         sales = build_taxable_sales(payloads.get("nys_taxable_sales", []), run_id)
 
-        complaint_links: list[dict[str, Any]] = []
-        complaint_summary: list[dict[str, Any]] = []
         license_matches: list[dict[str, Any]] = []
-        complaint_audit: dict[str, int] = {}
         license_audit: dict[str, int] = {}
         if restaurant_snapshot_id is not None:
-            complaint_links, complaint_audit = link_complaints_to_restaurants(
-                complaints,
-                restaurants,
-                run_id=run_id,
-                restaurant_snapshot_id=restaurant_snapshot_id,
-            )
-            complaint_summary = build_restaurant_complaint_summary(
-                complaints,
-                complaint_links,
-                run_id=run_id,
-                restaurant_snapshot_id=restaurant_snapshot_id,
-                as_of=as_of,
-                window_days=int(config["sources"]["food_complaints_311"].get("lookback_days", 730)),
-            )
             license_matches, license_audit = match_licenses_to_restaurants(
                 licenses,
                 restaurants,
@@ -1382,10 +1103,6 @@ def build_public_context(
 
         artifacts = {
             "policy_documents": (policies, POLICY_COLUMNS),
-            "food_complaints_311": (complaints, COMPLAINT_COLUMNS),
-            "food_complaints_zip_month": (complaint_zip_month, COMPLAINT_ZIP_MONTH_COLUMNS),
-            "restaurant_311_complaint_links": (complaint_links, COMPLAINT_LINK_COLUMNS),
-            "restaurant_311_summary": (complaint_summary, RESTAURANT_311_SUMMARY_COLUMNS),
             "sla_licenses": (licenses, SLA_COLUMNS),
             "sla_food_service_zip_summary": (sla_zip, SLA_ZIP_COLUMNS),
             "restaurant_liquor_license_matches": (license_matches, SLA_MATCH_COLUMNS),
@@ -1402,18 +1119,12 @@ def build_public_context(
             }
 
         relevant = [item for item in policies if item["is_restaurant_relevant"]]
-        complaint_count = len(complaints)
         active_food_service = sum(
             1 for item in licenses if item["is_food_service"] and item["is_active_as_of_run"]
         )
         coverage: dict[str, float | int | None] = {
             "policy_documents": len(policies),
             "restaurant_relevant_policy_documents": len(relevant),
-            "complaints_with_address_key": sum(1 for item in complaints if item["address_key"]),
-            "complaints_linked_to_restaurant": len(complaint_links),
-            "complaint_link_rate": (
-                round(len(complaint_links) / complaint_count, 6) if complaint_count else None
-            ),
             "active_food_service_licenses": active_food_service,
             "licenses_auto_accepted": sum(
                 1 for item in license_matches if item["review_status"] == "auto_accepted"
@@ -1442,7 +1153,7 @@ def build_public_context(
             "source_status": source_status,
             "artifacts": files,
             "coverage": coverage,
-            "match_audit": {"complaints_311": complaint_audit, "sla_licenses": license_audit},
+            "match_audit": {"sla_licenses": license_audit},
             "relevance_tiers": dict(Counter(item["relevance_tier"] for item in policies)),
         }
         _write_json(incomplete_dir / "public_context_manifest.json", output_manifest)

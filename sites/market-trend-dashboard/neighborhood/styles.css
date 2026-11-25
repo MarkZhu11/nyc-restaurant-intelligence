@@ -1,0 +1,382 @@
+/* Neighborhood Opportunity · builds on ../../portal.css tokens ("evidence ledger"). */
+
+.tool-tab.is-active {
+  color: white;
+  border-bottom-color: var(--accent-bright);
+}
+
+.mono {
+  font-family: var(--mono);
+}
+
+main.no-shell {
+  max-width: 1320px;
+  padding: 0 24px 64px;
+}
+
+.no-head {
+  padding: 32px 0 20px;
+  border-bottom: 1px solid var(--line);
+}
+
+.no-head h1 {
+  font-size: 28px;
+}
+
+.no-lede {
+  max-width: 78ch;
+  margin-top: 10px;
+  color: var(--ink-2);
+}
+
+.no-warning {
+  max-width: 100ch;
+  margin-top: 14px;
+  padding: 10px 14px;
+  border-left: 3px solid var(--watch);
+  border-radius: 4px;
+  color: var(--ink);
+  background: var(--watch-soft);
+  font-size: 14px;
+}
+
+.no-layout {
+  display: grid;
+  grid-template-columns: 300px minmax(0, 1fr);
+  gap: 28px;
+  padding-top: 24px;
+}
+
+.no-rail {
+  position: sticky;
+  top: 68px;
+  align-self: start;
+  max-height: calc(100vh - 84px);
+  overflow-y: auto;
+}
+
+.no-controls fieldset {
+  min-width: 0;
+  margin: 0 0 16px;
+  padding: 14px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+}
+
+.no-controls legend {
+  padding: 0 4px;
+  color: var(--muted);
+  font: 500 11.5px var(--mono);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.no-field {
+  display: grid;
+  gap: 4px;
+  margin-bottom: 12px;
+  font-size: 13.5px;
+}
+
+.no-field > span {
+  display: flex;
+  justify-content: space-between;
+  font-weight: 500;
+}
+
+.no-field output {
+  font-family: var(--mono);
+  color: var(--accent);
+}
+
+.no-field small {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.no-field select,
+.no-field input[type="range"] {
+  width: 100%;
+  accent-color: var(--accent);
+}
+
+.no-field select {
+  padding: 6px 8px;
+  border: 1px solid var(--line-strong);
+  border-radius: 6px;
+  background: var(--surface);
+  font: inherit;
+}
+
+.no-reset {
+  padding: 6px 12px;
+  border: 1px solid var(--line-strong);
+  border-radius: 6px;
+  color: var(--accent);
+  background: var(--surface);
+  font: 500 13px var(--sans);
+  cursor: pointer;
+}
+
+.no-stamp {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 2px 10px;
+  margin: 0;
+  padding: 12px 14px;
+  border: 1px dashed var(--line-strong);
+  border-radius: 8px;
+  font-size: 12px;
+}
+
+.no-stamp dt {
+  color: var(--muted);
+}
+
+.no-stamp dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.no-canvas-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 10px;
+}
+
+.no-sub,
+.no-foot,
+.no-muted {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.no-foot {
+  margin-top: 8px;
+}
+
+.table-scroll {
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+}
+
+.no-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13.5px;
+}
+
+.no-table th,
+.no-table td {
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  vertical-align: middle;
+}
+
+.no-table thead th {
+  position: sticky;
+  top: 0;
+  color: var(--muted);
+  background: var(--surface-2);
+  font: 500 12px var(--sans);
+  white-space: nowrap;
+}
+
+.no-table .num {
+  text-align: right;
+  white-space: nowrap;
+}
+
+.no-table tbody tr {
+  cursor: pointer;
+}
+
+.no-table tbody tr:hover,
+.no-table tbody tr:focus-visible {
+  background: var(--surface-2);
+}
+
+.no-table tbody tr.is-selected {
+  background: var(--accent-soft);
+}
+
+.no-table.compact {
+  font-size: 13px;
+}
+
+.no-table.compact tbody tr {
+  cursor: default;
+}
+
+.no-code {
+  display: block;
+  color: var(--muted);
+  font-size: 11.5px;
+}
+
+.score-col {
+  min-width: 120px;
+}
+
+.score-col .mono {
+  display: inline-block;
+  width: 3.2em;
+}
+
+.no-score,
+.no-bar {
+  display: inline-block;
+  width: 64px;
+  height: 6px;
+  border-radius: 3px;
+  vertical-align: middle;
+  background: var(--line);
+  overflow: hidden;
+}
+
+.no-score-fill,
+.no-bar-fill {
+  display: block;
+  height: 100%;
+  background: var(--accent);
+}
+
+.no-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.no-chip {
+  padding: 1px 7px;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.no-chip.is-gap {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.no-more td {
+  text-align: center;
+}
+
+.no-detail {
+  margin-top: 24px;
+  padding: 20px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+  scroll-margin-top: 72px;
+}
+
+.no-detail h2 {
+  font-size: 22px;
+}
+
+.no-detail h3 {
+  margin: 18px 0 8px;
+  font-size: 14px;
+}
+
+.no-detail-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 24px;
+}
+
+.no-bars {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.no-bars li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 2px 10px;
+  font-size: 13px;
+}
+
+.no-bars .no-bar {
+  width: 100%;
+}
+
+.no-bar-value,
+.no-bar-pts {
+  color: var(--muted);
+  text-align: right;
+}
+
+.no-peers {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 8px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.no-peer {
+  padding: 3px 9px;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  color: var(--ink-2);
+  background: var(--surface-2);
+  font: 12.5px var(--sans);
+  cursor: pointer;
+}
+
+.no-peer:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.no-limits {
+  margin-top: 28px;
+}
+
+.no-limits h2 {
+  font-size: 16px;
+}
+
+.no-limits ul {
+  margin: 8px 0 0;
+  padding-left: 18px;
+  color: var(--ink-2);
+  font-size: 13.5px;
+}
+
+@media (max-width: 900px) {
+  .no-layout,
+  .no-detail-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .no-rail {
+    position: static;
+    max-height: none;
+  }
+}
+
+.no-field[hidden] {
+  display: none;
+}
+
+/* Opportunity map (shared map styles come from ../restaurant/viz.css). */
+.no-map-section { margin: 0 0 1.5rem; }
+.no-map-section h3 { margin: 0 0 .25rem; font-size: 15px; }
+.no-map-section .no-sub { margin: 0 0 .75rem; }

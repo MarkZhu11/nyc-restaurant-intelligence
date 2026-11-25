@@ -53,15 +53,15 @@ test("report type contracts enforce the intended restaurant counts", () => {
 test("report section contracts are type-specific and default to all sections", () => {
   assert.deepEqual(
     defaultReportSectionIds("health"),
-    ["summary", "snapshot", "drivers", "history", "patterns", "context"],
+    ["summary", "snapshot", "location", "drivers", "history", "patterns", "context"],
   );
   assert.deepEqual(
     reportSections("competitor").map((section) => section.id),
-    ["summary", "inspection", "neighborhood", "patterns"],
+    ["summary", "location", "inspection", "neighborhood", "patterns"],
   );
   assert.deepEqual(
     defaultReportSectionIds("neighborhood"),
-    ["summary", "market", "demographics", "anchor", "boundaries"],
+    ["summary", "market", "location", "demographics", "anchor", "boundaries"],
   );
 });
 

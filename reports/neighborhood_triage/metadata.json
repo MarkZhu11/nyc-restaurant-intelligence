@@ -1,0 +1,18 @@
+{
+  "snapshot": "20261104T160158Z",
+  "enrichment": "20261110T031004Z",
+  "complaints": "20261124T205509Z__20261104T160158Z",
+  "restaurants_scored": 31422,
+  "restaurants_ranked": 22851,
+  "ntas": 221,
+  "ntas_ranked": 188,
+  "band_counts": {
+    "watch": 9677,
+    "elevated": 6711,
+    "insufficient_evidence": 4037,
+    "unavailable": 4008,
+    "high": 3542,
+    "low": 3447
+  },
+  "budget": 25
+}

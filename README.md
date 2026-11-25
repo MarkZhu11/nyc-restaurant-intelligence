@@ -26,7 +26,11 @@
 | 14 · Trend Validity Sprint | 本地验证 | 供给语义安全、8 NTA 人工复核、67 条真实 RSS benchmark、Matcha attention/menu spike |
 | 15 · Trend Discovery | 生产可用 MVP | General-feed discovery、12 周真实历史、60 条人工 benchmark、人工晋升、只读 Dashboard |
 | 16 · Unified Portal | 完成 | Restaurant Intelligence 主入口、四个工具子页面、统一导航、可部署静态 bundle 与 LaTeX 周报 |
-| 17 · Public Context & Policy | Pipeline + 测试 | 311 食品投诉、SLA 酒牌、NYS 餐饮应税销售、City Record 规则公告、Federal Register、NYC Council Legistar（需 token） |
+| 17 · Risk v2 + 311 triage | 完成 | Risk rules v2（回测 AUC 0.69）、NTA 内风险排序、311 投诉作为背景（不计分） |
+| 18 · Outdoor Dining v1 | 完成 | NTA 渗透率分层、回测 adoption score（holdout AUC 0.80–0.82）、预计算 candidate mart |
+| 19 · Final summary | 完成 | Mentor 总结 PDF、mentor 问题清单与主架构图（见 `reports/` 与 `docs/architecture/`） |
+| 20 · Neighborhood Opportunity v1 | 供给侧 MVP | 197 个居住型 NTA 可调权重排名、相似社区菜系缺口、新开店回测、Supabase 发布与门户 06 页面，见 [docs/neighborhood_opportunity.md](docs/neighborhood_opportunity.md) |
+| 21 · Public Context & Policy | Pipeline + 测试 | SLA 酒牌、NYS 餐饮应税销售、City Record 规则公告、Federal Register、NYC Council Legistar（需 token） |
 
 前三阶段检查结果见 [reports/stages_01_03_completion_report.md](reports/stages_01_03_completion_report.md)。
 阶段 04 检查结果见 [reports/stage04_completion_report.md](reports/stage04_completion_report.md)。
@@ -48,7 +52,7 @@ Stage 12 在独立、版本化的 enrichment layer 中加入 NTA、ACS 与 Dinin
 core 三表粒度。Stage 13–15 增加 Market Trend vertical slice、validity spike、自动候选发现
 和 owner-only Dashboard；真实消费需求、预测模型与完整选址评分仍不在当前能力范围内。
 
-Stage 17 在独立的 public context layer 中加入更多免费公开数据与政策层来源（311 食品投诉、
+Stage 21 在独立的 public context layer 中加入更多免费公开数据与政策层来源（
 SLA 酒牌、NYS 餐饮应税销售，以及 City Record、Federal Register、NYC Council 的规则与立法）。
 来源调研、口径和限制见 [docs/public_context_sources.md](docs/public_context_sources.md)：
 
@@ -112,7 +116,9 @@ Snapshot 的 Inspection candidate key；`CAMIS + INSPECTION DATE` 仍不被假�
 | Restaurant Comparison | `tools/restaurant/?tool=comparison` | Supabase Edge Function `compare` |
 | Inspection Risk Analyzer | `tools/restaurant/?tool=risk` | Supabase Edge Function `risk` |
 | Customer Report Generator | `tools/restaurant/?tool=report` | Supabase Edge Function `profile` / `compare` |
+| Outdoor Dining Opportunity (v1) | `tools/restaurant/?tool=outdoor` | Supabase Edge Function `outdoor` / `outdoor_candidates`；见 [docs/outdoor_dining_opportunity.md](docs/outdoor_dining_opportunity.md) |
 | Market Trend Explorer | `tools/market-trends/` | read-only views，失败时显式使用 validated snapshots |
+| Neighborhood Opportunity | `tools/neighborhood/` | `neighborhood_opportunity_latest_api`，失败时使用 validated snapshot |
 
 构建并在本地运行完整站点：
 
@@ -128,6 +134,9 @@ Risk Score 是经过 as-of 回测的分诊指标，不是对某次检查的预�
 有回测支持的组件替换了 v1 的 7 个规则组件：recent routine average 45、latest scored inspection 25、
 non-A share 20、recent repeats 10。在 14,717 家餐厅上的 AUC 为 0.69（v1 约 0.63）；证据不足时
 不显示风险等级。公式、回测与 v1 问题见 [docs/risk_score_methodology.md](docs/risk_score_methodology.md)：
+
+**社区排序与 311 投诉**：每个 2020 NTA 内的餐厅风险排序和社区整体排名，附 NYC 311 餐饮投诉作为背景信息。
+311 在回测中没有提升 AUC（+0.001，不显著），因此不计分。见 [docs/neighborhood_triage_and_311.md](docs/neighborhood_triage_and_311.md)。
 
 ```bash
 python -m src.risk_backtest --snapshot data/staging/<snapshot_id>
@@ -398,6 +407,9 @@ make weekly-market-trends
 make publish-weekly-market-trends
 ```
 
+> 2026-11-25 状态：workflow 已在默认分支上，但唯一一次定时运行（2026-11-23）在 publish 步骤失败，
+> 原因是仓库 secret `SUPABASE_DB_URL` 尚未配置；因此 2026-11-15 之后没有新的周度数据。
+
 版本化的 GitHub Actions workflow 每周一运行，但只有在代码进入默认分支并配置
 `SUPABASE_DB_URL` repository secret 后才会实际启用。规则和可选开源模型的边界、首个真实
 周度运行结果见 [周度平台文档](docs/weekly_market_trends.md) 与
@@ -413,6 +425,9 @@ make trend-dashboard
 make trend-api                         # /api/v1/discovery
 make publish-trend-discovery           # 仅在远程 schema 获授权后
 ```
+
+当前状态（2026-11-25）：这是一个人工审核的候选队列，不是自动趋势发现；目前 2 个候选、0 个
+validated trend，且每周刷新尚未成功运行（见上文 workflow 状态）。
 
 首个真实 general-feed 运行抓取 85 篇文档，22 篇通过相关性，4/5 feeds 成功；只产生
 `Opening`（watching）和 `Doughnut Shop`（new candidate）两个待审核候选，0 个 validated

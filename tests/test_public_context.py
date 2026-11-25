@@ -13,12 +13,9 @@ from src.public_context import (
     address_key,
     build_policy_documents,
     build_public_context,
-    build_restaurant_complaint_summary,
     build_taxable_sales,
     classify_policy_text,
-    complaint_category,
     extract_public_context,
-    link_complaints_to_restaurants,
     load_config,
     load_source_snapshot,
     match_licenses_to_restaurants,
@@ -30,57 +27,6 @@ from src.public_context import (
 
 NOW = datetime(2026, 11, 22, 21, 0, tzinfo=UTC)
 
-COMPLAINTS = [
-    {
-        "unique_key": "71202608",
-        "created_date": "2026-11-20T21:53:46.000",
-        "complaint_type": "Food Poisoning",
-        "descriptor": "1 or 2",
-        "location_type": "Restaurant/Bar/Deli/Bakery",
-        "incident_zip": "10033",
-        "incident_address": "592 FORT WASHINGTON AVE",
-        "street_name": "FORT WASHINGTON AVENUE",
-        "borough": "MANHATTAN",
-        "bbl": "1021800044",
-        "status": "In Progress",
-        "latitude": "40.85471364161255",
-        "longitude": "-73.93700054648181",
-    },
-    {
-        "unique_key": "71100001",
-        "created_date": "2025-06-01T10:00:00.000",
-        "closed_date": "2025-06-03T10:00:00.000",
-        "complaint_type": "Food Establishment",
-        "descriptor": "Rodents/Insects/Garbage",
-        "incident_zip": "11211",
-        "incident_address": "10 BEDFORD AVENUE",
-        "borough": "BROOKLYN",
-        "bbl": "3000010001",
-        "status": "Closed",
-    },
-    {
-        "unique_key": "71100002",
-        "created_date": "2026-03-01T10:00:00.000",
-        "complaint_type": "Food Establishment",
-        "descriptor": "Food Spoiled",
-        "incident_zip": "11211",
-        "incident_address": "99 UNKNOWN STREET",
-        "borough": "BROOKLYN",
-        "bbl": "3000010001",
-        "status": "Closed",
-    },
-    {
-        "unique_key": "71100003",
-        "created_date": "2026-04-01T10:00:00.000",
-        "complaint_type": "Food Establishment",
-        "descriptor": "Letter Grading",
-        "incident_zip": "10001",
-        "incident_address": "1 FOOD HALL PLAZA",
-        "borough": "MANHATTAN",
-        "bbl": "1000990001",
-        "status": "Closed",
-    },
-]
 SLA_LICENSES = [
     {
         "licensepermitid": "0340-23-100001",
@@ -291,7 +237,6 @@ class FakeSession:
 
 def _datasets() -> dict[str, list[dict[str, Any]]]:
     return {
-        "erm2-nwe9": COMPLAINTS,
         "9s3h-dpkz": SLA_LICENSES,
         "ny73-2j3u": TAXABLE_SALES,
         "dg92-zbpx": CITY_RECORD,
@@ -300,11 +245,11 @@ def _datasets() -> dict[str, list[dict[str, Any]]]:
 
 def _small_page_config() -> dict[str, Any]:
     config = load_config()
-    config["sources"]["food_complaints_311"]["page_size"] = 3
+    config["sources"]["sla_active_licenses"]["page_size"] = 2
     return config
 
 
-def test_address_normalization_aligns_dohmh_311_and_sla_spellings() -> None:
+def test_address_normalization_aligns_dohmh_and_sla_spellings() -> None:
     assert normalize_street("Fort Washington Ave") == "FORT WASHINGTON AVENUE"
     assert normalize_street("W 4th St") == "WEST 4 STREET"
     assert split_address("592 FORT WASHINGTON AVE") == ("592", "FORT WASHINGTON AVE")
@@ -313,15 +258,6 @@ def test_address_normalization_aligns_dohmh_311_and_sla_spellings() -> None:
         "592", "Fort Washington Ave", "10033"
     )
     assert address_key(None, "MAIN STREET", "10001") is None
-
-
-def test_complaint_categories_separate_food_poisoning_and_pests() -> None:
-    assert complaint_category("Food Poisoning", "3 or More") == "food_poisoning"
-    assert complaint_category("Food Establishment", "Rodents/Insects/Garbage") == "pest_sanitation"
-    assert complaint_category("Food Establishment", "Bare Hands in Contact w/ Food") == (
-        "food_handling"
-    )
-    assert complaint_category("Food Establishment", "Something New") == "other"
 
 
 def test_policy_relevance_is_explainable_and_rejects_unrelated_rules() -> None:
@@ -380,42 +316,6 @@ def test_policy_documents_unify_city_record_federal_register_and_council() -> No
     assert council["url"].endswith("ID=70001&GUID=ABC-123")
     # Newest first so the portal can render the list without re-sorting.
     assert documents[0]["published_date"] >= documents[-1]["published_date"]
-
-
-def test_complaint_links_only_accept_unambiguous_address_or_bbl() -> None:
-    from src.public_context import build_complaints
-
-    complaints = build_complaints(COMPLAINTS, "run")
-    links, audit = link_complaints_to_restaurants(
-        complaints, RESTAURANTS, run_id="run", restaurant_snapshot_id="snap"
-    )
-    by_key = {item["unique_key"]: item for item in links}
-
-    assert by_key["71202608"]["camis"] == "50000001"
-    assert by_key["71202608"]["match_method"] == "address_exact"
-    # Address not in DOHMH, but the BBL belongs to a single restaurant.
-    assert by_key["71100002"]["camis"] == "50000002"
-    assert by_key["71100002"]["match_method"] == "bbl_unique"
-    # A food hall address with two CAMIS is never attributed to either one.
-    assert "71100003" not in by_key
-    assert audit == {"address_ambiguous": 1, "address_exact": 2, "bbl_unique": 1}
-
-    summary = build_restaurant_complaint_summary(
-        complaints,
-        links,
-        run_id="run",
-        restaurant_snapshot_id="snap",
-        as_of=date(2026, 11, 22),
-        window_days=730,
-    )
-    bedford = next(item for item in summary if item["camis"] == "50000002")
-    assert bedford["complaints_window"] == 2
-    assert bedford["complaints_365d"] == 1  # the 2025-06 pest complaint is older than 365 days
-    assert bedford["food_handling_365d"] == 1
-    assert bedford["pest_sanitation_365d"] == 0
-    heights = next(item for item in summary if item["camis"] == "50000001")
-    assert heights["food_poisoning_365d"] == 1
-    assert heights["last_complaint_date"] == date(2026, 11, 20)
 
 
 def test_liquor_licenses_match_on_address_and_name_and_skip_non_food_service() -> None:
@@ -482,19 +382,26 @@ def test_extract_pages_hashes_and_skips_token_gated_council_source(tmp_path: Pat
     manifest, payloads = load_source_snapshot(snapshot)
     assert snapshot.name == "20261122T210000Z"
     assert manifest["sources"]["nyc_council_legislation"]["status"] == "skipped_missing_token"
-    assert manifest["sources"]["food_complaints_311"]["row_count"] == 4
-    assert len(payloads["food_complaints_311"]) == 4
+    assert manifest["sources"]["sla_active_licenses"]["row_count"] == 3
+    assert len(payloads["sla_active_licenses"]) == 3
     assert len(payloads["federal_register"]) == 2
-    complaint_pages = [
+    license_pages = [
         params
         for url, params in session.calls
-        if url.endswith("erm2-nwe9.json") and "$offset" in params
+        if url.endswith("9s3h-dpkz.json") and "$offset" in params
     ]
-    assert [params["$offset"] for params in complaint_pages] == ["0", "3"]
-    where = complaint_pages[0]["$where"]
-    assert "complaint_type in('Food Establishment','Food Poisoning')" in where
-    assert "created_date < '2026-11-22T21:00:00'" in where
-    assert "created_date >= '2024-11-22T00:00:00'" in where
+    assert [params["$offset"] for params in license_pages] == ["0", "2"]
+    assert (
+        "premisescounty in('New York','Kings','Queens','Bronx','Richmond')"
+        in (license_pages[0]["$where"])
+    )
+    rules_where = next(
+        params["$where"]
+        for url, params in session.calls
+        if url.endswith("dg92-zbpx.json") and "$offset" in params
+    )
+    assert "start_date < '2026-11-22T21:00:00'" in rules_where
+    assert "start_date >= '2023-11-23T00:00:00'" in rules_where
     assert not list((tmp_path / "raw").glob("*/.*.incomplete"))
 
 
@@ -521,7 +428,7 @@ def test_extract_fails_closed_and_cleans_up_when_source_is_truncated(tmp_path: P
     class TruncatingSession(FakeSession):
         def get(self, url: str, params: Any = None, timeout: int | None = None) -> FakeResponse:
             response = super().get(url, params, timeout)
-            if url.endswith("erm2-nwe9.json") and "$offset" in params:
+            if url.endswith("9s3h-dpkz.json") and "$offset" in params:
                 return FakeResponse(response.json()[:1])
             return response
 
@@ -544,8 +451,8 @@ def test_build_writes_verifiable_artifacts_and_detects_tampering(tmp_path: Path)
     result = build_public_context(source_snapshot_dir=snapshot, output_root=tmp_path / "staging")
 
     assert result.restaurant_snapshot_id is None
-    assert result.counts["food_complaints_311"] == 4
-    assert result.counts["restaurant_311_complaint_links"] == 0
+    assert result.counts["sla_licenses"] == 3
+    assert result.counts["restaurant_liquor_license_matches"] == 0
     assert result.counts["policy_documents"] == 5
     assert result.coverage["restaurant_relevant_policy_documents"] == 3
     assert result.source_status["nyc_council_legislation"] == "skipped_missing_token"
@@ -569,7 +476,7 @@ def test_build_writes_verifiable_artifacts_and_detects_tampering(tmp_path: Path)
     with pytest.raises(FileExistsError):
         build_public_context(source_snapshot_dir=snapshot, output_root=tmp_path / "staging")
 
-    (snapshot / "food_complaints_311.json").write_text("[]", encoding="utf-8")
+    (snapshot / "sla_active_licenses.json").write_text("[]", encoding="utf-8")
     with pytest.raises(PublicContextError, match="integrity"):
         load_source_snapshot(snapshot)
 
@@ -587,7 +494,7 @@ def test_build_refuses_bundle_missing_a_required_source(tmp_path: Path) -> None:
     assert not (tmp_path / "staging").exists() or not any((tmp_path / "staging").iterdir())
 
 
-def test_build_links_complaints_and_licenses_with_a_validated_transform(
+def test_build_links_licenses_with_a_validated_transform(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
     import src.public_context as public_context
@@ -610,10 +517,7 @@ def test_build_links_complaints_and_licenses_with_a_validated_transform(
     )
 
     assert result.restaurant_snapshot_id == "20261104T160158Z"
-    assert result.counts["restaurant_311_complaint_links"] == 3
-    assert result.counts["restaurant_311_summary"] == 2
     assert result.counts["restaurant_liquor_license_matches"] == 1
-    assert result.coverage["complaint_link_rate"] == 0.75
     assert result.coverage["license_match_rate"] == 1.0
     manifest = validate_public_context_output(result.output_dir)
-    assert manifest["match_audit"]["complaints_311"]["address_ambiguous"] == 1
+    assert manifest["match_audit"]["sla_licenses"] == {"auto_accepted": 1}

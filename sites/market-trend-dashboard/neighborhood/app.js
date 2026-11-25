@@ -1,0 +1,400 @@
+import {
+  CUISINE_FACTOR_ID,
+  defaultWeights,
+  formatDecimal,
+  formatFactorValue,
+  formatInteger,
+  formatMoney,
+  formatShare,
+  gapPhrase,
+  rankNeighborhoods,
+} from "./lib/opportunity.mjs";
+
+const CONFIG = window.NEIGHBORHOOD_CONFIG || {};
+const PAGE_SIZE = 40;
+
+const STATE = {
+  report: null,
+  source: "",
+  weights: {},
+  cuisine: "",
+  cuisineWeight: 40,
+  borough: "",
+  selected: null,
+  showAll: false,
+};
+
+const $ = (selector) => document.querySelector(selector);
+
+function element(tag, className, text) {
+  const node = document.createElement(tag);
+  if (className) node.className = className;
+  if (text != null) node.textContent = text;
+  return node;
+}
+
+async function loadReport() {
+  if (CONFIG.supabaseUrl && CONFIG.publishableKey) {
+    try {
+      const response = await fetch(
+        `${CONFIG.supabaseUrl}/rest/v1/neighborhood_opportunity_latest_api?select=artifact`,
+        { headers: { Accept: "application/json", apikey: CONFIG.publishableKey } },
+      );
+      if (response.ok) {
+        const rows = await response.json();
+        if (rows.length && rows[0].artifact?.neighborhoods?.length) {
+          return { report: rows[0].artifact, source: "Live API" };
+        }
+      }
+    } catch {
+      // fall through to the validated snapshot
+    }
+  }
+  const response = await fetch("./data/neighborhood_opportunity.json");
+  if (!response.ok) throw new Error(`neighborhood_opportunity.json ${response.status}`);
+  return { report: await response.json(), source: "Validated snapshot" };
+}
+
+function factorLabel(id) {
+  if (id === CUISINE_FACTOR_ID) return `${STATE.cuisine} gap`;
+  return STATE.report.factors.find((f) => f.id === id)?.label ?? id;
+}
+
+function renderControls() {
+  const { report } = STATE;
+  const cuisineSelect = $("#cuisine-select");
+  for (const cuisine of report.cuisines) {
+    const option = element("option", null, cuisine);
+    option.value = cuisine;
+    cuisineSelect.append(option);
+  }
+  const boroughs = [...new Set(report.neighborhoods.map((n) => n.borough))].sort();
+  const boroughSelect = $("#borough-select");
+  for (const borough of boroughs) {
+    const option = element("option", null, borough);
+    option.value = borough;
+    boroughSelect.append(option);
+  }
+
+  const sliders = $("#weight-sliders");
+  sliders.replaceChildren();
+  for (const factor of report.factors) {
+    const label = element("label", "no-field");
+    const head = element("span", null, `${factor.label} `);
+    const out = element("output", null, String(STATE.weights[factor.id]));
+    head.append(out);
+    const input = document.createElement("input");
+    Object.assign(input, { type: "range", min: 0, max: 100, step: 5 });
+    input.value = STATE.weights[factor.id];
+    input.dataset.factor = factor.id;
+    input.addEventListener("input", () => {
+      STATE.weights[factor.id] = Number(input.value);
+      out.textContent = input.value;
+      render();
+    });
+    const hint = element(
+      "small",
+      null,
+      `${factor.direction === "lower_is_better" ? "Lower is better" : "Higher is better"} · ${factor.description}`,
+    );
+    label.append(head, input, hint);
+    sliders.append(label);
+  }
+
+  cuisineSelect.addEventListener("change", () => {
+    STATE.cuisine = cuisineSelect.value;
+    $("#cuisine-weight-field").hidden = !STATE.cuisine;
+    render();
+  });
+  $("#cuisine-weight").addEventListener("input", (event) => {
+    STATE.cuisineWeight = Number(event.target.value);
+    $("#cuisine-weight-out").textContent = event.target.value;
+    render();
+  });
+  boroughSelect.addEventListener("change", () => {
+    STATE.borough = boroughSelect.value;
+    render();
+  });
+  $("#reset-weights").addEventListener("click", () => {
+    STATE.weights = defaultWeights(report);
+    for (const input of sliders.querySelectorAll("input")) {
+      input.value = STATE.weights[input.dataset.factor];
+      input.previousElementSibling.querySelector("output").textContent = input.value;
+    }
+    render();
+  });
+}
+
+function renderProvenance() {
+  const { report } = STATE;
+  const stamp = $("#provenance");
+  const items = [
+    ["Source", STATE.source],
+    ["Core snapshot", report.restaurant_snapshot_id],
+    ["Enrichment", report.enrichment_id],
+    ["ACS", `${report.acs_vintage} 5-year`],
+    ["Built", report.generated_at_utc.slice(0, 10)],
+  ];
+  stamp.replaceChildren(
+    ...items.flatMap(([k, v]) => [element("dt", null, k), element("dd", "mono", v)]),
+  );
+  $("#data-source").textContent = STATE.source;
+  $("#limitations").replaceChildren(...report.limitations.map((t) => element("li", null, t)));
+
+  const bt = report.backtest;
+  if (bt?.status === "ok" && bt.gap_lift != null) {
+    $("#backtest-note").textContent =
+      ` Back-test: restaurants that opened in the year to ${bt.latest_first_inspection} ` +
+      `went into flagged gaps at ${bt.gap_lift}× the rate their size predicts, and into ` +
+      `already crowded cuisine cells at ${bt.oversupplied_lift}×. New operators cluster; ` +
+      `they do not fill these gaps on their own.`;
+  }
+}
+
+function gapChips(row) {
+  const wrap = element("span", "no-chips");
+  if (STATE.cuisine && row.cell) {
+    const chip = element("span", row.cell.isGap ? "no-chip is-gap" : "no-chip", gapPhrase(row.cell));
+    wrap.append(chip);
+    return wrap;
+  }
+  for (const gap of row.top_gaps.slice(0, 3)) {
+    wrap.append(
+      element("span", "no-chip", `${gap.cuisine} ${gap.observed}/${formatDecimal(gap.expected, 0)}`),
+    );
+  }
+  if (!row.top_gaps.length) wrap.append(element("span", "no-muted", "—"));
+  return wrap;
+}
+
+function renderTable(rows) {
+  const body = $("#ranking-body");
+  const visible = STATE.showAll ? rows : rows.slice(0, PAGE_SIZE);
+  body.replaceChildren(
+    ...visible.map((row) => {
+      const tr = element("tr", row.nta_code === STATE.selected ? "is-selected" : "");
+      tr.tabIndex = 0;
+      tr.addEventListener("click", () => select(row.nta_code));
+      tr.addEventListener("keydown", (event) => {
+        if (event.key === "Enter" || event.key === " ") {
+          event.preventDefault();
+          select(row.nta_code);
+        }
+      });
+      const name = element("td");
+      name.append(
+        element("strong", null, row.nta_name),
+        element("span", "no-code mono", `${row.nta_code} · ${row.borough}`),
+      );
+      const score = element("td", "score-col");
+      const bar = element("span", "no-score");
+      const fill = element("span", "no-score-fill");
+      fill.style.width = `${row.score}%`;
+      bar.append(fill);
+      score.append(element("span", "mono", formatDecimal(row.score, 1)), bar);
+      const gaps = element("td");
+      gaps.append(gapChips(row));
+      tr.append(
+        element("td", "num mono", String(row.rank)),
+        name,
+        score,
+        element("td", "num mono", formatInteger(row.population)),
+        element("td", "num mono", formatMoney(row.median_income_approx)),
+        element("td", "num mono", formatDecimal(row.restaurants_per_1000, 2)),
+        gaps,
+      );
+      return tr;
+    }),
+  );
+  if (!STATE.showAll && rows.length > PAGE_SIZE) {
+    const tr = element("tr", "no-more");
+    const td = element("td");
+    td.colSpan = 7;
+    const button = element("button", "no-reset", `Show all ${rows.length}`);
+    button.type = "button";
+    button.addEventListener("click", () => {
+      STATE.showAll = true;
+      render();
+    });
+    td.append(button);
+    tr.append(td);
+    body.append(tr);
+  }
+}
+
+function renderDetail(rows) {
+  const panel = $("#detail");
+  const row = rows.find((r) => r.nta_code === STATE.selected);
+  if (!row) {
+    panel.hidden = true;
+    return;
+  }
+  panel.hidden = false;
+  $("#detail-kicker").textContent = `${row.nta_code} · ${row.borough} · rank ${row.rank} of 197`;
+  $("#detail-title").textContent = row.nta_name;
+  $("#detail-sub").textContent =
+    `${formatInteger(row.population)} residents · ${row.restaurant_count} restaurants · ` +
+    `${formatDecimal(row.restaurants_per_1000, 2)} per 1,000 · income ≈ ${formatMoney(row.median_income_approx)} · ` +
+    `walk/transit commuters ${formatShare(row.walk_transit_share)} · ` +
+    `${formatDecimal(row.recent_openings_per_1000, 2)} openings per 1,000 in the last year`;
+
+  const factors = $("#detail-factors");
+  factors.replaceChildren(
+    ...Object.entries(row.contributions).map(([id, points]) => {
+      const li = element("li");
+      const pct = Math.round((row.percentiles[id] ?? 0) * 100);
+      const value =
+        id === CUISINE_FACTOR_ID ? gapPhrase(row.cell) : formatFactorValue(id, row);
+      li.append(
+        element("span", "no-bar-label", factorLabel(id)),
+        element("span", "no-bar-value mono", value),
+      );
+      const bar = element("span", "no-bar");
+      const fill = element("span", "no-bar-fill");
+      fill.style.width = `${pct}%`;
+      bar.append(fill);
+      li.append(bar, element("span", "no-bar-pts mono", `p${pct} · +${formatDecimal(points, 1)}`));
+      return li;
+    }),
+  );
+
+  const gaps = $("#detail-gaps");
+  gaps.replaceChildren(
+    ...row.top_gaps.map((gap) => {
+      const tr = element("tr");
+      tr.append(
+        element("td", null, gap.cuisine),
+        element("td", "num mono", String(gap.observed)),
+        element("td", "num mono", formatDecimal(gap.expected, 1)),
+        element("td", "num mono", formatShare(gap.peer_presence)),
+      );
+      return tr;
+    }),
+  );
+  $("#detail-gap-empty").hidden = row.top_gaps.length > 0;
+  $("#detail-peers").replaceChildren(
+    ...row.peers.map((peer) => {
+      const li = element("li");
+      const button = element("button", "no-peer", peer.nta_name);
+      button.type = "button";
+      button.addEventListener("click", () => select(peer.nta_code));
+      li.append(button);
+      return li;
+    }),
+  );
+}
+
+// The map layer and colour scales are shared with the restaurant tools,
+// deployed beside this page under tools/.
+let visuals = null;
+let opportunityMap = null;
+let mapBorough = null;
+const EXCLUSION_LABELS = {
+  non_residential_nta: "Park, airport, cemetery or other non-residential area",
+};
+
+async function renderMap() {
+  const container = $("#opportunity-map");
+  if (!container) return;
+  try {
+    visuals ??= await Promise.all([import("../restaurant/map.js"), import("../restaurant/lib/geo.mjs")]).then(
+      ([map, geo]) => ({ ...map, ...geo }),
+    );
+  } catch {
+    container.textContent = "The map could not be loaded.";
+    return;
+  }
+  opportunityMap ??= visuals.createMap(container, {
+    view: visuals.CITY_VIEW,
+    ariaLabel: "Neighborhood opportunity score map",
+  });
+  const all = rankNeighborhoods(STATE.report, STATE.weights, {
+    cuisine: STATE.cuisine || null,
+    cuisineWeight: STATE.cuisineWeight,
+    borough: null,
+  });
+  const byCode = new Map(all.map((row) => [row.nta_code, row]));
+  const excluded = new Map((STATE.report.excluded || []).map((row) => [row.nta_code, row]));
+  const scale = visuals.buildChoroplethScale(
+    all.map((row) => row.score),
+    { ramp: visuals.RAMPS.green, format: (value) => Math.round(value) },
+  );
+  opportunityMap.setChoropleth({
+    valueFor: (code) => byCode.get(code)?.score ?? null,
+    colorFor: scale.colorFor,
+    tooltip(code) {
+      const row = byCode.get(code);
+      if (row) {
+        const gap = STATE.cuisine ? ` · ${STATE.cuisine}: ${gapPhrase(row.cell)}` : "";
+        return `Score ${formatDecimal(row.score, 1)} · rank ${row.rank} of ${all.length}${gap}`;
+      }
+      const reason = excluded.get(code)?.reason;
+      return reason ? `Not ranked: ${EXCLUSION_LABELS[reason] ?? reason.replaceAll("_", " ")}` : "Not ranked";
+    },
+    onSelect(code) {
+      if (byCode.has(code)) select(code);
+    },
+  });
+  const selected = byCode.get(STATE.selected);
+  opportunityMap.highlightNtas(selected ? [selected.nta_code] : []);
+  if (mapBorough !== STATE.borough) {
+    mapBorough = STATE.borough;
+    if (STATE.borough) {
+      opportunityMap.ready
+        .then(() => opportunityMap.fitNtas(opportunityMap.ntaCodes(STATE.borough), { maxZoom: 13 }))
+        .catch(() => {});
+    } else {
+      opportunityMap.showCity();
+    }
+  }
+  $("#opportunity-legend").replaceChildren(
+    visuals.buildLegend({
+      title: STATE.cuisine ? `Opportunity score with the ${STATE.cuisine} gap` : "Opportunity score (0–100)",
+      items: [...scale.legend, { color: visuals.NO_DATA_FILL, label: "Not ranked" }],
+      note: "Quantile classes across the ranked neighborhoods. Darker means a higher score. Supply-side only, not demand.",
+    }),
+  );
+}
+
+function select(code) {
+  STATE.selected = code;
+  render();
+  $("#detail").scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
+function render() {
+  const rows = rankNeighborhoods(STATE.report, STATE.weights, {
+    cuisine: STATE.cuisine || null,
+    cuisineWeight: STATE.cuisineWeight,
+    borough: STATE.borough || null,
+  });
+  $("#ranking-title").textContent = STATE.cuisine
+    ? `Where to open: ${STATE.cuisine}`
+    : "Neighborhood ranking";
+  $("#gap-col-head").textContent = STATE.cuisine
+    ? `${STATE.cuisine}: here vs peer rate`
+    : "Top supply gaps (here / at peer rate)";
+  $("#ranking-sub").textContent = rows.length
+    ? `${rows.length} neighborhoods${STATE.borough ? ` in ${STATE.borough}` : ""}. Ranks are city-wide. Select a row for the breakdown.`
+    : "All weights are zero. Raise at least one weight.";
+  renderTable(rows);
+  renderDetail(rows);
+  renderMap();
+}
+
+async function main() {
+  try {
+    const { report, source } = await loadReport();
+    STATE.report = report;
+    STATE.source = source;
+    STATE.weights = defaultWeights(report);
+    renderControls();
+    renderProvenance();
+    render();
+  } catch (error) {
+    $("#ranking-sub").textContent = `Could not load the opportunity data (${error.message}).`;
+    $("#data-source").textContent = "Unavailable";
+  }
+}
+
+main();

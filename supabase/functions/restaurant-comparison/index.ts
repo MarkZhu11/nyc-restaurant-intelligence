@@ -289,10 +289,17 @@ async function analyzeRisk(
   });
   const versionParams = new URLSearchParams({ select: "*", limit: "1" });
 
-  const [profiles, violationPatterns, versions] = await Promise.all([
+  const complaintParams = new URLSearchParams({
+    select: "*",
+    camis: `eq.${camis[0]}`,
+    limit: "1",
+  });
+
+  const [profiles, violationPatterns, versions, complaints] = await Promise.all([
     fetchView("api_restaurant_risk_profile", profileParams, environment),
     fetchView("api_restaurant_violation_patterns", patternParams, environment),
     fetchView("api_data_version", versionParams, environment),
+    fetchOptionalView("api_restaurant_311_summary", complaintParams, environment),
   ]);
 
   const profile = profiles[0];
@@ -305,7 +312,93 @@ async function analyzeRisk(
     profile,
     components: riskComponents(profile),
     violationPatterns,
+    // null when the 311 layer is not deployed; summary is null when the layer is loaded
+    // but no complaint is matched to this restaurant.
+    complaints311: complaints === null ? null : { available: true, summary: complaints[0] ?? null },
   });
+}
+
+// The 311 layer is optional context: if its views are not deployed or fail, the risk
+// profile still loads and the UI says the complaint layer is unavailable.
+async function fetchOptionalView(
+  view: string,
+  params: URLSearchParams,
+  environment: { projectUrl: string; serviceRoleKey: string },
+): Promise<JsonRecord[] | null> {
+  try {
+    return await fetchView(view, params, environment);
+  } catch (error) {
+    console.warn(`Optional view ${view} unavailable`, error instanceof Error ? error.message : error);
+    return null;
+  }
+}
+
+const NTA_CODE = /^[A-Z]{2}\d{2,4}$/;
+
+function parseTriageLimit(value: string | null): number {
+  const parsed = Number.parseInt(value ?? "25", 10);
+  if (!Number.isFinite(parsed)) return 25;
+  return Math.min(Math.max(parsed, 1), 100);
+}
+
+// Ranked restaurants inside one 2020 NTA (risk score, then evidence, then routine
+// average), plus that NTA's summary row and the 311 complaint context.
+async function neighborhoodTriage(
+  requestUrl: URL,
+  environment: { projectUrl: string; serviceRoleKey: string },
+): Promise<Response> {
+  const nta = (requestUrl.searchParams.get("nta") ?? "").trim().toUpperCase();
+  if (!NTA_CODE.test(nta)) {
+    throw new ApiError(400, "Neighborhood triage requires a 2020 NTA code such as MN0303.");
+  }
+  const limit = parseTriageLimit(requestUrl.searchParams.get("limit"));
+  const triageParams = new URLSearchParams({
+    select: "*",
+    nta_code: `eq.${nta}`,
+    order: "nta_rank.asc",
+    limit: String(limit),
+  });
+  const summaryParams = new URLSearchParams({ select: "*", nta_code: `eq.${nta}`, limit: "1" });
+  const versionParams = new URLSearchParams({ select: "*", limit: "1" });
+
+  const [restaurants, summaries, versions] = await Promise.all([
+    fetchView("api_nta_risk_triage", triageParams, environment),
+    fetchView("api_nta_risk_summary", summaryParams, environment),
+    fetchView("api_data_version", versionParams, environment),
+  ]);
+  if (!summaries[0]) {
+    throw new ApiError(404, "No rated restaurants were found for this neighborhood.");
+  }
+
+  return jsonResponse({
+    dataVersion: versions[0] ?? null,
+    neighborhood: summaries[0],
+    restaurants,
+    limit,
+  });
+}
+
+// Every NTA with rated restaurants, ranked by the expected share of C-range next
+// routine inspections (NTAs with fewer than 20 rated restaurants are listed unranked).
+async function listNeighborhoods(
+  environment: { projectUrl: string; serviceRoleKey: string },
+): Promise<Response> {
+  const params = new URLSearchParams({
+    select:
+      "nta_code,nta_name,restaurants,rated_restaurants,high,elevated,watch,low," +
+      "high_or_elevated_share,median_risk_score,expected_c_range_rate," +
+      "expected_c_range_restaurants," +
+      "expected_c_range_in_top_25,restaurants_with_311_365d,complaints_311_365d," +
+      "illness_311_365d,complaints_311_per_100_restaurants,nta_risk_rank,methodology_version",
+    order: "nta_risk_rank.asc.nullslast,nta_name.asc",
+    limit: "400",
+  });
+  const versionParams = new URLSearchParams({ select: "*", limit: "1" });
+  const [neighborhoods, versions] = await Promise.all([
+    fetchView("api_nta_risk_summary", params, environment),
+    fetchView("api_data_version", versionParams, environment),
+  ]);
+  return jsonResponse({ dataVersion: versions[0] ?? null, neighborhoods });
 }
 
 async function getRestaurantProfile(
@@ -365,6 +458,213 @@ async function getRestaurantProfile(
   });
 }
 
+// Outdoor Dining Opportunity v1. Penetration tiers, candidates and the compliance
+// catalogue are all computed by the views in
+// 20261124230000_outdoor_dining_opportunity.sql; this layer only validates input.
+const NTA_CODE_PATTERN = /^[A-Z]{2}\d{4}$/;
+const OUTDOOR_CANDIDATE_LIMIT = 200;
+
+async function getOutdoorOverview(
+  environment: { projectUrl: string; serviceRoleKey: string },
+): Promise<Response> {
+  const ntaParams = new URLSearchParams({
+    select: [
+      "nta_code",
+      "nta_name",
+      "borough",
+      "restaurant_count",
+      "outdoor_count",
+      "pending_review_count",
+      "candidate_count",
+      "sidewalk_outdoor_count",
+      "roadway_outdoor_count",
+      "penetration",
+      "penetration_lower_95",
+      "penetration_upper_95",
+      "city_penetration",
+      "borough_penetration",
+      "penetration_index",
+      "penetration_tier",
+    ].join(","),
+    order: "penetration.desc,restaurant_count.desc,nta_code.asc",
+  });
+  const checkParams = new URLSearchParams({ select: "*", order: "display_order.asc" });
+  const versionParams = new URLSearchParams({ select: "*", limit: "1" });
+
+  const [ntas, complianceChecks, versions] = await Promise.all([
+    fetchView("api_outdoor_dining_nta", ntaParams, environment),
+    fetchView("ref_outdoor_dining_compliance_checks", checkParams, environment),
+    fetchView("api_data_version", versionParams, environment),
+  ]);
+
+  return jsonResponse({ dataVersion: versions[0] ?? null, ntas, complianceChecks });
+}
+
+const OUTDOOR_CANDIDATE_COLUMNS = [
+  "camis",
+  "dba",
+  "address",
+  "zipcode",
+  "cuisine_description",
+  "not_yet_inspected",
+  "latest_inspection_date",
+  "latest_action",
+  "latest_grade",
+  "days_since_last_inspection",
+  "nearby_outdoor_count_100m",
+  "nearby_outdoor_count_250m",
+  "nearest_outdoor_meters",
+  "same_cuisine_nta_restaurant_count",
+  "same_cuisine_nta_outdoor_count",
+  "same_cuisine_nta_outdoor_share",
+  "cuisine_city_outdoor_rate",
+  "city_penetration",
+  "restaurants_at_address",
+  "shared_address_venue",
+  "possible_same_site",
+  "stale_record",
+  "adoption_score",
+  "adoption_band",
+  "score_components",
+  "score_version",
+  "compliance_status",
+  "compliance_checks_assessed",
+  "compliance_checks_total",
+];
+const OUTDOOR_CANDIDATE_ORDER =
+  "adoption_score.desc.nullslast,possible_same_site.asc,nearby_outdoor_count_250m.desc,dba.asc";
+
+async function getOutdoorCandidates(
+  requestUrl: URL,
+  environment: { projectUrl: string; serviceRoleKey: string },
+): Promise<Response> {
+  const nta = (requestUrl.searchParams.get("nta") ?? "").trim().toUpperCase();
+  if (!NTA_CODE_PATTERN.test(nta)) {
+    throw new ApiError(400, "Outdoor candidates require one NTA code such as MN0301.");
+  }
+
+  const ntaParams = new URLSearchParams({ select: "*", nta_code: `eq.${nta}`, limit: "1" });
+  const candidateParams = (extraColumns: string[]) =>
+    new URLSearchParams({
+      select: [...OUTDOOR_CANDIDATE_COLUMNS, ...extraColumns].join(","),
+      nta_code: `eq.${nta}`,
+      order: OUTDOOR_CANDIDATE_ORDER,
+      limit: String(OUTDOOR_CANDIDATE_LIMIT),
+    });
+  const versionParams = new URLSearchParams({ select: "*", limit: "1" });
+
+  // The mart is a precomputed copy of api_outdoor_dining_candidates (migration
+  // 20261125040000); the live view is too slow for the largest NTAs in production.
+  const [ntas, precomputed, versions] = await Promise.all([
+    fetchView("api_outdoor_dining_nta", ntaParams, environment),
+    // A missing or unreadable mart falls back to the live view below.
+    fetchView(
+      "mart_outdoor_dining_candidates",
+      candidateParams(["snapshot_id", "enrichment_id", "refreshed_at_utc"]),
+      environment,
+    ).catch(() => null),
+    fetchView("api_data_version", versionParams, environment),
+  ]);
+
+  const ntaRow = ntas[0];
+  if (!ntaRow) {
+    throw new ApiError(404, "This neighborhood has no restaurants in the current snapshot.");
+  }
+
+  let candidates: JsonRecord[];
+  let candidateSource = "precomputed";
+  let candidatesRefreshedAt: unknown = precomputed?.[0]?.refreshed_at_utc ?? null;
+  if (precomputed === null || !martMatchesNta(ntaRow, precomputed)) {
+    candidates = await fetchView(
+      "api_outdoor_dining_candidates",
+      candidateParams([]),
+      environment,
+    );
+    candidateSource = "live";
+    candidatesRefreshedAt = null;
+  } else {
+    candidates = precomputed.map(
+      ({ snapshot_id: _s, enrichment_id: _e, refreshed_at_utc: _r, ...row }) => row,
+    );
+  }
+
+  return jsonResponse({
+    dataVersion: versions[0] ?? null,
+    nta: ntaRow,
+    candidates,
+    candidateLimit: OUTDOOR_CANDIDATE_LIMIT,
+    candidateSource,
+    candidatesRefreshedAt,
+  });
+}
+
+// The mart is usable when it was built from the same snapshot and enrichment as the
+// live NTA row, and holds rows for this NTA whenever the NTA has candidates.
+function martMatchesNta(ntaRow: JsonRecord, rows: JsonRecord[]): boolean {
+  if (rows.length === 0) {
+    return Number(ntaRow.candidate_count ?? 0) === 0;
+  }
+  return rows.every((row) =>
+    row.snapshot_id === ntaRow.snapshot_id && row.enrichment_id === ntaRow.enrichment_id
+  );
+}
+
+// Map pins for lists that do not carry coordinates (risk triage, outdoor
+// candidates, a single risk profile). Reads the current core snapshot's
+// geocoded point; DOHMH's 0/0 placeholders are returned as null.
+const LOCATION_LIMIT = 200;
+
+async function getLocations(
+  requestUrl: URL,
+  environment: { projectUrl: string; serviceRoleKey: string },
+): Promise<Response> {
+  const camis = parseCamis(requestUrl.searchParams.get("camis"));
+  if (camis.length < 1 || camis.length > LOCATION_LIMIT) {
+    throw new ApiError(400, `Locations require between 1 and ${LOCATION_LIMIT} CAMIS values.`);
+  }
+  if (camis.some((value) => !/^\d{8}$/.test(value))) {
+    throw new ApiError(400, "Every CAMIS must contain exactly eight digits.");
+  }
+
+  const snapshots = await fetchView(
+    "loaded_snapshots",
+    new URLSearchParams({
+      select: "snapshot_id",
+      order: "loaded_at_utc.desc,snapshot_id.desc",
+      limit: "1",
+    }),
+    environment,
+  );
+  const snapshotId = snapshots[0]?.snapshot_id;
+  if (!snapshotId) {
+    throw new ApiError(503, "No restaurant snapshot is loaded.");
+  }
+
+  const rows = await fetchView(
+    "restaurants",
+    new URLSearchParams({
+      select: "camis,latitude,longitude",
+      snapshot_id: `eq.${snapshotId}`,
+      camis: `in.(${camis.join(",")})`,
+    }),
+    environment,
+  );
+
+  const locations = rows.map((row) => {
+    const latitude = Number(row.latitude);
+    const longitude = Number(row.longitude);
+    const valid = Number.isFinite(latitude) && Number.isFinite(longitude) &&
+      latitude !== 0 && longitude !== 0;
+    return {
+      camis: String(row.camis),
+      latitude: valid ? latitude : null,
+      longitude: valid ? longitude : null,
+    };
+  });
+
+  return jsonResponse({ snapshotId, locations });
+}
+
 Deno.serve(async (request: Request): Promise<Response> => {
   const startedAt = performance.now();
   const requestId = crypto.randomUUID();
@@ -410,6 +710,21 @@ Deno.serve(async (request: Request): Promise<Response> => {
     }
     if (action === "profile") {
       return finish(await getRestaurantProfile(requestUrl, environment));
+    }
+    if (action === "outdoor") {
+      return finish(await getOutdoorOverview(environment));
+    }
+    if (action === "outdoor_candidates") {
+      return finish(await getOutdoorCandidates(requestUrl, environment));
+    }
+    if (action === "triage") {
+      return finish(await neighborhoodTriage(requestUrl, environment));
+    }
+    if (action === "neighborhoods") {
+      return finish(await listNeighborhoods(environment));
+    }
+    if (action === "locations") {
+      return finish(await getLocations(requestUrl, environment));
     }
     throw new ApiError(400, "Unknown action.");
   } catch (error) {

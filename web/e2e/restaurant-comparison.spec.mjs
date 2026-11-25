@@ -27,6 +27,9 @@ const comparison = {
     {
       ...searchResults[0],
       address: "59-10 MYRTLE AVENUE",
+      latitude: 40.7004,
+      longitude: -73.9036,
+      nta_code: "QN0502",
       latest_grade: "A",
       latest_score: 10,
       latest_scored_score: 10,
@@ -62,6 +65,8 @@ const comparison = {
     {
       ...searchResults[1],
       address: "1758 VICTORY BOULEVARD",
+      latitude: 40.6131,
+      longitude: -74.1235,
       latest_grade: "A",
       latest_score: 13,
       latest_scored_score: 13,
@@ -162,6 +167,61 @@ const profileResponse = {
   violationPatterns: riskResponse.violationPatterns,
 };
 
+const neighborhoodSummary = {
+  nta_code: "MN0303",
+  nta_name: "East Village",
+  restaurants: 786,
+  rated_restaurants: 549,
+  high: 81,
+  elevated: 140,
+  watch: 263,
+  low: 65,
+  expected_c_range_rate: 0.1815,
+  expected_c_range_in_top_25: 8.8,
+  restaurants_with_311_365d: 170,
+  complaints_311_365d: 340,
+  complaints_311_per_100_restaurants: 43.26,
+  nta_risk_rank: 120,
+};
+
+const triageResponse = {
+  dataVersion: riskResponse.dataVersion,
+  neighborhood: neighborhoodSummary,
+  limit: 25,
+  restaurants: [
+    {
+      nta_rank: 1,
+      camis: "50147088",
+      dba: "UTSHOB",
+      boro: "Manhattan",
+      address: "130 1 AVENUE",
+      cuisine_description: "Bangladeshi",
+      risk_score: 100,
+      risk_band: "high",
+      evidence_confidence: "high",
+      complaints_365d: 2,
+      hygiene_365d: 2,
+      illness_365d: 0,
+      complaints_shared_address: false,
+    },
+    {
+      nta_rank: 2,
+      camis: "50072700",
+      dba: "MAMA FINA'S",
+      boro: "Manhattan",
+      address: "167 AVENUE A",
+      cuisine_description: "Filipino",
+      risk_score: 100,
+      risk_band: "high",
+      evidence_confidence: "high",
+      complaints_365d: 0,
+      hygiene_365d: 0,
+      illness_365d: 0,
+      complaints_shared_address: false,
+    },
+  ],
+};
+
 async function installApiMock(page, { failFirstComparison = false } = {}) {
   let comparisonCalls = 0;
   await page.route("**/functions/v1/restaurant-comparison**", async (route) => {
@@ -173,6 +233,27 @@ async function installApiMock(page, { failFirstComparison = false } = {}) {
 
     if (url.searchParams.get("action") === "risk") {
       await route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify(riskResponse) });
+      return;
+    }
+
+    if (url.searchParams.get("action") === "neighborhoods") {
+      await route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({ dataVersion: riskResponse.dataVersion, neighborhoods: [neighborhoodSummary] }) });
+      return;
+    }
+
+    if (url.searchParams.get("action") === "triage") {
+      await route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify(triageResponse) });
+      return;
+    }
+
+    if (url.searchParams.get("action") === "locations") {
+      const known = { 50043922: [40.7004, -73.9036], 50061281: [40.6131, -74.1235] };
+      const locations = url.searchParams.get("camis").split(",").map((camis) => ({
+        camis,
+        latitude: known[camis]?.[0] ?? null,
+        longitude: known[camis]?.[1] ?? null,
+      }));
+      await route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({ snapshotId: "20261104T160158Z", locations }) });
       return;
     }
 
@@ -217,6 +298,14 @@ test("completes the restaurant comparison workflow", async ({ page }) => {
   await expect(page.locator("#metrics-table td.is-best").first()).toBeVisible();
   await expect(page.getByText("Ridgewood", { exact: true }).first()).toBeVisible();
 
+  // Map: one numbered pin per restaurant, plus the straight-line distance between them.
+  await expect(page.locator("#comparison-map .map-pin")).toHaveCount(2);
+  await expect(page.locator("#comparison-map .map-pin").first()).toHaveText("1");
+  await expect(page.locator("#comparison-map-side")).toContainText("Straight-line distance");
+  await expect(page.locator("#comparison-map-side")).toContainText("1 ↔ 2");
+  await expect(page.locator("#comparison-charts .viz-panel")).toHaveCount(6);
+  await expect(page.locator("#comparison-charts .viz-panel").first()).toContainText("10 · lowest");
+
   const widths = await page.evaluate(() => ({
     client: document.documentElement.clientWidth,
     scroll: document.documentElement.scrollWidth,
@@ -255,6 +344,8 @@ test("completes the explainable inspection risk workflow", async ({ page }) => {
   await expect(page.locator("#risk-verdict")).toContainText("of restaurants in this band scored 28 or more");
   await expect(page.getByText("Main driver", { exact: true }).first()).toBeVisible();
   await expect(page.locator(".risk-disclaimer")).toContainText("does not predict a specific inspection");
+  await expect(page.locator("#risk-map .map-pin")).toHaveText("48");
+  await expect(page.locator("#risk-map-note")).toContainText("59-10 MYRTLE AVENUE");
 
   const widths = await page.evaluate(() => ({
     client: document.documentElement.clientWidth,
@@ -354,4 +445,103 @@ test("reuses profile data for a neighborhood market report", async ({ page }) =>
   await expect(report.getByText("66,747", { exact: true })).toBeVisible();
   await expect(report.getByText("4.2", { exact: true }).first()).toBeVisible();
   await expect(report.getByRole("heading", { name: "Interpretation boundaries" })).toBeVisible();
+});
+
+test("ranks one neighborhood and opens a restaurant from the list", async ({ page }) => {
+  await installApiMock(page);
+  await page.goto("/");
+  await page.getByRole("button", { name: "Inspection risk analyzer" }).click();
+
+  const select = page.getByLabel(/Neighborhood \(ranked/);
+  await expect(select).toBeEnabled();
+  await select.selectOption("MN0303");
+  await page.getByRole("button", { name: "Show ranked list" }).click();
+
+  await expect(page.getByRole("heading", { name: "Where to look first in this neighborhood" })).toBeVisible();
+  await expect(page.locator("#triage-summary")).toContainText("about 8.8 C-range inspections, versus 4.5");
+  await expect(page.locator("#triage-rows tr")).toHaveCount(2);
+  await expect(page.locator("#triage-rows")).toContainText("2 complaints (2 hygiene)");
+  await expect(page.locator("#triage-bands .viz-stack-bar")).toBeVisible();
+  await expect(page.locator("#triage-map-note")).not.toHaveText("Locating ranked restaurants…");
+
+  await page.getByRole("button", { name: "Open risk profile for UTSHOB" }).click();
+  await expect(page.getByRole("heading", { name: "Inspection risk profile" })).toBeVisible();
+  await expect(page.locator("#risk-311-headline")).toContainText("311 complaint layer is not loaded yet.");
+
+  const widths = await page.evaluate(() => ({
+    client: document.documentElement.clientWidth,
+    scroll: document.documentElement.scrollWidth,
+  }));
+  expect(widths.scroll).toBe(widths.client);
+});
+
+test("picks restaurants with the keyboard and highlights the match", async ({ page }) => {
+  await installApiMock(page);
+  await page.goto("/");
+  const search = page.getByRole("searchbox", { name: /search by restaurant name/i });
+  await search.fill("joe");
+  await expect(page.locator("#search-results mark").first()).toHaveText("JOE");
+  await search.press("ArrowDown");
+  await expect(search).toHaveAttribute("aria-activedescendant", "search-results-option-0");
+  await search.press("Enter");
+  await expect(page.getByText("1 of 4 selected")).toBeVisible();
+  await expect(page.locator("#picker-message")).toHaveText("Add one more restaurant to compare.");
+
+  await search.fill("joe");
+  await expect(page.getByRole("option", { name: /JOE & PAT'S/i })).toBeVisible();
+  await search.press("Enter");
+  await expect(page.getByText("2 of 4 selected")).toBeVisible();
+  await expect(page.getByRole("button", { name: "Compare selected restaurants" })).toBeEnabled();
+
+  await search.fill("joe");
+  await expect(page.locator("#search-results")).toBeVisible();
+  await search.press("Escape");
+  await expect(page.locator("#search-results")).toBeHidden();
+});
+
+test("flags results as stale and keeps a shareable link", async ({ page }) => {
+  await installApiMock(page);
+  await page.goto("/");
+  await selectRestaurants(page);
+  await page.getByRole("button", { name: "Compare selected restaurants" }).click();
+  await expect(page.getByRole("heading", { name: "Comparison", exact: true })).toBeVisible();
+  await expect(page).toHaveURL(/tool=comparison&camis=50043922%2C50061281/);
+  await expect(page.locator("#comparison-stale")).toBeHidden();
+
+  await page.getByRole("button", { name: "Remove JOE & PAT'S" }).click();
+  await expect(page.locator("#comparison-stale")).toContainText("Your selection changed");
+  await expect(page.getByRole("button", { name: "Update comparison" })).toBeHidden();
+
+  const search = page.getByRole("searchbox", { name: /search by restaurant name/i });
+  await search.fill("joe");
+  await page.getByRole("option", { name: /JOE & PAT'S/i }).click();
+  await expect(page.locator("#comparison-stale")).toBeHidden();
+});
+
+test("reopens a comparison and a risk profile from a shared link", async ({ page }) => {
+  await installApiMock(page);
+  await page.goto("/?tool=comparison&camis=50043922,50061281");
+  await expect(page.getByRole("heading", { name: "Comparison", exact: true })).toBeVisible();
+  await expect(page.locator("#restaurant-cards").getByRole("heading", { name: "JOE & PAT'S" })).toBeVisible();
+  await expect(page.locator("#selected-restaurants")).toContainText("JOE & JOHN'S PIZZERIA");
+
+  await page.goto("/?tool=risk&camis=50043922");
+  await expect(page.locator("#risk-score-ring")).toHaveAttribute("aria-label", "Risk score 48 out of 100");
+  await expect(page.locator("#risk-selected")).toContainText("JOE & JOHN'S PIZZERIA");
+});
+
+test("offers recently viewed restaurants across tools", async ({ page }) => {
+  await installApiMock(page);
+  await page.goto("/");
+  const search = page.getByRole("searchbox", { name: /search by restaurant name/i });
+  await search.fill("joe");
+  await page.getByRole("option", { name: /JOE & JOHN'S PIZZERIA/i }).click();
+
+  await page.getByRole("button", { name: "Inspection risk analyzer" }).click();
+  const riskSearch = page.locator("#risk-search");
+  await page.locator("body").click({ position: { x: 5, y: 300 } });
+  await riskSearch.focus();
+  await expect(page.locator("#risk-search-results")).toContainText("Recently viewed on this device");
+  await page.getByRole("option", { name: /JOE & JOHN'S PIZZERIA/i }).click();
+  await expect(page.getByRole("button", { name: "Analyze inspection risk" })).toBeEnabled();
 });
