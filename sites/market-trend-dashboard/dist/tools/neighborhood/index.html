@@ -10,6 +10,7 @@
     <title>Neighborhood Opportunity · Restaurant Intelligence</title>
     <link rel="stylesheet" href="../../portal.css" />
     <link rel="stylesheet" href="./styles.css" />
+    <link rel="stylesheet" href="../restaurant/viz.css" />
   </head>
   <body>
     <a class="skip-link" href="#ranking">Skip to the ranking</a>
@@ -84,6 +85,15 @@
             <h2 id="ranking-title">Ranking</h2>
             <p id="ranking-sub" class="no-sub"></p>
           </div>
+          <section class="no-map-section" aria-labelledby="map-title">
+            <h3 id="map-title">Opportunity score on the map</h3>
+            <p class="no-sub" id="map-sub">
+              Same score as the table, recoloured whenever the weights or cuisine change. Click a
+              neighborhood for its breakdown; grey areas are parks, airports and other excluded NTAs.
+            </p>
+            <div id="opportunity-map" class="map-frame map-frame-tall"></div>
+            <div id="opportunity-legend" class="map-legend-row"></div>
+          </section>
           <div class="table-scroll">
             <table class="no-table" id="ranking">
               <thead>

@@ -284,6 +284,78 @@ function renderDetail(rows) {
   );
 }
 
+// The map layer and colour scales are shared with the restaurant tools,
+// deployed beside this page under tools/.
+let visuals = null;
+let opportunityMap = null;
+let mapBorough = null;
+const EXCLUSION_LABELS = {
+  non_residential_nta: "Park, airport, cemetery or other non-residential area",
+};
+
+async function renderMap() {
+  const container = $("#opportunity-map");
+  if (!container) return;
+  try {
+    visuals ??= await Promise.all([import("../restaurant/map.js"), import("../restaurant/lib/geo.mjs")]).then(
+      ([map, geo]) => ({ ...map, ...geo }),
+    );
+  } catch {
+    container.textContent = "The map could not be loaded.";
+    return;
+  }
+  opportunityMap ??= visuals.createMap(container, {
+    view: visuals.CITY_VIEW,
+    ariaLabel: "Neighborhood opportunity score map",
+  });
+  const all = rankNeighborhoods(STATE.report, STATE.weights, {
+    cuisine: STATE.cuisine || null,
+    cuisineWeight: STATE.cuisineWeight,
+    borough: null,
+  });
+  const byCode = new Map(all.map((row) => [row.nta_code, row]));
+  const excluded = new Map((STATE.report.excluded || []).map((row) => [row.nta_code, row]));
+  const scale = visuals.buildChoroplethScale(
+    all.map((row) => row.score),
+    { ramp: visuals.RAMPS.green, format: (value) => Math.round(value) },
+  );
+  opportunityMap.setChoropleth({
+    valueFor: (code) => byCode.get(code)?.score ?? null,
+    colorFor: scale.colorFor,
+    tooltip(code) {
+      const row = byCode.get(code);
+      if (row) {
+        const gap = STATE.cuisine ? ` · ${STATE.cuisine}: ${gapPhrase(row.cell)}` : "";
+        return `Score ${formatDecimal(row.score, 1)} · rank ${row.rank} of ${all.length}${gap}`;
+      }
+      const reason = excluded.get(code)?.reason;
+      return reason ? `Not ranked: ${EXCLUSION_LABELS[reason] ?? reason.replaceAll("_", " ")}` : "Not ranked";
+    },
+    onSelect(code) {
+      if (byCode.has(code)) select(code);
+    },
+  });
+  const selected = byCode.get(STATE.selected);
+  opportunityMap.highlightNtas(selected ? [selected.nta_code] : []);
+  if (mapBorough !== STATE.borough) {
+    mapBorough = STATE.borough;
+    if (STATE.borough) {
+      opportunityMap.ready
+        .then(() => opportunityMap.fitNtas(opportunityMap.ntaCodes(STATE.borough), { maxZoom: 13 }))
+        .catch(() => {});
+    } else {
+      opportunityMap.showCity();
+    }
+  }
+  $("#opportunity-legend").replaceChildren(
+    visuals.buildLegend({
+      title: STATE.cuisine ? `Opportunity score with the ${STATE.cuisine} gap` : "Opportunity score (0–100)",
+      items: [...scale.legend, { color: visuals.NO_DATA_FILL, label: "Not ranked" }],
+      note: "Quantile classes across the ranked neighborhoods. Darker means a higher score. Supply-side only, not demand.",
+    }),
+  );
+}
+
 function select(code) {
   STATE.selected = code;
   render();
@@ -307,6 +379,7 @@ function render() {
     : "All weights are zero. Raise at least one weight.";
   renderTable(rows);
   renderDetail(rows);
+  renderMap();
 }
 
 async function main() {
