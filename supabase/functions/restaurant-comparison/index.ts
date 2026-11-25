@@ -609,6 +609,62 @@ function martMatchesNta(ntaRow: JsonRecord, rows: JsonRecord[]): boolean {
   );
 }
 
+// Map pins for lists that do not carry coordinates (risk triage, outdoor
+// candidates, a single risk profile). Reads the current core snapshot's
+// geocoded point; DOHMH's 0/0 placeholders are returned as null.
+const LOCATION_LIMIT = 200;
+
+async function getLocations(
+  requestUrl: URL,
+  environment: { projectUrl: string; serviceRoleKey: string },
+): Promise<Response> {
+  const camis = parseCamis(requestUrl.searchParams.get("camis"));
+  if (camis.length < 1 || camis.length > LOCATION_LIMIT) {
+    throw new ApiError(400, `Locations require between 1 and ${LOCATION_LIMIT} CAMIS values.`);
+  }
+  if (camis.some((value) => !/^\d{8}$/.test(value))) {
+    throw new ApiError(400, "Every CAMIS must contain exactly eight digits.");
+  }
+
+  const snapshots = await fetchView(
+    "loaded_snapshots",
+    new URLSearchParams({
+      select: "snapshot_id",
+      order: "loaded_at_utc.desc,snapshot_id.desc",
+      limit: "1",
+    }),
+    environment,
+  );
+  const snapshotId = snapshots[0]?.snapshot_id;
+  if (!snapshotId) {
+    throw new ApiError(503, "No restaurant snapshot is loaded.");
+  }
+
+  const rows = await fetchView(
+    "restaurants",
+    new URLSearchParams({
+      select: "camis,latitude,longitude",
+      snapshot_id: `eq.${snapshotId}`,
+      camis: `in.(${camis.join(",")})`,
+    }),
+    environment,
+  );
+
+  const locations = rows.map((row) => {
+    const latitude = Number(row.latitude);
+    const longitude = Number(row.longitude);
+    const valid = Number.isFinite(latitude) && Number.isFinite(longitude) &&
+      latitude !== 0 && longitude !== 0;
+    return {
+      camis: String(row.camis),
+      latitude: valid ? latitude : null,
+      longitude: valid ? longitude : null,
+    };
+  });
+
+  return jsonResponse({ snapshotId, locations });
+}
+
 Deno.serve(async (request: Request): Promise<Response> => {
   const startedAt = performance.now();
   const requestId = crypto.randomUUID();
@@ -666,6 +722,9 @@ Deno.serve(async (request: Request): Promise<Response> => {
     }
     if (action === "neighborhoods") {
       return finish(await listNeighborhoods(environment));
+    }
+    if (action === "locations") {
+      return finish(await getLocations(requestUrl, environment));
     }
     throw new ApiError(400, "Unknown action.");
   } catch (error) {

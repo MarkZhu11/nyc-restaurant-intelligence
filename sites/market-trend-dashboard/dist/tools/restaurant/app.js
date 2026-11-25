@@ -28,6 +28,16 @@ import { initOutdoorAnalyzer } from "./outdoor.js";
 import { initNeighborhoodTriage } from "./triage.js";
 import { attachRestaurantSearch, recordRecentRestaurant } from "./search.js";
 import { parseCamisList, sameSelection } from "./lib/search-ui.mjs";
+import {
+  SERIES_COLORS,
+  TONE_COLORS,
+  distanceMeters,
+  formatDistance,
+  restaurantPoint,
+} from "./lib/geo.mjs";
+import { createMap } from "./map.js";
+import { buildMetricSmallMultiples } from "./charts.js";
+import { createLocationLookup } from "./locations.js";
 
 const config = window.APP_CONFIG ?? {};
 const functionUrl = config.SUPABASE_URL
@@ -93,6 +103,11 @@ const elements = {
   riskStale: document.querySelector("#risk-stale"),
   riskStaleText: document.querySelector("#risk-stale-text"),
   riskStaleButton: document.querySelector("#risk-stale-button"),
+  comparisonMap: document.querySelector("#comparison-map"),
+  comparisonMapSide: document.querySelector("#comparison-map-side"),
+  comparisonCharts: document.querySelector("#comparison-charts"),
+  riskMap: document.querySelector("#risk-map"),
+  riskMapNote: document.querySelector("#risk-map-note"),
   copyLinkButtons: [...document.querySelectorAll("[data-copy-link]")],
   toast: document.querySelector("#toast"),
 };
@@ -113,6 +128,9 @@ const riskState = {
 let reportGenerator;
 let outdoorAnalyzer;
 let neighborhoodTriage;
+let comparisonMap = null;
+let riskMap = null;
+const locations = createLocationLookup({ functionUrl, requestJson: (...args) => requestJson(...args) });
 
 function createElement(tag, className, text) {
   const element = document.createElement(tag);
@@ -606,6 +624,137 @@ function renderNeighborhoodContext(restaurants) {
   ]);
 }
 
+function restaurantLines(restaurant) {
+  return [
+    [restaurant.address, restaurant.zipcode].filter(Boolean).join(", "),
+    restaurant.cuisine_description,
+    restaurant.nta_name ? `Neighborhood: ${restaurant.nta_name}` : null,
+  ];
+}
+
+function renderComparisonMap(restaurants) {
+  comparisonMap ??= createMap(elements.comparisonMap, { ariaLabel: "Map of the compared restaurants" });
+  const pins = restaurants.map((restaurant, index) => ({
+    id: restaurant.camis,
+    point: restaurantPoint(restaurant),
+    color: SERIES_COLORS[index],
+    label: index + 1,
+    title: restaurant.dba || restaurant.camis,
+    lines: [
+      ...restaurantLines(restaurant),
+      restaurant.latest_grade ? `Latest grade ${restaurant.latest_grade}` : null,
+    ],
+  }));
+  comparisonMap.highlightNtas(restaurants.map((restaurant) => restaurant.nta_code));
+  comparisonMap.setPins(pins, {
+    maxZoom: 16,
+    includeNtas: restaurants.map((restaurant) => restaurant.nta_code).filter(Boolean),
+  });
+
+  const side = elements.comparisonMapSide;
+  side.replaceChildren();
+  const list = createElement("ol", "map-side-list");
+  restaurants.forEach((restaurant, index) => {
+    const item = createElement("li", `series-${index + 1}`);
+    const button = createElement("button", "map-side-item");
+    button.type = "button";
+    button.append(
+      createElement("span", "column-marker", index + 1),
+      createElement("strong", "", restaurant.dba || restaurant.camis),
+      createElement("small", "", pins[index].point
+        ? [restaurant.nta_name || "Neighborhood not matched", restaurant.boro].filter(Boolean).join(" · ")
+        : "No geocoded location in the source record"),
+    );
+    button.disabled = !pins[index].point;
+    button.addEventListener("click", () => comparisonMap.openPin(restaurant.camis));
+    item.append(button);
+    list.append(item);
+  });
+  side.append(list);
+
+  const located = pins.filter((pin) => pin.point);
+  if (located.length >= 2) {
+    const distances = createElement("dl", "map-distances");
+    distances.append(createElement("p", "map-side-heading", "Straight-line distance"));
+    for (let a = 0; a < pins.length; a += 1) {
+      for (let b = a + 1; b < pins.length; b += 1) {
+        if (!pins[a].point || !pins[b].point) continue;
+        const row = createElement("div");
+        row.append(
+          createElement("dt", "", `${a + 1} ↔ ${b + 1}`),
+          createElement("dd", "", formatDistance(distanceMeters(pins[a].point, pins[b].point))),
+        );
+        distances.append(row);
+      }
+    }
+    side.append(distances);
+  }
+  const sameNta = new Set(restaurants.map((restaurant) => restaurant.nta_code).filter(Boolean));
+  if (sameNta.size === 1 && restaurants.length > 1) {
+    side.append(createElement("p", "map-side-note", "All selected restaurants are in the same neighborhood, so the context table below compares like with like."));
+  }
+}
+
+function renderComparisonCharts(restaurants) {
+  const names = restaurants.map((restaurant) => restaurant.dba || restaurant.camis);
+  const scoreMax = Math.max(
+    35,
+    ...restaurants.map((restaurant) => Number(restaurant.latest_scored_score ?? restaurant.latest_score) || 0),
+    ...restaurants.map((restaurant) => Number(restaurant.recent_routine_mean_score) || 0),
+  );
+  elements.comparisonCharts.replaceChildren(buildMetricSmallMultiples({
+    names,
+    metrics: [
+      {
+        label: "Latest scored inspection",
+        note: "Points; lower is better. A ≤ 13, C ≥ 28",
+        values: restaurants.map((restaurant) => restaurant.latest_scored_score ?? restaurant.latest_score),
+        format: (value) => formatNumber(value, { integer: true }),
+        max: scoreMax,
+        lowerIsBetter: true,
+      },
+      {
+        label: "Recent routine average",
+        note: "Up to three routine inspections; lower is better",
+        values: restaurants.map((restaurant) => restaurant.recent_routine_mean_score),
+        format: (value) => formatNumber(value),
+        max: scoreMax,
+        lowerIsBetter: true,
+      },
+      {
+        label: "Critical inspection rate",
+        note: "Share of inspection events with a critical violation",
+        values: restaurants.map((restaurant) => restaurant.critical_inspection_rate),
+        format: (value) => formatPercent(value),
+        max: 1,
+        lowerIsBetter: true,
+      },
+      {
+        label: "Grade A share",
+        note: "Valid A, B or C grades that were A",
+        values: restaurants.map((restaurant) => restaurant.grade_a_share),
+        format: (value) => formatPercent(value),
+        max: 1,
+      },
+      {
+        label: "Neighborhood restaurant density",
+        note: "Restaurants per 1,000 residents in the NTA; context only",
+        values: restaurants.map((restaurant) => restaurant.restaurants_per_1000_population),
+        format: (value) => formatNumber(value),
+        compare: false,
+      },
+      {
+        label: "Neighborhood critical rate",
+        note: "All restaurants in the NTA; context only",
+        values: restaurants.map((restaurant) => restaurant.nta_critical_inspection_rate),
+        format: (value) => formatPercent(value),
+        max: 1,
+        compare: false,
+      },
+    ],
+  }));
+}
+
 function renderTakeaways(restaurants) {
   const { takeaways, cautions } = buildComparisonTakeaways(restaurants);
   elements.takeaways.replaceChildren();
@@ -661,6 +810,8 @@ function renderComparison(body) {
   renderDataVersion(body.dataVersion);
   renderTakeaways(restaurants);
   renderRestaurantCards(restaurants);
+  restaurants.forEach((restaurant) => locations.remember(restaurant));
+  renderComparisonCharts(restaurants);
   renderCoreMetrics(restaurants);
   renderTrends(restaurants, body.inspections ?? []);
   renderViolationPatterns(restaurants, body.violationPatterns ?? []);
@@ -677,6 +828,7 @@ function renderComparison(body) {
   renderSelectedRestaurants();
   syncUrl("comparison");
   elements.results.hidden = false;
+  renderComparisonMap(restaurants);
   elements.results.scrollIntoView({ behavior: "smooth", block: "start" });
   elements.resultsTitle.focus({ preventScroll: true });
 }
@@ -992,6 +1144,7 @@ function renderRiskProfile(body) {
     ...verdict.lines.map((line, index) => createElement(index === 0 ? "strong" : "span", "", line)),
   );
   renderRiskComponents(body.components ?? [], profile);
+  renderRiskMap(profile).catch(() => {});
   renderRiskContext(profile);
   renderRiskPatterns(body.violationPatterns ?? []);
   neighborhoodTriage?.renderComplaints(body.complaints311 ?? null);
@@ -1007,6 +1160,34 @@ function renderRiskProfile(body) {
   syncUrl("risk");
   elements.riskResults.scrollIntoView({ behavior: "smooth", block: "start" });
   elements.riskResultsTitle.focus({ preventScroll: true });
+}
+
+async function renderRiskMap(profile) {
+  riskMap ??= createMap(elements.riskMap, { ariaLabel: "Restaurant location" });
+  riskMap.setPins([], { fit: false });
+  riskMap.highlightNtas([profile.nta_code], { fit: Boolean(profile.nta_code) });
+  elements.riskMapNote.textContent = "Locating the restaurant…";
+  const camis = String(profile.camis);
+  const points = await locations.lookup([camis]);
+  if (String(riskState.lastAnalyzedId) !== camis) return;
+  const point = points.get(camis) ?? null;
+  const tone = riskTone(profile.risk_band);
+  riskMap.setPins([{
+    id: camis,
+    point,
+    color: TONE_COLORS[tone] ?? TONE_COLORS.neutral,
+    label: Number.isFinite(Number(profile.risk_score)) && profile.risk_score !== null ? String(profile.risk_score) : "–",
+    title: profile.dba || camis,
+    lines: [
+      ...restaurantLines(profile),
+      `${formatRiskBand(profile.risk_band)} · score ${profile.risk_score ?? "unavailable"}`,
+    ],
+  }], { maxZoom: 15, includeNtas: profile.nta_code ? [profile.nta_code] : [] });
+  elements.riskMapNote.textContent = point
+    ? `${[profile.address, profile.boro].filter(Boolean).join(", ")}${profile.nta_name ? ` · ${profile.nta_name} outlined` : ""}. The number on the pin is the triage score.`
+    : profile.nta_code
+      ? "This record has no geocoded point, so only its neighborhood is outlined."
+      : "This record has no geocoded point or matched neighborhood.";
 }
 
 function showRiskError(message) {
@@ -1116,12 +1297,13 @@ function enableColumnHover(table) {
 }
 
 reportGenerator = initReportGenerator({ functionUrl, requestJson, createElement });
-outdoorAnalyzer = initOutdoorAnalyzer({ functionUrl, requestJson, createElement });
+outdoorAnalyzer = initOutdoorAnalyzer({ functionUrl, requestJson, createElement, locations });
 neighborhoodTriage = initNeighborhoodTriage({
   functionUrl,
   requestJson,
   createElement,
   renderDataVersion,
+  locations,
   onAnalyze: (restaurant) => {
     riskState.selected = restaurant;
     renderRiskSelection();
