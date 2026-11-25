@@ -11,6 +11,11 @@
 > 12 个 general-frame 周；建立 50–100 条真实 Discovery benchmark；接入合法需求代理。
 > 详见 `docs/trend_discovery.md` 与 ADR 0006。
 
+> 2026-11-25 更新：Risk rules v2、NTA 风险排序与 311 背景、Outdoor Dining Opportunity v1 已合并并上线；
+> Neighborhood Opportunity（PR #7）与 public context（PR #5）仍未合并。当前优先级、限制和需要
+> mentor 决定的问题以 `reports/Gateway_Solutions_NYC_Restaurant_Intelligence_Final_Summary.md`
+> 第 7–8 节与 `reports/mentor_questions.md` 为准；本文下方内容保留为历史计划。
+
 ## 当前交付边界
 
 Stage 11 已提供单一官方数据源的完整 Snapshot Pipeline：Extract（可选）→ Profile →

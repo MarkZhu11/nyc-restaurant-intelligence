@@ -12,7 +12,10 @@ source data version, displays missing values as unavailable, and states its inte
 Select exactly one active restaurant. The report combines:
 
 - latest grade, score, inspection date, and inspection recency;
-- the seven-component explainable risk profile, band, and evidence confidence;
+- the explainable Risk Score v2 profile (four components: recent routine average, latest scored
+  inspection, non-A grade share, recent repeat codes), band, and evidence confidence. See
+  [risk_score_methodology.md](risk_score_methodology.md); the earlier seven-component v1 rule set
+  is retired;
 - up to five recent inspection events;
 - up to five repeated violation patterns;
 - NTA restaurant density, cuisine concentration, inspection benchmark, and outdoor dining context.

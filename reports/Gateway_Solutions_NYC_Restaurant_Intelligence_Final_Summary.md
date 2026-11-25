@@ -222,7 +222,7 @@ Listed in the order the work was done. Dates are from the repository's completio
 | **Must complete** | Add the `SUPABASE_DB_URL` Actions secret and confirm one successful weekly run | Without it, no trend history accumulates |
 | | Confirm the PR #10 candidate mart and Edge Function are deployed, then republish the site from an up-to-date `main` | The local checkout is 4 merged PRs behind `main` |
 | | Resolve PR #7: rename its migration (it reuses version `20261124230000`) and `sql/061`, then merge or close. Decide PR #5 the same way | Both PRs now conflict with `main` |
-| | Fix stale docs listed in Appendix B | Keeps the handoff accurate |
+| | Link Outdoor Dining from the portal home page | It is reachable only as tab 05 inside the restaurant tools |
 | **Recommended** | Add one demand or economics proxy the mentor approves (DCWP delivery tables, NYS taxable sales, or Google Trends if access is granted) | Unlocks the opportunity questions without paid data |
 | | Schedule a monthly DOHMH and Dining Out snapshot with a change report | Real history for openings, closures and risk |
 | | Short user test with 3 to 5 target users on one workflow | First evidence of usefulness |
@@ -298,7 +298,7 @@ The 24 November email already asked about the target user, demand versus supply,
 
 ## Appendix B. Differences found between documents and code
 
-Where these disagree, this report follows the code, the latest migrations and the CI results.
+Where these disagree, this report follows the code, the latest migrations and the CI results. Items 1–5 were corrected in the same pull request as this report; items 6–9 need a code, merge or deployment step and are listed under "Must complete" in Section 7.
 
 1. **Weekly automation.** The README describes the weekly refresh as part of a production-ready Discovery MVP. The workflow's only scheduled run (2026-11-23) failed because the `SUPABASE_DB_URL` secret is missing, so no data has been added since the manual run for the week ending 2026-11-15.
 2. **Discovery migrations.** `sql/README.md` says the two Discovery migrations are not yet applied; `docs/supabase.md` and `docs/trend_discovery.md` record that they were applied on 2026-11-18 and audited.
