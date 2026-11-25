@@ -290,7 +290,9 @@ def test_edge_function_validates_outdoor_actions() -> None:
     assert 'if (action === "outdoor_candidates")' in source
     assert "NTA_CODE_PATTERN.test(nta)" in source
     assert 'fetchView("api_outdoor_dining_nta"' in source
-    assert 'fetchView("api_outdoor_dining_candidates"' in source
+    assert '"api_outdoor_dining_candidates",' in source
+    assert '"mart_outdoor_dining_candidates",' in source
+    assert "martMatchesNta(ntaRow, precomputed)" in source
     assert 'fetchView("ref_outdoor_dining_compliance_checks"' in source
 
 
@@ -325,3 +327,38 @@ def test_adoption_score_components_and_gate(database: str) -> None:
     # Within 10 m of an outdoor restaurant: flagged as a possible shared site.
     assert near["possible_same_site"] is True  # about 1 m from an outdoor point
     assert rows["10030000"]["possible_same_site"] is False
+
+
+def test_candidates_mart_matches_live_view(database: str) -> None:
+    from src.refresh_serving_marts import refresh
+
+    live = _rows(database, "select * from public.api_outdoor_dining_candidates order by camis")
+    result = refresh(database, ["outdoor"], connect=psycopg.connect)
+    assert result["outdoor"]["rows"] == len(live) > 0
+    mart = _rows(database, "select * from public.mart_outdoor_dining_candidates order by camis")
+    assert all(row.pop("refreshed_at_utc") is not None for row in mart)
+    assert mart == live
+
+    # A second refresh replaces rather than appends.
+    assert refresh(database, ["outdoor"], connect=psycopg.connect)["outdoor"]["rows"] == len(live)
+    count = _rows(database, "select count(*) n from public.mart_outdoor_dining_candidates")
+    assert count[0]["n"] == len(live)
+
+
+def test_candidates_mart_is_service_role_only(database: str) -> None:
+    privileges = _rows(
+        database,
+        "select grantee, privilege_type from information_schema.role_table_grants "
+        "where table_name = 'mart_outdoor_dining_candidates' "
+        "and grantee in ('anon', 'authenticated', 'public', 'service_role')",
+    )
+    assert {(row["grantee"], row["privilege_type"]) for row in privileges} == {
+        ("service_role", "SELECT")
+    }
+    executable = _rows(
+        database,
+        "select has_function_privilege('anon', 'public.refresh_outdoor_dining_candidates()', "
+        "'execute') anon, has_function_privilege('service_role', "
+        "'public.refresh_outdoor_dining_candidates()', 'execute') service",
+    )[0]
+    assert (executable["anon"], executable["service"]) == (False, True)

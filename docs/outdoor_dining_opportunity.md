@@ -126,5 +126,26 @@ in above-rate NTAs).
 ## Deploying
 
 1. Apply `20261124230000_outdoor_dining_opportunity.sql` (adds two tables, two indexes, three views).
-2. Deploy the `restaurant-comparison` Edge Function.
-3. Rebuild and deploy the site bundle (`make trend-dashboard`).
+2. Apply `20261125040000_outdoor_dining_candidates_mart.sql`. It adds `mart_outdoor_dining_candidates`,
+   a precomputed copy of `api_outdoor_dining_candidates`, and fills it during the migration.
+3. Deploy the `restaurant-comparison` Edge Function.
+4. Rebuild and deploy the site bundle (`make trend-dashboard`).
+
+### Candidate mart
+
+The live candidate view computes inspection, distance and score lookups for every candidate
+in the NTA. In production the largest NTA (MN0502, about 1,800 candidates) took about 8 s and
+hit the API statement timeout (HTTP 502). `action=outdoor_candidates` now reads the mart, which
+is indexed on `(nta_code, adoption_score desc)`.
+
+After each core snapshot, enrichment or compliance load, refresh it:
+
+```bash
+python -m src.refresh_serving_marts            # risk triage mart and outdoor candidate mart
+python -m src.refresh_serving_marts --only outdoor
+```
+
+If the mart was built from a different snapshot or enrichment than `api_outdoor_dining_nta`,
+or has no rows for an NTA that has candidates, the Edge Function falls back to the live view.
+The response says which source it used in `candidateSource` (`precomputed` or `live`), and
+gives `candidatesRefreshedAt`.

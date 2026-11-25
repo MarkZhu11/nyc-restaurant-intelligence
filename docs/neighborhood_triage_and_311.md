@@ -67,7 +67,7 @@ python -m src.publish_complaints_311 --build data/enrichment/staging/complaints_
 ```
 
 `publish_complaints_311` 会同时刷新 `mart_restaurant_risk_current`。之后每次重新加载核心快照或
-enrichment，都要运行 `python -m src.publish_complaints_311 --refresh-only`，社区排序才会更新。
+enrichment，都要运行 `python -m src.publish_complaints_311 --refresh-only`（或 `python -m src.refresh_serving_marts`，同时刷新户外餐饮候选表），社区排序才会更新。
 
 Edge Function 新增 `action=neighborhoods`（社区列表与排名）和 `action=triage&nta=MN0303&limit=25`
 （社区内排序）；`action=risk` 的返回多了 `complaints311`，311 层没部署时为 `null`，页面会显示"未加载"，不会报错。
