@@ -4,6 +4,7 @@
 .PHONY: neighborhood-opportunity publish-neighborhood-opportunity
 .PHONY: architecture-diagram final-summary
 .PHONY: complaints-311 risk-backtest-311 neighborhood-triage publish-complaints-311
+.PHONY: public-context public-context-replay
 .PHONY: trend-dashboard trend-api check-supabase publish-supabase publish-enrichment publish-market-trends publish-weekly-market-trends publish-trend-discovery
 
 PYTHON ?= .venv/bin/python
@@ -65,6 +66,12 @@ audit-trend-discovery:
 
 publish-discovery-history:
 	$(PYTHON) -m src.discovery_history_backfill --bundle $${DISCOVERY_HISTORY_BUNDLE:?set DISCOVERY_HISTORY_BUNDLE} --publish
+
+public-context:
+	$(PYTHON) -m src.public_context --extract
+
+public-context-replay:
+	$(PYTHON) -m src.public_context
 
 two-sided-trends:
 	$(PYTHON) -m src.two_sided_trends

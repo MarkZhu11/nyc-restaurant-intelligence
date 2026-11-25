@@ -30,6 +30,7 @@
 | 18 · Outdoor Dining v1 | 完成 | NTA 渗透率分层、回测 adoption score（holdout AUC 0.80–0.82）、预计算 candidate mart |
 | 19 · Final summary | 完成 | Mentor 总结 PDF、mentor 问题清单与主架构图（见 `reports/` 与 `docs/architecture/`） |
 | 20 · Neighborhood Opportunity v1 | 供给侧 MVP | 197 个居住型 NTA 可调权重排名、相似社区菜系缺口、新开店回测、Supabase 发布与门户 06 页面，见 [docs/neighborhood_opportunity.md](docs/neighborhood_opportunity.md) |
+| 21 · Public Context & Policy | Pipeline + 测试 | SLA 酒牌、NYS 餐饮应税销售、City Record 规则公告、Federal Register、NYC Council Legistar（需 token） |
 
 前三阶段检查结果见 [reports/stages_01_03_completion_report.md](reports/stages_01_03_completion_report.md)。
 阶段 04 检查结果见 [reports/stage04_completion_report.md](reports/stage04_completion_report.md)。
@@ -50,6 +51,15 @@ Stage 01–11 的 core pipeline 只处理一个官方数据源：
 Stage 12 在独立、版本化的 enrichment layer 中加入 NTA、ACS 与 Dining Out；它不改变
 core 三表粒度。Stage 13–15 增加 Market Trend vertical slice、validity spike、自动候选发现
 和 owner-only Dashboard；真实消费需求、预测模型与完整选址评分仍不在当前能力范围内。
+
+Stage 21 在独立的 public context layer 中加入更多免费公开数据与政策层来源（
+SLA 酒牌、NYS 餐饮应税销售，以及 City Record、Federal Register、NYC Council 的规则与立法）。
+来源调研、口径和限制见 [docs/public_context_sources.md](docs/public_context_sources.md)：
+
+```bash
+make public-context          # 抓取全部来源并构建
+make public-context-replay   # 用最新的本地来源快照重新构建
+```
 
 ## 数据层
 

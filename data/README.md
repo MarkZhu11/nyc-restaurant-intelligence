@@ -22,6 +22,11 @@
 - `discovery/staging/` is reserved for replayable candidate, event-cluster, weekly-metric,
   and evaluation artifacts. Discovery snapshots never store full article bodies.
 
+- `public_context/raw/YYYY-MM-DD/<run_id>/` stores the immutable Stage 21 bundle: SLA licenses, NYS taxable sales, City Record rule notices, Federal Register
+  documents and (with a token) NYC Council matters, with hashes and exact queries.
+- `public_context/staging/<run_id>/` stores the normalized policy, license and sales
+  Parquet artifacts, their restaurant links, and `public_context_manifest.json`.
+
 Stage 11 `python -m src.pipeline` connects these layers. It can reuse only a fully revalidated
 Snapshot-scoped Staging output; Load remains transactional and idempotent.
 

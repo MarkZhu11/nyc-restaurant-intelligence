@@ -45,6 +45,10 @@ data/discovery/history/*
 !data/discovery/history/.gitkeep
 data/discovery/staging/*
 !data/discovery/staging/.gitkeep
+data/public_context/raw/*
+!data/public_context/raw/.gitkeep
+data/public_context/staging/*
+!data/public_context/staging/.gitkeep
 *.duckdb
 *.duckdb.wal
 *.db
