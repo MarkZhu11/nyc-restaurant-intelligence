@@ -24,6 +24,7 @@ import {
   rankRiskDrivers,
 } from "./lib/insights.mjs";
 import { initReportGenerator } from "./report.js";
+import { initOutdoorAnalyzer } from "./outdoor.js";
 import { initNeighborhoodTriage } from "./triage.js";
 
 const config = window.APP_CONFIG ?? {};
@@ -36,6 +37,7 @@ const elements = {
   comparisonTool: document.querySelector("#comparison-tool"),
   riskTool: document.querySelector("#risk-tool"),
   reportTool: document.querySelector("#report-tool"),
+  outdoorTool: document.querySelector("#outdoor-tool"),
   search: document.querySelector("#restaurant-search"),
   searchResults: document.querySelector("#search-results"),
   searchSpinner: document.querySelector("#search-spinner"),
@@ -99,6 +101,7 @@ const riskState = {
 };
 
 let reportGenerator;
+let outdoorAnalyzer;
 let neighborhoodTriage;
 
 function createElement(tag, className, text) {
@@ -763,11 +766,13 @@ function switchTool(tool) {
   const showComparison = tool === "comparison";
   const showRisk = tool === "risk";
   const showReport = tool === "report";
+  const showOutdoor = tool === "outdoor";
   elements.comparisonTool.hidden = !showComparison;
   elements.results.hidden = !showComparison || !state.hasComparisonResults;
   elements.errorPanel.hidden = true;
   elements.riskTool.hidden = !showRisk;
   elements.reportTool.hidden = !showReport;
+  elements.outdoorTool.hidden = !showOutdoor;
   elements.toolTabs.forEach((tab) => {
     const active = tab.dataset.tool === tool;
     tab.classList.toggle("is-active", active);
@@ -778,6 +783,10 @@ function switchTool(tool) {
   window.history.replaceState({}, "", locationUrl);
   if (showRisk) elements.riskSearch.focus({ preventScroll: true });
   else if (showReport) reportGenerator.focus();
+  else if (showOutdoor) {
+    outdoorAnalyzer.focus();
+    outdoorAnalyzer.activate();
+  }
   else elements.search.focus({ preventScroll: true });
 }
 
@@ -1123,6 +1132,7 @@ async function analyzeRisk() {
 }
 
 reportGenerator = initReportGenerator({ functionUrl, requestJson, createElement });
+outdoorAnalyzer = initOutdoorAnalyzer({ functionUrl, requestJson, createElement });
 neighborhoodTriage = initNeighborhoodTriage({
   functionUrl,
   requestJson,
@@ -1159,6 +1169,6 @@ renderSelectedRestaurants();
 renderRiskSelection();
 
 const requestedTool = new URLSearchParams(window.location.search).get("tool");
-if (["comparison", "risk", "report"].includes(requestedTool)) {
+if (["comparison", "risk", "report", "outdoor"].includes(requestedTool)) {
   switchTool(requestedTool);
 }

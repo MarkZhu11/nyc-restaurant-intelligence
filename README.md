@@ -102,6 +102,7 @@ Snapshot 的 Inspection candidate key；`CAMIS + INSPECTION DATE` 仍不被假�
 | Restaurant Comparison | `tools/restaurant/?tool=comparison` | Supabase Edge Function `compare` |
 | Inspection Risk Analyzer | `tools/restaurant/?tool=risk` | Supabase Edge Function `risk` |
 | Customer Report Generator | `tools/restaurant/?tool=report` | Supabase Edge Function `profile` / `compare` |
+| Outdoor Dining Opportunity (v1) | `tools/restaurant/?tool=outdoor` | Supabase Edge Function `outdoor` / `outdoor_candidates`；见 [docs/outdoor_dining_opportunity.md](docs/outdoor_dining_opportunity.md) |
 | Market Trend Explorer | `tools/market-trends/` | read-only views，失败时显式使用 validated snapshots |
 
 构建并在本地运行完整站点：

@@ -458,6 +458,114 @@ async function getRestaurantProfile(
   });
 }
 
+// Outdoor Dining Opportunity v1. Penetration tiers, candidates and the compliance
+// catalogue are all computed by the views in
+// 20261124230000_outdoor_dining_opportunity.sql; this layer only validates input.
+const NTA_CODE_PATTERN = /^[A-Z]{2}\d{4}$/;
+const OUTDOOR_CANDIDATE_LIMIT = 200;
+
+async function getOutdoorOverview(
+  environment: { projectUrl: string; serviceRoleKey: string },
+): Promise<Response> {
+  const ntaParams = new URLSearchParams({
+    select: [
+      "nta_code",
+      "nta_name",
+      "borough",
+      "restaurant_count",
+      "outdoor_count",
+      "pending_review_count",
+      "candidate_count",
+      "sidewalk_outdoor_count",
+      "roadway_outdoor_count",
+      "penetration",
+      "penetration_lower_95",
+      "penetration_upper_95",
+      "city_penetration",
+      "borough_penetration",
+      "penetration_index",
+      "penetration_tier",
+    ].join(","),
+    order: "penetration.desc,restaurant_count.desc,nta_code.asc",
+  });
+  const checkParams = new URLSearchParams({ select: "*", order: "display_order.asc" });
+  const versionParams = new URLSearchParams({ select: "*", limit: "1" });
+
+  const [ntas, complianceChecks, versions] = await Promise.all([
+    fetchView("api_outdoor_dining_nta", ntaParams, environment),
+    fetchView("ref_outdoor_dining_compliance_checks", checkParams, environment),
+    fetchView("api_data_version", versionParams, environment),
+  ]);
+
+  return jsonResponse({ dataVersion: versions[0] ?? null, ntas, complianceChecks });
+}
+
+async function getOutdoorCandidates(
+  requestUrl: URL,
+  environment: { projectUrl: string; serviceRoleKey: string },
+): Promise<Response> {
+  const nta = (requestUrl.searchParams.get("nta") ?? "").trim().toUpperCase();
+  if (!NTA_CODE_PATTERN.test(nta)) {
+    throw new ApiError(400, "Outdoor candidates require one NTA code such as MN0301.");
+  }
+
+  const ntaParams = new URLSearchParams({ select: "*", nta_code: `eq.${nta}`, limit: "1" });
+  const candidateParams = new URLSearchParams({
+    select: [
+      "camis",
+      "dba",
+      "address",
+      "zipcode",
+      "cuisine_description",
+      "not_yet_inspected",
+      "latest_inspection_date",
+      "latest_action",
+      "latest_grade",
+      "days_since_last_inspection",
+      "nearby_outdoor_count_100m",
+      "nearby_outdoor_count_250m",
+      "nearest_outdoor_meters",
+      "same_cuisine_nta_restaurant_count",
+      "same_cuisine_nta_outdoor_count",
+      "same_cuisine_nta_outdoor_share",
+      "cuisine_city_outdoor_rate",
+      "city_penetration",
+      "restaurants_at_address",
+      "shared_address_venue",
+      "possible_same_site",
+      "stale_record",
+      "adoption_score",
+      "adoption_band",
+      "score_components",
+      "score_version",
+      "compliance_status",
+      "compliance_checks_assessed",
+      "compliance_checks_total",
+    ].join(","),
+    nta_code: `eq.${nta}`,
+    order: "adoption_score.desc.nullslast,possible_same_site.asc,nearby_outdoor_count_250m.desc,dba.asc",
+    limit: String(OUTDOOR_CANDIDATE_LIMIT),
+  });
+  const versionParams = new URLSearchParams({ select: "*", limit: "1" });
+
+  const [ntas, candidates, versions] = await Promise.all([
+    fetchView("api_outdoor_dining_nta", ntaParams, environment),
+    fetchView("api_outdoor_dining_candidates", candidateParams, environment),
+    fetchView("api_data_version", versionParams, environment),
+  ]);
+
+  if (!ntas[0]) {
+    throw new ApiError(404, "This neighborhood has no restaurants in the current snapshot.");
+  }
+
+  return jsonResponse({
+    dataVersion: versions[0] ?? null,
+    nta: ntas[0],
+    candidates,
+    candidateLimit: OUTDOOR_CANDIDATE_LIMIT,
+  });
+}
+
 Deno.serve(async (request: Request): Promise<Response> => {
   const startedAt = performance.now();
   const requestId = crypto.randomUUID();
@@ -503,6 +611,12 @@ Deno.serve(async (request: Request): Promise<Response> => {
     }
     if (action === "profile") {
       return finish(await getRestaurantProfile(requestUrl, environment));
+    }
+    if (action === "outdoor") {
+      return finish(await getOutdoorOverview(environment));
+    }
+    if (action === "outdoor_candidates") {
+      return finish(await getOutdoorCandidates(requestUrl, environment));
     }
     if (action === "triage") {
       return finish(await neighborhoodTriage(requestUrl, environment));
