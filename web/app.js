@@ -26,6 +26,8 @@ import {
 import { initReportGenerator } from "./report.js";
 import { initOutdoorAnalyzer } from "./outdoor.js";
 import { initNeighborhoodTriage } from "./triage.js";
+import { attachRestaurantSearch, recordRecentRestaurant } from "./search.js";
+import { parseCamisList, sameSelection } from "./lib/search-ui.mjs";
 
 const config = window.APP_CONFIG ?? {};
 const functionUrl = config.SUPABASE_URL
@@ -83,21 +85,29 @@ const elements = {
   riskErrorPanel: document.querySelector("#risk-error-panel"),
   riskErrorMessage: document.querySelector("#risk-error-message"),
   riskRetryButton: document.querySelector("#risk-retry-button"),
+  resultsTitle: document.querySelector("#results-title"),
+  riskResultsTitle: document.querySelector("#risk-results-title"),
+  comparisonStale: document.querySelector("#comparison-stale"),
+  comparisonStaleText: document.querySelector("#comparison-stale-text"),
+  comparisonStaleButton: document.querySelector("#comparison-stale-button"),
+  riskStale: document.querySelector("#risk-stale"),
+  riskStaleText: document.querySelector("#risk-stale-text"),
+  riskStaleButton: document.querySelector("#risk-stale-button"),
+  copyLinkButtons: [...document.querySelectorAll("[data-copy-link]")],
+  toast: document.querySelector("#toast"),
 };
 
 const state = {
   selected: [],
-  searchTimer: null,
-  searchController: null,
   lastComparedIds: [],
+  lastComparedNames: [],
   hasComparisonResults: false,
 };
 
 const riskState = {
   selected: null,
-  searchTimer: null,
-  searchController: null,
   lastAnalyzedId: null,
+  lastAnalyzedName: null,
 };
 
 let reportGenerator;
@@ -152,85 +162,6 @@ async function requestJson(url, options = {}) {
   return body;
 }
 
-function closeSearchResults() {
-  elements.searchResults.hidden = true;
-  elements.search.setAttribute("aria-expanded", "false");
-}
-
-function renderSearchResults(restaurants) {
-  elements.searchResults.replaceChildren();
-  const available = restaurants.filter(
-    (restaurant) => !state.selected.some((selected) => selected.camis === restaurant.camis),
-  );
-
-  if (available.length === 0) {
-    elements.searchResults.append(
-      createElement("p", "search-empty", "No matching restaurants found in the current snapshot."),
-    );
-  } else {
-    available.forEach((restaurant) => {
-      const button = createElement("button", "search-result");
-      button.type = "button";
-      button.setAttribute("role", "option");
-      button.dataset.camis = restaurant.camis;
-
-      const primary = createElement("span", "result-primary");
-      primary.append(
-        createElement("strong", "", restaurant.dba || "Unnamed restaurant"),
-        createElement("span", "result-grade", restaurant.boro || "NYC"),
-      );
-
-      const detail = [
-        restaurant.cuisine_description,
-        restaurant.boro,
-        restaurant.zipcode,
-        `CAMIS ${restaurant.camis}`,
-      ].filter(Boolean).join(" · ");
-      button.append(primary, createElement("span", "result-detail", detail));
-      button.addEventListener("click", () => selectRestaurant(restaurant));
-      elements.searchResults.append(button);
-    });
-  }
-
-  elements.searchResults.hidden = false;
-  elements.search.setAttribute("aria-expanded", "true");
-}
-
-async function runSearch() {
-  const query = elements.search.value.trim();
-  if (query.length < 2) {
-    closeSearchResults();
-    return;
-  }
-
-  if (!functionUrl) {
-    showError("The frontend is missing its Supabase project URL.");
-    return;
-  }
-
-  state.searchController?.abort();
-  state.searchController = new AbortController();
-  elements.searchSpinner.hidden = false;
-
-  try {
-    const url = new URL(functionUrl);
-    url.searchParams.set("action", "search");
-    url.searchParams.set("q", query);
-    url.searchParams.set("limit", "12");
-    const body = await requestJson(url, { signal: state.searchController.signal });
-    renderSearchResults(body.restaurants ?? []);
-  } catch (error) {
-    if (error.name !== "AbortError") {
-      elements.searchResults.replaceChildren(
-        createElement("p", "search-empty", error.message || "Search failed."),
-      );
-      elements.searchResults.hidden = false;
-    }
-  } finally {
-    elements.searchSpinner.hidden = true;
-  }
-}
-
 function selectRestaurant(restaurant) {
   if (state.selected.length >= 4) {
     elements.pickerMessage.textContent = "Remove a restaurant before selecting another.";
@@ -239,22 +170,45 @@ function selectRestaurant(restaurant) {
   if (state.selected.some((selected) => selected.camis === restaurant.camis)) return;
 
   state.selected.push(restaurant);
-  elements.search.value = "";
-  elements.pickerMessage.textContent = "";
-  closeSearchResults();
   renderSelectedRestaurants();
-  elements.search.focus();
+  if (state.selected.length < 4) elements.search.focus({ preventScroll: true });
+  else elements.compareButton.focus();
 }
 
 function removeRestaurant(camis) {
   state.selected = state.selected.filter((restaurant) => restaurant.camis !== camis);
   renderSelectedRestaurants();
+  elements.search.focus({ preventScroll: true });
+}
+
+function selectionHint(count) {
+  if (count === 1) return "Add one more restaurant to compare.";
+  if (count >= 4) return "Four is the maximum. Remove one to add another.";
+  return "";
+}
+
+function updateComparisonStale() {
+  const current = state.selected.map((restaurant) => restaurant.camis);
+  const stale = state.hasComparisonResults && !sameSelection(current, state.lastComparedIds);
+  elements.comparisonStale.hidden = !stale;
+  elements.results.classList.toggle("is-stale", stale);
+  if (!stale) return;
+  const names = state.lastComparedNames.join(", ");
+  elements.comparisonStaleText.textContent = current.length < 2
+    ? `Your selection changed. These results still show ${names}. Add a restaurant to compare again.`
+    : `Your selection changed. These results still show ${names}.`;
+  elements.comparisonStaleButton.hidden = current.length < 2;
 }
 
 function renderSelectedRestaurants() {
   elements.selected.replaceChildren();
   elements.selectionCount.textContent = `${state.selected.length} of 4 selected`;
   elements.compareButton.disabled = state.selected.length < 2;
+  elements.pickerMessage.textContent = selectionHint(state.selected.length);
+  elements.search.placeholder = state.selected.length >= 4
+    ? "Remove a restaurant to add another"
+    : "Try “Joe's Pizza” or “10001”";
+  updateComparisonStale();
 
   if (state.selected.length === 0) {
     elements.selected.append(
@@ -680,14 +634,23 @@ function renderDataVersion(version, target = elements.dataVersion) {
     return;
   }
   const items = [
-    ["Data as of", formatDate(version.data_as_of_date)],
-    ["Core snapshot", version.snapshot_id],
-    version.enrichment_id ? ["Enrichment", version.enrichment_id] : null,
+    ["Data as of", formatDate(version.data_as_of_date), false],
+    ["Core snapshot", version.snapshot_id, true],
+    version.enrichment_id ? ["Enrichment", version.enrichment_id, true] : null,
   ].filter(Boolean);
   target.replaceChildren(
-    ...items.map(([label, value]) => {
+    ...items.map(([label, value, copyable]) => {
       const item = createElement("span", "prov-item");
-      item.append(createElement("span", "prov-label", label), createElement("code", "prov-value", value));
+      const valueElement = copyable && value
+        ? createElement("button", "prov-value prov-copy", value)
+        : createElement("code", "prov-value", value);
+      if (copyable && value) {
+        valueElement.type = "button";
+        valueElement.dataset.copyValue = String(value);
+        valueElement.title = `Copy ${label.toLowerCase()} ID`;
+        valueElement.setAttribute("aria-label", `Copy ${label.toLowerCase()} ID ${value}`);
+      }
+      item.append(createElement("span", "prov-label", label), valueElement);
       return item;
     }),
   );
@@ -705,8 +668,17 @@ function renderComparison(body) {
   elements.announcement.textContent = `Comparison loaded for ${restaurants.length} restaurants.`;
   elements.errorPanel.hidden = true;
   state.hasComparisonResults = true;
+  state.lastComparedNames = restaurants.map((restaurant) => restaurant.dba || restaurant.camis);
+  // A deep link starts with CAMIS-only placeholders; swap in the full records.
+  state.selected = state.selected.map(
+    (selected) => restaurants.find((restaurant) => String(restaurant.camis) === String(selected.camis)) ?? selected,
+  );
+  restaurants.forEach(recordRecentRestaurant);
+  renderSelectedRestaurants();
+  syncUrl("comparison");
   elements.results.hidden = false;
   elements.results.scrollIntoView({ behavior: "smooth", block: "start" });
+  elements.resultsTitle.focus({ preventScroll: true });
 }
 
 function showError(message) {
@@ -725,6 +697,7 @@ async function compareSelected() {
 
   state.lastComparedIds = state.selected.map((restaurant) => restaurant.camis);
   setBusy(elements.compareButton, true, "Loading comparison…");
+  setCanvasBusy(elements.results, true);
   elements.pickerMessage.textContent = "Combining inspection and neighborhood metrics…";
 
   try {
@@ -732,28 +705,16 @@ async function compareSelected() {
     url.searchParams.set("action", "compare");
     url.searchParams.set("camis", state.lastComparedIds.join(","));
     const body = await requestJson(url);
+    elements.pickerMessage.textContent = "";
     renderComparison(body);
-    elements.pickerMessage.textContent = "";
   } catch (error) {
-    showError(error.message || "Comparison failed.");
     elements.pickerMessage.textContent = "";
+    showError(error.message || "Comparison failed.");
   } finally {
     setBusy(elements.compareButton, false, "Compare selected restaurants");
+    setCanvasBusy(elements.results, false);
   }
 }
-
-elements.search.addEventListener("input", () => {
-  window.clearTimeout(state.searchTimer);
-  state.searchTimer = window.setTimeout(runSearch, 280);
-});
-
-elements.search.addEventListener("keydown", (event) => {
-  if (event.key === "Escape") closeSearchResults();
-});
-
-document.addEventListener("click", (event) => {
-  if (!event.target.closest(".search-shell")) closeSearchResults();
-});
 
 elements.compareButton.addEventListener("click", compareSelected);
 elements.retryButton.addEventListener("click", compareSelected);
@@ -778,9 +739,7 @@ function switchTool(tool) {
     tab.classList.toggle("is-active", active);
     tab.setAttribute("aria-pressed", String(active));
   });
-  const locationUrl = new URL(window.location.href);
-  locationUrl.searchParams.set("tool", tool);
-  window.history.replaceState({}, "", locationUrl);
+  syncUrl(tool);
   if (showRisk) elements.riskSearch.focus({ preventScroll: true });
   else if (showReport) reportGenerator.focus();
   else if (showOutdoor) {
@@ -790,88 +749,29 @@ function switchTool(tool) {
   else elements.search.focus({ preventScroll: true });
 }
 
-function closeRiskSearchResults() {
-  elements.riskSearchResults.hidden = true;
-  elements.riskSearch.setAttribute("aria-expanded", "false");
-}
-
-function renderRiskSearchResults(restaurants) {
-  elements.riskSearchResults.replaceChildren();
-  const available = restaurants.filter((restaurant) => restaurant.camis !== riskState.selected?.camis);
-  if (available.length === 0) {
-    elements.riskSearchResults.append(
-      createElement("p", "search-empty", "No matching restaurants found in the current snapshot."),
-    );
-  } else {
-    available.forEach((restaurant) => {
-      const button = createElement("button", "search-result");
-      button.type = "button";
-      button.setAttribute("role", "option");
-      const primary = createElement("span", "result-primary");
-      primary.append(
-        createElement("strong", "", restaurant.dba || "Unnamed restaurant"),
-        createElement("span", "result-grade", restaurant.boro || "NYC"),
-      );
-      const detail = [
-        restaurant.cuisine_description,
-        restaurant.boro,
-        restaurant.zipcode,
-        `CAMIS ${restaurant.camis}`,
-      ].filter(Boolean).join(" · ");
-      button.append(primary, createElement("span", "result-detail", detail));
-      button.addEventListener("click", () => selectRiskRestaurant(restaurant));
-      elements.riskSearchResults.append(button);
-    });
-  }
-  elements.riskSearchResults.hidden = false;
-  elements.riskSearch.setAttribute("aria-expanded", "true");
-}
-
-async function runRiskSearch() {
-  const query = elements.riskSearch.value.trim();
-  if (query.length < 2) {
-    closeRiskSearchResults();
-    return;
-  }
-  if (!functionUrl) {
-    showRiskError("The frontend is missing its Supabase project URL.");
-    return;
-  }
-
-  riskState.searchController?.abort();
-  riskState.searchController = new AbortController();
-  elements.riskSearchSpinner.hidden = false;
-  try {
-    const url = new URL(functionUrl);
-    url.searchParams.set("action", "search");
-    url.searchParams.set("q", query);
-    url.searchParams.set("limit", "12");
-    const body = await requestJson(url, { signal: riskState.searchController.signal });
-    renderRiskSearchResults(body.restaurants ?? []);
-  } catch (error) {
-    if (error.name !== "AbortError") {
-      elements.riskSearchResults.replaceChildren(
-        createElement("p", "search-empty", error.message || "Search failed."),
-      );
-      elements.riskSearchResults.hidden = false;
-    }
-  } finally {
-    elements.riskSearchSpinner.hidden = true;
-  }
-}
-
 function selectRiskRestaurant(restaurant) {
   riskState.selected = restaurant;
-  elements.riskSearch.value = "";
   elements.riskPickerMessage.textContent = "";
-  closeRiskSearchResults();
   renderRiskSelection();
   elements.riskButton.focus();
+}
+
+function updateRiskStale() {
+  const resultsShown = !elements.riskResults.hidden;
+  const stale = resultsShown
+    && riskState.lastAnalyzedId !== null
+    && String(riskState.selected?.camis ?? "") !== String(riskState.lastAnalyzedId);
+  elements.riskStale.hidden = !stale;
+  elements.riskResults.classList.toggle("is-stale", stale);
+  if (!stale) return;
+  elements.riskStaleText.textContent = `Your selection changed. This profile still shows ${riskState.lastAnalyzedName}.`;
+  elements.riskStaleButton.hidden = !riskState.selected;
 }
 
 function renderRiskSelection() {
   elements.riskSelected.replaceChildren();
   elements.riskButton.disabled = !riskState.selected;
+  updateRiskStale();
   if (!riskState.selected) {
     elements.riskSelected.append(
       createElement("p", "selection-placeholder", "Select one restaurant to calculate its profile."),
@@ -1098,7 +998,15 @@ function renderRiskProfile(body) {
   elements.riskErrorPanel.hidden = true;
   elements.riskResults.hidden = false;
   elements.riskAnnouncement.textContent = `Risk profile loaded for ${profile.dba || profile.camis}: score ${hasScore ? score : "unavailable"}.`;
+  riskState.lastAnalyzedName = profile.dba || profile.camis;
+  if (riskState.selected && String(riskState.selected.camis) === String(profile.camis)) {
+    riskState.selected = { ...riskState.selected, ...pickRestaurantFields(profile) };
+  }
+  recordRecentRestaurant(profile);
+  renderRiskSelection();
+  syncUrl("risk");
   elements.riskResults.scrollIntoView({ behavior: "smooth", block: "start" });
+  elements.riskResultsTitle.focus({ preventScroll: true });
 }
 
 function showRiskError(message) {
@@ -1115,6 +1023,7 @@ async function analyzeRisk() {
   }
   riskState.lastAnalyzedId = riskState.selected.camis;
   setRiskBusy(true);
+  setCanvasBusy(elements.riskResults, true);
   elements.riskPickerMessage.textContent = "Applying four back-tested components to the available evidence…";
   try {
     const url = new URL(functionUrl);
@@ -1128,7 +1037,82 @@ async function analyzeRisk() {
     elements.riskPickerMessage.textContent = "";
   } finally {
     setRiskBusy(false);
+    setCanvasBusy(elements.riskResults, false);
   }
+}
+
+function pickRestaurantFields(record) {
+  return {
+    camis: record.camis,
+    dba: record.dba,
+    boro: record.boro,
+    zipcode: record.zipcode,
+    cuisine_description: record.cuisine_description,
+  };
+}
+
+function setCanvasBusy(resultsElement, busy) {
+  const canvas = resultsElement.closest(".canvas");
+  if (busy) canvas.setAttribute("aria-busy", "true");
+  else canvas.removeAttribute("aria-busy");
+}
+
+/** Keep the address bar a shareable link to what is on screen. */
+function syncUrl(tool) {
+  const locationUrl = new URL(window.location.href);
+  locationUrl.searchParams.set("tool", tool);
+  const camis = tool === "comparison" && state.hasComparisonResults
+    ? state.lastComparedIds.join(",")
+    : tool === "risk" && !elements.riskResults.hidden && riskState.lastAnalyzedId
+      ? String(riskState.lastAnalyzedId)
+      : "";
+  if (camis) locationUrl.searchParams.set("camis", camis);
+  else locationUrl.searchParams.delete("camis");
+  window.history.replaceState({}, "", locationUrl);
+}
+
+let toastTimer = null;
+function showToast(message) {
+  window.clearTimeout(toastTimer);
+  elements.toast.textContent = message;
+  elements.toast.classList.add("is-visible");
+  toastTimer = window.setTimeout(() => elements.toast.classList.remove("is-visible"), 2400);
+}
+
+async function copyText(text, confirmation) {
+  try {
+    await navigator.clipboard.writeText(text);
+    showToast(confirmation);
+  } catch {
+    showToast("Copy failed. Select the text and copy it manually.");
+  }
+}
+
+function currentTool() {
+  return elements.toolTabs.find((tab) => tab.classList.contains("is-active"))?.dataset.tool ?? "comparison";
+}
+
+function isTyping(target) {
+  return target instanceof HTMLElement
+    && (target.isContentEditable || ["INPUT", "TEXTAREA", "SELECT"].includes(target.tagName));
+}
+
+/** Highlight the hovered restaurant's column so values can be read down a table. */
+function enableColumnHover(table) {
+  table.addEventListener("mouseover", (event) => {
+    const cell = event.target.closest("td, th");
+    if (!cell || !table.contains(cell)) return;
+    const column = cell.cellIndex;
+    if (table.dataset.hoverColumn === String(column)) return;
+    table.querySelectorAll(".is-column-hover").forEach((node) => node.classList.remove("is-column-hover"));
+    table.dataset.hoverColumn = String(column);
+    if (column < 1) return;
+    [...table.rows].forEach((row) => row.cells[column]?.classList.add("is-column-hover"));
+  });
+  table.addEventListener("mouseleave", () => {
+    delete table.dataset.hoverColumn;
+    table.querySelectorAll(".is-column-hover").forEach((node) => node.classList.remove("is-column-hover"));
+  });
 }
 
 reportGenerator = initReportGenerator({ functionUrl, requestJson, createElement });
@@ -1148,27 +1132,79 @@ neighborhoodTriage = initNeighborhoodTriage({
 elements.toolTabs.forEach((tab) => {
   tab.addEventListener("click", () => switchTool(tab.dataset.tool));
 });
-elements.riskSearch.addEventListener("input", () => {
-  window.clearTimeout(riskState.searchTimer);
-  riskState.searchTimer = window.setTimeout(runRiskSearch, 280);
-});
-elements.riskSearch.addEventListener("keydown", (event) => {
-  if (event.key === "Escape") closeRiskSearchResults();
-});
 elements.riskButton.addEventListener("click", analyzeRisk);
 elements.riskRetryButton.addEventListener("click", analyzeRisk);
 elements.riskChangeSelection.addEventListener("click", () => {
   elements.riskSearch.scrollIntoView({ behavior: "smooth", block: "center" });
   elements.riskSearch.focus({ preventScroll: true });
 });
+const comparisonSearch = attachRestaurantSearch({
+  input: elements.search,
+  results: elements.searchResults,
+  spinner: elements.searchSpinner,
+  functionUrl,
+  requestJson,
+  createElement,
+  isExcluded: (restaurant) => state.selected.some((selected) => selected.camis === restaurant.camis),
+  onSelect: selectRestaurant,
+  onMissingUrl: () => showError("The frontend is missing its Supabase project URL."),
+});
+attachRestaurantSearch({
+  input: elements.riskSearch,
+  results: elements.riskSearchResults,
+  spinner: elements.riskSearchSpinner,
+  functionUrl,
+  requestJson,
+  createElement,
+  isExcluded: (restaurant) => restaurant.camis === riskState.selected?.camis,
+  onSelect: selectRiskRestaurant,
+  onMissingUrl: () => showRiskError("The frontend is missing its Supabase project URL."),
+});
+
+elements.comparisonStaleButton.addEventListener("click", compareSelected);
+elements.riskStaleButton.addEventListener("click", analyzeRisk);
+elements.copyLinkButtons.forEach((button) => {
+  button.addEventListener("click", () => copyText(window.location.href, "Link copied. It reopens this exact result."));
+});
 document.addEventListener("click", (event) => {
-  if (!event.target.closest("#risk-tool .search-shell")) closeRiskSearchResults();
+  const copy = event.target.closest("[data-copy-value]");
+  if (copy) copyText(copy.dataset.copyValue, `Copied ${copy.dataset.copyValue}`);
+});
+[elements.metricsTable, elements.neighborhoodTable].forEach(enableColumnHover);
+
+// "/" jumps to the search box of the tool on screen.
+document.addEventListener("keydown", (event) => {
+  if (event.key !== "/" || event.metaKey || event.ctrlKey || event.altKey || isTyping(event.target)) return;
+  const target = {
+    comparison: elements.search,
+    risk: elements.riskSearch,
+    report: document.querySelector("#report-search"),
+    outdoor: document.querySelector("#outdoor-query"),
+  }[currentTool()];
+  if (!target) return;
+  event.preventDefault();
+  target.focus();
 });
 
 renderSelectedRestaurants();
 renderRiskSelection();
+comparisonSearch.close();
 
-const requestedTool = new URLSearchParams(window.location.search).get("tool");
+const params = new URLSearchParams(window.location.search);
+const requestedTool = params.get("tool");
 if (["comparison", "risk", "report", "outdoor"].includes(requestedTool)) {
   switchTool(requestedTool);
+}
+
+// Shared links: ?tool=comparison&camis=a,b reruns the comparison,
+// ?tool=risk&camis=a reruns the risk profile.
+const linkedCamis = parseCamisList(params.get("camis"), 4);
+if ((requestedTool ?? "comparison") === "comparison" && linkedCamis.length >= 2) {
+  state.selected = linkedCamis.map((camis) => ({ camis, dba: `CAMIS ${camis}` }));
+  renderSelectedRestaurants();
+  compareSelected();
+} else if (requestedTool === "risk" && linkedCamis.length >= 1) {
+  riskState.selected = { camis: linkedCamis[0], dba: `CAMIS ${linkedCamis[0]}` };
+  renderRiskSelection();
+  analyzeRisk();
 }

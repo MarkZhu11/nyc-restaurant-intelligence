@@ -86,6 +86,7 @@
                     aria-expanded="false"
                   >
                   <span id="search-spinner" class="spinner" hidden aria-label="Searching"></span>
+                  <kbd class="search-kbd" title="Press / to search" aria-hidden="true">/</kbd>
                 </div>
                 <div id="search-results" class="search-results" role="listbox" hidden></div>
               </div>
@@ -131,13 +132,21 @@
               <div class="results-heading">
                 <div>
                   <p class="step-label">Step 2 · Evidence</p>
-                  <h2 id="results-title">Comparison</h2>
+                  <h2 id="results-title" tabindex="-1">Comparison</h2>
                   <p id="data-version" class="data-version"></p>
                 </div>
-                <button id="change-selection" class="secondary-button" type="button">Change selection</button>
+                <div class="results-actions">
+                  <button class="secondary-button" type="button" data-copy-link>Copy link</button>
+                  <button id="change-selection" class="secondary-button" type="button">Change selection</button>
+                </div>
               </div>
 
               <div id="result-announcement" class="sr-only" aria-live="polite"></div>
+
+              <div id="comparison-stale" class="stale-banner" role="status" hidden>
+                <p id="comparison-stale-text"></p>
+                <button id="comparison-stale-button" class="primary-button" type="button">Update comparison</button>
+              </div>
 
               <section id="comparison-takeaways" class="takeaways" aria-live="polite" hidden></section>
 
@@ -270,6 +279,7 @@
                     aria-expanded="false"
                   >
                   <span id="risk-search-spinner" class="spinner" hidden aria-label="Searching"></span>
+                  <kbd class="search-kbd" title="Press / to search" aria-hidden="true">/</kbd>
                 </div>
                 <div id="risk-search-results" class="search-results" role="listbox" hidden></div>
               </div>
@@ -369,13 +379,21 @@
               <div class="results-heading">
                 <div>
                   <p class="step-label">Step 2 · Profile</p>
-                  <h2 id="risk-results-title">Inspection risk profile</h2>
+                  <h2 id="risk-results-title" tabindex="-1">Inspection risk profile</h2>
                   <p id="risk-data-version" class="data-version"></p>
                 </div>
-                <button id="risk-change-selection" class="secondary-button" type="button">Change restaurant</button>
+                <div class="results-actions">
+                  <button class="secondary-button" type="button" data-copy-link>Copy link</button>
+                  <button id="risk-change-selection" class="secondary-button" type="button">Change restaurant</button>
+                </div>
               </div>
 
               <div id="risk-announcement" class="sr-only" aria-live="polite"></div>
+
+              <div id="risk-stale" class="stale-banner" role="status" hidden>
+                <p id="risk-stale-text"></p>
+                <button id="risk-stale-button" class="primary-button" type="button">Analyze new selection</button>
+              </div>
 
               <div class="risk-hero">
                 <div class="risk-summary">
@@ -531,6 +549,7 @@
                     aria-expanded="false"
                   >
                   <span id="report-search-spinner" class="spinner" hidden aria-label="Searching"></span>
+                  <kbd class="search-kbd" title="Press / to search" aria-hidden="true">/</kbd>
                 </div>
                 <div id="report-search-results" class="search-results" role="listbox" hidden></div>
               </div>
@@ -807,6 +826,8 @@
         </div>
       </section>
     </main>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
     <footer class="site-footer">
       <p>NYC Restaurant Intelligence · Public administrative data, presented with explicit limits.</p>

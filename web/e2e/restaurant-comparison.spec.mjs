@@ -446,3 +446,74 @@ test("ranks one neighborhood and opens a restaurant from the list", async ({ pag
   }));
   expect(widths.scroll).toBe(widths.client);
 });
+
+test("picks restaurants with the keyboard and highlights the match", async ({ page }) => {
+  await installApiMock(page);
+  await page.goto("/");
+  const search = page.getByRole("searchbox", { name: /search by restaurant name/i });
+  await search.fill("joe");
+  await expect(page.locator("#search-results mark").first()).toHaveText("JOE");
+  await search.press("ArrowDown");
+  await expect(search).toHaveAttribute("aria-activedescendant", "search-results-option-0");
+  await search.press("Enter");
+  await expect(page.getByText("1 of 4 selected")).toBeVisible();
+  await expect(page.locator("#picker-message")).toHaveText("Add one more restaurant to compare.");
+
+  await search.fill("joe");
+  await expect(page.getByRole("option", { name: /JOE & PAT'S/i })).toBeVisible();
+  await search.press("Enter");
+  await expect(page.getByText("2 of 4 selected")).toBeVisible();
+  await expect(page.getByRole("button", { name: "Compare selected restaurants" })).toBeEnabled();
+
+  await search.fill("joe");
+  await expect(page.locator("#search-results")).toBeVisible();
+  await search.press("Escape");
+  await expect(page.locator("#search-results")).toBeHidden();
+});
+
+test("flags results as stale and keeps a shareable link", async ({ page }) => {
+  await installApiMock(page);
+  await page.goto("/");
+  await selectRestaurants(page);
+  await page.getByRole("button", { name: "Compare selected restaurants" }).click();
+  await expect(page.getByRole("heading", { name: "Comparison", exact: true })).toBeVisible();
+  await expect(page).toHaveURL(/tool=comparison&camis=50043922%2C50061281/);
+  await expect(page.locator("#comparison-stale")).toBeHidden();
+
+  await page.getByRole("button", { name: "Remove JOE & PAT'S" }).click();
+  await expect(page.locator("#comparison-stale")).toContainText("Your selection changed");
+  await expect(page.getByRole("button", { name: "Update comparison" })).toBeHidden();
+
+  const search = page.getByRole("searchbox", { name: /search by restaurant name/i });
+  await search.fill("joe");
+  await page.getByRole("option", { name: /JOE & PAT'S/i }).click();
+  await expect(page.locator("#comparison-stale")).toBeHidden();
+});
+
+test("reopens a comparison and a risk profile from a shared link", async ({ page }) => {
+  await installApiMock(page);
+  await page.goto("/?tool=comparison&camis=50043922,50061281");
+  await expect(page.getByRole("heading", { name: "Comparison", exact: true })).toBeVisible();
+  await expect(page.locator("#restaurant-cards").getByRole("heading", { name: "JOE & PAT'S" })).toBeVisible();
+  await expect(page.locator("#selected-restaurants")).toContainText("JOE & JOHN'S PIZZERIA");
+
+  await page.goto("/?tool=risk&camis=50043922");
+  await expect(page.locator("#risk-score-ring")).toHaveAttribute("aria-label", "Risk score 48 out of 100");
+  await expect(page.locator("#risk-selected")).toContainText("JOE & JOHN'S PIZZERIA");
+});
+
+test("offers recently viewed restaurants across tools", async ({ page }) => {
+  await installApiMock(page);
+  await page.goto("/");
+  const search = page.getByRole("searchbox", { name: /search by restaurant name/i });
+  await search.fill("joe");
+  await page.getByRole("option", { name: /JOE & JOHN'S PIZZERIA/i }).click();
+
+  await page.getByRole("button", { name: "Inspection risk analyzer" }).click();
+  const riskSearch = page.locator("#risk-search");
+  await page.locator("body").click({ position: { x: 5, y: 300 } });
+  await riskSearch.focus();
+  await expect(page.locator("#risk-search-results")).toContainText("Recently viewed on this device");
+  await page.getByRole("option", { name: /JOE & JOHN'S PIZZERIA/i }).click();
+  await expect(page.getByRole("button", { name: "Analyze inspection risk" })).toBeEnabled();
+});
