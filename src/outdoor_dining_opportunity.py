@@ -1,7 +1,7 @@
 """Outdoor Dining Opportunity Analyzer v1: run the production views on a local snapshot.
 
 The analysis logic lives in one place, the Supabase migration
-``supabase/migrations/20261124210000_outdoor_dining_opportunity.sql``. This module
+``supabase/migrations/20261124230000_outdoor_dining_opportunity.sql``. This module
 does not reimplement it. It starts a throwaway embedded PostgreSQL (``pgserver``),
 applies every migration, loads one validated transform snapshot and its enrichment
 bundle, and reads the same ``api_outdoor_dining_*`` views the Edge Function serves.
@@ -210,7 +210,7 @@ def summarize(uri: str, provenance: dict[str, Any], csv_dir: Path) -> dict[str, 
             connection,
             "select * from public.api_outdoor_dining_candidates "
             "where nta_penetration_tier = 'high' "
-            "order by nta_code, adoption_score desc nulls last, "
+            "order by nta_code, adoption_score desc nulls last, possible_same_site, "
             "nearby_outdoor_count_250m desc, dba",
         )
         kpi = {
@@ -301,7 +301,7 @@ def summarize(uri: str, provenance: dict[str, Any], csv_dir: Path) -> dict[str, 
     )
     return {
         "generated_at_utc": datetime.now(UTC).replace(microsecond=0).isoformat(),
-        "method": "supabase/migrations/20261124210000_outdoor_dining_opportunity.sql",
+        "method": "supabase/migrations/20261124230000_outdoor_dining_opportunity.sql",
         "provenance": provenance,
         "data_as_of_date": ntas[0]["data_as_of_date"] if ntas else None,
         "serving_timings": timings,

@@ -460,7 +460,7 @@ async function getRestaurantProfile(
 
 // Outdoor Dining Opportunity v1. Penetration tiers, candidates and the compliance
 // catalogue are all computed by the views in
-// 20261124210000_outdoor_dining_opportunity.sql; this layer only validates input.
+// 20261124230000_outdoor_dining_opportunity.sql; this layer only validates input.
 const NTA_CODE_PATTERN = /^[A-Z]{2}\d{4}$/;
 const OUTDOOR_CANDIDATE_LIMIT = 200;
 
@@ -543,7 +543,7 @@ async function getOutdoorCandidates(
       "compliance_checks_total",
     ].join(","),
     nta_code: `eq.${nta}`,
-    order: "adoption_score.desc.nullslast,nearby_outdoor_count_250m.desc,dba.asc",
+    order: "adoption_score.desc.nullslast,possible_same_site.asc,nearby_outdoor_count_250m.desc,dba.asc",
     limit: String(OUTDOOR_CANDIDATE_LIMIT),
   });
   const versionParams = new URLSearchParams({ select: "*", limit: "1" });

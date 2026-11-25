@@ -22,7 +22,7 @@ match. Both read service-role-only `security_invoker` views through the Edge Fun
 
 The portal page is `tools/restaurant/?tool=outdoor` (tab 05), with `&nta=<code>` deep links.
 
-## Definitions (single source: `supabase/migrations/20261124210000_outdoor_dining_opportunity.sql`)
+## Definitions (single source: `supabase/migrations/20261124230000_outdoor_dining_opportunity.sql`)
 
 | Term | Definition |
 |---|---|
@@ -125,6 +125,6 @@ in above-rate NTAs).
 
 ## Deploying
 
-1. Apply `20261124210000_outdoor_dining_opportunity.sql` (adds two tables, two indexes, three views).
+1. Apply `20261124230000_outdoor_dining_opportunity.sql` (adds two tables, two indexes, three views).
 2. Deploy the `restaurant-comparison` Edge Function.
 3. Rebuild and deploy the site bundle (`make trend-dashboard`).
