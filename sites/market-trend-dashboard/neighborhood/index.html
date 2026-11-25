@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Rank NYC neighborhoods for a new restaurant and find cuisines that similar neighborhoods have more of. Supply-side evidence only."
+    />
+    <title>Neighborhood Opportunity · Restaurant Intelligence</title>
+    <link rel="stylesheet" href="../../portal.css" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#ranking">Skip to the ranking</a>
+    <header class="appbar">
+      <a class="brand" href="../../index.html" aria-label="Restaurant Intelligence home">
+        <span class="brand-mark" aria-hidden="true">RI</span>
+        <span class="brand-name">Restaurant Intelligence <small>NYC</small></span>
+      </a>
+      <nav class="tool-switch" aria-label="Platform navigation">
+        <a class="tool-tab" href="../restaurant/index.html?tool=comparison"><span class="tool-tab-index" aria-hidden="true">01</span> Restaurant comparison</a>
+        <a class="tool-tab" href="../restaurant/index.html?tool=risk"><span class="tool-tab-index" aria-hidden="true">02</span> Inspection risk analyzer</a>
+        <a class="tool-tab" href="../restaurant/index.html?tool=report"><span class="tool-tab-index" aria-hidden="true">03</span> Customer report generator</a>
+        <a class="tool-tab" href="../market-trends/index.html"><span class="tool-tab-index" aria-hidden="true">04</span> Market trends</a>
+        <a class="tool-tab" href="../restaurant/index.html?tool=outdoor"><span class="tool-tab-index" aria-hidden="true">05</span> Outdoor dining</a>
+        <a class="tool-tab is-active" href="./index.html" aria-current="page"><span class="tool-tab-index" aria-hidden="true">06</span> Neighborhood opportunity</a>
+      </nav>
+      <span class="appbar-link" id="data-source">Loading…</span>
+    </header>
+
+    <main class="no-shell">
+      <section class="no-head" aria-labelledby="page-title">
+        <p class="kicker">06 · Neighborhood opportunity · Location + cuisine gap · v1</p>
+        <h1 id="page-title">Where is there room for a new restaurant?</h1>
+        <p class="no-lede">
+          Ranks 197 residential NYC neighborhoods (2020 NTAs) on resident market size, household
+          income and how many restaurants already serve each resident. Pick a cuisine to see where
+          demographically similar neighborhoods have more of it than this one does.
+        </p>
+        <p class="no-warning" role="note">
+          <strong>Supply only.</strong> No rent, foot traffic, reviews or search demand yet. A gap
+          means fewer restaurants than similar neighborhoods, not proven demand.
+          <span id="backtest-note"></span>
+        </p>
+      </section>
+
+      <div class="no-layout">
+        <aside class="no-rail" aria-label="Inputs">
+          <form id="controls" class="no-controls">
+            <fieldset>
+              <legend>Target cuisine</legend>
+              <label class="no-field">
+                <span>Cuisine (optional)</span>
+                <select id="cuisine-select">
+                  <option value="">Any cuisine</option>
+                </select>
+              </label>
+              <label class="no-field" id="cuisine-weight-field" hidden>
+                <span>Cuisine gap weight <output id="cuisine-weight-out">40</output></span>
+                <input id="cuisine-weight" type="range" min="0" max="100" step="5" value="40" />
+              </label>
+            </fieldset>
+            <fieldset>
+              <legend>Borough</legend>
+              <label class="no-field">
+                <span>Show</span>
+                <select id="borough-select">
+                  <option value="">All boroughs</option>
+                </select>
+              </label>
+            </fieldset>
+            <fieldset>
+              <legend>Weights</legend>
+              <div id="weight-sliders"></div>
+              <button type="button" class="no-reset" id="reset-weights">Reset to defaults</button>
+            </fieldset>
+          </form>
+          <dl class="no-stamp" id="provenance"></dl>
+        </aside>
+
+        <section class="no-canvas" aria-live="polite">
+          <div class="no-canvas-head">
+            <h2 id="ranking-title">Ranking</h2>
+            <p id="ranking-sub" class="no-sub"></p>
+          </div>
+          <div class="table-scroll">
+            <table class="no-table" id="ranking">
+              <thead>
+                <tr>
+                  <th scope="col" class="num">#</th>
+                  <th scope="col">Neighborhood</th>
+                  <th scope="col" class="score-col">Score</th>
+                  <th scope="col" class="num">Residents</th>
+                  <th scope="col" class="num">Income*</th>
+                  <th scope="col" class="num">Rest. / 1k</th>
+                  <th scope="col" id="gap-col-head">Top supply gaps</th>
+                </tr>
+              </thead>
+              <tbody id="ranking-body"></tbody>
+            </table>
+          </div>
+          <p class="no-foot">
+            * Income is the population-weighted mean of tract median household incomes
+            (approximation). Score = weighted average of each factor's percentile among the 197
+            neighborhoods, 0–100.
+          </p>
+
+          <article class="no-detail" id="detail" hidden aria-labelledby="detail-title">
+            <header>
+              <p class="kicker" id="detail-kicker"></p>
+              <h2 id="detail-title"></h2>
+              <p class="no-sub" id="detail-sub"></p>
+            </header>
+            <div class="no-detail-grid">
+              <section>
+                <h3>Why it ranks here</h3>
+                <ul class="no-bars" id="detail-factors"></ul>
+              </section>
+              <section>
+                <h3>Cuisines similar neighborhoods have more of</h3>
+                <table class="no-table compact">
+                  <thead>
+                    <tr>
+                      <th scope="col">Cuisine</th>
+                      <th scope="col" class="num">Here</th>
+                      <th scope="col" class="num">At peer rate</th>
+                      <th scope="col" class="num">Peers with it</th>
+                    </tr>
+                  </thead>
+                  <tbody id="detail-gaps"></tbody>
+                </table>
+                <p class="no-sub" id="detail-gap-empty" hidden>
+                  No cuisine meets the gap rule here (at least 60% of peers have it, at least 2
+                  expected, and this neighborhood has at most 75% of the peer rate).
+                </p>
+              </section>
+            </div>
+            <section>
+              <h3>Compared with these 15 similar neighborhoods</h3>
+              <p class="no-sub">
+                Matched on income, poverty, renting, education, commuting and population density
+                (ACS 2024). Ethnic composition is not used.
+              </p>
+              <ul class="no-peers" id="detail-peers"></ul>
+            </section>
+          </article>
+
+          <section class="no-limits" aria-labelledby="limits-title">
+            <h2 id="limits-title">Limits of this version</h2>
+            <ul id="limitations"></ul>
+          </section>
+        </section>
+      </div>
+    </main>
+    <script src="./runtime-config.js"></script>
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>

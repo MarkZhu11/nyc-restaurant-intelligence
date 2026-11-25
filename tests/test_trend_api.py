@@ -113,7 +113,7 @@ def test_unified_site_routes_every_tool(tmp_path: Path) -> None:
     destination = tmp_path / "site"
     result = build_unified_site(destination)
     home = (destination / "index.html").read_text(encoding="utf-8")
-    assert result["tools"] == ["comparison", "risk", "report", "market-trends"]
+    assert result["tools"] == ["comparison", "risk", "report", "market-trends", "neighborhood"]
     assert "Restaurant Intelligence" in home
     assert "tools/restaurant/index.html?tool=comparison" in home
     assert "tools/restaurant/index.html?tool=risk" in home
@@ -122,4 +122,6 @@ def test_unified_site_routes_every_tool(tmp_path: Path) -> None:
     assert not (destination / "architecture.html").exists()
     assert (destination / "tools" / "restaurant" / "app.js").is_file()
     assert (destination / "tools" / "market-trends" / "app.js").is_file()
+    assert (destination / "tools" / "neighborhood" / "lib" / "opportunity.mjs").is_file()
+    assert "tools/neighborhood/index.html" in home
     assert not (destination / "tools" / "restaurant" / "tests").exists()

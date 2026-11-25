@@ -1,0 +1,82 @@
+{
+  "version": 1,
+  "target_user": "Someone planning to open a new restaurant in NYC (assumed; pending mentor confirmation).",
+  "eligibility": {
+    "residential_nta_type": "0",
+    "min_population": 5000,
+    "min_income_population_coverage": 0.5
+  },
+  "factors": [
+    {
+      "id": "population",
+      "label": "Resident population",
+      "label_zh": "常住人口",
+      "direction": "higher_is_better",
+      "default_weight": 30,
+      "unit": "people",
+      "description": "ACS 2024 5-year population summed from census tracts. A proxy for the size of the local resident market."
+    },
+    {
+      "id": "median_income_approx",
+      "label": "Household income (approx.)",
+      "label_zh": "家庭收入（近似）",
+      "direction": "higher_is_better",
+      "default_weight": 30,
+      "unit": "USD",
+      "description": "Population-weighted mean of tract median household incomes. This is an approximation, not the NTA median; ACS top-codes tract medians at 250,001."
+    },
+    {
+      "id": "restaurants_per_1000",
+      "label": "Restaurant density",
+      "label_zh": "餐厅密度",
+      "direction": "lower_is_better",
+      "default_weight": 40,
+      "unit": "restaurants per 1,000 residents",
+      "description": "DOHMH-permitted restaurants matched to the NTA per 1,000 residents. Lower density means less existing supply per resident (supply headroom), not proven unmet demand."
+    },
+    {
+      "id": "walk_transit_share",
+      "label": "Walk + transit commuters",
+      "label_zh": "步行和公交通勤占比",
+      "direction": "higher_is_better",
+      "default_weight": 0,
+      "unit": "share of resident workers",
+      "description": "Share of resident workers who walk or take transit to work. A weak street-activity proxy about residents; it is not foot traffic. Off by default."
+    },
+    {
+      "id": "recent_openings_per_1000",
+      "label": "Recent openings",
+      "label_zh": "近一年新开店",
+      "direction": "higher_is_better",
+      "default_weight": 0,
+      "unit": "new restaurants per 1,000 residents, last 12 months",
+      "description": "Restaurants whose first DOHMH inspection fell in the last 12 months, per 1,000 residents. Shows where other operators are choosing to open (market activity); it also means more new competition. Off by default."
+    }
+  ],
+  "peers": {
+    "k": 15,
+    "features": [
+      "log_median_income_approx",
+      "poverty_rate",
+      "renter_share",
+      "bachelors_or_higher_share",
+      "public_transit_share",
+      "walk_share",
+      "log_population_density"
+    ]
+  },
+  "gaps": {
+    "min_peer_presence": 0.6,
+    "min_expected": 2.0,
+    "max_observed_ratio": 0.75,
+    "top_n": 5,
+    "excluded_cuisines": [
+      "Other",
+      "Not Listed/Not Applicable",
+      "Bottled Beverages"
+    ]
+  },
+  "backtest": {
+    "holdout_days": 365
+  }
+}

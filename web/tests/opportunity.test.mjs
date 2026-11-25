@@ -1,0 +1,93 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+
+import {
+  CUISINE_FACTOR_ID,
+  cuisinePercentiles,
+  defaultWeights,
+  formatMoney,
+  gapPhrase,
+  percentileRanks,
+  rankNeighborhoods,
+  weightShares,
+} from "../../sites/market-trend-dashboard/neighborhood/lib/opportunity.mjs";
+
+const report = {
+  factors: [
+    { id: "population", default_weight: 50 },
+    { id: "restaurants_per_1000", default_weight: 50 },
+  ],
+  nta_order: ["A", "B", "C"],
+  neighborhoods: [
+    { nta_code: "A", borough: "Queens", percentiles: { population: 1, restaurants_per_1000: 0 } },
+    { nta_code: "B", borough: "Bronx", percentiles: { population: 0.5, restaurants_per_1000: 1 } },
+    { nta_code: "C", borough: "Queens", percentiles: { population: 0, restaurants_per_1000: 0.5 } },
+  ],
+  cuisine_matrix: {
+    Thai: {
+      observed: [0, 5, 1],
+      expected: [4, 4, 1.5],
+      headroom: [1, -0.25, null],
+      is_gap: [true, false, false],
+    },
+  },
+};
+
+test("percentile ranks share ties and keep nulls", () => {
+  assert.deepEqual(percentileRanks([3, 1, 2]), [1, 0, 0.5]);
+  assert.deepEqual(percentileRanks([1, 1, 2]), [0.25, 0.25, 1]);
+  assert.deepEqual(percentileRanks([null, 5]), [null, 1]);
+});
+
+test("weights normalize and refuse all-zero", () => {
+  assert.deepEqual(weightShares({ a: 1, b: 3 }), { a: 0.25, b: 0.75 });
+  assert.equal(weightShares({ a: 0, b: 0 }), null);
+});
+
+test("default weights rank like the Python artifact", () => {
+  const ranked = rankNeighborhoods(report, defaultWeights(report));
+  assert.deepEqual(
+    ranked.map((row) => [row.nta_code, row.score]),
+    [
+      ["B", 75],
+      ["A", 50],
+      ["C", 25],
+    ],
+  );
+  assert.deepEqual(
+    ranked.map((row) => row.rank),
+    [1, 2, 3],
+  );
+});
+
+test("a target cuisine adds headroom and peers-lack-it scores zero", () => {
+  assert.deepEqual(cuisinePercentiles(report, "Thai"), [1, 0, 0]);
+  const ranked = rankNeighborhoods(report, defaultWeights(report), {
+    cuisine: "Thai",
+    cuisineWeight: 100,
+  });
+  assert.equal(ranked[0].nta_code, "A");
+  assert.equal(ranked[0].percentiles[CUISINE_FACTOR_ID], 1);
+  assert.equal(ranked[0].cell.isGap, true);
+});
+
+test("borough filter keeps city-wide ranks", () => {
+  const ranked = rankNeighborhoods(report, defaultWeights(report), { borough: "Queens" });
+  assert.deepEqual(
+    ranked.map((row) => [row.nta_code, row.rank]),
+    [
+      ["A", 2],
+      ["C", 3],
+    ],
+  );
+});
+
+test("formatting is stable product language", () => {
+  assert.equal(formatMoney(105451), "$105k");
+  assert.equal(formatMoney(null), "—");
+  assert.equal(
+    gapPhrase({ observed: 1, expected: 3.9, headroom: 0.7 }),
+    "1 here vs 3.9 at peer rate",
+  );
+  assert.equal(gapPhrase({ observed: 1, expected: 0.2, headroom: null }), "1 here · peers rarely have it");
+});
