@@ -500,6 +500,40 @@ async function getOutdoorOverview(
   return jsonResponse({ dataVersion: versions[0] ?? null, ntas, complianceChecks });
 }
 
+const OUTDOOR_CANDIDATE_COLUMNS = [
+  "camis",
+  "dba",
+  "address",
+  "zipcode",
+  "cuisine_description",
+  "not_yet_inspected",
+  "latest_inspection_date",
+  "latest_action",
+  "latest_grade",
+  "days_since_last_inspection",
+  "nearby_outdoor_count_100m",
+  "nearby_outdoor_count_250m",
+  "nearest_outdoor_meters",
+  "same_cuisine_nta_restaurant_count",
+  "same_cuisine_nta_outdoor_count",
+  "same_cuisine_nta_outdoor_share",
+  "cuisine_city_outdoor_rate",
+  "city_penetration",
+  "restaurants_at_address",
+  "shared_address_venue",
+  "possible_same_site",
+  "stale_record",
+  "adoption_score",
+  "adoption_band",
+  "score_components",
+  "score_version",
+  "compliance_status",
+  "compliance_checks_assessed",
+  "compliance_checks_total",
+];
+const OUTDOOR_CANDIDATE_ORDER =
+  "adoption_score.desc.nullslast,possible_same_site.asc,nearby_outdoor_count_250m.desc,dba.asc";
+
 async function getOutdoorCandidates(
   requestUrl: URL,
   environment: { projectUrl: string; serviceRoleKey: string },
@@ -510,60 +544,69 @@ async function getOutdoorCandidates(
   }
 
   const ntaParams = new URLSearchParams({ select: "*", nta_code: `eq.${nta}`, limit: "1" });
-  const candidateParams = new URLSearchParams({
-    select: [
-      "camis",
-      "dba",
-      "address",
-      "zipcode",
-      "cuisine_description",
-      "not_yet_inspected",
-      "latest_inspection_date",
-      "latest_action",
-      "latest_grade",
-      "days_since_last_inspection",
-      "nearby_outdoor_count_100m",
-      "nearby_outdoor_count_250m",
-      "nearest_outdoor_meters",
-      "same_cuisine_nta_restaurant_count",
-      "same_cuisine_nta_outdoor_count",
-      "same_cuisine_nta_outdoor_share",
-      "cuisine_city_outdoor_rate",
-      "city_penetration",
-      "restaurants_at_address",
-      "shared_address_venue",
-      "possible_same_site",
-      "stale_record",
-      "adoption_score",
-      "adoption_band",
-      "score_components",
-      "score_version",
-      "compliance_status",
-      "compliance_checks_assessed",
-      "compliance_checks_total",
-    ].join(","),
-    nta_code: `eq.${nta}`,
-    order: "adoption_score.desc.nullslast,possible_same_site.asc,nearby_outdoor_count_250m.desc,dba.asc",
-    limit: String(OUTDOOR_CANDIDATE_LIMIT),
-  });
+  const candidateParams = (extraColumns: string[]) =>
+    new URLSearchParams({
+      select: [...OUTDOOR_CANDIDATE_COLUMNS, ...extraColumns].join(","),
+      nta_code: `eq.${nta}`,
+      order: OUTDOOR_CANDIDATE_ORDER,
+      limit: String(OUTDOOR_CANDIDATE_LIMIT),
+    });
   const versionParams = new URLSearchParams({ select: "*", limit: "1" });
 
-  const [ntas, candidates, versions] = await Promise.all([
+  // The mart is a precomputed copy of api_outdoor_dining_candidates (migration
+  // 20261125040000); the live view is too slow for the largest NTAs in production.
+  const [ntas, precomputed, versions] = await Promise.all([
     fetchView("api_outdoor_dining_nta", ntaParams, environment),
-    fetchView("api_outdoor_dining_candidates", candidateParams, environment),
+    // A missing or unreadable mart falls back to the live view below.
+    fetchView(
+      "mart_outdoor_dining_candidates",
+      candidateParams(["snapshot_id", "enrichment_id", "refreshed_at_utc"]),
+      environment,
+    ).catch(() => null),
     fetchView("api_data_version", versionParams, environment),
   ]);
 
-  if (!ntas[0]) {
+  const ntaRow = ntas[0];
+  if (!ntaRow) {
     throw new ApiError(404, "This neighborhood has no restaurants in the current snapshot.");
+  }
+
+  let candidates: JsonRecord[];
+  let candidateSource = "precomputed";
+  let candidatesRefreshedAt: unknown = precomputed?.[0]?.refreshed_at_utc ?? null;
+  if (precomputed === null || !martMatchesNta(ntaRow, precomputed)) {
+    candidates = await fetchView(
+      "api_outdoor_dining_candidates",
+      candidateParams([]),
+      environment,
+    );
+    candidateSource = "live";
+    candidatesRefreshedAt = null;
+  } else {
+    candidates = precomputed.map(
+      ({ snapshot_id: _s, enrichment_id: _e, refreshed_at_utc: _r, ...row }) => row,
+    );
   }
 
   return jsonResponse({
     dataVersion: versions[0] ?? null,
-    nta: ntas[0],
+    nta: ntaRow,
     candidates,
     candidateLimit: OUTDOOR_CANDIDATE_LIMIT,
+    candidateSource,
+    candidatesRefreshedAt,
   });
+}
+
+// The mart is usable when it was built from the same snapshot and enrichment as the
+// live NTA row, and holds rows for this NTA whenever the NTA has candidates.
+function martMatchesNta(ntaRow: JsonRecord, rows: JsonRecord[]): boolean {
+  if (rows.length === 0) {
+    return Number(ntaRow.candidate_count ?? 0) === 0;
+  }
+  return rows.every((row) =>
+    row.snapshot_id === ntaRow.snapshot_id && row.enrichment_id === ntaRow.enrichment_id
+  );
 }
 
 Deno.serve(async (request: Request): Promise<Response> => {
