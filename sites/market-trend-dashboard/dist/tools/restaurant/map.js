@@ -197,6 +197,7 @@ export function createMap(container, { view = MANHATTAN_VIEW, ariaLabel = "Map" 
       state.ntaLayer = L.geoJSON(boundaries, { style: styleFor, onEachFeature: bindNtaEvents }).addTo(map);
       state.pinLayer = L.layerGroup().addTo(map);
       state.map = map;
+      canvas.leafletMap = map; // exposed for tests and debugging
       state.boundaries = boundaries;
       status.remove();
       // Hidden tool views have zero size; recompute when the container appears or resizes.
