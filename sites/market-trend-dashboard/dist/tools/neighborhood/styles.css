@@ -375,3 +375,8 @@ main.no-shell {
 .no-field[hidden] {
   display: none;
 }
+
+/* Opportunity map (shared map styles come from ../restaurant/viz.css). */
+.no-map-section { margin: 0 0 1.5rem; }
+.no-map-section h3 { margin: 0 0 .25rem; font-size: 15px; }
+.no-map-section .no-sub { margin: 0 0 .75rem; }

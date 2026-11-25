@@ -8,6 +8,7 @@ const configs = {
     sections: [
       { id: "summary", label: "Executive summary" },
       { id: "snapshot", label: "Current snapshot" },
+      { id: "location", label: "Location map" },
       { id: "drivers", label: "Explainable risk drivers" },
       { id: "history", label: "Recent inspection history" },
       { id: "patterns", label: "Repeated violation evidence" },
@@ -22,6 +23,7 @@ const configs = {
     limitation: "Comparisons are descriptive. Different inspection programs and inspection dates can limit direct interpretation.",
     sections: [
       { id: "summary", label: "Executive summary" },
+      { id: "location", label: "Location map" },
       { id: "inspection", label: "Inspection comparison" },
       { id: "neighborhood", label: "Neighborhood market comparison" },
       { id: "patterns", label: "Repeated violation evidence" },
@@ -36,6 +38,7 @@ const configs = {
     sections: [
       { id: "summary", label: "Executive summary" },
       { id: "market", label: "Market snapshot" },
+      { id: "location", label: "Neighborhood map" },
       { id: "demographics", label: "Population and commute context" },
       { id: "anchor", label: "Anchor restaurant context" },
       { id: "boundaries", label: "Interpretation boundaries" },

@@ -1,0 +1,707 @@
+/*
+ * Maps and charts shared by every tool (map.js, charts.js).
+ * Uses the tokens from styles.css :root; the Market Trends and Neighborhood
+ * pages load this file from ../restaurant/viz.css and define the same tokens.
+ */
+
+/* ── Map frame ───────────────────────────────────────────── */
+
+.map-frame {
+  position: relative;
+  /* Leaflet panes use z-index up to 1000; keep them under the sticky app bar. */
+  isolation: isolate;
+  z-index: 0;
+  height: 380px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg, 10px);
+  background: #e9ece7;
+}
+
+.map-frame-short { height: 300px; }
+.map-frame-tall { height: 460px; }
+
+.ri-map-canvas {
+  position: absolute;
+  inset: 0;
+  background: #e9ece7;
+  font: inherit;
+}
+
+.ri-map-status {
+  position: absolute;
+  inset: auto 12px 12px 12px;
+  z-index: 1;
+  margin: 0;
+  color: var(--muted);
+  font-size: 12.5px;
+}
+
+.ri-map-status.is-error {
+  inset: 50% 16px auto;
+  transform: translateY(-50%);
+  color: var(--ink-2);
+  text-align: center;
+}
+
+.ri-map .leaflet-container {
+  font-family: var(--sans);
+  background: #e9ece7;
+}
+
+.ri-map .leaflet-control-attribution {
+  color: var(--muted);
+  font-size: 10px;
+  background: rgb(255 255 255 / 0.82);
+}
+
+.ri-map .leaflet-control-attribution a {
+  color: var(--ink-2);
+}
+
+.ri-map .leaflet-bar a {
+  color: var(--ink);
+}
+
+.ri-map .leaflet-interactive:focus-visible {
+  outline: 2px solid var(--accent);
+}
+
+/* Numbered pin (divIcon). --pin is set per pin from JS. */
+.map-pin-wrap {
+  background: none;
+  border: 0;
+}
+
+.map-pin {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border: 2px solid #ffffff;
+  border-radius: 50%;
+  color: #ffffff;
+  background: var(--pin, var(--ink));
+  box-shadow: 0 1px 4px rgb(19 29 25 / 0.35);
+  font: 700 11.5px/1 var(--mono);
+}
+
+.ri-map-tooltip {
+  padding: 6px 8px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius, 6px);
+  color: var(--ink);
+  background: var(--surface);
+  box-shadow: 0 4px 14px rgb(19 29 25 / 0.12);
+  font: 12px/1.35 var(--sans);
+}
+
+.map-tooltip {
+  display: grid;
+  gap: 1px;
+  max-width: 260px;
+  white-space: normal;
+}
+
+.map-tooltip small {
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 10.5px;
+}
+
+.map-tooltip span {
+  margin-top: 2px;
+  color: var(--ink-2);
+}
+
+.ri-map .leaflet-popup-content-wrapper {
+  border-radius: var(--radius, 6px);
+  box-shadow: 0 6px 20px rgb(19 29 25 / 0.16);
+}
+
+.ri-map .leaflet-popup-content {
+  margin: 10px 12px;
+  font: 12.5px/1.4 var(--sans);
+}
+
+.map-popup {
+  display: grid;
+  gap: 2px;
+  min-width: 180px;
+  max-width: 260px;
+}
+
+.map-popup-title {
+  color: var(--ink);
+  font-size: 13px;
+}
+
+.map-popup-line {
+  color: var(--ink-2);
+}
+
+.map-popup-action {
+  justify-self: start;
+  margin-top: 6px;
+  padding: 4px 10px;
+  border: 1px solid var(--accent);
+  border-radius: var(--radius, 6px);
+  color: var(--accent);
+  background: var(--surface);
+  font: 600 12px var(--sans);
+  cursor: pointer;
+}
+
+.map-popup-action:hover {
+  color: #ffffff;
+  background: var(--accent);
+}
+
+/* ── Map side panels, notes and legends ─────────────────── */
+
+.map-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 240px;
+  gap: 16px;
+  align-items: start;
+}
+
+.map-side {
+  display: grid;
+  gap: 14px;
+}
+
+.map-side-list {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.map-side-item {
+  display: grid;
+  grid-template-columns: 20px minmax(0, 1fr);
+  column-gap: 8px;
+  width: 100%;
+  padding: 8px 10px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius, 6px);
+  color: var(--ink);
+  background: var(--surface);
+  text-align: left;
+  font: inherit;
+  cursor: pointer;
+}
+
+.map-side-item:hover:not(:disabled) {
+  border-color: var(--series, var(--line-strong));
+}
+
+.map-side-item:disabled {
+  cursor: default;
+  opacity: 0.7;
+}
+
+.map-side-item strong {
+  overflow: hidden;
+  font-size: 13px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.map-side-item small {
+  grid-column: 2;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.map-side-heading {
+  margin: 0 0 4px;
+  color: var(--muted);
+  font: 600 11px var(--mono);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.map-distances {
+  display: grid;
+  gap: 2px;
+  margin: 0;
+}
+
+.map-distances div {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 3px 0;
+  border-bottom: 1px dashed var(--line);
+  font-size: 12.5px;
+}
+
+.map-distances dt {
+  color: var(--ink-2);
+  font-family: var(--mono);
+}
+
+.map-distances dd {
+  margin: 0;
+  color: var(--ink);
+}
+
+.map-side-note,
+.map-note {
+  margin: 8px 0 0;
+  color: var(--muted);
+  font-size: 12.5px;
+}
+
+.map-legend-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 28px;
+  margin-top: 10px;
+}
+
+.map-legend {
+  display: grid;
+  gap: 4px;
+  font-size: 12px;
+}
+
+.map-legend-title {
+  color: var(--ink-2);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.map-legend-items {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.map-legend-items li {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--ink-2);
+  font-family: var(--mono);
+  font-size: 11px;
+}
+
+.map-legend-swatch {
+  display: inline-block;
+  width: 18px;
+  height: 12px;
+  border: 1px solid rgb(19 29 25 / 0.12);
+  border-radius: 2px;
+  background: var(--swatch);
+}
+
+.map-legend-shape-dot .map-legend-swatch,
+.map-legend-shape-pin .map-legend-swatch {
+  width: 12px;
+  height: 12px;
+  border: 2px solid #ffffff;
+  border-radius: 50%;
+  box-shadow: 0 0 0 1px rgb(19 29 25 / 0.2);
+}
+
+.map-legend-note {
+  color: var(--muted);
+  font-size: 11.5px;
+}
+
+/* Tool-specific placements */
+
+.empty-map {
+  margin-top: 22px;
+}
+
+.empty-map .map-frame {
+  height: 420px;
+}
+
+.triage-bands-block {
+  margin: 14px 0 16px;
+}
+
+.triage-map-block {
+  margin: 0 0 18px;
+}
+
+.outdoor-map-section {
+  margin-bottom: 18px;
+  padding: 18px 20px 16px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg, 10px);
+  background: var(--surface);
+}
+
+.outdoor-map-section .subsection-heading {
+  margin-bottom: 12px;
+}
+
+/* ── Charts ──────────────────────────────────────────────── */
+
+.viz-multiples {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 14px;
+}
+
+.viz-panel {
+  margin: 0;
+  padding: 12px 14px 10px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius, 6px);
+  background: var(--surface);
+}
+
+.viz-panel-title {
+  display: grid;
+  gap: 1px;
+  margin-bottom: 10px;
+}
+
+.viz-panel-title strong {
+  font-size: 13px;
+}
+
+.viz-panel-title small {
+  color: var(--muted);
+  font-size: 11.5px;
+}
+
+.viz-bars {
+  display: grid;
+  gap: 7px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.viz-multiples-wrap {
+  margin-bottom: 14px;
+}
+
+.viz-series-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 18px;
+  margin: 0 0 12px;
+  padding: 0;
+  list-style: none;
+}
+
+.viz-series-legend li {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--ink-2);
+  font-size: 12.5px;
+  font-weight: 600;
+}
+
+.viz-bar-row {
+  display: grid;
+  grid-template-columns: 18px minmax(0, 1fr) 112px;
+  gap: 8px;
+  align-items: center;
+}
+
+.viz-bar-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+
+.viz-bar-label .column-marker {
+  width: 17px;
+  height: 17px;
+  font-size: 10px;
+}
+
+.viz-bar-name {
+  overflow: hidden;
+  color: var(--ink-2);
+  font-size: 12px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.viz-bar-track {
+  position: relative;
+  height: 12px;
+  border-radius: 0 4px 4px 0;
+  background: var(--surface-3);
+}
+
+.viz-bar-fill {
+  position: absolute;
+  inset: 0 auto 0 0;
+  border-radius: 0 4px 4px 0;
+  background: var(--series, var(--accent));
+}
+
+.viz-bar-fill.is-missing {
+  display: none;
+}
+
+.viz-bar-value {
+  min-width: 0;
+  color: var(--ink);
+  font: 600 12px var(--mono);
+  text-align: right;
+  white-space: nowrap;
+}
+
+.viz-best {
+  color: var(--muted);
+  font-weight: 400;
+}
+
+/* Stacked distribution bar (risk bands) */
+
+.viz-stack {
+  margin: 0;
+}
+
+.viz-stack-bar {
+  display: flex;
+  gap: 2px;
+  height: 26px;
+  overflow: hidden;
+  border-radius: 4px;
+  background: var(--surface-3);
+}
+
+.viz-stack-segment {
+  display: grid;
+  place-items: center;
+  min-width: 2px;
+  color: #ffffff;
+  background: var(--muted);
+  font: 700 11.5px var(--mono);
+}
+
+.viz-stack-empty {
+  align-self: center;
+  padding: 0 10px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.tone-positive { background: var(--positive); }
+.tone-watch { background: var(--watch); }
+.tone-warning { background: var(--warning); }
+.tone-negative { background: var(--negative); }
+
+.viz-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  margin: 8px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.viz-legend li {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--ink-2);
+  font-size: 12px;
+}
+
+.viz-legend-swatch {
+  width: 11px;
+  height: 11px;
+  border-radius: 2px;
+}
+
+/* Score history (report) */
+
+.viz-history {
+  --series: var(--accent);
+  margin: 0 0 12px;
+}
+
+.viz-history-chart {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 240px;
+}
+
+/* Diverging bars (market trend signals) */
+
+.viz-diverging {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.viz-diverging-row {
+  display: grid;
+  grid-template-columns: minmax(120px, 0.8fr) minmax(0, 1.6fr) minmax(90px, auto);
+  gap: 12px;
+  align-items: center;
+}
+
+.viz-diverging-label {
+  color: var(--ink-2);
+  font-size: 13px;
+}
+
+.viz-diverging-track {
+  position: relative;
+  height: 16px;
+  border-radius: 3px;
+  background: linear-gradient(to right, transparent calc(50% - 0.5px), var(--line-strong) calc(50% - 0.5px), var(--line-strong) calc(50% + 0.5px), transparent calc(50% + 0.5px)), var(--surface-2);
+}
+
+.viz-diverging-fill {
+  position: absolute;
+  top: 2px;
+  bottom: 2px;
+}
+
+.viz-diverging-fill.is-up {
+  left: 50%;
+  border-radius: 0 3px 3px 0;
+  background: var(--accent);
+}
+
+.viz-diverging-fill.is-down {
+  right: 50%;
+  border-radius: 3px 0 0 3px;
+  background: var(--warning);
+}
+
+.viz-diverging-unknown {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: var(--faint);
+  font: 11px var(--mono);
+}
+
+.viz-diverging-value {
+  color: var(--ink);
+  font: 600 12px var(--mono);
+  text-align: right;
+}
+
+/* ── Print-safe locator map (report) ─────────────────────── */
+
+.report-map {
+  margin: 8px 0 6px;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid #dfe1da;
+  border-radius: 6px;
+  background: #f6f6f2;
+}
+
+.report-map-status {
+  margin: 0;
+  padding: 32px 16px;
+  color: var(--muted);
+  font-size: 12.5px;
+  text-align: center;
+}
+
+.report-map-caption {
+  color: var(--muted);
+  font-size: 11.5px;
+}
+
+.locator-map {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 420px;
+}
+
+.locator-nta {
+  fill: #ffffff;
+  stroke: #b9beb6;
+  stroke-width: 0.8;
+}
+
+.locator-nta.is-context {
+  fill: #eeeee8;
+  stroke: #d6d8d1;
+}
+
+.locator-nta.is-focus {
+  fill: #cfe3d8;
+  stroke: #0f5b45;
+  stroke-width: 1.8;
+}
+
+.locator-nta-label {
+  fill: var(--ink-2);
+  font: 600 11px var(--sans);
+  paint-order: stroke;
+  stroke: #ffffff;
+  stroke-width: 3px;
+}
+
+.locator-point circle {
+  stroke: #ffffff;
+  stroke-width: 2.5;
+}
+
+.locator-point text {
+  fill: #ffffff;
+  font: 700 11px var(--mono);
+}
+
+/* ── Responsive ─────────────────────────────────────────── */
+
+@media (max-width: 900px) {
+  .map-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .map-frame,
+  .map-frame-tall,
+  .empty-map .map-frame {
+    height: 340px;
+  }
+
+  .map-frame-short {
+    height: 260px;
+  }
+
+  .viz-diverging-row {
+    grid-template-columns: 1fr auto;
+  }
+
+  .viz-diverging-track {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+}
+
+@media print {
+  .map-frame {
+    break-inside: avoid;
+  }
+
+  body.printing-report .report-map,
+  body.printing-report .viz-history,
+  body.printing-report .viz-panel {
+    break-inside: avoid;
+  }
+}

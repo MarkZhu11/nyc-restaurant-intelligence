@@ -7,6 +7,14 @@ import {
   sortNeighborhoodsByName,
   summarizeComplaints,
 } from "./lib/triage.mjs";
+import { RAMPS, TONE_COLORS, buildChoroplethScale } from "./lib/geo.mjs";
+import { buildLegend, createMap } from "./map.js";
+import { buildStackedBar } from "./charts.js";
+
+function percentLabel(value, digits = 1) {
+  const numeric = Number(value);
+  return Number.isFinite(numeric) ? `${(numeric * 100).toFixed(digits)}%` : "—";
+}
 
 // Neighborhood triage list (action=neighborhoods / action=triage) and the 311 complaint
 // section of a single risk profile. onAnalyze(restaurant) opens a restaurant's profile.
@@ -16,6 +24,7 @@ export function initNeighborhoodTriage({
   createElement,
   renderDataVersion,
   onAnalyze,
+  locations,
 }) {
   const elements = {
     select: document.querySelector("#triage-nta"),
@@ -29,8 +38,124 @@ export function initNeighborhoodTriage({
     complaintHeadline: document.querySelector("#risk-311-headline"),
     complaintRows: document.querySelector("#risk-311"),
     complaintRecent: document.querySelector("#risk-311-recent"),
+    overviewMap: document.querySelector("#risk-overview-map"),
+    overviewLegend: document.querySelector("#risk-overview-legend"),
+    triageMap: document.querySelector("#triage-map"),
+    triageMapNote: document.querySelector("#triage-map-note"),
+    triageLegend: document.querySelector("#triage-map-legend"),
+    bands: document.querySelector("#triage-bands"),
   };
-  const state = { loaded: false, loading: null, controller: null };
+  const state = { loaded: false, loading: null, controller: null, neighborhoods: [], overview: null, triage: null };
+
+  function choroplethOptions() {
+    const ranked = state.neighborhoods.filter((row) => row.nta_risk_rank !== null && row.nta_risk_rank !== undefined);
+    const byCode = new Map(state.neighborhoods.map((row) => [row.nta_code, row]));
+    const scale = buildChoroplethScale(ranked.map((row) => row.expected_c_range_rate), {
+      ramp: RAMPS.rust,
+      format: (value) => percentLabel(value, 0),
+    });
+    return {
+      scale,
+      ranked: ranked.length,
+      options: {
+        valueFor(code) {
+          const row = byCode.get(code);
+          return row && row.nta_risk_rank !== null && row.nta_risk_rank !== undefined ? row.expected_c_range_rate : null;
+        },
+        colorFor: scale.colorFor,
+        tooltip(code) {
+          const row = byCode.get(code);
+          if (!row) return "No rated restaurants";
+          if (row.nta_risk_rank === null || row.nta_risk_rank === undefined) {
+            return `Unranked: ${row.rated_restaurants} rated restaurants (needs 20)`;
+          }
+          return `Expected C-range ${percentLabel(row.expected_c_range_rate)} · rank #${row.nta_risk_rank} of ${ranked.length} · ${row.high + row.elevated} high or elevated`;
+        },
+        onSelect(code) {
+          if (!byCode.has(code)) return;
+          elements.select.value = code;
+          elements.button.disabled = false;
+          showTriage();
+        },
+      },
+    };
+  }
+
+  function legendFor(scale) {
+    return buildLegend({
+      title: "Expected share of next routine inspections in the C range",
+      items: [...scale.legend, { color: "#eeeee8", label: "Unranked or no data" }],
+      note: "Quantile classes across ranked neighborhoods. Click a neighborhood to rank its restaurants.",
+    });
+  }
+
+  function renderOverviewMap() {
+    if (!elements.overviewMap || state.neighborhoods.length === 0) return;
+    const { scale, options } = choroplethOptions();
+    state.overview ??= createMap(elements.overviewMap, { ariaLabel: "Neighborhood inspection risk map" });
+    state.overview.setChoropleth(options);
+    state.overview.showCity();
+    elements.overviewLegend.replaceChildren(legendFor(scale));
+  }
+
+  async function renderTriageMap(neighborhood, restaurants, signal) {
+    if (!elements.triageMap) return;
+    state.triage ??= createMap(elements.triageMap, { ariaLabel: `Ranked restaurants in ${neighborhood.nta_name}` });
+    // Plain outlines here so the band-coloured pins stay readable; the
+    // citywide choropleth lives on the overview map.
+    elements.triageLegend.replaceChildren(
+      buildLegend({
+        title: "Pins: risk band · number = rank in this neighborhood",
+        shape: "pin",
+        items: [
+          { color: TONE_COLORS.negative, label: "High" },
+          { color: TONE_COLORS.warning, label: "Elevated" },
+          { color: TONE_COLORS.watch, label: "Watch" },
+          { color: TONE_COLORS.positive, label: "Low" },
+        ],
+      }),
+    );
+    state.triage.highlightNtas([neighborhood.nta_code], { fit: true });
+    state.triage.setPins([], { fit: false });
+    elements.triageMapNote.textContent = "Locating ranked restaurants…";
+    const points = locations ? await locations.lookup(restaurants.map((row) => row.camis), { signal }) : new Map();
+    const pins = restaurants.map((restaurant) => ({
+      id: restaurant.camis,
+      point: points.get(String(restaurant.camis)) ?? null,
+      color: TONE_COLORS[riskTone(restaurant.risk_band)] ?? TONE_COLORS.neutral,
+      label: restaurant.nta_rank,
+      z: 1000 - Number(restaurant.nta_rank || 0),
+      title: `#${restaurant.nta_rank} ${restaurant.dba || restaurant.camis}`,
+      lines: [
+        restaurant.address,
+        restaurant.cuisine_description,
+        `Score ${restaurant.risk_score} · ${formatRiskBand(restaurant.risk_band)} band`,
+        complaintCountLabel(restaurant),
+      ],
+      action: { label: "Open risk profile", onClick: () => onAnalyze(restaurant) },
+    }));
+    const located = pins.filter((pin) => pin.point).length;
+    if (!located) elements.triageLegend.replaceChildren();
+    state.triage.setPins(pins, { includeNtas: [neighborhood.nta_code], maxZoom: 16 });
+    elements.triageMapNote.textContent = located
+      ? `${located} of ${restaurants.length} ranked restaurants mapped. Pins are numbered by rank; click one to open its profile.`
+      : locations?.listPinsAvailable === false
+        ? "The neighborhood is outlined. Restaurant pins need the updated data service (the locations action) to be deployed."
+        : "None of these restaurants has a geocoded location in the source record.";
+  }
+
+  function renderBands(neighborhood) {
+    if (!elements.bands) return;
+    elements.bands.replaceChildren(buildStackedBar({
+      label: "Rated restaurants by risk band",
+      segments: [
+        { label: "High", value: neighborhood.high, className: "tone-negative" },
+        { label: "Elevated", value: neighborhood.elevated, className: "tone-warning" },
+        { label: "Watch", value: neighborhood.watch, className: "tone-watch" },
+        { label: "Low", value: neighborhood.low, className: "tone-positive" },
+      ],
+    }));
+  }
 
   function setMessage(text) {
     elements.message.textContent = text;
@@ -55,6 +180,8 @@ export function initNeighborhoodTriage({
         );
         elements.select.disabled = neighborhoods.length === 0;
         state.loaded = true;
+        state.neighborhoods = body.neighborhoods ?? [];
+        renderOverviewMap();
         setMessage(neighborhoods.length ? "" : "No ranked neighborhoods are published yet.");
       })
       .catch((error) => {
@@ -155,10 +282,12 @@ export function initNeighborhoodTriage({
       renderDataVersion(body.dataVersion, elements.version);
       elements.summary.textContent = `${neighborhood.nta_name} (${neighborhood.nta_code}). ${describeTriageLift(neighborhood)}`;
       renderStats(neighborhood);
+      renderBands(neighborhood);
       renderRows(body.restaurants ?? []);
       elements.panel.hidden = false;
       setMessage("");
       elements.panel.scrollIntoView({ behavior: "smooth", block: "start" });
+      await renderTriageMap(neighborhood, body.restaurants ?? [], state.controller.signal);
     } catch (error) {
       if (error.name !== "AbortError") setMessage(error.message || "Neighborhood ranking failed.");
     } finally {
