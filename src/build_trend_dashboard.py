@@ -7,6 +7,7 @@ import json
 import shutil
 from pathlib import Path
 
+from src.neighborhood_opportunity import validate_report as validate_opportunity_report
 from src.publish_trend_discovery import validate_discovery_report
 from src.two_sided_trends import validate_two_sided_trend_card
 from src.weekly_market_trends import validate_weekly_card
@@ -15,22 +16,26 @@ DEFAULT_INPUT = Path("reports/two_sided_trend_card.json")
 SITE_ROOT = Path("sites/market-trend-dashboard")
 PORTAL_SOURCE = SITE_ROOT / "portal"
 TREND_SOURCE = SITE_ROOT / "trend"
+NEIGHBORHOOD_SOURCE = SITE_ROOT / "neighborhood"
 RESTAURANT_SOURCE = Path("web")
 DEFAULT_STATIC_DIR = SITE_ROOT / "dist"
 TREND_STATIC_DIR = DEFAULT_STATIC_DIR / "tools" / "market-trends"
 RESTAURANT_STATIC_DIR = DEFAULT_STATIC_DIR / "tools" / "restaurant"
+NEIGHBORHOOD_STATIC_DIR = DEFAULT_STATIC_DIR / "tools" / "neighborhood"
 
 DEFAULT_OUTPUT = TREND_STATIC_DIR / "data" / "two_sided_trend_card.json"
 DEFAULT_WEEKLY_INPUT = Path("reports/weekly_market_trends.json")
 DEFAULT_WEEKLY_OUTPUT = TREND_STATIC_DIR / "data" / "weekly_market_trends.json"
 DEFAULT_DISCOVERY_INPUT = Path("reports/trend_discovery.json")
 DEFAULT_DISCOVERY_OUTPUT = TREND_STATIC_DIR / "data" / "trend_discovery.json"
+DEFAULT_OPPORTUNITY_INPUT = Path("reports/neighborhood_opportunity.json")
+DEFAULT_OPPORTUNITY_OUTPUT = NEIGHBORHOOD_STATIC_DIR / "data" / "neighborhood_opportunity.json"
 
 
 def build_unified_site(destination: Path = DEFAULT_STATIC_DIR) -> dict[str, object]:
     """Assemble portal and tool sources into one deployable static directory."""
 
-    required = (PORTAL_SOURCE, TREND_SOURCE, RESTAURANT_SOURCE)
+    required = (PORTAL_SOURCE, TREND_SOURCE, RESTAURANT_SOURCE, NEIGHBORHOOD_SOURCE)
     missing = [str(path) for path in required if not path.is_dir()]
     if missing:
         raise FileNotFoundError(f"Missing site source directories: {', '.join(missing)}")
@@ -41,6 +46,7 @@ def build_unified_site(destination: Path = DEFAULT_STATIC_DIR) -> dict[str, obje
 
     shutil.copytree(PORTAL_SOURCE, destination, dirs_exist_ok=True)
     shutil.copytree(TREND_SOURCE, destination / "tools" / "market-trends")
+    shutil.copytree(NEIGHBORHOOD_SOURCE, destination / "tools" / "neighborhood")
     shutil.copytree(
         RESTAURANT_SOURCE,
         destination / "tools" / "restaurant",
@@ -48,7 +54,7 @@ def build_unified_site(destination: Path = DEFAULT_STATIC_DIR) -> dict[str, obje
     )
     return {
         "output": str(destination),
-        "tools": ["comparison", "risk", "report", "market-trends"],
+        "tools": ["comparison", "risk", "report", "market-trends", "neighborhood"],
     }
 
 
@@ -96,6 +102,21 @@ def build_discovery_dashboard_data(source: Path, destination: Path) -> dict[str,
     }
 
 
+def build_opportunity_dashboard_data(source: Path, destination: Path) -> dict[str, object]:
+    report = json.loads(source.read_text(encoding="utf-8"))
+    validate_opportunity_report(report)
+    destination.parent.mkdir(parents=True, exist_ok=True)
+    destination.write_text(
+        json.dumps(report, ensure_ascii=False, separators=(",", ":")) + "\n",
+        encoding="utf-8",
+    )
+    return {
+        "restaurant_snapshot_id": report["restaurant_snapshot_id"],
+        "neighborhood_count": len(report["neighborhoods"]),
+        "output": str(destination),
+    }
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--input", type=Path, default=DEFAULT_INPUT)
@@ -104,6 +125,8 @@ def main() -> None:
     parser.add_argument("--weekly-output", type=Path, default=DEFAULT_WEEKLY_OUTPUT)
     parser.add_argument("--discovery-input", type=Path, default=DEFAULT_DISCOVERY_INPUT)
     parser.add_argument("--discovery-output", type=Path, default=DEFAULT_DISCOVERY_OUTPUT)
+    parser.add_argument("--opportunity-input", type=Path, default=DEFAULT_OPPORTUNITY_INPUT)
+    parser.add_argument("--opportunity-output", type=Path, default=DEFAULT_OPPORTUNITY_OUTPUT)
     args = parser.parse_args()
     print(
         json.dumps(
@@ -113,6 +136,9 @@ def main() -> None:
                 "weekly": build_weekly_dashboard_data(args.weekly_input, args.weekly_output),
                 "discovery": build_discovery_dashboard_data(
                     args.discovery_input, args.discovery_output
+                ),
+                "neighborhood": build_opportunity_dashboard_data(
+                    args.opportunity_input, args.opportunity_output
                 ),
             },
             indent=2,

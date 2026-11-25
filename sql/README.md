@@ -31,6 +31,7 @@
 - `060_outdoor_dining_opportunity.sql`：Outdoor Dining Opportunity v1 的 NTA/candidate views 与
   compliance slot。
 - `061_outdoor_dining_candidates_mart.sql`：预计算的 outdoor candidate mart（修复 MN0502 超时）。
+- `062_neighborhood_opportunity.sql`：Neighborhood Opportunity v1 的发布表、RLS 与三个只读 API view（见 `docs/neighborhood_opportunity.md`）。
 
 `052` 之后的文件都只是 `\ir` 指向 `supabase/migrations/` 中的正式 migration；以后者为准。
 311 社区排序 migration（`20261124220000`）只存在于 `supabase/migrations/`。

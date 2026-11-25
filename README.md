@@ -29,6 +29,7 @@
 | 17 · Risk v2 + 311 triage | 完成 | Risk rules v2（回测 AUC 0.69）、NTA 内风险排序、311 投诉作为背景（不计分） |
 | 18 · Outdoor Dining v1 | 完成 | NTA 渗透率分层、回测 adoption score（holdout AUC 0.80–0.82）、预计算 candidate mart |
 | 19 · Final summary | 完成 | Mentor 总结 PDF、mentor 问题清单与主架构图（见 `reports/` 与 `docs/architecture/`） |
+| 20 · Neighborhood Opportunity v1 | 供给侧 MVP | 197 个居住型 NTA 可调权重排名、相似社区菜系缺口、新开店回测、Supabase 发布与门户 06 页面，见 [docs/neighborhood_opportunity.md](docs/neighborhood_opportunity.md) |
 
 前三阶段检查结果见 [reports/stages_01_03_completion_report.md](reports/stages_01_03_completion_report.md)。
 阶段 04 检查结果见 [reports/stage04_completion_report.md](reports/stage04_completion_report.md)。
@@ -107,6 +108,7 @@ Snapshot 的 Inspection candidate key；`CAMIS + INSPECTION DATE` 仍不被假�
 | Customer Report Generator | `tools/restaurant/?tool=report` | Supabase Edge Function `profile` / `compare` |
 | Outdoor Dining Opportunity (v1) | `tools/restaurant/?tool=outdoor` | Supabase Edge Function `outdoor` / `outdoor_candidates`；见 [docs/outdoor_dining_opportunity.md](docs/outdoor_dining_opportunity.md) |
 | Market Trend Explorer | `tools/market-trends/` | read-only views，失败时显式使用 validated snapshots |
+| Neighborhood Opportunity | `tools/neighborhood/` | `neighborhood_opportunity_latest_api`，失败时使用 validated snapshot |
 
 构建并在本地运行完整站点：
 
