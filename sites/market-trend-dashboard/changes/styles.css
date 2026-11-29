@@ -1,0 +1,133 @@
+/* What changed · reuses ../neighborhood/styles.css ("no-" ledger classes). */
+
+.ch-h2 {
+  margin: 0 0 10px;
+  font-size: 18px;
+}
+
+.ch-stats {
+  padding: 20px 0 8px;
+}
+
+.ch-stat-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  margin: 0;
+  border-top: 1.5px solid var(--ink);
+}
+
+.ch-stat-grid > div {
+  display: grid;
+  gap: 2px;
+  padding: 12px 14px 12px 0;
+}
+
+.ch-stat-grid > div + div {
+  padding-left: 14px;
+  border-left: 1px solid var(--line);
+}
+
+.ch-stat-grid dt {
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.ch-stat-grid dd {
+  margin: 0;
+  font-size: 28px;
+  font-weight: 650;
+  letter-spacing: -0.02em;
+}
+
+.ch-stat-grid small {
+  color: var(--muted);
+  font-size: 12.5px;
+}
+
+.ch-two {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  gap: 28px;
+  padding-top: 20px;
+}
+
+.ch-static tbody tr {
+  cursor: default;
+}
+
+.ch-matrix td.is-up {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.ch-matrix td.is-down {
+  color: var(--watch);
+  font-weight: 600;
+}
+
+.ch-lists {
+  padding-top: 28px;
+}
+
+.ch-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.ch-filters .no-field {
+  min-width: 180px;
+  margin: 0;
+}
+
+.ch-tabs {
+  display: flex;
+  gap: 4px;
+  margin-bottom: 10px;
+  border-bottom: 1px solid var(--line-strong);
+}
+
+.ch-tabs button {
+  padding: 8px 12px;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  color: var(--muted);
+  background: none;
+  font: 500 14px var(--sans);
+  cursor: pointer;
+}
+
+.ch-tabs button[aria-selected="true"] {
+  border-bottom-color: var(--accent);
+  color: var(--ink);
+}
+
+.ch-grade {
+  display: inline-grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border: 1px solid var(--line-strong);
+  border-radius: 4px;
+  font: 600 12px/1 var(--mono);
+}
+
+.ch-stamp {
+  margin-top: 16px;
+  max-width: 520px;
+}
+
+@media (max-width: 900px) {
+  .ch-stat-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .ch-stat-grid > div + div {
+    padding-left: 0;
+    border-left: 0;
+  }
+
+  .ch-two {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
