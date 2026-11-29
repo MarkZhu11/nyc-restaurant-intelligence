@@ -301,11 +301,13 @@ function fakeProvider(responses) {
   return { requests, fetchImpl };
 }
 
-test("defaults target the Gemini free tier with low reasoning effort", async () => {
-  assert.equal(DEFAULT_BASE_URL, "https://generativelanguage.googleapis.com/v1beta/openai/");
-  assert.match(DEFAULT_MODEL, /^gemini-/);
-  assert.equal(defaultReasoningEffort(DEFAULT_BASE_URL), "low");
-  assert.equal(defaultReasoningEffort("https://api.groq.com/openai/v1"), undefined);
+const GEMINI_URL = "https://generativelanguage.googleapis.com/v1beta/openai/";
+
+test("defaults target the Groq free tier; Gemini gets low reasoning effort", async () => {
+  assert.equal(DEFAULT_BASE_URL, "https://api.groq.com/openai/v1");
+  assert.equal(DEFAULT_MODEL, "llama-3.3-70b-versatile");
+  assert.equal(defaultReasoningEffort(DEFAULT_BASE_URL), undefined);
+  assert.equal(defaultReasoningEffort(GEMINI_URL), "low");
 
   const { requests, fetchImpl } = fakeProvider([
     {
@@ -326,7 +328,7 @@ test("defaults target the Gemini free tier with low reasoning effort", async () 
     },
   ]);
   const call = createModelCaller(
-    { baseUrl: DEFAULT_BASE_URL, model: DEFAULT_MODEL, apiKey: "k", reasoningEffort: "low" },
+    { baseUrl: GEMINI_URL, model: "gemini-3.8-flash", apiKey: "k", reasoningEffort: "low" },
     fetchImpl,
   );
   const reply = await call([{ role: "user", content: "hi" }], { tools: [{}], toolChoice: "auto" });
@@ -387,15 +389,15 @@ test("provider errors surface a short reason and a missing model is named", asyn
 });
 
 test("an overloaded Gemini model is retried, then the fallback model takes over and stays", async () => {
-  assert.equal(defaultFallbackModel(DEFAULT_BASE_URL, "gemini-3.8-flash"), "gemini-2.5-flash");
-  assert.equal(defaultFallbackModel(DEFAULT_BASE_URL, "gemini-2.5-flash"), undefined);
-  assert.equal(defaultFallbackModel("https://api.groq.com/openai/v1", "llama"), undefined);
+  assert.equal(defaultFallbackModel(GEMINI_URL, "gemini-3.8-flash"), "gemini-2.5-flash");
+  assert.equal(defaultFallbackModel(GEMINI_URL, "gemini-2.5-flash"), undefined);
+  assert.equal(defaultFallbackModel(DEFAULT_BASE_URL, DEFAULT_MODEL), undefined);
 
   const busy = { status: 503, body: [{ error: { message: "This model is currently experiencing high demand." } }] };
   const ok = { status: 200, body: { choices: [{ message: { content: "ok" } }] } };
   const { requests, fetchImpl } = fakeProvider([busy, busy, ok, ok]);
   const call = createModelCaller(
-    { baseUrl: DEFAULT_BASE_URL, model: "gemini-3.8-flash", apiKey: "k", fallbackModel: "gemini-2.5-flash", retryDelayMs: 0 },
+    { baseUrl: GEMINI_URL, model: "gemini-3.8-flash", apiKey: "k", fallbackModel: "gemini-2.5-flash", retryDelayMs: 0 },
     fetchImpl,
   );
   assert.equal((await call([{ role: "user", content: "q" }], { tools: [], toolChoice: "auto" })).content, "ok");
@@ -412,4 +414,17 @@ test("a model that stays overloaded returns a clear busy error", async () => {
     call([{ role: "user", content: "q" }], { tools: [], toolChoice: "auto" }),
     (error) => error instanceof LlmError && error.status === 503 && /overloaded/.test(error.message),
   );
+});
+
+test("a rate-limited model switches to the configured fallback without waiting", async () => {
+  const { requests, fetchImpl } = fakeProvider([
+    { status: 429, body: { error: { message: "Rate limit reached for model" } } },
+    { status: 200, body: { choices: [{ message: { content: "ok" } }] } },
+  ]);
+  const call = createModelCaller(
+    { baseUrl: DEFAULT_BASE_URL, model: DEFAULT_MODEL, apiKey: "k", fallbackModel: "small-model", retryDelayMs: 0 },
+    fetchImpl,
+  );
+  assert.equal((await call([{ role: "user", content: "q" }], { tools: [], toolChoice: "auto" })).content, "ok");
+  assert.deepEqual(requests.map((request) => request.body.model), [DEFAULT_MODEL, "small-model"]);
 });

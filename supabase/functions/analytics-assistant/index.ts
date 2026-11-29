@@ -1,4 +1,4 @@
-// Analytics assistant (default model: Gemini free tier via its OpenAI-compatible endpoint):
+// Analytics assistant (default model: Llama 3.3 70B on the Groq free tier):
 // answers natural-language questions about NYC restaurant inspections
 // and neighborhoods with cited sources. The model may only call two tools, a validated
 // read-only query over whitelisted service-role views and a keyword search over the
@@ -122,7 +122,8 @@ function configuration() {
     ? undefined
     : effortSetting || defaultReasoningEffort(baseUrl);
   const maxTokens = envNumber("LLM_MAX_TOKENS", 2048);
-  // "off" disables the fallback; unset uses gemini-2.5-flash when the main model is Gemini.
+  // "off" disables the fallback; unset uses gemini-2.5-flash when the main model is Gemini and
+  // no fallback for other providers.
   const fallbackSetting = Deno.env.get("LLM_FALLBACK_MODEL") ?? "";
   const fallbackModel = fallbackSetting === "off"
     ? undefined

@@ -12,7 +12,7 @@
 ```
 浏览器 ──POST {question, history, lang}──▶ analytics-assistant (Edge Function)
                                               │  LLM_API_KEY 只在这里
-                                              ├─▶ OpenAI 兼容的 chat/completions（默认 Gemini 免费层）
+                                              ├─▶ OpenAI 兼容的 chat/completions（默认 Groq 免费层）
                                               │     工具调用：query_data / search_docs
                                               ├─▶ query_data → catalog.ts 校验 → PostgREST 只读视图（service_role）
                                               └─▶ search_docs → BM25（corpus.json，随函数打包）
@@ -34,46 +34,41 @@
 
 ## 模型服务商
 
-默认用 **Google Gemini 免费层**（AI Studio 密钥），走 Gemini 的 OpenAI 兼容接口。函数只认下面几个配置，
+默认用 **Groq 免费层**上的开源模型 Llama 3.3 70B（`llama-3.3-70b-versatile`）。函数只认下面几个配置，
 任何 OpenAI 兼容接口都能换上：
 
 | Secret | 默认 | 说明 |
 |---|---|---|
 | `LLM_API_KEY` | （必填） | 服务商密钥。本地 Ollama/vLLM 可以不填 |
-| `LLM_BASE_URL` | `https://generativelanguage.googleapis.com/v1beta/openai/` | 接口地址 |
-| `LLM_MODEL` | `gemini-3.8-flash` | 模型名，需要支持 tool calling |
-| `LLM_REASONING_EFFORT` | Gemini 默认 `low`，其他服务商不发送 | Gemini 3 无法关闭思考，`low` 让它少想、省额度；填 `off` 则不发送 |
-| `LLM_FALLBACK_MODEL` | Gemini 默认 `gemini-2.5-flash` | 主模型返回 503/500（Gemini 免费层高峰时常见的 "high demand"）时，先等 1.5 秒重试一次，仍失败就改用这个模型，并在这个问题剩下的轮次里继续用它；填 `off` 关闭 |
-| `LLM_MAX_TOKENS` | `2048` | 单次回复上限；Gemini 的思考 token 也算在里面，所以不能设太小 |
+| `LLM_BASE_URL` | `https://api.groq.com/openai/v1` | 接口地址 |
+| `LLM_MODEL` | `llama-3.3-70b-versatile` | 模型名，需要支持 tool calling |
+| `LLM_FALLBACK_MODEL` | Groq 不设；Gemini 为 `gemini-2.5-flash` | 主模型被限流（429）或过载（5xx，先等 1.5 秒重试一次）时改用这个模型，并在这个问题剩下的轮次里继续用它。免费层额度按模型计算，所以第二个模型通常还有余量；填 `off` 关闭 |
+| `LLM_REASONING_EFFORT` | Gemini 为 `low`，其他服务商不发送 | 只对推理模型有意义；填 `off` 则不发送 |
+| `LLM_MAX_TOKENS` | `2048` | 单次回复上限 |
 
-Gemini 相关的处理：
-- Gemini 3 的工具调用会带 thought signature（`tool_calls[].extra_content`），函数会原样回传。
-- 如果某个模型不接受 `tool_choice: "none"`，最后一轮会自动改成纯文本对话重试。
-- 密钥无效时 Gemini 返回 400，函数会提示"密钥缺失或无效"，而不是笼统的错误。
-- 模型过载（503）时先重试，再切到备用模型；都失败才提示"模型繁忙，请稍后再试"。其他错误会带上服务商返回的
-  状态码和简短原因（已去掉任何像密钥的字符串），便于排查。
+**Groq 免费层额度**（第三方汇总，以 console.groq.com 的 Limits 页为准）：Llama 3.3 70B 大约每天 1,000 次
+请求、每分钟 12,000 tokens。估计一次提问用 6–9k tokens，所以同一时间大约每分钟能答 1–2 个问题，额度用完时
+页面提示稍后再试。想在限流时自动换一个模型，可以把 `LLM_FALLBACK_MODEL` 设成 Groq Limits 页上另一个支持
+tool calling 的模型（每个模型的额度是分开算的）。
 
-**免费层额度**：Google 只在 AI Studio 里显示每个账号的实际额度（https://aistudio.google.com/rate-limit）。
-第三方汇总给出的 Flash 模型大约每分钟 10–15 次请求、每天约 1,500 次，仅供参考。一次提问会调用模型 2–4 次，
-所以大约每分钟能答 3–5 个问题。如果 `gemini-3.8-flash` 不在你账号的免费层里，把 `LLM_MODEL` 改成 AI Studio
-免费层列出的 Flash 或 Flash-Lite 模型即可。免费层的提示词可能被 Google 用于改进产品；这里发送的只有问题本身
-和公开的检查数据。
+错误处理：模型输出了格式错误的工具调用（Groq 的 `tool_use_failed`）会自动重试一次；密钥无效会提示
+"密钥缺失或无效"；其他错误会带上服务商返回的状态码和简短原因（已去掉任何像密钥的字符串）。
 
 其他可选方案（只改配置）：
 
 | 服务商 | `LLM_BASE_URL` | 模型示例 | 备注 |
 |---|---|---|---|
-| Groq 免费层 | `https://api.groq.com/openai/v1` | `llama-3.3-70b-versatile` | 开源模型、速度快；每分钟 tokens 额度较小，估计每分钟只能答 1–2 个问题 |
+| Google Gemini 免费层 | `https://generativelanguage.googleapis.com/v1beta/openai/` | `gemini-3.8-flash` | AI Studio 密钥。额度较宽，但新模型高峰时常返回 503 "high demand"（会自动重试并切到 `gemini-2.5-flash`）；免费层数据可能被用于改进产品。Gemini 3 工具调用带的 thought signature（`tool_calls[].extra_content`）会原样回传 |
 | OpenRouter 免费模型 | `https://openrouter.ai/api/v1` | 带 `:free` 后缀的模型 | 一个密钥切换多个开源模型，免费模型限流更严 |
 | 自建 Ollama / vLLM | `http://<host>:11434/v1` | `qwen2.5:14b` 等 | 完全免费，但需要一台常开、Supabase 能访问到的服务器 |
 
 ## 部署（需要生产环境权限）
 
 ```bash
-# 1. 打开 https://aistudio.google.com/apikey ，用 Google 账号登录，点 "Create API key"
+# 1. 打开 https://console.groq.com/keys ，登录后点 "Create API Key"
 # 2. 写入 Supabase secrets（不会进前端代码或仓库）
-supabase secrets set LLM_API_KEY=<AI Studio key>
-# 可选：supabase secrets set LLM_MODEL=<免费层里的其他 Gemini 模型>
+supabase secrets set LLM_API_KEY=<Groq key>
+# 换回 Gemini：supabase secrets set LLM_BASE_URL=https://generativelanguage.googleapis.com/v1beta/openai/ LLM_MODEL=gemini-3.8-flash
 # 3. 部署函数（config.toml 已设 verify_jwt = false）
 supabase functions deploy analytics-assistant
 # 4. 检查：返回 configured: true 和模型名
@@ -94,7 +89,7 @@ curl https://<project>.supabase.co/functions/v1/analytics-assistant
 ## 测试
 
 - `node --test web/tests/assistant.test.mjs`：查询白名单与注入拒绝、中英文检索、工具循环（脚本化假模型）、
-  引用清理、服务商错误映射、Gemini 默认配置（thought signature 回传、`tool_choice: none` 回退、无效密钥）、
+  引用清理、服务商错误映射、Groq 默认配置、限流时切换备用模型、Gemini 兼容（thought signature 回传、`tool_choice: none` 回退、无效密钥、过载重试）、
   页面渲染和 Markdown 报告。
 - `pytest tests/test_assistant_corpus.py`：语料与源文档一致、切块规则。
 - `deno check supabase/functions/analytics-assistant/index.ts`（CI 已加）。

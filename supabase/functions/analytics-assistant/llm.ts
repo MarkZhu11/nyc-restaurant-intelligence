@@ -1,5 +1,5 @@
-// Minimal client for any OpenAI-compatible chat completions endpoint (Gemini's OpenAI
-// endpoint by default; Groq, OpenRouter, a self-hosted Ollama or vLLM server, OpenAI itself).
+// Minimal client for any OpenAI-compatible chat completions endpoint (Groq by default; Gemini's
+// OpenAI endpoint, OpenRouter, a self-hosted Ollama or vLLM server, OpenAI itself).
 
 import type { CallModel, ChatMessage, ToolCall } from "./agent.ts";
 
@@ -12,8 +12,9 @@ export interface LlmConfig {
   maxTokens?: number;
   // Sent as reasoning_effort when set ("low" keeps Gemini's thinking short and cheap).
   reasoningEffort?: string;
-  // Used when the main model is overloaded (503/500) after one retry. Once used, it stays
-  // in use for the rest of the question so a tool-calling turn is not split across models.
+  // Used when the main model is rate-limited (429) or still overloaded (5xx) after one
+  // retry. Once used, it stays in use for the rest of the question so a tool-calling turn is
+  // not split across models.
   fallbackModel?: string;
   // Pause before retrying an overloaded model (tests pass 0).
   retryDelayMs?: number;
@@ -28,8 +29,8 @@ export class LlmError extends Error {
   }
 }
 
-export const DEFAULT_BASE_URL = "https://generativelanguage.googleapis.com/v1beta/openai/";
-export const DEFAULT_MODEL = "gemini-3.8-flash";
+export const DEFAULT_BASE_URL = "https://api.groq.com/openai/v1";
+export const DEFAULT_MODEL = "llama-3.3-70b-versatile";
 
 // Gemini thinks before answering and cannot switch it off on 3.x models; "low" keeps the
 // thinking budget small. Other providers get no reasoning parameter unless configured.
@@ -140,11 +141,13 @@ export function createModelCaller(config: LlmConfig, fetchImpl: typeof fetch = f
     if (OVERLOADED.has(result.status)) {
       await sleep(config.retryDelayMs ?? 1500);
       result = await once(messages, tools, toolChoice);
-      if (OVERLOADED.has(result.status) && config.fallbackModel && activeModel !== config.fallbackModel) {
-        console.warn(`LLM ${activeModel} overloaded (${result.status}); using ${config.fallbackModel}`);
-        activeModel = config.fallbackModel;
-        result = await once(messages, tools, toolChoice);
-      }
+    }
+    // Free-tier quotas are per model, so a second model often still has room.
+    const busy = result.status === 429 || OVERLOADED.has(result.status);
+    if (busy && config.fallbackModel && activeModel !== config.fallbackModel) {
+      console.warn(`LLM ${activeModel} busy (${result.status}); using ${config.fallbackModel}`);
+      activeModel = config.fallbackModel;
+      result = await once(messages, tools, toolChoice);
     }
     // Open models sometimes emit a malformed tool call (Groq: "tool_use_failed"); one retry
     // usually succeeds.
