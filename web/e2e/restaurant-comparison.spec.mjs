@@ -222,6 +222,26 @@ const triageResponse = {
   ],
 };
 
+const riskModelResponse = {
+  available: true,
+  score: {
+    camis: "50043922",
+    model_version: "risk_model_xgb_v1_2026_11",
+    as_of_date: "2026-10-30",
+    probability: 0.54,
+    percentile: 90.4,
+    prior_scored_inspections: 4,
+    base_rate: 0.27,
+    test_auc: 0.7043,
+    v2_test_auc: 0.6839,
+    drivers: [
+      { feature: "critical_rate_all", value: 3.25, shap: 0.41, direction: "raises" },
+      { feature: "pest_ever", value: true, shap: 0.22, direction: "raises" },
+      { feature: "days_since_first", value: 1186, shap: -0.3, direction: "lowers" },
+    ],
+  },
+};
+
 async function installApiMock(page, { failFirstComparison = false } = {}) {
   let comparisonCalls = 0;
   await page.route("**/functions/v1/restaurant-comparison**", async (route) => {
@@ -232,7 +252,7 @@ async function installApiMock(page, { failFirstComparison = false } = {}) {
     }
 
     if (url.searchParams.get("action") === "risk") {
-      await route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify(riskResponse) });
+      await route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({ ...riskResponse, riskModel: riskModelResponse }) });
       return;
     }
 
@@ -352,6 +372,16 @@ test("completes the explainable inspection risk workflow", async ({ page }) => {
   await expect(page.locator("#risk-map .map-pin")).toHaveText("48");
   await expect(page.locator("#risk-map-note")).toContainText("59-10 MYRTLE AVENUE");
 
+  // Model second opinion: probability, SHAP drivers in both directions, out-of-time AUC.
+  const model = page.locator("#risk-model-section");
+  await expect(model).toBeVisible();
+  await expect(page.locator("#risk-model-probability")).toHaveText("54%");
+  await expect(page.locator("#risk-model-headline")).toContainText("2.0× the citywide rate of 27%");
+  await expect(page.locator("#risk-model-raises .risk-model-driver")).toHaveCount(2);
+  await expect(page.locator("#risk-model-raises")).toContainText("Pest violation on record");
+  await expect(page.locator("#risk-model-lowers")).toContainText("3.2 years");
+  await expect(page.locator("#risk-model-validation")).toContainText("AUC 0.70, against 0.68");
+
   const widths = await page.evaluate(() => ({
     client: document.documentElement.clientWidth,
     scroll: document.documentElement.scrollWidth,
@@ -468,6 +498,16 @@ test("ranks one neighborhood and opens a restaurant from the list", async ({ pag
   await expect(page.locator("#triage-rows")).toContainText("2 complaints (2 hygiene)");
   await expect(page.locator("#triage-bands .viz-stack-bar")).toBeVisible();
   await expect(page.locator("#triage-map-note")).not.toHaveText("Locating ranked restaurants…");
+
+  const downloadPromise = page.waitForEvent("download");
+  await page.getByRole("button", { name: "Download CSV" }).click();
+  const download = await downloadPromise;
+  expect(download.suggestedFilename()).toBe("risk-triage_MN0303_20261104T160158Z.csv");
+  const csv = await (await download.createReadStream()).toArray().then((chunks) => Buffer.concat(chunks).toString("utf8"));
+  const lines = csv.replace(/^\uFEFF/, "").trim().split("\n");
+  expect(lines).toHaveLength(3);
+  expect(lines[0]).toContain("nta_rank,camis,restaurant");
+  expect(lines[1]).toContain("UTSHOB");
 
   await page.getByRole("button", { name: "Open risk profile for UTSHOB" }).click();
   await expect(page.getByRole("heading", { name: "Inspection risk profile" })).toBeVisible();

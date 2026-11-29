@@ -444,3 +444,11 @@ main.no-shell {
   text-align: right;
 }
 
+.no-canvas-head {
+  flex-wrap: wrap;
+}
+
+.no-download {
+  flex-shrink: 0;
+  margin-left: auto;
+}

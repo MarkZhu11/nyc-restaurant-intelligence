@@ -3,3 +3,6 @@ pandas>=2.2,<4
 duckdb>=1.1,<3
 psycopg[binary]>=3.3,<4
 python-dotenv>=1.2,<2
+# Inspection Risk Model. The CPU-only wheel avoids the CUDA/NCCL download on Linux.
+xgboost-cpu>=3.0,<4; sys_platform == "linux"
+xgboost>=3.0,<4; sys_platform != "linux"
