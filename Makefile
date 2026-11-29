@@ -1,7 +1,7 @@
 .PHONY: bootstrap tool-versions verify validate pipeline
 .PHONY: enrichment enrichment-geography market-trends outdoor-dining attention-signals two-sided-trends weekly-market-trends trend-discovery discovery-history trend-discovery-benchmark audit-trend-discovery
 .PHONY: test-web test-e2e build-web verify-web serve-web nta-boundaries
-.PHONY: neighborhood-opportunity publish-neighborhood-opportunity
+.PHONY: neighborhood-opportunity publish-neighborhood-opportunity risk-model publish-risk-model
 .PHONY: snapshot-changes
 .PHONY: architecture-diagram final-summary
 .PHONY: complaints-311 risk-backtest-311 neighborhood-triage publish-complaints-311
@@ -86,6 +86,14 @@ publish-neighborhood-opportunity:
 # Compare the two newest validated snapshots under data/staging (or PREVIOUS=... CURRENT=...).
 snapshot-changes:
 	$(PYTHON) -m src.snapshot_changes $(if $(PREVIOUS),--previous $(PREVIOUS)) $(if $(CURRENT),--current $(CURRENT))
+
+# Usage: make risk-model SNAPSHOT_DIR=data/staging/<id> ENRICHMENT_DIR=data/enrichment/staging/<id>
+risk-model:
+	$(PYTHON) -m src.risk_model --snapshot $(SNAPSHOT_DIR) --enrichment $(ENRICHMENT_DIR)
+
+# Usage: make publish-risk-model SCORES_DIR=output/risk_model/<snapshot_id>
+publish-risk-model:
+	$(PYTHON) -m src.publish_risk_model --scores $(SCORES_DIR)
 
 trend-dashboard:
 	$(PYTHON) -m src.build_trend_dashboard
