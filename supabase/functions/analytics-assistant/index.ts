@@ -1,11 +1,18 @@
-// Analytics assistant: answers natural-language questions about NYC restaurant inspections
+// Analytics assistant (default model: Gemini free tier via its OpenAI-compatible endpoint):
+// answers natural-language questions about NYC restaurant inspections
 // and neighborhoods with cited sources. The model may only call two tools, a validated
 // read-only query over whitelisted service-role views and a keyword search over the
 // methodology docs. The model key never leaves this function.
 
 import { runAgent } from "./agent.ts";
 import { buildQuery, type BuiltQuery, DATASETS } from "./catalog.ts";
-import { createModelCaller, DEFAULT_BASE_URL, DEFAULT_MODEL, LlmError } from "./llm.ts";
+import {
+  createModelCaller,
+  DEFAULT_BASE_URL,
+  DEFAULT_MODEL,
+  defaultReasoningEffort,
+  LlmError,
+} from "./llm.ts";
 import { type Corpus, createDocIndex } from "./retrieval.ts";
 import corpus from "./corpus.json" with { type: "json" };
 
@@ -108,6 +115,12 @@ function configuration() {
   const apiKey = Deno.env.get("LLM_API_KEY") ?? "";
   const baseUrl = Deno.env.get("LLM_BASE_URL") || DEFAULT_BASE_URL;
   const model = Deno.env.get("LLM_MODEL") || DEFAULT_MODEL;
+  // "off" sends no reasoning_effort even to Gemini.
+  const effortSetting = Deno.env.get("LLM_REASONING_EFFORT") ?? "";
+  const reasoningEffort = effortSetting === "off"
+    ? undefined
+    : effortSetting || defaultReasoningEffort(baseUrl);
+  const maxTokens = envNumber("LLM_MAX_TOKENS", 2048);
   const projectUrl = Deno.env.get("SUPABASE_URL") ?? "";
   const serviceRoleKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") ?? "";
   // A local model server (Ollama, vLLM) may not need a key.
@@ -116,6 +129,8 @@ function configuration() {
     apiKey,
     baseUrl,
     model,
+    reasoningEffort,
+    maxTokens,
     projectUrl,
     serviceRoleKey,
     configured: Boolean((apiKey || keyOptional) && projectUrl && serviceRoleKey),
@@ -224,6 +239,8 @@ Deno.serve(async (request) => {
         baseUrl: config.baseUrl,
         model: config.model,
         apiKey: config.apiKey,
+        reasoningEffort: config.reasoningEffort,
+        maxTokens: config.maxTokens,
       }),
       runQuery: (query) => fetchRows(query, config.projectUrl, config.serviceRoleKey),
     });

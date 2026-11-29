@@ -18,6 +18,9 @@ export interface ToolCall {
   id: string;
   type: "function";
   function: { name: string; arguments: string };
+  // Provider-specific data that must be sent back unchanged with the call (for example
+  // Gemini's thought signature on Gemini 3 models).
+  extra_content?: unknown;
 }
 
 export interface ChatMessage {

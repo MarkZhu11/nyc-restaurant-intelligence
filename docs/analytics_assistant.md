@@ -12,7 +12,7 @@
 ```
 浏览器 ──POST {question, history, lang}──▶ analytics-assistant (Edge Function)
                                               │  LLM_API_KEY 只在这里
-                                              ├─▶ OpenAI 兼容的 chat/completions（Groq 免费层等）
+                                              ├─▶ OpenAI 兼容的 chat/completions（默认 Gemini 免费层）
                                               │     工具调用：query_data / search_docs
                                               ├─▶ query_data → catalog.ts 校验 → PostgREST 只读视图（service_role）
                                               └─▶ search_docs → BM25（corpus.json，随函数打包）
@@ -32,35 +32,48 @@
   户外用餐、开店机会排名、菜系缺口）；评级规则和 KPI 定义。**不能**做全市汇总或自定义聚合（视图不提供），
   也没有租金、评论、客流数据。
 
-## 换模型服务商
+## 模型服务商
 
-函数只认三个配置，任何 OpenAI 兼容接口都能用：
+默认用 **Google Gemini 免费层**（AI Studio 密钥），走 Gemini 的 OpenAI 兼容接口。函数只认下面几个配置，
+任何 OpenAI 兼容接口都能换上：
 
 | Secret | 默认 | 说明 |
 |---|---|---|
 | `LLM_API_KEY` | （必填） | 服务商密钥。本地 Ollama/vLLM 可以不填 |
-| `LLM_BASE_URL` | `https://api.groq.com/openai/v1` | 接口地址 |
-| `LLM_MODEL` | `llama-3.3-70b-versatile` | 模型名，需要支持 tool calling |
+| `LLM_BASE_URL` | `https://generativelanguage.googleapis.com/v1beta/openai/` | 接口地址 |
+| `LLM_MODEL` | `gemini-3.8-flash` | 模型名，需要支持 tool calling |
+| `LLM_REASONING_EFFORT` | Gemini 默认 `low`，其他服务商不发送 | Gemini 3 无法关闭思考，`low` 让它少想、省额度；填 `off` 则不发送 |
+| `LLM_MAX_TOKENS` | `2048` | 单次回复上限；Gemini 的思考 token 也算在里面，所以不能设太小 |
 
-可选的免费方案（额度会变，接入前请以服务商页面为准）：
+Gemini 相关的处理：
+- Gemini 3 的工具调用会带 thought signature（`tool_calls[].extra_content`），函数会原样回传。
+- 如果某个模型不接受 `tool_choice: "none"`，最后一轮会自动改成纯文本对话重试。
+- 密钥无效时 Gemini 返回 400，函数会提示"密钥缺失或无效"，而不是笼统的错误。
+
+**免费层额度**：Google 只在 AI Studio 里显示每个账号的实际额度（https://aistudio.google.com/rate-limit）。
+第三方汇总给出的 Flash 模型大约每分钟 10–15 次请求、每天约 1,500 次，仅供参考。一次提问会调用模型 2–4 次，
+所以大约每分钟能答 3–5 个问题。如果 `gemini-3.8-flash` 不在你账号的免费层里，把 `LLM_MODEL` 改成 AI Studio
+免费层列出的 Flash 或 Flash-Lite 模型即可。免费层的提示词可能被 Google 用于改进产品；这里发送的只有问题本身
+和公开的检查数据。
+
+其他可选方案（只改配置）：
 
 | 服务商 | `LLM_BASE_URL` | 模型示例 | 备注 |
 |---|---|---|---|
-| Groq 免费层（推荐） | `https://api.groq.com/openai/v1` | `llama-3.3-70b-versatile` | 开源模型、速度快。免费层大约每天 1,000 次请求、每分钟 12,000 tokens；估计一次提问用 6–9k tokens，所以同一时间大约每分钟 1–2 个问题。要更高吞吐可换 `meta-llama/llama-4-scout-17b-16e-instruct`（每分钟 30,000 tokens，质量略低） |
-| Google Gemini 免费层 | `https://generativelanguage.googleapis.com/v1beta/openai/` | 当前的 Flash 模型（如 `gemini-2.5-flash`） | 额度较宽；免费层数据可能被用于改进模型（这里只有公开检查数据） |
+| Groq 免费层 | `https://api.groq.com/openai/v1` | `llama-3.3-70b-versatile` | 开源模型、速度快；每分钟 tokens 额度较小，估计每分钟只能答 1–2 个问题 |
 | OpenRouter 免费模型 | `https://openrouter.ai/api/v1` | 带 `:free` 后缀的模型 | 一个密钥切换多个开源模型，免费模型限流更严 |
 | 自建 Ollama / vLLM | `http://<host>:11434/v1` | `qwen2.5:14b` 等 | 完全免费，但需要一台常开、Supabase 能访问到的服务器 |
 
 ## 部署（需要生产环境权限）
 
 ```bash
-# 1. 在服务商控制台申请密钥（Groq: console.groq.com → API Keys）
+# 1. 打开 https://aistudio.google.com/apikey ，用 Google 账号登录，点 "Create API key"
 # 2. 写入 Supabase secrets（不会进前端代码或仓库）
-supabase secrets set LLM_API_KEY=<key>
-# 可选：supabase secrets set LLM_BASE_URL=... LLM_MODEL=...
+supabase secrets set LLM_API_KEY=<AI Studio key>
+# 可选：supabase secrets set LLM_MODEL=<免费层里的其他 Gemini 模型>
 # 3. 部署函数（config.toml 已设 verify_jwt = false）
 supabase functions deploy analytics-assistant
-# 4. 检查：返回 configured: true
+# 4. 检查：返回 configured: true 和模型名
 curl https://<project>.supabase.co/functions/v1/analytics-assistant
 ```
 
@@ -78,6 +91,7 @@ curl https://<project>.supabase.co/functions/v1/analytics-assistant
 ## 测试
 
 - `node --test web/tests/assistant.test.mjs`：查询白名单与注入拒绝、中英文检索、工具循环（脚本化假模型）、
-  引用清理、服务商错误映射、页面渲染和 Markdown 报告。
+  引用清理、服务商错误映射、Gemini 默认配置（thought signature 回传、`tool_choice: none` 回退、无效密钥）、
+  页面渲染和 Markdown 报告。
 - `pytest tests/test_assistant_corpus.py`：语料与源文档一致、切块规则。
 - `deno check supabase/functions/analytics-assistant/index.ts`（CI 已加）。

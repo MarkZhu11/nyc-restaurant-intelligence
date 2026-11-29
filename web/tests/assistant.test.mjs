@@ -12,7 +12,14 @@ import {
 } from "../../supabase/functions/analytics-assistant/catalog.ts";
 import { createDocIndex, tokenize } from "../../supabase/functions/analytics-assistant/retrieval.ts";
 import { finalizeAnswer, runAgent, systemPrompt } from "../../supabase/functions/analytics-assistant/agent.ts";
-import { createModelCaller, LlmError } from "../../supabase/functions/analytics-assistant/llm.ts";
+import {
+  createModelCaller,
+  DEFAULT_BASE_URL,
+  DEFAULT_MODEL,
+  defaultReasoningEffort,
+  flattenToolMessages,
+  LlmError,
+} from "../../supabase/functions/analytics-assistant/llm.ts";
 import {
   functionUrl,
   pickLanguage,
@@ -279,5 +286,85 @@ test("plainExcerpt flattens Markdown tables and emphasis", () => {
   assert.equal(
     plainExcerpt("| Value | Meaning | |---|---| | `Z` | **Grade Pending** |"),
     "Value · Meaning / Z · Grade Pending",
+  );
+});
+
+function fakeProvider(responses) {
+  const requests = [];
+  const fetchImpl = async (url, init) => {
+    requests.push({ url, body: JSON.parse(init.body) });
+    const next = responses.shift();
+    return { status: next.status, json: async () => next.body };
+  };
+  return { requests, fetchImpl };
+}
+
+test("defaults target the Gemini free tier with low reasoning effort", async () => {
+  assert.equal(DEFAULT_BASE_URL, "https://generativelanguage.googleapis.com/v1beta/openai/");
+  assert.match(DEFAULT_MODEL, /^gemini-/);
+  assert.equal(defaultReasoningEffort(DEFAULT_BASE_URL), "low");
+  assert.equal(defaultReasoningEffort("https://api.groq.com/openai/v1"), undefined);
+
+  const { requests, fetchImpl } = fakeProvider([
+    {
+      status: 200,
+      body: {
+        choices: [{
+          message: {
+            content: "",
+            tool_calls: [{
+              id: "",
+              type: "function",
+              function: { name: "search_docs", arguments: '{"query":"grade"}' },
+              extra_content: { google: { thought_signature: "sig-1" } },
+            }],
+          },
+        }],
+      },
+    },
+  ]);
+  const call = createModelCaller(
+    { baseUrl: DEFAULT_BASE_URL, model: DEFAULT_MODEL, apiKey: "k", reasoningEffort: "low" },
+    fetchImpl,
+  );
+  const reply = await call([{ role: "user", content: "hi" }], { tools: [{}], toolChoice: "auto" });
+  assert.equal(requests[0].url, "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions");
+  assert.equal(requests[0].body.reasoning_effort, "low");
+  assert.equal(requests[0].body.max_tokens, 2048);
+  // The thought signature travels back with the call on the next turn.
+  assert.deepEqual(reply.tool_calls[0].extra_content, { google: { thought_signature: "sig-1" } });
+  assert.equal(reply.tool_calls[0].id, "call_0");
+});
+
+test("a rejected tool_choice none falls back to a plain-text transcript", async () => {
+  const { requests, fetchImpl } = fakeProvider([
+    { status: 400, body: { error: { message: "tool_choice none is not supported" } } },
+    { status: 200, body: { choices: [{ message: { content: "Done [D1]." } }] } },
+  ]);
+  const call = createModelCaller({ baseUrl: DEFAULT_BASE_URL, model: "m", apiKey: "k" }, fetchImpl);
+  const messages = [
+    { role: "user", content: "q" },
+    { role: "assistant", content: null, tool_calls: [{ id: "a", type: "function", function: { name: "search_docs", arguments: "{}" } }] },
+    { role: "tool", tool_call_id: "a", content: "[D1] passage" },
+  ];
+  const reply = await call(messages, { tools: [{}], toolChoice: "none" });
+  assert.equal(reply.content, "Done [D1].");
+  assert.equal(requests[1].body.tools, undefined);
+  assert.equal(requests[1].body.tool_choice, undefined);
+  assert.deepEqual(
+    requests[1].body.messages.map((message) => message.role),
+    ["user", "assistant", "user"],
+  );
+  assert.deepEqual(flattenToolMessages(messages)[2], { role: "user", content: "Tool result:\n[D1] passage" });
+});
+
+test("Gemini's invalid-key 400 is reported as a configuration problem", async () => {
+  const { fetchImpl } = fakeProvider([
+    { status: 400, body: [{ error: { code: 400, message: "API key not valid. Please pass a valid API key.", status: "INVALID_ARGUMENT" } }] },
+  ]);
+  const call = createModelCaller({ baseUrl: DEFAULT_BASE_URL, model: "m", apiKey: "bad" }, fetchImpl);
+  await assert.rejects(
+    call([{ role: "user", content: "q" }], { tools: [], toolChoice: "auto" }),
+    (error) => error instanceof LlmError && error.status === 503,
   );
 });
