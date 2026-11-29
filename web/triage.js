@@ -324,7 +324,18 @@ export function initNeighborhoodTriage({
   });
   // Load lazily: when the risk tab is opened, or immediately on a ?tool=risk deep link.
   document.querySelector('[data-tool="risk"]')?.addEventListener("click", loadNeighborhoods);
-  if (new URLSearchParams(window.location.search).get("tool") === "risk") loadNeighborhoods();
+  // ?tool=risk&nta=MN0302 opens that neighborhood's triage list directly (examples, shared links).
+  const linkParams = new URLSearchParams(window.location.search);
+  if (linkParams.get("tool") === "risk") {
+    loadNeighborhoods()?.then(() => {
+      const nta = linkParams.get("nta");
+      if (!isNtaCode(nta) || linkParams.get("camis")) return;
+      if (!state.neighborhoods?.some((row) => row.nta_code === nta)) return;
+      elements.select.value = nta;
+      elements.button.disabled = false;
+      showTriage();
+    });
+  }
   elements.button.addEventListener("click", showTriage);
 
   return { loadNeighborhoods, renderComplaints };
