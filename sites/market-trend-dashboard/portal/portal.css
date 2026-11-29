@@ -623,3 +623,64 @@ main {
     transition: none;
   }
 }
+
+/* Language menu in the app bar (web/lib/i18n.mjs). */
+.lang-slot {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+}
+
+.appbar:has(> .lang-slot) {
+  grid-template-columns: auto minmax(0, 1fr) auto auto;
+}
+
+@media (max-width: 760px) {
+  .appbar:has(> .lang-slot) {
+    grid-template-columns: minmax(0, 1fr) auto auto;
+  }
+
+  .lang-switch select {
+    max-width: 92px;
+  }
+}
+
+.lang-switch {
+  display: inline-flex;
+  align-items: center;
+}
+
+.lang-switch-label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.lang-switch select {
+  max-width: 120px;
+  padding: 3px 22px 3px 8px;
+  border: 1px solid rgb(255 255 255 / 28%);
+  border-radius: 4px;
+  color: #fff;
+  background: transparent;
+  font: 500 12.5px var(--sans, system-ui, sans-serif);
+  cursor: pointer;
+}
+
+.lang-switch select option {
+  color: #16201c;
+}
+
+.lang-switch select:focus-visible {
+  outline: 2px solid var(--accent-bright, #8fd6b1);
+  outline-offset: 2px;
+}
+
+@media print {
+  .lang-slot {
+    display: none;
+  }
+}
