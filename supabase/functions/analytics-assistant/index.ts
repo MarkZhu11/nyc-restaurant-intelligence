@@ -10,6 +10,7 @@ import {
   createModelCaller,
   DEFAULT_BASE_URL,
   DEFAULT_MODEL,
+  defaultFallbackModel,
   defaultReasoningEffort,
   LlmError,
 } from "./llm.ts";
@@ -121,6 +122,11 @@ function configuration() {
     ? undefined
     : effortSetting || defaultReasoningEffort(baseUrl);
   const maxTokens = envNumber("LLM_MAX_TOKENS", 2048);
+  // "off" disables the fallback; unset uses gemini-2.5-flash when the main model is Gemini.
+  const fallbackSetting = Deno.env.get("LLM_FALLBACK_MODEL") ?? "";
+  const fallbackModel = fallbackSetting === "off"
+    ? undefined
+    : fallbackSetting || defaultFallbackModel(baseUrl, model);
   const projectUrl = Deno.env.get("SUPABASE_URL") ?? "";
   const serviceRoleKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") ?? "";
   // A local model server (Ollama, vLLM) may not need a key.
@@ -131,6 +137,7 @@ function configuration() {
     model,
     reasoningEffort,
     maxTokens,
+    fallbackModel,
     projectUrl,
     serviceRoleKey,
     configured: Boolean((apiKey || keyOptional) && projectUrl && serviceRoleKey),
@@ -212,6 +219,7 @@ Deno.serve(async (request) => {
       return jsonResponse({
         configured: config.configured,
         model: config.model,
+        fallbackModel: config.fallbackModel ?? null,
         provider: new URL(config.baseUrl).hostname,
         datasets: Object.keys(DATASETS),
         documents: docs.size,
@@ -241,6 +249,7 @@ Deno.serve(async (request) => {
         apiKey: config.apiKey,
         reasoningEffort: config.reasoningEffort,
         maxTokens: config.maxTokens,
+        fallbackModel: config.fallbackModel,
       }),
       runQuery: (query) => fetchRows(query, config.projectUrl, config.serviceRoleKey),
     });

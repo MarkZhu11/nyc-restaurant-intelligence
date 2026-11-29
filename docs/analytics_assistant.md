@@ -43,12 +43,15 @@
 | `LLM_BASE_URL` | `https://generativelanguage.googleapis.com/v1beta/openai/` | 接口地址 |
 | `LLM_MODEL` | `gemini-3.8-flash` | 模型名，需要支持 tool calling |
 | `LLM_REASONING_EFFORT` | Gemini 默认 `low`，其他服务商不发送 | Gemini 3 无法关闭思考，`low` 让它少想、省额度；填 `off` 则不发送 |
+| `LLM_FALLBACK_MODEL` | Gemini 默认 `gemini-2.5-flash` | 主模型返回 503/500（Gemini 免费层高峰时常见的 "high demand"）时，先等 1.5 秒重试一次，仍失败就改用这个模型，并在这个问题剩下的轮次里继续用它；填 `off` 关闭 |
 | `LLM_MAX_TOKENS` | `2048` | 单次回复上限；Gemini 的思考 token 也算在里面，所以不能设太小 |
 
 Gemini 相关的处理：
 - Gemini 3 的工具调用会带 thought signature（`tool_calls[].extra_content`），函数会原样回传。
 - 如果某个模型不接受 `tool_choice: "none"`，最后一轮会自动改成纯文本对话重试。
 - 密钥无效时 Gemini 返回 400，函数会提示"密钥缺失或无效"，而不是笼统的错误。
+- 模型过载（503）时先重试，再切到备用模型；都失败才提示"模型繁忙，请稍后再试"。其他错误会带上服务商返回的
+  状态码和简短原因（已去掉任何像密钥的字符串），便于排查。
 
 **免费层额度**：Google 只在 AI Studio 里显示每个账号的实际额度（https://aistudio.google.com/rate-limit）。
 第三方汇总给出的 Flash 模型大约每分钟 10–15 次请求、每天约 1,500 次，仅供参考。一次提问会调用模型 2–4 次，

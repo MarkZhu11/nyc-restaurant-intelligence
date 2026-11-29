@@ -16,9 +16,11 @@ import {
   createModelCaller,
   DEFAULT_BASE_URL,
   DEFAULT_MODEL,
+  defaultFallbackModel,
   defaultReasoningEffort,
   flattenToolMessages,
   LlmError,
+  providerMessage,
 } from "../../supabase/functions/analytics-assistant/llm.ts";
 import {
   functionUrl,
@@ -366,5 +368,48 @@ test("Gemini's invalid-key 400 is reported as a configuration problem", async ()
   await assert.rejects(
     call([{ role: "user", content: "q" }], { tools: [], toolChoice: "auto" }),
     (error) => error instanceof LlmError && error.status === 503,
+  );
+});
+
+test("provider errors surface a short reason and a missing model is named", async () => {
+  assert.equal(
+    providerMessage([{ error: { message: "Bad  value for key AIzaSyXYZ_123 in\nfield" } }]),
+    "Bad value for key [key] in field",
+  );
+  assert.equal(providerMessage({}), "no details");
+  const { fetchImpl } = fakeProvider([
+    { status: 404, body: [{ error: { message: "models/x is not found" } }] },
+    { status: 418, body: { error: { message: "Teapot" } } },
+  ]);
+  const call = createModelCaller({ baseUrl: DEFAULT_BASE_URL, model: "gemini-x", apiKey: "k" }, fetchImpl);
+  await assert.rejects(call([{ role: "user", content: "q" }], { tools: [], toolChoice: "auto" }), /gemini-x is not available/);
+  await assert.rejects(call([{ role: "user", content: "q" }], { tools: [], toolChoice: "auto" }), /418: Teapot/);
+});
+
+test("an overloaded Gemini model is retried, then the fallback model takes over and stays", async () => {
+  assert.equal(defaultFallbackModel(DEFAULT_BASE_URL, "gemini-3.8-flash"), "gemini-2.5-flash");
+  assert.equal(defaultFallbackModel(DEFAULT_BASE_URL, "gemini-2.5-flash"), undefined);
+  assert.equal(defaultFallbackModel("https://api.groq.com/openai/v1", "llama"), undefined);
+
+  const busy = { status: 503, body: [{ error: { message: "This model is currently experiencing high demand." } }] };
+  const ok = { status: 200, body: { choices: [{ message: { content: "ok" } }] } };
+  const { requests, fetchImpl } = fakeProvider([busy, busy, ok, ok]);
+  const call = createModelCaller(
+    { baseUrl: DEFAULT_BASE_URL, model: "gemini-3.8-flash", apiKey: "k", fallbackModel: "gemini-2.5-flash", retryDelayMs: 0 },
+    fetchImpl,
+  );
+  assert.equal((await call([{ role: "user", content: "q" }], { tools: [], toolChoice: "auto" })).content, "ok");
+  assert.deepEqual(requests.map((request) => request.body.model), ["gemini-3.8-flash", "gemini-3.8-flash", "gemini-2.5-flash"]);
+  await call([{ role: "user", content: "q" }], { tools: [], toolChoice: "auto" });
+  assert.equal(requests.at(-1).body.model, "gemini-2.5-flash");
+});
+
+test("a model that stays overloaded returns a clear busy error", async () => {
+  const busy = { status: 503, body: {} };
+  const { fetchImpl } = fakeProvider([busy, busy]);
+  const call = createModelCaller({ baseUrl: DEFAULT_BASE_URL, model: "m", apiKey: "k", retryDelayMs: 0 }, fetchImpl);
+  await assert.rejects(
+    call([{ role: "user", content: "q" }], { tools: [], toolChoice: "auto" }),
+    (error) => error instanceof LlmError && error.status === 503 && /overloaded/.test(error.message),
   );
 });

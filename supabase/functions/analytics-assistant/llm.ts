@@ -12,6 +12,11 @@ export interface LlmConfig {
   maxTokens?: number;
   // Sent as reasoning_effort when set ("low" keeps Gemini's thinking short and cheap).
   reasoningEffort?: string;
+  // Used when the main model is overloaded (503/500) after one retry. Once used, it stays
+  // in use for the rest of the question so a tool-calling turn is not split across models.
+  fallbackModel?: string;
+  // Pause before retrying an overloaded model (tests pass 0).
+  retryDelayMs?: number;
 }
 
 export class LlmError extends Error {
@@ -29,8 +34,23 @@ export const DEFAULT_MODEL = "gemini-3.8-flash";
 // Gemini thinks before answering and cannot switch it off on 3.x models; "low" keeps the
 // thinking budget small. Other providers get no reasoning parameter unless configured.
 export function defaultReasoningEffort(baseUrl: string): string | undefined {
-  return /generativelanguage\.googleapis\.com/.test(baseUrl) ? "low" : undefined;
+  return isGemini(baseUrl) ? "low" : undefined;
 }
+
+function isGemini(baseUrl: string): boolean {
+  return /generativelanguage\.googleapis\.com/.test(baseUrl);
+}
+
+// Gemini's free tier sometimes answers 503 "high demand" for the newest model; an older,
+// widely available Flash model is the default fallback.
+export const DEFAULT_GEMINI_FALLBACK = "gemini-2.5-flash";
+
+export function defaultFallbackModel(baseUrl: string, model: string): string | undefined {
+  return isGemini(baseUrl) && model !== DEFAULT_GEMINI_FALLBACK ? DEFAULT_GEMINI_FALLBACK : undefined;
+}
+
+const OVERLOADED = new Set([500, 502, 503]);
+const sleep = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 
 function normalizeToolCalls(raw: unknown): ToolCall[] {
   if (!Array.isArray(raw)) return [];
@@ -68,10 +88,20 @@ export function flattenToolMessages(messages: ChatMessage[]): ChatMessage[] {
   });
 }
 
+// Short, key-free reason from an OpenAI- or Google-style error body, for the response.
+export function providerMessage(body: unknown): string {
+  const first = Array.isArray(body) ? body[0] : body;
+  const error = (first as { error?: { message?: unknown } } | null)?.error;
+  const message = typeof error?.message === "string" ? error.message : "no details";
+  return message.replace(/(AIza|sk-|gsk_)[\w-]+/g, "[key]").replace(/\s+/g, " ").slice(0, 160);
+}
+
 const INVALID_KEY = /API_KEY_INVALID|API key not valid|invalid_api_key|PERMISSION_DENIED/i;
 
 export function createModelCaller(config: LlmConfig, fetchImpl: typeof fetch = fetch): CallModel {
   const endpoint = `${config.baseUrl.replace(/\/$/, "")}/chat/completions`;
+
+  let activeModel = config.model;
 
   async function once(messages: ChatMessage[], tools: unknown[] | null, toolChoice: string) {
     const controller = new AbortController();
@@ -84,7 +114,7 @@ export function createModelCaller(config: LlmConfig, fetchImpl: typeof fetch = f
           ...(config.apiKey ? { Authorization: `Bearer ${config.apiKey}` } : {}),
         },
         body: JSON.stringify({
-          model: config.model,
+          model: activeModel,
           messages,
           ...(tools ? { tools, tool_choice: toolChoice } : {}),
           temperature: 0.1,
@@ -107,6 +137,15 @@ export function createModelCaller(config: LlmConfig, fetchImpl: typeof fetch = f
 
   return async (messages, { tools, toolChoice }) => {
     let result = await once(messages, tools, toolChoice);
+    if (OVERLOADED.has(result.status)) {
+      await sleep(config.retryDelayMs ?? 1500);
+      result = await once(messages, tools, toolChoice);
+      if (OVERLOADED.has(result.status) && config.fallbackModel && activeModel !== config.fallbackModel) {
+        console.warn(`LLM ${activeModel} overloaded (${result.status}); using ${config.fallbackModel}`);
+        activeModel = config.fallbackModel;
+        result = await once(messages, tools, toolChoice);
+      }
+    }
     // Open models sometimes emit a malformed tool call (Groq: "tool_use_failed"); one retry
     // usually succeeds.
     const errorText = () => JSON.stringify(result.body);
@@ -119,6 +158,10 @@ export function createModelCaller(config: LlmConfig, fetchImpl: typeof fetch = f
     if (result.status === 429) {
       throw new LlmError(429, "The free model quota is busy. Try again in a minute.");
     }
+    if (OVERLOADED.has(result.status)) {
+      console.error("LLM overloaded", result.status, errorText().slice(0, 300));
+      throw new LlmError(503, "The language model is overloaded right now. Try again in a minute.");
+    }
     if (
       result.status === 401 || result.status === 403 ||
       (result.status === 400 && INVALID_KEY.test(errorText()))
@@ -127,7 +170,13 @@ export function createModelCaller(config: LlmConfig, fetchImpl: typeof fetch = f
     }
     if (result.status < 200 || result.status >= 300) {
       console.error("LLM request failed", result.status, errorText().slice(0, 400));
-      throw new LlmError(502, "The language model returned an error.");
+      if (result.status === 404) {
+        throw new LlmError(502, `Model ${activeModel} is not available for this key; set LLM_MODEL.`);
+      }
+      throw new LlmError(
+        502,
+        `The language model returned an error (${result.status}: ${providerMessage(result.body)}).`,
+      );
     }
     const message = result.body?.choices?.[0]?.message ?? {};
     return {
