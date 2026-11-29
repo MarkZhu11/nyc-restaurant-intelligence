@@ -133,6 +133,13 @@
    "text": "- 只有一个快照，而且只含仍在营业的餐厅，存在幸存者偏差；历史大约只有 3 年。\n- 结果变量是检查分数，不是食源性疾病或其他食品安全事件。\n- AUC 约 0.69，适合用来排序和分诊，不适合对单个餐厅做判断。\n- 组件权重参考了回测里单因素和 logistic 系数的相对大小，没有做严格拟合。积累多个快照后，\n  应该在时间外样本（out-of-time）上重新校准。"
   },
   {
+   "id": "docs/risk_score_methodology.md#xgboost-第二意见-2026-11-29-补充",
+   "path": "docs/risk_score_methodology.md",
+   "title": "Inspection Risk Score 方法说明（rules v2，2026-11-19）",
+   "heading": "XGBoost 第二意见（2026-11-29 补充）",
+   "text": "同一份快照上训练了一个 XGBoost 模型，预测下一次例行检查出现 3 条及以上 critical 违规的概率，\n用时间切分验证（2026 年的检查作测试集）。在同口径的 9,710 个测试样本上 AUC 0.704，v2 为 0.684，\n配对 bootstrap 95% CI 为 +0.013 至 +0.029。v2 仍是主分数，模型在页面上作为带 SHAP 解释的第二意见。\n详见 [risk_model_xgb.md](risk_model_xgb.md)。"
+  },
+  {
    "id": "docs/inspection_risk_analyzer.md#inspection-risk-analyzer",
    "path": "docs/inspection_risk_analyzer.md",
    "title": "Inspection Risk Analyzer",
