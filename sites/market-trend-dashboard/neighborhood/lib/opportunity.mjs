@@ -115,7 +115,42 @@ export function formatFactorValue(factorId, row) {
   if (factorId === "median_income_approx") return formatMoney(value);
   if (factorId === "population") return formatInteger(value);
   if (factorId === "walk_transit_share") return formatShare(value);
+  if (factorId === "daytime_workers" || factorId === "subway_riders_daily") {
+    return formatInteger(value);
+  }
   return formatDecimal(value, 2);
+}
+
+// Demand signals (v1.1): LODES daytime workers and MTA subway ridership.
+export function demandProvenance(sources) {
+  if (!sources?.lodes_year) return [];
+  return [
+    ["Workers", `LODES ${sources.lodes_year}`],
+    ["Subway", `${sources.ridership_window_start} to ${sources.ridership_window_end}`],
+  ];
+}
+
+export function demandSummary(row) {
+  if (row.daytime_workers == null) return "";
+  const riders =
+    row.subway_stations_nearby > 0
+      ? `${formatInteger(row.subway_riders_daily)} subway entries a day at ` +
+        `${row.subway_stations_nearby} nearby station${row.subway_stations_nearby === 1 ? "" : "s"}`
+      : "no subway station within 400 m";
+  return (
+    ` · ${formatInteger(row.daytime_workers)} daytime workers · ${riders} · ` +
+    `${formatDecimal(row.restaurants_per_1000_daytime, 2)} restaurants per 1,000 residents + workers`
+  );
+}
+
+export function openingsAlignmentNote(backtest) {
+  const rho = backtest?.score_vs_recent_openings_count_spearman;
+  if (rho == null) return "";
+  const direction = rho >= 0 ? "more" : "fewer";
+  return (
+    ` With the default weights, higher-ranked neighborhoods saw ${direction} openings last year ` +
+    `(Spearman ${rho > 0 ? "+" : ""}${rho.toFixed(2)}).`
+  );
 }
 
 export function gapPhrase(cell) {

@@ -1,4 +1,7 @@
 import {
+  demandProvenance,
+  demandSummary,
+  openingsAlignmentNote,
   CUISINE_FACTOR_ID,
   defaultWeights,
   formatDecimal,
@@ -133,6 +136,7 @@ function renderProvenance() {
     ["Core snapshot", report.restaurant_snapshot_id],
     ["Enrichment", report.enrichment_id],
     ["ACS", `${report.acs_vintage} 5-year`],
+    ...demandProvenance(report.demand_sources),
     ["Built", report.generated_at_utc.slice(0, 10)],
   ];
   stamp.replaceChildren(
@@ -147,7 +151,8 @@ function renderProvenance() {
       ` Back-test: restaurants that opened in the year to ${bt.latest_first_inspection} ` +
       `went into flagged gaps at ${bt.gap_lift}× the rate their size predicts, and into ` +
       `already crowded cuisine cells at ${bt.oversupplied_lift}×. New operators cluster; ` +
-      `they do not fill these gaps on their own.`;
+      `they do not fill these gaps on their own.` +
+      openingsAlignmentNote(bt);
   }
 }
 
@@ -200,7 +205,8 @@ function renderTable(rows) {
         score,
         element("td", "num mono", formatInteger(row.population)),
         element("td", "num mono", formatMoney(row.median_income_approx)),
-        element("td", "num mono", formatDecimal(row.restaurants_per_1000, 2)),
+        element("td", "num mono", formatInteger(row.daytime_workers)),
+        element("td", "num mono", formatDecimal(row.restaurants_per_1000_daytime, 2)),
         gaps,
       );
       return tr;
@@ -236,7 +242,8 @@ function renderDetail(rows) {
     `${formatInteger(row.population)} residents · ${row.restaurant_count} restaurants · ` +
     `${formatDecimal(row.restaurants_per_1000, 2)} per 1,000 · income ≈ ${formatMoney(row.median_income_approx)} · ` +
     `walk/transit commuters ${formatShare(row.walk_transit_share)} · ` +
-    `${formatDecimal(row.recent_openings_per_1000, 2)} openings per 1,000 in the last year`;
+    `${formatDecimal(row.recent_openings_per_1000, 2)} openings per 1,000 in the last year` +
+    demandSummary(row);
 
   const factors = $("#detail-factors");
   factors.replaceChildren(
@@ -351,7 +358,7 @@ async function renderMap() {
     visuals.buildLegend({
       title: STATE.cuisine ? `Opportunity score with the ${STATE.cuisine} gap` : "Opportunity score (0–100)",
       items: [...scale.legend, { color: visuals.NO_DATA_FILL, label: "Not ranked" }],
-      note: "Quantile classes across the ranked neighborhoods. Darker means a higher score. Supply-side only, not demand.",
+      note: "Quantile classes across the ranked neighborhoods. Darker means a higher score. Demand is measured only through worker and subway proxies.",
     }),
   );
 }
