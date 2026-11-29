@@ -24,6 +24,15 @@ import {
   rankRiskDrivers,
 } from "./lib/insights.mjs";
 import { FRESHNESS_HINT, freshnessSummary } from "./lib/freshness.mjs";
+import {
+  driverWidth,
+  formatModelValue,
+  formatProbability,
+  modelEvidenceNote,
+  modelFeatureLabel,
+  modelHeadline,
+  splitDrivers,
+} from "./lib/risk-model.mjs";
 import { initReportGenerator } from "./report.js";
 import { initOutdoorAnalyzer } from "./outdoor.js";
 import { initNeighborhoodTriage } from "./triage.js";
@@ -108,6 +117,13 @@ const elements = {
   comparisonMapSide: document.querySelector("#comparison-map-side"),
   comparisonCharts: document.querySelector("#comparison-charts"),
   riskMap: document.querySelector("#risk-map"),
+  riskModelSection: document.querySelector("#risk-model-section"),
+  riskModelProbability: document.querySelector("#risk-model-probability"),
+  riskModelHeadline: document.querySelector("#risk-model-headline"),
+  riskModelEvidence: document.querySelector("#risk-model-evidence"),
+  riskModelRaises: document.querySelector("#risk-model-raises"),
+  riskModelLowers: document.querySelector("#risk-model-lowers"),
+  riskModelValidation: document.querySelector("#risk-model-validation"),
   riskMapNote: document.querySelector("#risk-map-note"),
   copyLinkButtons: [...document.querySelectorAll("[data-copy-link]")],
   toast: document.querySelector("#toast"),
@@ -1117,6 +1133,59 @@ function renderRiskPatterns(patterns) {
   elements.riskPatterns.append(list);
 }
 
+// The model layer is optional: hidden when it is not deployed, explained when the model has
+// no score for this restaurant.
+function renderRiskModel(model) {
+  const section = elements.riskModelSection;
+  if (!section) return;
+  if (!model || !model.available) {
+    section.hidden = true;
+    return;
+  }
+  section.hidden = false;
+  const score = model.score;
+  elements.riskModelRaises.replaceChildren();
+  elements.riskModelLowers.replaceChildren();
+  if (!score) {
+    elements.riskModelProbability.textContent = "—";
+    elements.riskModelHeadline.textContent = "The model has no estimate for this restaurant: it needs at least one earlier scored inspection.";
+    elements.riskModelEvidence.textContent = "";
+    elements.riskModelValidation.textContent = "";
+    return;
+  }
+  elements.riskModelProbability.textContent = formatProbability(score.probability);
+  elements.riskModelHeadline.textContent = modelHeadline(score);
+  elements.riskModelEvidence.textContent = modelEvidenceNote(score);
+  const { raises, lowers } = splitDrivers(score.drivers);
+  const strongest = Math.max(0, ...[...raises, ...lowers].map((driver) => Math.abs(Number(driver.shap))));
+  const fill = (list, drivers) => {
+    if (drivers.length === 0) {
+      list.append(createElement("li", "risk-model-driver is-empty", "No strong driver in this direction."));
+      return;
+    }
+    drivers.forEach((driver) => {
+      const item = createElement("li", "risk-model-driver");
+      const text = createElement("div", "risk-model-driver-text");
+      text.append(
+        createElement("span", "risk-model-driver-label", modelFeatureLabel(driver.feature)),
+        createElement("span", "risk-model-driver-value", formatModelValue(driver.feature, driver.value)),
+      );
+      const bar = createElement("span", "risk-model-driver-bar");
+      bar.style.setProperty("--width", `${driverWidth(driver.shap, strongest)}%`);
+      bar.setAttribute("aria-hidden", "true");
+      item.append(text, bar);
+      list.append(item);
+    });
+  };
+  fill(elements.riskModelRaises, raises);
+  fill(elements.riskModelLowers, lowers);
+  const auc = Number(score.test_auc);
+  const v2 = Number(score.v2_test_auc);
+  elements.riskModelValidation.textContent = Number.isFinite(auc) && Number.isFinite(v2)
+    ? `Checked on 2026 inspections it never saw: AUC ${auc.toFixed(2)}, against ${v2.toFixed(2)} for the triage score on the same inspections. Use it to order reviews, not as a finding about this restaurant.`
+    : "Use it to order reviews, not as a finding about this restaurant.";
+}
+
 function renderRiskProfile(body) {
   const profile = body.profile;
   const hasScore = profile.risk_score !== null
@@ -1153,6 +1222,7 @@ function renderRiskProfile(body) {
   renderRiskContext(profile);
   renderRiskPatterns(body.violationPatterns ?? []);
   neighborhoodTriage?.renderComplaints(body.complaints311 ?? null);
+  renderRiskModel(body.riskModel ?? null);
   elements.riskErrorPanel.hidden = true;
   elements.riskResults.hidden = false;
   elements.riskAnnouncement.textContent = `Risk profile loaded for ${profile.dba || profile.camis}: score ${hasScore ? score : "unavailable"}.`;

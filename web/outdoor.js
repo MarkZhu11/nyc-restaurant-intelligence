@@ -1,4 +1,5 @@
 import { freshnessSummary } from "./lib/freshness.mjs";
+import { csvFilename, downloadCsv } from "./lib/csv.mjs";
 import { formatDate, formatNumber, formatPercent } from "./lib/metrics.mjs";
 import {
   adoptionTone,
@@ -397,6 +398,8 @@ export function initOutdoorAnalyzer({ functionUrl, requestJson, createElement, l
         state.complianceChecks = body.complianceChecks ?? [];
         state.loaded = true;
         renderDataVersion(body.dataVersion);
+        state.dataVersion = body.dataVersion ?? null;
+      state.dataVersion = body.dataVersion ?? state.dataVersion;
         renderBoroughs();
         renderCitySummary();
         renderNtaList();
@@ -429,6 +432,7 @@ export function initOutdoorAnalyzer({ functionUrl, requestJson, createElement, l
       state.selected = body.nta;
       elements.title.textContent = `${body.nta.nta_name ?? code} · ${body.nta.nta_code}`;
       renderDataVersion(body.dataVersion);
+      state.dataVersion = body.dataVersion ?? state.dataVersion;
       renderStats(body.nta);
       renderCandidates(body);
       elements.empty.hidden = true;
@@ -446,12 +450,10 @@ export function initOutdoorAnalyzer({ functionUrl, requestJson, createElement, l
 
   function exportCsv() {
     if (!state.selected || state.candidates.length === 0) return;
-    const blob = new Blob([candidatesCsv(state.candidates, state.selected)], { type: "text/csv" });
-    const link = document.createElement("a");
-    link.href = URL.createObjectURL(blob);
-    link.download = `outdoor-candidates-${state.selected.nta_code}.csv`;
-    link.click();
-    URL.revokeObjectURL(link.href);
+    downloadCsv(
+      csvFilename("outdoor-candidates", state.selected.nta_code, state.dataVersion?.snapshot_id),
+      candidatesCsv(state.candidates, state.selected, state.dataVersion),
+    );
   }
 
   for (const control of [elements.borough, elements.tier]) {
