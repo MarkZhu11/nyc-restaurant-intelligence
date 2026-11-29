@@ -1,3 +1,4 @@
+import { formatSnapshotDate } from "./lib/freshness.mjs";
 import {
   formatDate,
   formatDays,
@@ -279,8 +280,12 @@ export function initReportGenerator({ functionUrl, requestJson, createElement })
     elements.meta.replaceChildren();
     [
       `Data as of ${formatDate(body.dataVersion?.data_as_of_date)}`,
-      `Core ${body.dataVersion?.snapshot_id || "unavailable"}`,
-      body.dataVersion?.enrichment_id ? `Enrichment ${body.dataVersion.enrichment_id}` : null,
+      body.dataVersion?.snapshot_id
+        ? `Inspection update ${formatSnapshotDate(body.dataVersion.snapshot_id)} (${body.dataVersion.snapshot_id})`
+        : "Inspection update unavailable",
+      body.dataVersion?.enrichment_id
+        ? `Neighborhood data ${formatSnapshotDate(body.dataVersion.enrichment_id)} (${body.dataVersion.enrichment_id})`
+        : null,
       `Prepared ${new Intl.DateTimeFormat("en-US", { month: "short", day: "numeric", year: "numeric" }).format(new Date())}`,
     ].filter(Boolean).forEach((value) => elements.meta.append(createElement("span", "", value)));
     const clientName = normalizeReportText(elements.clientName.value, 80);

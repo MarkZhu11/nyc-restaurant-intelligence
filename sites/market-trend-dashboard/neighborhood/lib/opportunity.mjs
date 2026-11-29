@@ -93,6 +93,20 @@ export function rankNeighborhoods(report, weights, options = {}) {
   return borough ? scored.filter((row) => row.borough === borough) : scored;
 }
 
+const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+
+// "2026-11-29" or an ISO timestamp -> "Nov 29, 2026" (no time-zone shift).
+export function readableIsoDate(value) {
+  const match = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(value ?? ""));
+  return match ? `${MONTHS[Number(match[2]) - 1]} ${Number(match[3])}, ${match[1]}` : "—";
+}
+
+// "20261104T160158Z" -> "Nov 4, 2026"
+export function readableIdDate(id) {
+  const match = /^(\d{4})(\d{2})(\d{2})T/.exec(String(id ?? ""));
+  return match ? readableIsoDate(`${match[1]}-${match[2]}-${match[3]}`) : "—";
+}
+
 export function formatInteger(value) {
   return value == null ? "—" : Math.round(value).toLocaleString("en-US");
 }

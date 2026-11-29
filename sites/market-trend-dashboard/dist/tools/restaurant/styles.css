@@ -914,6 +914,34 @@ main {
   font-size: 11px;
 }
 
+/* Data age: a dot before "Oct 30, 2026 · 30 days ago". */
+.prov-age::before {
+  content: "";
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  margin-right: 5px;
+  border-radius: 50%;
+  background: var(--faint);
+  vertical-align: 1px;
+}
+
+.prov-age.is-current::before {
+  background: var(--positive);
+}
+
+.prov-age.is-aging::before {
+  background: var(--watch);
+}
+
+.prov-age.is-stale::before {
+  background: var(--negative);
+}
+
+.prov-age.is-stale {
+  color: var(--negative);
+}
+
 .takeaways {
   margin-top: 20px;
   padding: 16px 18px;

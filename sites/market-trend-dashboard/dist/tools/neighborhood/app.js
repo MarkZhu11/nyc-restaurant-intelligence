@@ -1,4 +1,6 @@
 import {
+  readableIdDate,
+  readableIsoDate,
   CUISINE_FACTOR_ID,
   defaultWeights,
   formatDecimal,
@@ -130,13 +132,17 @@ function renderProvenance() {
   const stamp = $("#provenance");
   const items = [
     ["Source", STATE.source],
-    ["Core snapshot", report.restaurant_snapshot_id],
-    ["Enrichment", report.enrichment_id],
+    ["Inspection update", readableIdDate(report.restaurant_snapshot_id), report.restaurant_snapshot_id],
+    ["Neighborhood data", readableIdDate(report.enrichment_id), report.enrichment_id],
     ["ACS", `${report.acs_vintage} 5-year`],
-    ["Built", report.generated_at_utc.slice(0, 10)],
+    ["Built", readableIsoDate(report.generated_at_utc)],
   ];
   stamp.replaceChildren(
-    ...items.flatMap(([k, v]) => [element("dt", null, k), element("dd", "mono", v)]),
+    ...items.flatMap(([k, v, id]) => {
+      const dd = element("dd", "mono", v);
+      if (id) dd.title = id;
+      return [element("dt", null, k), dd];
+    }),
   );
   $("#data-source").textContent = STATE.source;
   $("#limitations").replaceChildren(...report.limitations.map((t) => element("li", null, t)));

@@ -1,3 +1,4 @@
+import { freshnessSummary } from "./lib/freshness.mjs";
 import { formatDate, formatNumber, formatPercent } from "./lib/metrics.mjs";
 import {
   adoptionTone,
@@ -85,11 +86,15 @@ export function initOutdoorAnalyzer({ functionUrl, requestJson, createElement, l
       elements.dataVersion.textContent = "";
       return;
     }
+    const fresh = freshnessSummary(version);
     elements.dataVersion.textContent = [
-      `Snapshot ${version.snapshot_id ?? "—"}`,
-      `enrichment ${version.enrichment_id ?? "—"}`,
-      `data as of ${formatDate(version.data_as_of_date)}`,
-    ].join(" · ");
+      `Data as of ${fresh.dataAsOfText}`,
+      `inspection update ${fresh.update}`,
+      fresh.neighborhoodUpdate ? `neighborhood data ${fresh.neighborhoodUpdate}` : null,
+    ]
+      .filter(Boolean)
+      .join(" · ");
+    elements.dataVersion.title = `Snapshot ${version.snapshot_id ?? "—"} · enrichment ${version.enrichment_id ?? "—"}`;
   }
 
   function renderNtaList() {
