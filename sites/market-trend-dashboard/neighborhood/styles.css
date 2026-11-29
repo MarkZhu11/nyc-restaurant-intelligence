@@ -380,3 +380,67 @@ main.no-shell {
 .no-map-section { margin: 0 0 1.5rem; }
 .no-map-section h3 { margin: 0 0 .25rem; font-size: 15px; }
 .no-map-section .no-sub { margin: 0 0 .75rem; }
+
+/* "How to read" disclosures next to scores (B4). Copy of web/styles.css. */
+.how-to-read {
+  margin: 10px 0 14px;
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--accent);
+  border-radius: 0 var(--radius, 6px) var(--radius, 6px) 0;
+  background: var(--surface);
+  font-size: 13.5px;
+}
+
+.how-to-read > summary {
+  padding: 8px 12px;
+  color: var(--accent-ink, var(--accent));
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.how-to-read > summary:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.how-to-read-body {
+  padding: 0 14px 12px;
+  color: var(--ink-2);
+}
+
+.how-to-read-body ul {
+  display: grid;
+  gap: 6px;
+  margin: 8px 0 0;
+  padding-left: 18px;
+}
+
+.how-to-read-body p {
+  margin: 4px 0 8px;
+}
+
+.how-to-read-table {
+  width: 100%;
+  max-width: 460px;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.how-to-read-table caption {
+  padding-bottom: 4px;
+  color: var(--muted);
+  font-size: 12px;
+  text-align: left;
+}
+
+.how-to-read-table th,
+.how-to-read-table td {
+  padding: 4px 8px;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+}
+
+.how-to-read-table .num {
+  text-align: right;
+}
+
