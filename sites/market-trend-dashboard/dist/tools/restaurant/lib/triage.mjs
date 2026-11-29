@@ -1,3 +1,5 @@
+import { toCsv } from "./csv.mjs";
+
 // Product language for the neighborhood triage list and the 311 complaint layer.
 // 311 complaints are unverified resident reports: they are shown next to the score,
 // never added to it (reports/risk_backtest_311.json: CV AUC gain +0.001, CI includes 0).
@@ -103,4 +105,26 @@ export function summarizeComplaints(complaints311) {
     ],
     recent: Array.isArray(summary.recent_complaints) ? summary.recent_complaints : [],
   };
+}
+
+export function triageCsv(restaurants, neighborhood, dataVersion) {
+  return toCsv(restaurants, [
+    "nta_rank",
+    "camis",
+    { key: "dba", header: "restaurant" },
+    "cuisine_description",
+    "address",
+    "boro",
+    "risk_score",
+    "risk_band",
+    "evidence_confidence",
+    "complaints_365d",
+    "hygiene_365d",
+    "illness_365d",
+    "complaints_shared_address",
+    { key: "nta_code", value: () => neighborhood?.nta_code },
+    { key: "nta_name", value: () => neighborhood?.nta_name },
+    { key: "snapshot_id", value: () => dataVersion?.snapshot_id },
+    { key: "data_as_of_date", value: () => dataVersion?.data_as_of_date },
+  ]);
 }

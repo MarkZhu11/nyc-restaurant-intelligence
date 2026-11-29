@@ -1,0 +1,510 @@
+{
+  "model_version": "risk_model_xgb_v1_2026_11",
+  "restaurant_snapshot_id": "20261104T160158Z",
+  "enrichment_id": "20261110T031004Z",
+  "outcome": {
+    "y_critical": "3+ critical violations, routine initial visit",
+    "y_c_range": "score of 28 or more (C range) at the same inspection"
+  },
+  "samples": 32766,
+  "features": [
+    {
+      "feature": "n_prior_scored",
+      "label": "Scored inspections on record"
+    },
+    {
+      "feature": "n_prior_routine",
+      "label": "Routine inspections on record"
+    },
+    {
+      "feature": "days_since_last",
+      "label": "Days since the last scored inspection"
+    },
+    {
+      "feature": "days_since_first",
+      "label": "Days since the first inspection on record"
+    },
+    {
+      "feature": "last_score",
+      "label": "Latest inspection score"
+    },
+    {
+      "feature": "last_critical",
+      "label": "Critical violations at the latest inspection"
+    },
+    {
+      "feature": "last_was_reinspection",
+      "label": "Latest inspection was a re-inspection"
+    },
+    {
+      "feature": "last_closed",
+      "label": "Latest inspection closed the restaurant"
+    },
+    {
+      "feature": "routine_avg_3",
+      "label": "Average of the last 3 routine scores"
+    },
+    {
+      "feature": "routine_last",
+      "label": "Latest routine score"
+    },
+    {
+      "feature": "routine_delta",
+      "label": "Change between the last two routine scores"
+    },
+    {
+      "feature": "max_score_3",
+      "label": "Highest of the last 3 scores"
+    },
+    {
+      "feature": "non_a_share",
+      "label": "Share of B or C grades"
+    },
+    {
+      "feature": "n_closures",
+      "label": "DOHMH closures on record"
+    },
+    {
+      "feature": "critical_avg_3",
+      "label": "Average critical violations, last 3 inspections"
+    },
+    {
+      "feature": "critical_max_3",
+      "label": "Most critical violations in one of the last 3 inspections"
+    },
+    {
+      "feature": "critical_rate_all",
+      "label": "Average critical violations per inspection, all history"
+    },
+    {
+      "feature": "repeats_3",
+      "label": "Violation codes repeated in the last 3 inspections"
+    },
+    {
+      "feature": "pest_ever",
+      "label": "Pest violation (mice, rats, roaches, flies) on record"
+    },
+    {
+      "feature": "fam_temperature_3",
+      "label": "Food temperature violations, last 3 inspections"
+    },
+    {
+      "feature": "fam_contamination_3",
+      "label": "Contamination and pest violations, last 3 inspections"
+    },
+    {
+      "feature": "fam_facility_critical_3",
+      "label": "Critical facility violations, last 3 inspections"
+    },
+    {
+      "feature": "fam_hygiene_3",
+      "label": "Hygiene and sanitation violations, last 3 inspections"
+    },
+    {
+      "feature": "fam_pest_proofing_3",
+      "label": "Pest-proofing and waste violations, last 3 inspections"
+    },
+    {
+      "feature": "fam_maintenance_3",
+      "label": "Facility maintenance violations, last 3 inspections"
+    },
+    {
+      "feature": "boro",
+      "label": "Borough"
+    },
+    {
+      "feature": "cuisine",
+      "label": "Cuisine"
+    },
+    {
+      "feature": "has_outdoor_license",
+      "label": "Holds a Dining Out NYC license"
+    },
+    {
+      "feature": "restaurants_per_1000_population",
+      "label": "Restaurants per 1,000 residents in the neighborhood"
+    },
+    {
+      "feature": "poverty_rate",
+      "label": "Neighborhood poverty rate"
+    },
+    {
+      "feature": "renter_share",
+      "label": "Neighborhood renter share"
+    },
+    {
+      "feature": "bachelors_or_higher_share",
+      "label": "Neighborhood bachelor's degree share"
+    },
+    {
+      "feature": "public_transit_share",
+      "label": "Neighborhood transit commute share"
+    }
+  ],
+  "evaluation": {
+    "split": {
+      "train": {
+        "samples": 12642,
+        "until": "2025-07-01"
+      },
+      "validation": {
+        "samples": 6754,
+        "from": "2025-07-01",
+        "until": "2026-01-01"
+      },
+      "test": {
+        "samples": 13370,
+        "from": "2026-01-01"
+      }
+    },
+    "labels": {
+      "y_critical": {
+        "base_rate_train": 0.2717,
+        "base_rate_test": 0.2945,
+        "best_rounds": 133,
+        "test_auc": 0.6841,
+        "test_average_precision": 0.4648,
+        "test_brier": 0.1903,
+        "test_deciles": [
+          {
+            "decile": 1,
+            "samples": 1336,
+            "mean_prediction": 0.0949,
+            "observed_rate": 0.0966
+          },
+          {
+            "decile": 2,
+            "samples": 1337,
+            "mean_prediction": 0.1316,
+            "observed_rate": 0.1391
+          },
+          {
+            "decile": 3,
+            "samples": 1337,
+            "mean_prediction": 0.1611,
+            "observed_rate": 0.2042
+          },
+          {
+            "decile": 4,
+            "samples": 1337,
+            "mean_prediction": 0.1924,
+            "observed_rate": 0.2416
+          },
+          {
+            "decile": 5,
+            "samples": 1337,
+            "mean_prediction": 0.2248,
+            "observed_rate": 0.2214
+          },
+          {
+            "decile": 6,
+            "samples": 1337,
+            "mean_prediction": 0.2618,
+            "observed_rate": 0.3052
+          },
+          {
+            "decile": 7,
+            "samples": 1337,
+            "mean_prediction": 0.3104,
+            "observed_rate": 0.3575
+          },
+          {
+            "decile": 8,
+            "samples": 1337,
+            "mean_prediction": 0.3693,
+            "observed_rate": 0.3874
+          },
+          {
+            "decile": 9,
+            "samples": 1337,
+            "mean_prediction": 0.4445,
+            "observed_rate": 0.4547
+          },
+          {
+            "decile": 10,
+            "samples": 1338,
+            "mean_prediction": 0.5723,
+            "observed_rate": 0.5374
+          }
+        ],
+        "comparison_with_v2": {
+          "samples": 9710,
+          "note": "Test samples with at least two earlier scored inspections (v2 needs two).",
+          "model_auc": 0.7043,
+          "v2_auc": 0.6839,
+          "model_average_precision": 0.4889,
+          "v2_average_precision": 0.4644,
+          "paired_bootstrap": {
+            "auc_difference": 0.0204,
+            "ci95_low": 0.0127,
+            "ci95_high": 0.0287,
+            "resamples": 500
+          }
+        },
+        "top_decile_lift": 1.826
+      },
+      "y_c_range": {
+        "base_rate_train": 0.1774,
+        "base_rate_test": 0.193,
+        "best_rounds": 126,
+        "test_auc": 0.6719,
+        "test_average_precision": 0.3281,
+        "test_brier": 0.1465,
+        "test_deciles": [
+          {
+            "decile": 1,
+            "samples": 1336,
+            "mean_prediction": 0.0631,
+            "observed_rate": 0.0651
+          },
+          {
+            "decile": 2,
+            "samples": 1337,
+            "mean_prediction": 0.0884,
+            "observed_rate": 0.0898
+          },
+          {
+            "decile": 3,
+            "samples": 1337,
+            "mean_prediction": 0.1078,
+            "observed_rate": 0.1369
+          },
+          {
+            "decile": 4,
+            "samples": 1337,
+            "mean_prediction": 0.1267,
+            "observed_rate": 0.1414
+          },
+          {
+            "decile": 5,
+            "samples": 1337,
+            "mean_prediction": 0.147,
+            "observed_rate": 0.1399
+          },
+          {
+            "decile": 6,
+            "samples": 1337,
+            "mean_prediction": 0.1719,
+            "observed_rate": 0.2012
+          },
+          {
+            "decile": 7,
+            "samples": 1337,
+            "mean_prediction": 0.2043,
+            "observed_rate": 0.2117
+          },
+          {
+            "decile": 8,
+            "samples": 1337,
+            "mean_prediction": 0.2461,
+            "observed_rate": 0.2498
+          },
+          {
+            "decile": 9,
+            "samples": 1337,
+            "mean_prediction": 0.3074,
+            "observed_rate": 0.3007
+          },
+          {
+            "decile": 10,
+            "samples": 1338,
+            "mean_prediction": 0.4328,
+            "observed_rate": 0.3931
+          }
+        ],
+        "comparison_with_v2": {
+          "samples": 9710,
+          "note": "Test samples with at least two earlier scored inspections (v2 needs two).",
+          "model_auc": 0.6951,
+          "v2_auc": 0.6852,
+          "model_average_precision": 0.3504,
+          "v2_average_precision": 0.3341,
+          "paired_bootstrap": {
+            "auc_difference": 0.0099,
+            "ci95_low": 0.0007,
+            "ci95_high": 0.0199,
+            "resamples": 500
+          }
+        },
+        "top_decile_lift": 2.039
+      }
+    },
+    "shap_global_importance": [
+      {
+        "feature": "cuisine",
+        "label": "Cuisine",
+        "mean_abs_shap": 0.2383
+      },
+      {
+        "feature": "days_since_first",
+        "label": "Days since the first inspection on record",
+        "mean_abs_shap": 0.2202
+      },
+      {
+        "feature": "critical_rate_all",
+        "label": "Average critical violations per inspection, all history",
+        "mean_abs_shap": 0.1619
+      },
+      {
+        "feature": "routine_avg_3",
+        "label": "Average of the last 3 routine scores",
+        "mean_abs_shap": 0.117
+      },
+      {
+        "feature": "last_score",
+        "label": "Latest inspection score",
+        "mean_abs_shap": 0.0619
+      },
+      {
+        "feature": "non_a_share",
+        "label": "Share of B or C grades",
+        "mean_abs_shap": 0.0615
+      },
+      {
+        "feature": "boro",
+        "label": "Borough",
+        "mean_abs_shap": 0.0485
+      },
+      {
+        "feature": "restaurants_per_1000_population",
+        "label": "Restaurants per 1,000 residents in the neighborhood",
+        "mean_abs_shap": 0.0479
+      },
+      {
+        "feature": "days_since_last",
+        "label": "Days since the last scored inspection",
+        "mean_abs_shap": 0.037
+      },
+      {
+        "feature": "critical_avg_3",
+        "label": "Average critical violations, last 3 inspections",
+        "mean_abs_shap": 0.036
+      },
+      {
+        "feature": "poverty_rate",
+        "label": "Neighborhood poverty rate",
+        "mean_abs_shap": 0.0354
+      },
+      {
+        "feature": "routine_delta",
+        "label": "Change between the last two routine scores",
+        "mean_abs_shap": 0.0338
+      },
+      {
+        "feature": "max_score_3",
+        "label": "Highest of the last 3 scores",
+        "mean_abs_shap": 0.0326
+      },
+      {
+        "feature": "routine_last",
+        "label": "Latest routine score",
+        "mean_abs_shap": 0.0281
+      },
+      {
+        "feature": "bachelors_or_higher_share",
+        "label": "Neighborhood bachelor's degree share",
+        "mean_abs_shap": 0.025
+      },
+      {
+        "feature": "fam_pest_proofing_3",
+        "label": "Pest-proofing and waste violations, last 3 inspections",
+        "mean_abs_shap": 0.0226
+      },
+      {
+        "feature": "last_was_reinspection",
+        "label": "Latest inspection was a re-inspection",
+        "mean_abs_shap": 0.0211
+      },
+      {
+        "feature": "renter_share",
+        "label": "Neighborhood renter share",
+        "mean_abs_shap": 0.0209
+      },
+      {
+        "feature": "public_transit_share",
+        "label": "Neighborhood transit commute share",
+        "mean_abs_shap": 0.0188
+      },
+      {
+        "feature": "fam_temperature_3",
+        "label": "Food temperature violations, last 3 inspections",
+        "mean_abs_shap": 0.014
+      },
+      {
+        "feature": "n_prior_scored",
+        "label": "Scored inspections on record",
+        "mean_abs_shap": 0.0125
+      },
+      {
+        "feature": "pest_ever",
+        "label": "Pest violation (mice, rats, roaches, flies) on record",
+        "mean_abs_shap": 0.0107
+      },
+      {
+        "feature": "repeats_3",
+        "label": "Violation codes repeated in the last 3 inspections",
+        "mean_abs_shap": 0.0101
+      },
+      {
+        "feature": "fam_maintenance_3",
+        "label": "Facility maintenance violations, last 3 inspections",
+        "mean_abs_shap": 0.0086
+      },
+      {
+        "feature": "critical_max_3",
+        "label": "Most critical violations in one of the last 3 inspections",
+        "mean_abs_shap": 0.0078
+      },
+      {
+        "feature": "fam_contamination_3",
+        "label": "Contamination and pest violations, last 3 inspections",
+        "mean_abs_shap": 0.0063
+      },
+      {
+        "feature": "last_critical",
+        "label": "Critical violations at the latest inspection",
+        "mean_abs_shap": 0.0058
+      },
+      {
+        "feature": "n_prior_routine",
+        "label": "Routine inspections on record",
+        "mean_abs_shap": 0.0053
+      },
+      {
+        "feature": "fam_hygiene_3",
+        "label": "Hygiene and sanitation violations, last 3 inspections",
+        "mean_abs_shap": 0.0042
+      },
+      {
+        "feature": "fam_facility_critical_3",
+        "label": "Critical facility violations, last 3 inspections",
+        "mean_abs_shap": 0.0015
+      },
+      {
+        "feature": "last_closed",
+        "label": "Latest inspection closed the restaurant",
+        "mean_abs_shap": 0.0
+      },
+      {
+        "feature": "n_closures",
+        "label": "DOHMH closures on record",
+        "mean_abs_shap": 0.0
+      },
+      {
+        "feature": "has_outdoor_license",
+        "label": "Holds a Dining Out NYC license",
+        "mean_abs_shap": 0.0
+      }
+    ]
+  },
+  "scored_restaurants": 27407,
+  "as_of_date": "2026-10-30",
+  "scores_sha256": "f3cac2c46e0aceb81a0fc9f40b0cb42a23cb8e0b805d3fa7f1b34813aa0cd338",
+  "limitations": [
+    "One snapshot of restaurants open in 2026: closed ones are missing (survivor bias).",
+    "History is thin before 2022: most samples have one to three earlier inspections.",
+    "The outcome is violations cited at an inspection, not illness or a safety event.",
+    "The model orders restaurants for review. It does not say a restaurant is unsafe.",
+    "Cuisine and length of inspection history are among the strongest drivers; both partly reflect how DOHMH schedules inspections, not only kitchen practice."
+  ]
+}
