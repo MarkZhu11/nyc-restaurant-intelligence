@@ -13,6 +13,7 @@ import {
   gapPhrase,
   percentileRanks,
   rankNeighborhoods,
+  rankingCsv,
   weightShares,
 } from "../../sites/market-trend-dashboard/neighborhood/lib/opportunity.mjs";
 
@@ -139,4 +140,25 @@ test("openings alignment note states direction and sign", () => {
     /fewer openings .*-0\.26/,
   );
   assert.equal(openingsAlignmentNote({}), "");
+});
+
+test("ranking export keeps rank, weights and data versions", () => {
+  const withMeta = {
+    ...report,
+    restaurant_snapshot_id: "20261104T160158Z",
+    enrichment_id: "20261110T031004Z",
+    acs_vintage: 2024,
+    neighborhoods: report.neighborhoods.map((row) => ({ ...row, nta_name: `NTA ${row.nta_code}`, top_gaps: [{ cuisine: "Thai", observed: 0, expected: 4 }] })),
+  };
+  const weights = { population: 50, restaurants_per_1000: 50 };
+  const rows = rankNeighborhoods(withMeta, weights, { cuisine: "Thai", cuisineWeight: 40 });
+  const csv = rankingCsv(rows, withMeta, { weights, cuisine: "Thai", cuisineWeight: 40 });
+  const lines = csv.trim().split("\n");
+  assert.equal(lines.length, 4);
+  assert.ok(lines[0].startsWith("rank,nta_code,nta_name,borough,score,"));
+  assert.ok(lines[0].includes(",daytime_workers,subway_riders_daily,restaurants_per_1000_daytime,"));
+  assert.ok(lines[0].includes(",target_cuisine,target_cuisine_observed,target_cuisine_expected,target_cuisine_is_gap,"));
+  assert.ok(lines[1].startsWith("1,"));
+  assert.ok(lines[1].includes(",Thai 0/4,Thai,"));
+  assert.ok(lines[1].endsWith(`,population=50; restaurants_per_1000=50; ${CUISINE_FACTOR_ID}=40,20261104T160158Z,20261110T031004Z,2024`));
 });

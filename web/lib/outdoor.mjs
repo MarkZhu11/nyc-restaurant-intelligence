@@ -1,3 +1,5 @@
+import { toCsv } from "./csv.mjs";
+
 // Pure helpers for the Outdoor Dining Opportunity tool. Tiers and counts come from
 // the api_outdoor_dining_* views; nothing here recomputes them.
 
@@ -108,7 +110,7 @@ export function candidateEvidence(candidate) {
   return notes;
 }
 
-export function candidatesCsv(candidates, nta) {
+export function candidatesCsv(candidates, nta, dataVersion = null) {
   const columns = [
     "camis",
     "dba",
@@ -123,16 +125,12 @@ export function candidatesCsv(candidates, nta) {
     "same_cuisine_nta_restaurant_count",
     "compliance_status",
   ];
-  const escape = (value) => {
-    if (value === null || value === undefined) return "";
-    const text = String(value);
-    return /[",\n]/.test(text) ? `"${text.replaceAll('"', '""')}"` : text;
-  };
-  const header = ["nta_code", ...columns].join(",");
-  const rows = candidates.map((candidate) =>
-    [nta?.nta_code, ...columns.map((column) => candidate[column])].map(escape).join(","),
-  );
-  return [header, ...rows].join("\n");
+  const specs = [{ key: "nta_code", value: () => nta?.nta_code }, ...columns];
+  if (dataVersion) {
+    specs.push({ key: "snapshot_id", value: () => dataVersion.snapshot_id });
+    specs.push({ key: "data_as_of_date", value: () => dataVersion.data_as_of_date });
+  }
+  return toCsv(candidates, specs);
 }
 
 // Adoption score (outdoor_adoption_v1). Components and points come from the view.

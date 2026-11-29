@@ -11,7 +11,9 @@ import {
   formatShare,
   gapPhrase,
   rankNeighborhoods,
+  rankingCsv,
 } from "./lib/opportunity.mjs";
+import { csvFilename, downloadCsv } from "./lib/csv.mjs";
 
 const CONFIG = window.NEIGHBORHOOD_CONFIG || {};
 const PAGE_SIZE = 40;
@@ -369,6 +371,29 @@ function select(code) {
   $("#detail").scrollIntoView({ behavior: "smooth", block: "start" });
 }
 
+function currentRows() {
+  return rankNeighborhoods(STATE.report, STATE.weights, {
+    cuisine: STATE.cuisine || null,
+    cuisineWeight: STATE.cuisineWeight,
+    borough: STATE.borough || null,
+  });
+}
+
+function exportRanking() {
+  if (!STATE.report) return;
+  const rows = currentRows();
+  if (!rows.length) return;
+  const csv = rankingCsv(rows, STATE.report, {
+    weights: STATE.weights,
+    cuisine: STATE.cuisine || null,
+    cuisineWeight: STATE.cuisineWeight,
+  });
+  downloadCsv(
+    csvFilename("neighborhood-opportunity", STATE.cuisine, STATE.borough, STATE.report.restaurant_snapshot_id),
+    csv,
+  );
+}
+
 function render() {
   const rows = rankNeighborhoods(STATE.report, STATE.weights, {
     cuisine: STATE.cuisine || null,
@@ -397,6 +422,7 @@ async function main() {
     STATE.weights = defaultWeights(report);
     renderControls();
     renderProvenance();
+    $("#ranking-download")?.addEventListener("click", exportRanking);
     render();
   } catch (error) {
     $("#ranking-sub").textContent = `Could not load the opportunity data (${error.message}).`;
