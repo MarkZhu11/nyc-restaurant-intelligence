@@ -1,3 +1,5 @@
+import { toCsv } from "./csv.mjs";
+
 // Pure scoring helpers for the Neighborhood Opportunity page.
 // The artifact carries per-factor percentiles (0–1) computed in Python; the browser only
 // re-weights them, so the ranking stays identical to src/neighborhood_opportunity.py.
@@ -123,4 +125,42 @@ export function gapPhrase(cell) {
   const expected = formatDecimal(cell.expected, 1);
   if (cell.headroom == null) return `${cell.observed} here · peers rarely have it`;
   return `${cell.observed} here vs ${expected} at peer rate`;
+}
+
+// One row per ranked neighborhood, with the weights and data versions that produced it, so
+// an exported list can be traced back to the exact view on screen.
+export function rankingCsv(rows, report, { weights = {}, cuisine = null, cuisineWeight = 0 } = {}) {
+  const weightText = Object.entries({ ...weights, ...(cuisine ? { [CUISINE_FACTOR_ID]: cuisineWeight } : {}) })
+    .filter(([, value]) => Number(value) > 0)
+    .map(([id, value]) => `${id}=${value}`)
+    .join("; ");
+  const columns = [
+    "rank",
+    "nta_code",
+    "nta_name",
+    "borough",
+    "score",
+    "population",
+    "median_income_approx",
+    "restaurants_per_1000",
+    "walk_transit_share",
+    "recent_openings_per_1000",
+    {
+      key: "top_supply_gaps",
+      value: (row) => row.top_gaps.slice(0, 5).map((gap) => `${gap.cuisine} ${gap.observed}/${Math.round(gap.expected)}`).join("; "),
+    },
+  ];
+  if (cuisine) {
+    columns.push({ key: "target_cuisine", value: () => cuisine });
+    columns.push({ key: "target_cuisine_observed", value: (row) => row.cell?.observed });
+    columns.push({ key: "target_cuisine_expected", value: (row) => (row.cell ? Math.round(row.cell.expected * 10) / 10 : null) });
+    columns.push({ key: "target_cuisine_is_gap", value: (row) => (row.cell ? Boolean(row.cell.isGap) : null) });
+  }
+  columns.push(
+    { key: "weights", value: () => weightText },
+    { key: "restaurant_snapshot_id", value: () => report.restaurant_snapshot_id },
+    { key: "enrichment_id", value: () => report.enrichment_id },
+    { key: "acs_vintage", value: () => report.acs_vintage },
+  );
+  return toCsv(rows, columns);
 }

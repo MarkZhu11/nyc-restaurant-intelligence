@@ -6,7 +6,9 @@ import {
   neighborhoodOptionLabel,
   sortNeighborhoodsByName,
   summarizeComplaints,
+  triageCsv,
 } from "./lib/triage.mjs";
+import { csvFilename, downloadCsv } from "./lib/csv.mjs";
 import { RAMPS, TONE_COLORS, buildChoroplethScale } from "./lib/geo.mjs";
 import { buildLegend, createMap } from "./map.js";
 import { buildStackedBar } from "./charts.js";
@@ -44,8 +46,9 @@ export function initNeighborhoodTriage({
     triageMapNote: document.querySelector("#triage-map-note"),
     triageLegend: document.querySelector("#triage-map-legend"),
     bands: document.querySelector("#triage-bands"),
+    download: document.querySelector("#triage-download"),
   };
-  const state = { loaded: false, loading: null, controller: null, neighborhoods: [], overview: null, triage: null };
+  const state = { loaded: false, loading: null, controller: null, neighborhoods: [], overview: null, triage: null, lastList: null };
 
   function choroplethOptions() {
     const ranked = state.neighborhoods.filter((row) => row.nta_risk_rank !== null && row.nta_risk_rank !== undefined);
@@ -284,6 +287,7 @@ export function initNeighborhoodTriage({
       renderStats(neighborhood);
       renderBands(neighborhood);
       renderRows(body.restaurants ?? []);
+      state.lastList = { neighborhood, restaurants: body.restaurants ?? [], dataVersion: body.dataVersion ?? null };
       elements.panel.hidden = false;
       setMessage("");
       elements.panel.scrollIntoView({ behavior: "smooth", block: "start" });
@@ -294,6 +298,15 @@ export function initNeighborhoodTriage({
       elements.button.disabled = !isNtaCode(elements.select.value);
     }
   }
+
+  function exportTriage() {
+    if (!state.lastList || state.lastList.restaurants.length === 0) return;
+    const { neighborhood, restaurants, dataVersion } = state.lastList;
+    const csv = triageCsv(restaurants, neighborhood, dataVersion);
+    downloadCsv(csvFilename("risk-triage", neighborhood.nta_code, dataVersion?.snapshot_id), csv);
+  }
+
+  elements.download?.addEventListener("click", exportTriage);
 
   function renderComplaints(complaints311) {
     const summary = summarizeComplaints(complaints311);
