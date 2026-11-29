@@ -17,6 +17,7 @@ SITE_ROOT = Path("sites/market-trend-dashboard")
 PORTAL_SOURCE = SITE_ROOT / "portal"
 TREND_SOURCE = SITE_ROOT / "trend"
 NEIGHBORHOOD_SOURCE = SITE_ROOT / "neighborhood"
+ASSISTANT_SOURCE = SITE_ROOT / "assistant"
 RESTAURANT_SOURCE = Path("web")
 DEFAULT_STATIC_DIR = SITE_ROOT / "dist"
 TREND_STATIC_DIR = DEFAULT_STATIC_DIR / "tools" / "market-trends"
@@ -35,7 +36,13 @@ DEFAULT_OPPORTUNITY_OUTPUT = NEIGHBORHOOD_STATIC_DIR / "data" / "neighborhood_op
 def build_unified_site(destination: Path = DEFAULT_STATIC_DIR) -> dict[str, object]:
     """Assemble portal and tool sources into one deployable static directory."""
 
-    required = (PORTAL_SOURCE, TREND_SOURCE, RESTAURANT_SOURCE, NEIGHBORHOOD_SOURCE)
+    required = (
+        PORTAL_SOURCE,
+        TREND_SOURCE,
+        RESTAURANT_SOURCE,
+        NEIGHBORHOOD_SOURCE,
+        ASSISTANT_SOURCE,
+    )
     missing = [str(path) for path in required if not path.is_dir()]
     if missing:
         raise FileNotFoundError(f"Missing site source directories: {', '.join(missing)}")
@@ -47,6 +54,7 @@ def build_unified_site(destination: Path = DEFAULT_STATIC_DIR) -> dict[str, obje
     shutil.copytree(PORTAL_SOURCE, destination, dirs_exist_ok=True)
     shutil.copytree(TREND_SOURCE, destination / "tools" / "market-trends")
     shutil.copytree(NEIGHBORHOOD_SOURCE, destination / "tools" / "neighborhood")
+    shutil.copytree(ASSISTANT_SOURCE, destination / "tools" / "assistant")
     shutil.copytree(
         RESTAURANT_SOURCE,
         destination / "tools" / "restaurant",
@@ -54,7 +62,7 @@ def build_unified_site(destination: Path = DEFAULT_STATIC_DIR) -> dict[str, obje
     )
     return {
         "output": str(destination),
-        "tools": ["comparison", "risk", "report", "market-trends", "neighborhood"],
+        "tools": ["comparison", "risk", "report", "market-trends", "neighborhood", "assistant"],
     }
 
 

@@ -1,7 +1,7 @@
 .PHONY: bootstrap tool-versions verify validate pipeline
 .PHONY: enrichment enrichment-geography market-trends outdoor-dining attention-signals two-sided-trends weekly-market-trends trend-discovery discovery-history trend-discovery-benchmark audit-trend-discovery
 .PHONY: test-web test-e2e build-web verify-web serve-web nta-boundaries
-.PHONY: neighborhood-opportunity publish-neighborhood-opportunity
+.PHONY: neighborhood-opportunity publish-neighborhood-opportunity assistant-corpus
 .PHONY: architecture-diagram final-summary
 .PHONY: complaints-311 risk-backtest-311 neighborhood-triage publish-complaints-311
 .PHONY: public-context public-context-replay
@@ -81,6 +81,9 @@ neighborhood-opportunity:
 
 publish-neighborhood-opportunity:
 	$(PYTHON) -m src.publish_neighborhood_opportunity
+
+assistant-corpus:
+	$(PYTHON) -m src.build_assistant_corpus
 
 trend-dashboard:
 	$(PYTHON) -m src.build_trend_dashboard

@@ -1,0 +1,640 @@
+{
+ "version": 1,
+ "sources": [
+  "docs/reference/inspection_grading_guide.md",
+  "docs/reference/kpi_glossary.md",
+  "docs/risk_score_methodology.md",
+  "docs/inspection_risk_analyzer.md",
+  "docs/data_semantics.md",
+  "docs/data_dictionary.md",
+  "docs/restaurant_comparison_tool.md",
+  "docs/neighborhood_triage_and_311.md",
+  "docs/outdoor_dining_opportunity.md",
+  "docs/neighborhood_opportunity.md"
+ ],
+ "chunks": [
+  {
+   "id": "docs/reference/inspection_grading_guide.md#nyc-restaurant-inspection-grading-guide",
+   "path": "docs/reference/inspection_grading_guide.md",
+   "title": "NYC restaurant inspection grading guide",
+   "heading": "NYC restaurant inspection grading guide",
+   "text": "Summary of the NYC Department of Health and Mental Hygiene (DOHMH) rules that the inspection\ndata follows. Source: NYC Health, \"How We Score and Grade\"\n(https://www.nyc.gov/assets/doh/downloads/pdf/rii/how-we-score-grade.pdf) and the\nLetter Grading for Restaurants page\n(https://www.nyc.gov/site/doh/business/food-operators/letter-grading-for-restaurants.page).\nRead the official pages for the binding rules; this page is a plain-language summary for the\nanalytics assistant."
+  },
+  {
+   "id": "docs/reference/inspection_grading_guide.md#points-and-letter-grades",
+   "path": "docs/reference/inspection_grading_guide.md",
+   "title": "NYC restaurant inspection grading guide",
+   "heading": "Points and letter grades",
+   "text": "Inspectors add points for each violation they find. Lower scores are better.\n\n| Score | Grade |\n|---|---|\n| 0–13 points | A |\n| 14–27 points | B |\n| 28 or more points | C |"
+  },
+  {
+   "id": "docs/reference/inspection_grading_guide.md#violation-categories-and-points",
+   "path": "docs/reference/inspection_grading_guide.md",
+   "title": "NYC restaurant inspection grading guide",
+   "heading": "Violation categories and points",
+   "text": "- **Public health hazard**: at least 7 points. Example: not keeping food at the right\n  temperature.\n- **Critical violation**: at least 5 points. Example: serving raw food such as a salad without\n  washing it properly first.\n- **General violation**: at least 2 points. Example: not properly sanitizing cooking utensils.\n\nPoints also rise with the condition level, from 1 (least extensive) to 5 (most extensive).\nFor example, one contaminated food item is a level 1 violation worth 7 points, and four or more\ncontaminated items is a level 4 violation worth 10 points."
+  },
+  {
+   "id": "docs/reference/inspection_grading_guide.md#initial-inspection-re-inspection-and-the-inspection-cycle",
+   "path": "docs/reference/inspection_grading_guide.md",
+   "title": "NYC restaurant inspection grading guide",
+   "heading": "Initial inspection, re-inspection and the inspection cycle",
+   "text": "A restaurant has two chances to earn an A in each inspection cycle.\n\n- An **initial inspection** that scores in the A range is graded A.\n- If the initial inspection does not score an A, the restaurant is scored but **not graded**.\n  An inspector returns unannounced, typically within a month, for a **re-inspection**.\n- The re-inspection is graded A, B or C.\n\nIn the open data, the initial inspection of a cycle is the \"Cycle Inspection / Initial\nInspection\" type and the return visit is \"Cycle Inspection / Re-inspection\". The risk score\nuses routine initial inspections as its main input because re-inspections follow a failed\ninitial inspection and are not comparable."
+  },
+  {
+   "id": "docs/reference/inspection_grading_guide.md#grade-pending",
+   "path": "docs/reference/inspection_grading_guide.md",
+   "title": "NYC restaurant inspection grading guide",
+   "heading": "Grade Pending",
+   "text": "If a re-inspection results in a B or C, the restaurant receives both the grade card and a\n**Grade Pending** card. It may post either one until it has a hearing at the Office of\nAdministrative Trials and Hearings (OATH) Health Tribunal. In the data, grade `Z` is Grade\nPending, `P` is Grade Pending issued on re-opening after a closure, and `N` is Not Yet Graded\n(see `docs/data_dictionary.md`)."
+  },
+  {
+   "id": "docs/reference/inspection_grading_guide.md#monitoring-inspections-and-closures",
+   "path": "docs/reference/inspection_grading_guide.md",
+   "title": "NYC restaurant inspection grading guide",
+   "heading": "Monitoring inspections and closures",
+   "text": "- Restaurants with very poor re-inspection results may get **monitoring inspections** about\n  once a month until the score drops below 28 or the Department closes the restaurant.\n- If a public health hazard cannot be corrected before the inspection ends, the Department\n  may **close** the restaurant until it is fixed. It may also close a restaurant for serious\n  and persistent violations. In the data this appears in the `action` field (\"Establishment\n  Closed by DOHMH\", later \"re-opened\")."
+  },
+  {
+   "id": "docs/reference/inspection_grading_guide.md#what-a-grade-does-not-say",
+   "path": "docs/reference/inspection_grading_guide.md",
+   "title": "NYC restaurant inspection grading guide",
+   "heading": "What a grade does not say",
+   "text": "A grade reflects the conditions found on the inspection day. It is not a certification that a\nrestaurant is safe or unsafe on another day, and this site's risk score is a triage ranking\nbuilt from past inspections, not a prediction of the next one."
+  },
+  {
+   "id": "docs/reference/kpi_glossary.md#kpi-glossary",
+   "path": "docs/reference/kpi_glossary.md",
+   "title": "KPI glossary",
+   "heading": "KPI glossary",
+   "text": "Definitions of the metrics that the tools and the analytics assistant report. Every metric is\ncomputed from the latest published snapshot of the DOHMH inspection dataset (`43nn-pn8j`)\nunless noted."
+  },
+  {
+   "id": "docs/reference/kpi_glossary.md#restaurant-metrics",
+   "path": "docs/reference/kpi_glossary.md",
+   "title": "KPI glossary",
+   "heading": "Restaurant metrics",
+   "text": "- **latest_scored_score / latest_scored_grade**: points and grade of the most recent inspection\n  that received a score. Administrative, smoke-free and other unscored inspections are skipped.\n- **recent_routine_mean_score**: average score of up to three latest routine initial\n  inspections (cycle or pre-permit operational initial). Lower is better; 28 is the C line.\n- **inspection_count**: all inspection records for the restaurant in the snapshot.\n- **critical_inspection_rate**: share of inspections with at least one critical violation.\n  About 86% of scored inspections have one, so this rate mostly reflects how often a\n  restaurant was inspected and is shown as context, not scored.\n- **historical_non_a_rate**: B or C grades divided by all A, B or C grades.\n- **recent_repeated_code_count**: violation codes cited in at least two of the last three scored\n  inspections.\n- **days_since_last_inspection**: days between the latest inspection and the data-as-of date.\n  The median gap between routine inspections is about 500 days, so a long gap is normal."
+  },
+  {
+   "id": "docs/reference/kpi_glossary.md#risk-score-rules-v2",
+   "path": "docs/reference/kpi_glossary.md",
+   "title": "KPI glossary",
+   "heading": "Risk score (rules v2)",
+   "text": "- **risk_score**: 0–100 triage score. Components: recent routine average (45 points), latest\n  scored inspection (25), non-A grade share (20) and recently repeated violations (10). Missing\n  components are dropped from the denominator.\n- **risk_band**: Low below 25, Watch below 50, Elevated below 75, High at 75 or more. When the\n  evidence is limited the band is `insufficient_evidence` and no band is shown.\n- **evidence_confidence**: high (all four components and at least two routine inspections),\n  moderate (at least 70 points of weight available and two scored inspections) or limited.\n- **Back-tested band outcome**: share of restaurants whose next routine initial inspection\n  scored 28 or more, by band: Low 6.3%, Watch 12.6%, Elevated 24.1%, High 35.3%\n  (snapshot 2026-11-04, 14,717 restaurants)."
+  },
+  {
+   "id": "docs/reference/kpi_glossary.md#neighborhood-2020-nta-metrics",
+   "path": "docs/reference/kpi_glossary.md",
+   "title": "KPI glossary",
+   "heading": "Neighborhood (2020 NTA) metrics",
+   "text": "- **high_or_elevated_share**: share of rated restaurants in the NTA in the High or Elevated band.\n- **median_risk_score**: median risk score of rated restaurants in the NTA.\n- **expected_c_range_rate**: average of the back-tested band outcome rates over the NTA's rated\n  restaurants, so the expected share whose next routine inspection lands in the C range.\n  NTAs with fewer than 20 rated restaurants get no rank.\n- **complaints_311_per_100_restaurants**: 311 food-establishment complaints in the last 365\n  days per 100 mapped restaurants.\n- **penetration (outdoor dining)**: share of the NTA's restaurants matched to a Dining Out NYC\n  outdoor dining record; **penetration_index** divides it by the citywide share, and the tier\n  compares a 95% Wilson interval with the city share (`insufficient_sample` below 30\n  restaurants).\n- **restaurants_per_1000**: restaurants per 1,000 residents (ACS 2024 population).\n- **default_score / default_rank (neighborhood opportunity)**: weighted percentile score of the\n  opportunity factors with the default weights; see the neighborhood opportunity docs.\n- **cuisine gap shortfall**: expected minus observed restaurants of one cuisine, where expected\n  comes from demographically similar NTAs. A gap means fewer restaurants than similar\n  neighborhoods, not proven demand."
+  },
+  {
+   "id": "docs/risk_score_methodology.md#inspection-risk-score-方法说明-rules-v2-2026-11-19",
+   "path": "docs/risk_score_methodology.md",
+   "title": "Inspection Risk Score 方法说明（rules v2，2026-11-19）",
+   "heading": "Inspection Risk Score 方法说明（rules v2，2026-11-19）",
+   "text": "Risk Score 是一个**分诊（triage）指标**：它帮助用户决定先看哪家餐厅、先问哪些问题。\n它不是对某一次检查结果的预测，也不是食品安全结论。v2 的每个组件和权重都由\nas-of 回测选出，回测脚本和结果都在仓库里，可以复现。\n\n- SQL：`supabase/migrations/20261119180000_risk_rules_v2.sql`\n- 回测：`python -m src.risk_backtest --snapshot data/staging/<snapshot_id>`\n  → `reports/risk_backtest_v2.json`\n- SQL 执行测试：`tests/test_risk_rules_sql.py`（嵌入式 Postgres，跑真实 migrations）"
+  },
+  {
+   "id": "docs/risk_score_methodology.md#为什么要改-v1",
+   "path": "docs/risk_score_methodology.md",
+   "title": "Inspection Risk Score 方法说明（rules v2，2026-11-19）",
+   "heading": "为什么要改 v1",
+   "text": "| v1 问题 | 证据（2026-11-04 快照） |\n|---|---|\n| \"最新分数\"取的是最近一次**任意类型**的检查，行政、禁烟、卡路里等检查没有分数，导致权重最大（30 分）的组件丢失 | 1,603 家餐厅的最新一次检查没有分数，但更早有评分检查 |\n| \"分数恶化\"把复检和下一轮初检当成可比。初检平均比前一次复检高约 5 分，所以正常的检查周期会被判为恶化 | 复检→初检这种转换里，58% 被判为\"恶化\"；该信号的回测 AUC 是 0.49 |\n| 距上次检查超过 365 天会加分。常规检查之间的间隔中位数约 500 天，所以这条规则惩罚的是正常餐厅 | 回测 AUC 0.47，方向相反 |\n| critical 违规事件按绝对次数计分 | 86% 的评分检查都至少有一条 critical 违规，计数主要反映被检查了多少次 |\n| Peer benchmark 用合并后的 critical 率，外加拍定的 +0.10 容差 | 把 peer 信息加入 v2 后，AUC 没有提升 |\n| Inter-Agency Task Force 检查几乎都是 0 分（97%） | 它会被误当成\"最近一次干净的检查\" |"
+  },
+  {
+   "id": "docs/risk_score_methodology.md#v2-公式",
+   "path": "docs/risk_score_methodology.md",
+   "title": "Inspection Risk Score 方法说明（rules v2，2026-11-19）",
+   "heading": "v2 公式",
+   "text": "所有分数组件都换算到 0–28 的尺度（28 是 DOHMH 的 C 级门槛），线性计分：\n\n| 组件 | 权重 | 定义 |\n|---|---:|---|\n| Recent routine average | 45 | 最近最多 3 次 routine 初检（Cycle / Pre-permit Operational Initial）的平均分，45 × min(avg, 28) / 28 |\n| Latest scored inspection | 25 | 最近一次有分数的卫生检查（跳过无分数检查和 Task Force），25 × min(score, 28) / 28 |\n| Non-A grade share | 20 | B 或 C 等级占全部 A/B/C 等级的比例 × 20 |\n| Recent repeats | 10 | 在最近 3 次评分检查中至少出现 2 次的违规代码数，最多计 3 个，10 × n / 3 |\n\n`risk_score = round(已得分 × 100 / 可用权重)`。缺失的组件从分母里去掉，不按 0 风险处理。\n\n**证据等级**\n- high：4 个组件全部可用，且至少有 2 次 routine 检查\n- moderate：可用权重 ≥ 70，且至少有 2 次评分检查\n- limited：其余情况。此时 `risk_band = insufficient_evidence`，**不显示风险等级**。\n\n**风险等级**：低于 25 为 Low，低于 50 为 Watch，低于 75 为 Elevated，75 及以上为 High。\n\n**只作为背景展示、不计分的信息**：最近两次 routine 检查的分差、距上次检查的天数、critical\n率，以及同 NTA、同菜系的 peer 对比（按餐厅加权、排除自身、至少 5 家）。"
+  },
+  {
+   "id": "docs/risk_score_methodology.md#回测结果",
+   "path": "docs/risk_score_methodology.md",
+   "title": "Inspection Risk Score 方法说明（rules v2，2026-11-19）",
+   "heading": "回测结果",
+   "text": "- **设计**：对每家餐厅，取它最近一次 Cycle 初检作为结果；特征只用这次检查**之前**的检查\n  计算；要求之前至少有 2 次评分检查。\n- **样本**：14,717 家餐厅。结果为 C 区间（≥28）的基础率是 18.6%，非 A 区间（≥14）是 39.7%。\n\n| 指标 | AUC，C 区间 | AUC，非 A |\n|---|---:|---:|\n| v1（不含 peer） | 0.627 | 0.630 |\n| **v2** | **0.688** | **0.703** |\n| 单独使用 routine average | 0.675 | 0.687 |\n| 单独使用 score change（v1 的 trend） | 0.487 | 0.485 |\n| 单独使用 days since inspection（v1 的 recency） | 0.466 | 0.453 |\n\n**v2 各等级的实际结果**（下一次 routine 检查落在 C 区间的比例）：\n\n| 等级 | 餐厅数 | 下次 routine 检查为 C 区间 |\n|---|---:|---:|\n| Low | 2,259 | 6.3% |\n| Watch | 5,813 | 12.6% |\n| Elevated | 4,354 | 24.1% |\n| High | 2,291 | 35.3% |\n\n前端会把对应等级的比例和全市基础率一起展示。"
+  },
+  {
+   "id": "docs/risk_score_methodology.md#311-投诉-2026-11-24-补充回测",
+   "path": "docs/risk_score_methodology.md",
+   "title": "Inspection Risk Score 方法说明（rules v2，2026-11-19）",
+   "heading": "311 投诉（2026-11-24 补充回测）",
+   "text": "把 NYC 311 的 Food Establishment / Food Poisoning 投诉按地址匹配到餐厅后，加入 v2 做 as-of\n回测：5 折交叉验证 AUC 从 0.6857 到 0.6867（+0.001，95% CI −0.0004 到 +0.0023），时间外样本持平。\n没有达到\"提升 ≥ 0.005 且 CI 不含 0\"的门槛，所以 **311 只作为背景展示，不计分**。\n详见 [neighborhood_triage_and_311.md](neighborhood_triage_and_311.md) 和 `reports/risk_backtest_311.json`。"
+  },
+  {
+   "id": "docs/risk_score_methodology.md#局限",
+   "path": "docs/risk_score_methodology.md",
+   "title": "Inspection Risk Score 方法说明（rules v2，2026-11-19）",
+   "heading": "局限",
+   "text": "- 只有一个快照，而且只含仍在营业的餐厅，存在幸存者偏差；历史大约只有 3 年。\n- 结果变量是检查分数，不是食源性疾病或其他食品安全事件。\n- AUC 约 0.69，适合用来排序和分诊，不适合对单个餐厅做判断。\n- 组件权重参考了回测里单因素和 logistic 系数的相对大小，没有做严格拟合。积累多个快照后，\n  应该在时间外样本（out-of-time）上重新校准。"
+  },
+  {
+   "id": "docs/inspection_risk_analyzer.md#inspection-risk-analyzer",
+   "path": "docs/inspection_risk_analyzer.md",
+   "title": "Inspection Risk Analyzer",
+   "heading": "Inspection Risk Analyzer",
+   "text": "> **Superseded scoring (2026-11-19):** the formula below is rules v1. The live definition is\n> rules v2; see [risk_score_methodology.md](risk_score_methodology.md) for the components,\n> back-test, and the v1 issues it fixes.\n\nSprint 3 adds an explainable, rules-based inspection triage profile to the same product surface as\nthe Restaurant Comparison Tool. It is a current-state summary for prioritizing review; it is not a\nprediction of the next inspection, a compliance decision, or a statement of food safety."
+  },
+  {
+   "id": "docs/inspection_risk_analyzer.md#product-contract",
+   "path": "docs/inspection_risk_analyzer.md",
+   "title": "Inspection Risk Analyzer",
+   "heading": "Product contract",
+   "text": "The browser selects exactly one active restaurant and calls:\n\n```text\nGET /functions/v1/restaurant-comparison?action=risk&camis=<8-digit CAMIS>\n```\n\nThe public Edge Function validates the identifier and reads service-role-only views using the\nruntime secret. The browser never receives a service-role key. The response includes:\n\n- the current core and enrichment data version;\n- one restaurant risk profile and its evidence confidence;\n- seven named rule components, points, maximum points, and availability;\n- up to five repeated violation patterns.\n\nThe underlying `api_restaurant_risk_profile` view is `security_invoker`, revokes privileges from\n`PUBLIC`, `anon`, and `authenticated`, and grants `SELECT` only to `service_role`."
+  },
+  {
+   "id": "docs/inspection_risk_analyzer.md#rule-set-v1",
+   "path": "docs/inspection_risk_analyzer.md",
+   "title": "Inspection Risk Analyzer",
+   "heading": "Rule set v1",
+   "text": "Methodology version: `risk_rules_v1_2026_11`.\n\n| Component | Weight | Rule |\n|---|---:|---|\n| Latest inspection score | 30 | 0–13 = 0; 14–27 = 15; 28+ = 30 |\n| Recent score direction | 10 | 10 only when the two latest scored events use the same inspection program and the latest score is higher |\n| Critical violation history | 20 | 0 / 7 / 13 / 20 points for 0 / 1 / 2 / 3+ critical inspection events |\n| Repeated violation codes | 15 | 5 points per code observed in at least two distinct inspections, capped at three codes |\n| Historical non-A share | 10 | B or C share among valid A/B/C grades, multiplied by 10 and rounded |\n| Inspection recency gap | 5 | 0 through 180 days; 2 through 365 days; 5 above 365 days |\n| Cuisine + NTA peer benchmark | 10 | 0 at or below peer rate; 5 within +10 percentage points; 10 above that; requires at least five other restaurants |\n\nInspection rates use inspection events as their denominator, not source violation rows. The peer\nbenchmark excludes the target CAMIS and uses other restaurants with the same cuisine description\nand matched NTA in the same committed core/enrichment versions."
+  },
+  {
+   "id": "docs/inspection_risk_analyzer.md#missing-evidence-and-normalization",
+   "path": "docs/inspection_risk_analyzer.md",
+   "title": "Inspection Risk Analyzer",
+   "heading": "Missing evidence and normalization",
+   "text": "Unavailable components are removed from the available weight. They are not converted to zero risk.\nThe displayed score is:\n\n```text\nround(raw available points * 100 / available weight)\n```\n\nThis keeps missing evidence visibly separate from favorable evidence. The API returns both\n`raw_risk_points` and `available_weight`, and the UI shows unavailable components explicitly.\n\nEvidence confidence is based only on available weight:\n\n- High: 90–100\n- Moderate: 70–89\n- Limited: below 70"
+  },
+  {
+   "id": "docs/inspection_risk_analyzer.md#display-bands",
+   "path": "docs/inspection_risk_analyzer.md",
+   "title": "Inspection Risk Analyzer",
+   "heading": "Display bands",
+   "text": "| Normalized score | Band |\n|---:|---|\n| 0–24 | Low |\n| 25–49 | Watch |\n| 50–74 | Elevated |\n| 75–100 | High |\n\nThe labels are prioritization bands, not probabilities. The database sets `is_predictive = false`,\nand the frontend repeats the non-predictive limitation beside every score."
+  },
+  {
+   "id": "docs/inspection_risk_analyzer.md#verification",
+   "path": "docs/inspection_risk_analyzer.md",
+   "title": "Inspection Risk Analyzer",
+   "heading": "Verification",
+   "text": "Automated coverage includes rule-language helpers, missing-value behavior, service-role isolation,\npeer exclusion, weight normalization, Edge Function validation, and desktop/mobile workflows.\nLive smoke tests cover a valid profile, multiple and malformed CAMIS rejection, Comparison API\nregression, and CORS preflight.\n\nThe validated example CAMIS `50043922` produced 40 / 100, Watch band, High confidence on source data\ndated 2026-10-30. Its raw component total was 40 from 100 available points. This example is evidence\nthat the implementation is internally consistent, not evidence that the rule set predicts future\noutcomes."
+  },
+  {
+   "id": "docs/inspection_risk_analyzer.md#limits-and-next-model-gate",
+   "path": "docs/inspection_risk_analyzer.md",
+   "title": "Inspection Risk Analyzer",
+   "heading": "Limits and next model gate",
+   "text": "Rule weights and thresholds are transparent product assumptions and have not been calibrated as\nprobabilities. Before a predictive second version, define a time-indexed target such as “critical\nviolation on the next routine inspection” or “next routine inspection does not receive A,” exclude\nnon-comparable inspection programs, split training and evaluation by time, and benchmark against the\nrules-only baseline. No predictive label should be shown until that evaluation is complete."
+  },
+  {
+   "id": "docs/data_semantics.md#文档目的",
+   "path": "docs/data_semantics.md",
+   "title": "NYC Restaurant Inspection 数据语义与限制",
+   "heading": "文档目的",
+   "text": "本文完成阶段 03 的业务语义确认。字段列表、API 名称和 Socrata 类型见 [data_dictionary.md](data_dictionary.md)。本文重点说明记录粒度、字段关系、特殊记录、数据覆盖和建模风险。\n\n核对来源：\n\n- 官方数据集说明：<https://data.cityofnewyork.us/Health/DOHMH-New-York-City-Restaurant-Inspection-Results/43nn-pn8j>\n- 官方 API Metadata：<https://data.cityofnewyork.us/api/views/43nn-pn8j>\n- 官方 Data Dictionary：[reference/RestaurantInspectionDataDictionary_09242018.xlsx](reference/RestaurantInspectionDataDictionary_09242018.xlsx)\n- 2026-11-04 API 核对结果：[reference/stage03_api_checks_2026-11-04.json](reference/stage03_api_checks_2026-11-04.json)\n\nAPI 核对执行于 2026-11-04。返回记录的 `RECORD DATE` 为 2026-10-30，因此本文中的数量只描述该源端快照，不应被写成永久常量。"
+  },
+  {
+   "id": "docs/data_semantics.md#核心实体和原始粒度",
+   "path": "docs/data_semantics.md",
+   "title": "NYC Restaurant Inspection 数据语义与限制",
+   "heading": "核心实体和原始粒度",
+   "text": "```text\nRestaurant（CAMIS）\n└── Inspection（日期、类型、结果、分数、等级）\n    └── Violation（违规代码、说明、critical 分类）\n```\n\n- Restaurant：由 `CAMIS` 标识。同一 CAMIS 可有多次检查。\n- Inspection：一次检查事件。检查业务键尚未完成唯一性验证。\n- Violation：一次检查中引用的一项违规。\n- Raw 一行通常是一条 restaurant citation。同一检查发现多项违规则产生多行，并重复餐厅和检查字段。\n- 无违规检查和尚未检查的餐厅也可能各保留一行，所以 Raw 行不能一律解释为违规。"
+  },
+  {
+   "id": "docs/data_semantics.md#检查字段",
+   "path": "docs/data_semantics.md",
+   "title": "NYC Restaurant Inspection 数据语义与限制",
+   "heading": "检查字段",
+   "text": "| 字段 | 业务定义 | 重要关系 |\n|---|---|---|\n| `INSPECTION DATE` | 检查发生日期 | `1900-01-01` 是尚未检查的占位值，不是真实事件 |\n| `INSPECTION TYPE` | 检查 program 与检查类型的组合 | 区分 Initial、Re-inspection、Compliance、Reopening 等检查；是候选业务键的一部分 |\n| `ACTION` | 该次检查对应的检查或执法结果 | 用于识别无违规、关闭、重开、重关和尚未检查等状态 |\n| `SCORE` | 某次检查的总分 | 同一检查的每条违规行会重复该总分，不能跨行求和；结果可因 adjudication 更新 |\n| `GRADE` | 与检查相关的字母等级或待定状态 | 不是所有检查都产生等级；缺失不必然是错误 |\n| `GRADE DATE` | 当前等级发放日期 | 与 `INSPECTION DATE` 不同，不能用其中一个填补另一个 |\n| `RECORD DATE` | 当前 Metadata 定义为生成数据抽取的日期 | 它是抽取元数据，不是检查日期；2018 字典对此字段的措辞不同 |\n\n`CAMIS + INSPECTION DATE` 不能在未经验证时直接作为唯一检查键。同一家餐厅在同一天可能存在不同 inspection type，后续必须检验至少包含 `INSPECTION TYPE` 的候选组合，并报告仍然存在的冲突。"
+  },
+  {
+   "id": "docs/data_semantics.md#违规字段",
+   "path": "docs/data_semantics.md",
+   "title": "NYC Restaurant Inspection 数据语义与限制",
+   "heading": "违规字段",
+   "text": "| 字段 | 业务定义 | 重要关系 |\n|---|---|---|\n| `VIOLATION CODE` | 与检查关联的一项违规代码 | 一场检查可以有 0 到多项；为空不代表整行无效 |\n| `VIOLATION DESCRIPTION` | 违规代码的文字说明 | 与 violation code 属于同一粒度；通常同时存在或同时缺失 |\n| `CRITICAL FLAG` | 违规是否最可能导致食源性疾病 | 预期值为 `Critical`、`Not Critical`、`Not Applicable` |\n\n`Not Applicable` 是一个明确分类，不等于 null。未知值必须保留并进入质量报告，不能自动映射为任何已知分类。"
+  },
+  {
+   "id": "docs/data_semantics.md#特殊记录-尚未检查",
+   "path": "docs/data_semantics.md",
+   "title": "NYC Restaurant Inspection 数据语义与限制",
+   "heading": "特殊记录 › 尚未检查",
+   "text": "官方说明规定 `INSPECTION DATE = 1900-01-01` 表示餐厅已经申请许可但尚未接受检查。当前 API 快照中有 3,977 行、对应 3,977 个 CAMIS。\n\n处理原则：\n\n- 保留 Restaurant 记录。\n- 标记为 `not_yet_inspected`。\n- 不生成真实 Inspection 事件。\n- 不把 1900 年纳入历史检查趋势。"
+  },
+  {
+   "id": "docs/data_semantics.md#特殊记录-无违规检查",
+   "path": "docs/data_semantics.md",
+   "title": "NYC Restaurant Inspection 数据语义与限制",
+   "heading": "特殊记录 › 无违规检查",
+   "text": "官方说明规定，无违规检查以一行记录表示，并由 `ACTION = No violations were recorded at the time of this inspection.` 标识。当前快照中有 2,764 行符合这一 action 且 `VIOLATION CODE` 为空，涉及 2,070 个 CAMIS。\n\n处理原则：\n\n- 生成一条 Inspection。\n- 不生成伪造的 Violation。\n- 不因 `violation_code` 为空而删除整行。"
+  },
+  {
+   "id": "docs/data_semantics.md#特殊记录-空违规代码的其他原因",
+   "path": "docs/data_semantics.md",
+   "title": "NYC Restaurant Inspection 数据语义与限制",
+   "heading": "特殊记录 › 空违规代码的其他原因",
+   "text": "当前快照中，空 `violation_code` 还出现在尚未检查、餐厅重开和少量其他 action 中。因此，是否代表“无违规检查”必须联合 `ACTION`、日期和检查字段判断，不能只看 null。"
+  },
+  {
+   "id": "docs/data_semantics.md#多违规检查的真实证据",
+   "path": "docs/data_semantics.md",
+   "title": "NYC Restaurant Inspection 数据语义与限制",
+   "heading": "多违规检查的真实证据",
+   "text": "当前 API 快照中，CAMIS `50166892` 在 2025-05-21 的 `Pre-permit (Operational) / Initial Inspection` 产生 19 行和 19 个不同的违规代码。\n\n这说明该组数据表示：\n\n- 1 家 Restaurant\n- 1 个候选 Inspection 事件\n- 19 条 Violation citation\n- 19 行 Raw 数据\n\n因此：\n\n- Raw `COUNT(*)` 不能作为餐厅数。\n- Raw `COUNT(*)` 不能作为检查数。\n- `SCORE` 不能按违规行求和。\n- `drop_duplicates(subset=[\"camis\"])` 会删除检查历史。\n\n该例只能证明“一组相同餐厅、日期和检查类型的数据含多条违规”，不能单独证明这三个字段构成最终唯一业务键。"
+  },
+  {
+   "id": "docs/data_semantics.md#数据覆盖限制",
+   "path": "docs/data_semantics.md",
+   "title": "NYC Restaurant Inspection 数据语义与限制",
+   "heading": "数据覆盖限制",
+   "text": "官方说明指出：\n\n- 数据集只包含 `RECORD DATE` 时仍处于 active 状态的餐厅和 college cafeterias。\n- 包含最近一次检查之前最多三年的 sustained 或尚未 adjudicated 的违规引用。\n- inactive 餐厅不在当前数据集中。\n- adjudication 后被 dismissed 的违规不会保留。\n- 数据来自多个大型行政系统，可能存在不合逻辑值、传输错误和缺失。\n\n分析影响：\n\n- 不能用当前快照直接推断纽约餐厅开店、关店或存活趋势。\n- 不能把记录缺失解释为“从未发生”。\n- 不能把当前快照当成所有历史违规的完整档案。\n- 不同日期抽取的快照可能因状态变化和 adjudication 而不同。"
+  },
+  {
+   "id": "docs/data_semantics.md#字段分类",
+   "path": "docs/data_semantics.md",
+   "title": "NYC Restaurant Inspection 数据语义与限制",
+   "heading": "字段分类",
+   "text": "| 分类 | 字段 |\n|---|---|\n| Restaurant | `CAMIS`、`DBA`、`BORO`、`BUILDING`、`STREET`、`ZIPCODE`、`PHONE`、`CUISINE DESCRIPTION` |\n| Inspection | `INSPECTION DATE`、`ACTION`、`SCORE`、`GRADE`、`GRADE DATE`、`INSPECTION TYPE` |\n| Violation | `VIOLATION CODE`、`VIOLATION DESCRIPTION`、`CRITICAL FLAG` |\n| Geography | `Latitude`、`Longitude`、`Community Board`、`Council District`、`Census Tract`、`BIN`、`BBL`、`NTA`、`Location` |\n| Extract metadata | `RECORD DATE`；Pipeline 后续还会添加 `snapshot_id`、`ingested_at`、来源 URL 和文件 hash |\n\n字段分类描述业务归属，不代表最终数据库已经确定主键或冲突解决规则。"
+  },
+  {
+   "id": "docs/data_semantics.md#地理字段覆盖-当前快照覆盖率",
+   "path": "docs/data_semantics.md",
+   "title": "NYC Restaurant Inspection 数据语义与限制",
+   "heading": "地理字段覆盖 › 当前快照覆盖率",
+   "text": "| 字段 | 非空 Raw 行 | 行覆盖率 | 非空独立 CAMIS | 餐厅覆盖率 | 后续用途判断 |\n|---|---:|---:|---:|---:|---|\n| `Latitude` | 293,056 | 99.4% | 31,059 | 98.8% | 可用于点位分析，先验证 NYC 范围 |\n| `Longitude` | 293,056 | 99.4% | 31,059 | 98.8% | 与 Latitude 成对使用 |\n| `Community Board` | 289,974 | 98.4% | 30,612 | 97.4% | 可分组，但不能覆盖全部餐厅 |\n| `Council District` | 289,988 | 98.4% | 30,612 | 97.4% | 可分组；与边界版本核对后再空间连接 |\n| `Census Tract` | 289,988 | 98.4% | 30,612 | 97.4% | 作为字符串保存，并确认年份和编码格式 |\n| `BIN` | 288,830 | 98.0% | 30,447 | 96.9% | 可连接建筑数据，覆盖率在地理字段中最低 |\n| `BBL` | 293,056 | 99.4% | 31,059 | 98.8% | 可连接税地块数据，作为字符串保存 |\n| `NTA` | 289,974 | 98.4% | 30,612 | 97.4% | 可做社区层分析，需确认 NTA 版本 |\n| `Location` | 289,974 | 98.4% | 30,612 | 97.4% | 可直接作为 Point，但需与经纬度做一致性检查 |\n\n总计 294,707 行、31,422 个独立 CAMIS。行覆盖率会让违规较多的餐厅获得更高权重，因此地理可用性判断应优先看独立 CAMIS 覆盖率。"
+  },
+  {
+   "id": "docs/data_semantics.md#地理字段覆盖-可复用结论",
+   "path": "docs/data_semantics.md",
+   "title": "NYC Restaurant Inspection 数据语义与限制",
+   "heading": "地理字段覆盖 › 可复用结论",
+   "text": "- 首选点位字段：`Latitude` + `Longitude`，餐厅覆盖率最高且易于质量验证。\n- `Location` 可作为便捷 Point，但其覆盖率低于独立经纬度，不能替代二者。\n- `BBL` 和 `BIN` 适合后续连接 NYC 建筑或税地块数据，但不是餐厅业务主键。\n- Community Board、Council District、Census Tract 和 NTA 可用于聚合，不应作为唯一地理真相。\n- 4 个 `:@computed_region_*` 字段由 Socrata 平台自动生成，不纳入核心 Pipeline 契约。"
+  },
+  {
+   "id": "docs/data_semantics.md#已确认的数据陷阱",
+   "path": "docs/data_semantics.md",
+   "title": "NYC Restaurant Inspection 数据语义与限制",
+   "heading": "已确认的数据陷阱",
+   "text": "1. Raw 一行通常是一条 citation，不是一家餐厅或一场检查。\n2. CAMIS 是字符串标识符，不能按数值指标处理。\n3. DBA 可变化且可能重复，不能作为餐厅键。\n4. `1900-01-01` 是尚未检查的占位值。\n5. 空 `violation_code` 可能表示无违规、尚未检查、重开或异常记录。\n6. 一场检查的 `SCORE` 会在多条违规行中重复，不能求和。\n7. `CAMIS + INSPECTION DATE` 尚未证明唯一，不能直接作为最终检查键。\n8. Grade 或 Score 缺失可能符合业务流程，不能统一填零。\n9. 当前快照只覆盖 active 餐厅和有限历史，存在 survivor bias。\n10. 2018 Data Dictionary 少于当前 Schema 的字段数，地理字段必须与实时 Metadata 对照。\n11. 行级地理覆盖率受违规行重复影响，应同时计算独立 CAMIS 覆盖率。\n12. 行政系统可能产生不合逻辑值和缺失，未知值应报告而不是静默修正。"
+  },
+  {
+   "id": "docs/data_dictionary.md#数据源",
+   "path": "docs/data_dictionary.md",
+   "title": "NYC Restaurant Inspection Results 数据字典",
+   "heading": "数据源",
+   "text": "- 数据集：DOHMH New York City Restaurant Inspection Results\n- 数据集 ID：`43nn-pn8j`\n- 管理机构：NYC Department of Health and Mental Hygiene（DOHMH）\n- 更新频率：Daily\n- 官方页面：<https://data.cityofnewyork.us/Health/DOHMH-New-York-City-Restaurant-Inspection-Results/43nn-pn8j>\n- 当前 Schema Metadata：<https://data.cityofnewyork.us/api/views/43nn-pn8j>\n- 官方 Data Dictionary：<https://data.cityofnewyork.us/api/views/43nn-pn8j/files/ec33d2c8-81f5-499a-a238-0213a38239cd?download=true&filename=RestaurantInspectionDataDictionary_09242018.xlsx>\n- 本地参考文件：[RestaurantInspectionDataDictionary_09242018.xlsx](reference/RestaurantInspectionDataDictionary_09242018.xlsx)\n- Metadata 快照：[43nn-pn8j_metadata_2026-11-04.json](reference/43nn-pn8j_metadata_2026-11-04.json)\n- 本文核对日期：2026-11-04"
+  },
+  {
+   "id": "docs/data_dictionary.md#schema-版本说明",
+   "path": "docs/data_dictionary.md",
+   "title": "NYC Restaurant Inspection Results 数据字典",
+   "heading": "Schema 版本说明",
+   "text": "2018 年版官方 Data Dictionary 只说明前 18 个业务字段。当前 NYC Open Data 页面显示 27 个用户可见字段，其中新增了 9 个地理字段。API Metadata 还列出 4 个由 Socrata 自动生成的区域映射字段。\n\n本文采用以下规则：\n\n1. 前 18 个字段的业务定义和允许值以官方 XLSX 为基础。\n2. 当前字段名称、API 字段名和 Socrata 类型以 2026-11-04 保存的 API Metadata 为准。\n3. 旧 XLSX 未说明的地理字段明确标记为“2018 字典未定义”，不补造枚举或约束。\n4. “允许值”表示官方预期值，不表示源端一定严格执行。未知值应保留并进入质量报告。"
+  },
+  {
+   "id": "docs/data_dictionary.md#字段清单-餐厅属性",
+   "path": "docs/data_dictionary.md",
+   "title": "NYC Restaurant Inspection Results 数据字典",
+   "heading": "字段清单 › 餐厅属性",
+   "text": "| 源字段 | API 字段 | Socrata 类型 | 含义 | 官方允许值或特殊规则 | Pipeline 处理提示 |\n|---|---|---|---|---|---|\n| `CAMIS` | `camis` | Text | 餐厅经营实体的唯一标识，按 restaurant permit 保持稳定 | 官方字典称其为 10 位整数 | 作为字符串保存。不要用 DBA 代替，也不要在 Profile 前强制校验长度 |\n| `DBA` | `dba` | Text | 餐厅对外使用的名称，DBA = Doing Business As | 无固定枚举；名称可由经营者更改 | 不是稳定键，同名不代表同一家餐厅 |\n| `BORO` | `boro` | Text | 餐厅所在 Borough | 官方字典列出：1 = Manhattan、2 = Bronx、3 = Brooklyn、4 = Queens、5 = Staten Island、Missing。当前 API 以文本名称为主 | 保留原值，后续再标准化；未知值进入报告 |\n| `BUILDING` | `building` | Text | 餐厅地址中的建筑门牌号 | 无固定枚举 | 保留为文本 |\n| `STREET` | `street` | Text | 餐厅地址中的街道名称 | 无固定枚举 | 保留为文本 |\n| `ZIPCODE` | `zipcode` | Text | 餐厅地址中的邮政编码 | 无固定枚举 | 作为字符串保存，避免丢失前导零 |\n| `PHONE` | `phone` | Text | 餐厅电话号码 | 由餐厅经营者或管理者提供 | 不假设格式完整或唯一 |\n| `CUISINE DESCRIPTION` | `cuisine_description` | Text | 餐厅申报的菜系 | 可选，由餐厅经营者或管理者提供 | 缺失可以是合法状态；未知分类不应被猜测替换 |"
+  },
+  {
+   "id": "docs/data_dictionary.md#字段清单-检查属性",
+   "path": "docs/data_dictionary.md",
+   "title": "NYC Restaurant Inspection Results 数据字典",
+   "heading": "字段清单 › 检查属性",
+   "text": "| 源字段 | API 字段 | Socrata 类型 | 含义 | 官方允许值或特殊规则 | Pipeline 处理提示 |\n|---|---|---|---|---|---|\n| `INSPECTION DATE` | `inspection_date` | Calendar date | 检查日期 | `1900-01-01` 表示餐厅尚未接受检查 | 占位日期不能生成真实 Inspection 事件 |\n| `ACTION` | `action` | Text | 与该次检查关联的执法或检查结果 | 见“枚举定义” | 用于识别无违规检查和尚未检查记录；不得因 violation_code 为空直接删行 |\n| `SCORE` | `score` | Number | 某次检查的总分 | 分数会根据 adjudication 结果更新 | 同一次检查的多条违规行可能重复相同总分，不能求和 |\n| `GRADE` | `grade` | Text | 与检查关联的等级 | `N`、`A`、`B`、`C`、`Z`、`P`；见“枚举定义” | 缺失不一定是错误，并非所有检查都产生等级 |\n| `GRADE DATE` | `grade_date` | Calendar date | 当前等级发放日期 | 未发放等级时可缺失 | 与 inspection_date 含义不同，不应互相填补 |\n| `INSPECTION TYPE` | `inspection_type` | Text | 检查项目与检查类型的组合 | 见“官方 Inspection Type 列表” | 它是检查候选业务键的一部分，但唯一性必须用数据验证 |"
+  },
+  {
+   "id": "docs/data_dictionary.md#字段清单-违规属性",
+   "path": "docs/data_dictionary.md",
+   "title": "NYC Restaurant Inspection Results 数据字典",
+   "heading": "字段清单 › 违规属性",
+   "text": "| 源字段 | API 字段 | Socrata 类型 | 含义 | 官方允许值或特殊规则 | Pipeline 处理提示 |\n|---|---|---|---|---|---|\n| `VIOLATION CODE` | `violation_code` | Text | 某次检查引用的一项违规代码 | 无固定枚举列表写入该 XLSX | 一场检查可对应多条 code；无违规检查或尚未检查时可以为空 |\n| `VIOLATION DESCRIPTION` | `violation_description` | Text | 违规代码对应的文字说明 | 无固定枚举 | 通常与 violation_code 同粒度；空值不应独立删除 |\n| `CRITICAL FLAG` | `critical_flag` | Text | 违规是否属于 critical violation | `Critical`、`Not Critical`、`Not Applicable` | 未知值保留并报告；不要把 Not Applicable 当作缺失 |"
+  },
+  {
+   "id": "docs/data_dictionary.md#字段清单-抽取元数据",
+   "path": "docs/data_dictionary.md",
+   "title": "NYC Restaurant Inspection Results 数据字典",
+   "heading": "字段清单 › 抽取元数据",
+   "text": "| 源字段 | API 字段 | Socrata 类型 | 含义 | 官方允许值或特殊规则 | Pipeline 处理提示 |\n|---|---|---|---|---|---|\n| `RECORD DATE` | `record_date` | Calendar date | 当前 API Metadata 定义为生成该数据集抽取的日期 | 数据集每日更新 | 2018 XLSX 写作“记录加入数据集的日期”，与当前定义不完全一致；本 Pipeline 采用当前 Metadata 的抽取日期定义 |"
+  },
+  {
+   "id": "docs/data_dictionary.md#字段清单-地理属性",
+   "path": "docs/data_dictionary.md",
+   "title": "NYC Restaurant Inspection Results 数据字典",
+   "heading": "字段清单 › 地理属性",
+   "text": "以下 9 个字段存在于当前 27 列 Schema，但不在 2018 官方 XLSX 中。\n\n| 源字段 | API 字段 | Socrata 类型 | 含义 | 官方允许值或特殊规则 | Pipeline 处理提示 |\n|---|---|---|---|---|---|\n| `Latitude` | `latitude` | Number | 餐厅位置纬度 | 2018 字典未定义 | 允许缺失；坐标范围在 Profile 阶段验证 |\n| `Longitude` | `longitude` | Number | 餐厅位置经度 | 2018 字典未定义 | 允许缺失；坐标范围在 Profile 阶段验证 |\n| `Community Board` | `community_board` | Text | Community Board 区域标识 | 2018 字典未定义 | 作为地理标识字符串处理，不预设枚举 |\n| `Council District` | `council_district` | Text | City Council District 标识 | 2018 字典未定义 | 作为地理标识字符串处理，不预设枚举 |\n| `Census Tract` | `census_tract` | Text | Census Tract 标识 | 2018 字典未定义 | 作为字符串处理，避免破坏前导零或编码结构 |\n| `BIN` | `bin` | Text | Building Identification Number | 2018 字典未定义 | 标识符，不转为数值计算字段 |\n| `BBL` | `bbl` | Text | Borough-Block-Lot 标识 | 2018 字典未定义 | 标识符，不转为数值计算字段 |\n| `NTA` | `nta` | Text | Neighborhood Tabulation Area 标识 | 2018 字典未定义 | 保留原值；后续与边界数据连接前验证格式 |\n| `Location` | `location` | Point | 由经纬度表示的位置点 | 2018 字典未定义 | 与 latitude/longitude 做一致性检查；不作为业务主键 |"
+  },
+  {
+   "id": "docs/data_dictionary.md#枚举定义-action",
+   "path": "docs/data_dictionary.md",
+   "title": "NYC Restaurant Inspection Results 数据字典",
+   "heading": "枚举定义 › ACTION",
+   "text": "官方字典列出的预期值：\n\n- `Violations were cited in the following area(s).`\n- `No violations were recorded at the time of this inspection.`\n- `Establishment re-opened by DOHMH.`\n- `Establishment re-closed by DOHMH.`\n- `Establishment Closed by DOHMH. Violations were cited in the following area(s) and those requiring immediate action were addressed.`\n- Missing：尚未检查"
+  },
+  {
+   "id": "docs/data_dictionary.md#枚举定义-grade",
+   "path": "docs/data_dictionary.md",
+   "title": "NYC Restaurant Inspection Results 数据字典",
+   "heading": "枚举定义 › GRADE",
+   "text": "| 值 | 含义 |\n|---|---|\n| `N` | Not Yet Graded |\n| `A` | Grade A |\n| `B` | Grade B |\n| `C` | Grade C |\n| `Z` | Grade Pending |\n| `P` | 餐厅关闭后重新开放，在相应检查中发出的 Grade Pending |\n\n官方字典另指出，reopening inspection 中显示的等级来源于此前的 re-inspection。"
+  },
+  {
+   "id": "docs/data_dictionary.md#枚举定义-critical-flag",
+   "path": "docs/data_dictionary.md",
+   "title": "NYC Restaurant Inspection Results 数据字典",
+   "heading": "枚举定义 › CRITICAL FLAG",
+   "text": "| 值 | 含义 |\n|---|---|\n| `Critical` | 最可能导致食源性疾病的违规 |\n| `Not Critical` | 非 critical 违规 |\n| `Not Applicable` | 该记录不适用 critical 分类 |"
+  },
+  {
+   "id": "docs/data_dictionary.md#官方-inspection-type-列表",
+   "path": "docs/data_dictionary.md",
+   "title": "NYC Restaurant Inspection Results 数据字典",
+   "heading": "官方 Inspection Type 列表",
+   "text": "以下为 2018 Data Dictionary 中列出的值。空格和大小写仅按原字典规范化展示，实际数据的拼写变体需要在 Profile 阶段检查。"
+  },
+  {
+   "id": "docs/data_dictionary.md#官方-inspection-type-列表-calorie-posting",
+   "path": "docs/data_dictionary.md",
+   "title": "NYC Restaurant Inspection Results 数据字典",
+   "heading": "官方 Inspection Type 列表 › Calorie Posting",
+   "text": "- `Calorie Posting / Compliance Inspection`\n- `Calorie Posting / Initial Inspection`\n- `Calorie Posting / Re-Inspection`\n- `Calorie Posting / Second Compliance Inspection`"
+  },
+  {
+   "id": "docs/data_dictionary.md#官方-inspection-type-列表-cycle-inspection",
+   "path": "docs/data_dictionary.md",
+   "title": "NYC Restaurant Inspection Results 数据字典",
+   "heading": "官方 Inspection Type 列表 › Cycle Inspection",
+   "text": "- `Cycle Inspection / Compliance Inspection`\n- `Cycle Inspection / Initial Inspection`\n- `Cycle Inspection / Re-Inspection`\n- `Cycle Inspection / Reopening Inspection`\n- `Cycle Inspection / Second Compliance Inspection`"
+  },
+  {
+   "id": "docs/data_dictionary.md#官方-inspection-type-列表-inter-agency-task-force",
+   "path": "docs/data_dictionary.md",
+   "title": "NYC Restaurant Inspection Results 数据字典",
+   "heading": "官方 Inspection Type 列表 › Inter-Agency Task Force",
+   "text": "- `Inter-Agency Task Force / Initial Inspection`\n- `Inter-Agency Task Force / Re-Inspection`"
+  },
+  {
+   "id": "docs/data_dictionary.md#官方-inspection-type-列表-pre-permit-non-operational",
+   "path": "docs/data_dictionary.md",
+   "title": "NYC Restaurant Inspection Results 数据字典",
+   "heading": "官方 Inspection Type 列表 › Pre-Permit (Non-operational)",
+   "text": "- `Pre-Permit (Non-operational) / Compliance Inspection`\n- `Pre-Permit (Non-operational) / Initial Inspection`\n- `Pre-Permit (Non-operational) / Re-Inspection`\n- `Pre-Permit (Non-operational) / Second Compliance Inspection`"
+  },
+  {
+   "id": "docs/data_dictionary.md#官方-inspection-type-列表-pre-permit-operational",
+   "path": "docs/data_dictionary.md",
+   "title": "NYC Restaurant Inspection Results 数据字典",
+   "heading": "官方 Inspection Type 列表 › Pre-Permit (Operational)",
+   "text": "- `Pre-Permit (Operational) / Compliance Inspection`\n- `Pre-Permit (Operational) / Initial Inspection`\n- `Pre-Permit (Operational) / Re-Inspection`\n- `Pre-Permit (Operational) / Reopening Inspection`\n- `Pre-Permit (Operational) / Second Compliance Inspection`"
+  },
+  {
+   "id": "docs/data_dictionary.md#官方-inspection-type-列表-smoke-free-air-act",
+   "path": "docs/data_dictionary.md",
+   "title": "NYC Restaurant Inspection Results 数据字典",
+   "heading": "官方 Inspection Type 列表 › Smoke-Free Air Act",
+   "text": "- `Smoke-Free Air Act / Complaint (Initial Inspection)`\n- `Smoke-Free Air Act / Compliance Inspection`\n- `Smoke-Free Air Act / Initial Inspection`\n- `Smoke-Free Air Act / Limited Inspection`\n- `Smoke-Free Air Act / Re-Inspection`\n- `Smoke-Free Air Act / Second Compliance Inspection`"
+  },
+  {
+   "id": "docs/data_dictionary.md#官方-inspection-type-列表-trans-fat",
+   "path": "docs/data_dictionary.md",
+   "title": "NYC Restaurant Inspection Results 数据字典",
+   "heading": "官方 Inspection Type 列表 › Trans Fat",
+   "text": "- `Trans Fat / Compliance Inspection`\n- `Trans Fat / Initial Inspection`\n- `Trans Fat / Re-Inspection`\n- `Trans Fat / Second Compliance Inspection`"
+  },
+  {
+   "id": "docs/data_dictionary.md#socrata-自动生成字段",
+   "path": "docs/data_dictionary.md",
+   "title": "NYC Restaurant Inspection Results 数据字典",
+   "heading": "Socrata 自动生成字段",
+   "text": "当前 API Metadata 还包含以下 4 个隐藏或平台生成字段。它们根据 `location` 与 Socrata 上的区域多边形自动匹配，不属于官方 27 个用户可见源字段，也不应成为三张核心业务表的必要依赖。\n\n| API 字段 | 显示名称 | 类型 |\n|---|---|---|\n| `:@computed_region_f5dn_yrer` | Community Districts | Number |\n| `:@computed_region_yeji_bk3q` | Borough Boundaries | Number |\n| `:@computed_region_sbqj_enih` | Police Precincts | Number |\n| `:@computed_region_92fq_4b7q` | City Council Districts | Number |"
+  },
+  {
+   "id": "docs/data_dictionary.md#已确认的数据建模含义",
+   "path": "docs/data_dictionary.md",
+   "title": "NYC Restaurant Inspection Results 数据字典",
+   "heading": "已确认的数据建模含义",
+   "text": "- `CAMIS` 属于 Restaurant 粒度。\n- `INSPECTION DATE`、`ACTION`、`SCORE`、`GRADE`、`GRADE DATE`、`INSPECTION TYPE` 属于 Inspection 粒度。\n- `VIOLATION CODE`、`VIOLATION DESCRIPTION`、`CRITICAL FLAG` 属于 Violation 粒度。\n- 原始表的一行通常代表一条 violation citation，不等于一家餐厅或一场检查。\n- 无违规检查仍可能保留一行，`violation_code` 为空。\n- `1900-01-01` 表示尚未检查，不是历史检查事件。\n- 全量 Snapshot 已验证 `CAMIS + INSPECTION DATE + INSPECTION TYPE` 是当前数据的\n  Inspection candidate key；数据库仍使用 deterministic `inspection_id` 作为 logical surrogate。"
+  },
+  {
+   "id": "docs/data_dictionary.md#clean-layer-派生字段",
+   "path": "docs/data_dictionary.md",
+   "title": "NYC Restaurant Inspection Results 数据字典",
+   "heading": "Clean layer 派生字段",
+   "text": "以下字段不来自官方 27 列，而由 Pipeline 按已文档化规则生成：\n\n| 字段 | 所属表 | 类型 | 定义 |\n|---|---|---|---|\n| `snapshot_id` | all | VARCHAR | Raw bundle 的 UTC Snapshot ID；physical keys 的 scope |\n| `inspection_id` | inspections/violations | VARCHAR | candidate key JSON canonical form 的 SHA-256 前 128 bits，前缀 `insp_` |\n| `violation_id` | violations | VARCHAR | `inspection_id + violation_code` 的 deterministic hash，前缀 `viol_` |\n| `inspection_status` | inspections | VARCHAR | `violations_cited`、`no_violations`、`reopened`、`closed`、`reclosed`、`cited_missing_code`、`unknown` |\n| `has_violations` | inspections | BOOLEAN | 是否存在 canonical coded Violation child rows |\n| `missing_violation_code` | inspections | BOOLEAN | Action 表示 cited/closed/reclosed，但没有 coded Violation |\n| `not_yet_inspected` | restaurants | BOOLEAN | 该 CAMIS 只有 `1900-01-01` placeholder，没有真实 Inspection |\n| `source_row_hash` | violations/staging | VARCHAR | 27 个 Raw fields canonical serialization 的 SHA-256 |\n| `source_row_count` | all | BIGINT | 该 clean entity/citation 映射的 Raw source rows 数 |\n| `is_exact_duplicate_group` | violations | BOOLEAN | canonical citation 的 `source_row_count > 1` |\n| `has_data_quality_warning` | all | BOOLEAN | entity 对应 source rows 至少存在一个 non-blocking warning |\n\n完整字段类型、nullability 和 constraints 见 `docs/schema.md`。"
+  },
+  {
+   "id": "docs/data_dictionary.md#stage-11-已完成的实值验证",
+   "path": "docs/data_dictionary.md",
+   "title": "NYC Restaurant Inspection Results 数据字典",
+   "heading": "Stage 11 已完成的实值验证",
+   "text": "| 检查 | 正式 Snapshot 结果 |\n|---|---|\n| CAMIS | 31,422 distinct；全部非空、8 位数字。官方旧字典的“10 位整数”不适用于当前值 |\n| Borough | 五个文本 Borough + `0` sentinel；无空值；`0` 共 294 Raw rows |\n| Action | 5 个已文档化非空值；placeholder rows 为空；无未知值 |\n| Grade | `N/A/B/C/Z/P` 与 null；无未知值 |\n| Critical Flag | `Critical/Not Critical/Not Applicable`；无未知值 |\n| Inspection dates | 0 parse errors；3,977 个 `1900-01-01` placeholder |\n| Grade / Record dates | 0 parse errors；无 future date |\n| Inspection candidate key | 92,767 groups；0 attribute conflicts |\n| Restaurant attributes | 31,422 CAMIS；0 functional-dependency conflicts |\n| Violation business key | 287,430 canonical groups；225 exact-duplicate surplus；0 non-exact conflicts |\n| 独立 Validation | 37/37 checks PASS |\n\n地理字段仍是 QA/enrichment 候选，不把 `(0,0)`、missing 或 QA bounds 外坐标解释为可删除\nRestaurant。当前 warning 数量与处理见 `reports/data_quality_report.md`。"
+  },
+  {
+   "id": "docs/restaurant_comparison_tool.md#restaurant-comparison-tool",
+   "path": "docs/restaurant_comparison_tool.md",
+   "title": "Restaurant Comparison Tool",
+   "heading": "Restaurant Comparison Tool",
+   "text": "Sprint 0 and Sprint 1 add a read-only serving contract and a responsive comparison frontend on top\nof the validated core and enrichment snapshots. Sprint 2 adds production packaging, desktop/mobile\nE2E coverage, request observability, CI, hosted delivery, and a bounded inspection-history query.\nSprint 3 retains this contract and adds the Inspection Risk Analyzer described in\n[`inspection_risk_analyzer.md`](inspection_risk_analyzer.md)."
+  },
+  {
+   "id": "docs/restaurant_comparison_tool.md#architecture",
+   "path": "docs/restaurant_comparison_tool.md",
+   "title": "Restaurant Comparison Tool",
+   "heading": "Architecture",
+   "text": "```text\nprivate RLS tables\n  -> service-role-only security-invoker views\n  -> public, input-validating Edge Function\n  -> static browser application\n```\n\nThe browser never receives a database password or service-role key. The Edge Function reads\n`SUPABASE_URL` and `SUPABASE_SERVICE_ROLE_KEY` from the hosted Supabase runtime and only exposes the\ndocumented search, comparison, and risk response shapes.\n\nSuccessful and error responses include `Server-Timing` and `X-Request-ID` headers. The function\nalso writes one structured request summary to the Supabase function log without recording the\nsearch text, CAMIS list, credentials, or response payload."
+  },
+  {
+   "id": "docs/restaurant_comparison_tool.md#serving-contract",
+   "path": "docs/restaurant_comparison_tool.md",
+   "title": "Restaurant Comparison Tool",
+   "heading": "Serving contract",
+   "text": "The migration creates five views:\n\n- `api_data_version`: committed core/enrichment IDs and the source `data_as_of_date`.\n- `api_restaurant_search`: minimal restaurant-picker fields; inspection details load only after\n  selection.\n- `api_restaurant_comparison`: one row per restaurant with inspection, outdoor, NTA, ACS, and peer\n  context.\n- `api_restaurant_inspection_history`: the five most recent inspection events per restaurant.\n- `api_restaurant_violation_patterns`: codes repeated across at least two distinct inspections.\n\nAll views use `security_invoker = true`. `anon`, `authenticated`, and `PUBLIC` have no privileges;\nonly `service_role` has `SELECT`.\n\nComparison aggregates are correlated to the selected CAMIS values, so a two-to-four restaurant\nrequest does not scan and aggregate the entire violation snapshot. Inspection history begins from\nthe selected restaurants, retrieves at most six indexed events per CAMIS, and returns five; the\nsixth event is used only to compute the oldest returned event's previous score correctly."
+  },
+  {
+   "id": "docs/restaurant_comparison_tool.md#serving-contract-http-api",
+   "path": "docs/restaurant_comparison_tool.md",
+   "title": "Restaurant Comparison Tool",
+   "heading": "Serving contract › HTTP API",
+   "text": "The deployed function is available at:\n\n```text\nGET /functions/v1/restaurant-comparison?action=search&q=<query>&limit=12\nGET /functions/v1/restaurant-comparison?action=compare&camis=<id1>,<id2>[,<id3>,<id4>]\nGET /functions/v1/restaurant-comparison?action=risk&camis=<id>\n```\n\nSearch accepts 2–80 normalized characters. Compare accepts two to four unique eight-digit CAMIS\nidentifiers. The function is read-only, applies timeouts and response caching, and does not return\nupstream database error details. Risk accepts exactly one unique eight-digit CAMIS."
+  },
+  {
+   "id": "docs/restaurant_comparison_tool.md#metric-rules",
+   "path": "docs/restaurant_comparison_tool.md",
+   "title": "Restaurant Comparison Tool",
+   "heading": "Metric rules",
+   "text": "- Latest inspection: greatest `inspection_date`, then deterministic `inspection_id` tie-break.\n- Trend labels: score changes are described as improvement/worsening only when adjacent scored\n  events belong to the same inspection program; different programs remain visible but unlabelled.\n- Critical inspection rate: inspections with at least one `Critical` violation / inspections.\n- Repeated violation: the same code in at least two distinct inspection events.\n- Days since inspection: source `data_as_of_date - latest_inspection_date`, never the browser clock.\n- Grade A share: A / valid A, B, or C inspection grades.\n- Outdoor dining: only `auto_accepted` matches are confirmed; `needs_review` remains separate.\n- Neighborhood metrics: latest `full_analytics_ready` enrichment joined through NTA 2020.\n- Median household income: omitted because the available median is tract-level and cannot be\n  summed or averaged into a valid NTA median.\n\nMissing data remains `null` through the API and is shown as an em dash in the UI."
+  },
+  {
+   "id": "docs/restaurant_comparison_tool.md#local-frontend",
+   "path": "docs/restaurant_comparison_tool.md",
+   "title": "Restaurant Comparison Tool",
+   "heading": "Local frontend",
+   "text": "The tool is served from the unified Restaurant Intelligence portal at\n<https://nyc-restaurant-market-context.exoticskink4.chatgpt.site> (`tools/restaurant/?tool=comparison`).\nThe earlier standalone Sprint 2 site (`nyc-restaurant-comparison…`) is superseded.\n\nRun the dependency-free static frontend:\n\n```bash\nnpm run serve:web\n```\n\nThen open <http://localhost:4173>. `web/config.js` contains only the public Supabase project URL.\n\nRun frontend unit tests with:\n\n```bash\nnpm run test:web\n```\n\nBuild the deployment directory and run deterministic Playwright workflows at desktop and mobile\nbreakpoints with:\n\n```bash\nnpm run build:web\nnpm run test:e2e\n```\n\nThe E2E suite mocks the public read-only API contract so CI does not depend on network availability.\nThe deployed API has a separate live smoke test covering search, comparison, invalid input, response\nheaders, and the current data version.\n\nThe frontend supports restaurant search, two-to-four-way comparison, latest grade and score,\ninspection-grain rates, five-event score trends, repeated violation codes, Dining Out match status,\nand NTA/ACS context. It includes responsive layouts, keyboard focus states, reduced-motion support,\nexplicit missing-data states, and metric limitations."
+  },
+  {
+   "id": "docs/restaurant_comparison_tool.md#sprint-2-performance-evidence",
+   "path": "docs/restaurant_comparison_tool.md",
+   "title": "Restaurant Comparison Tool",
+   "heading": "Sprint 2 performance evidence",
+   "text": "The first browser QA run exposed a roughly 6.1-second comparison request. Supabase correlated logs\nshowed an 18ms function boot but an approximately 6-second inspection-history Data API request: the\nold view aggregated all current-snapshot violations before applying the selected CAMIS filter.\n\nAfter migration `20261116024759_optimize_comparison_history_scope.sql`:\n\n- the selected two-restaurant SQL plan uses `restaurants_pkey`,\n  `inspections_restaurant_history_idx`, and `violations_inspection_cover_idx`;\n- the alternative plan executes in milliseconds instead of scanning the full history population;\n- five live API requests measured 1.70 seconds on the first request and 0.14–0.50 seconds on the\n  following requests."
+  },
+  {
+   "id": "docs/neighborhood_triage_and_311.md#社区排序清单与-311-投诉数据-inspection-risk-analyzer-2026-11-24",
+   "path": "docs/neighborhood_triage_and_311.md",
+   "title": "社区排序清单与 311 投诉数据（Inspection Risk Analyzer，2026-11-24）",
+   "heading": "社区排序清单与 311 投诉数据（Inspection Risk Analyzer，2026-11-24）",
+   "text": "在 rules v2 风险评分的基础上增加两件事：\n\n1. **社区排序清单**：在每个 2020 NTA 内，把有风险等级的餐厅按风险排序，并给每个社区一个整体排名。\n2. **NYC 311 餐饮投诉**：把居民投诉匹配到餐厅，作为展示层，并用 as-of 回测检验它能不能改进评分。\n\n**结论先说：311 不进评分，只作为背景信息展示。** 回测里，加入 311 后交叉验证 AUC 只提高\n0.001（95% CI −0.0004 到 +0.0023），没有达到预先定好的门槛（提升 ≥ 0.005 且 CI 不含 0），\n时间外样本里持平甚至略降。"
+  },
+  {
+   "id": "docs/neighborhood_triage_and_311.md#数据与匹配",
+   "path": "docs/neighborhood_triage_and_311.md",
+   "title": "社区排序清单与 311 投诉数据（Inspection Risk Analyzer，2026-11-24）",
+   "heading": "数据与匹配",
+   "text": "- 来源：311 Service Requests（`erm2-nwe9`），只取 DOHMH 处理的两类：`Food Establishment`\n  和 `Food Poisoning`。时间窗 2021-01-01 至 2026-11-24，共 **85,707** 条（与 API `count(*)` 一致）。\n- 分类：`Food Poisoning` 为 illness；`Food Establishment` 中描述含虫鼠、垃圾、变质、温度、\n  厨房、卫生间、员工卫生等的为 hygiene；许可证、等级张贴、过敏信息等为 other。\n  原始 descriptor 始终保留。`Food Poisoning` 的 descriptor（\"1 or 2\"、\"3 or More\"）是报告生病的人数，不是投诉主题。\n- 匹配到餐厅（`src/complaints_311.py`）：\n  1. 门牌号 + 标准化街名 + ZIP 完全一致（街名统一序数词和缩写，如 `1ST AVE` = `1 AVENUE`）；\n  2. 否则，同一税号地块（BBL）上只有一家餐厅时按 BBL 匹配。\n  - 匹配率 **69.9%**（54,832 条按地址，5,038 条按 BBL）。\n  - 同一地址有多家餐厅（美食广场、酒店）的 9,940 条标记为 `shared_address`，界面会提示，回测不计入。\n  - 餐厅第一次检查之前的投诉不计，因为那时这个地址可能是别的经营者。\n- 当前快照里 9,137 家餐厅在过去 12 个月至少有 1 条匹配投诉。"
+  },
+  {
+   "id": "docs/neighborhood_triage_and_311.md#311-回测-src-risk_backtest_311-py-reports-risk_backtest_311-js",
+   "path": "docs/neighborhood_triage_and_311.md",
+   "title": "社区排序清单与 311 投诉数据（Inspection Risk Analyzer，2026-11-24）",
+   "heading": "311 回测（`src/risk_backtest_311.py` → `reports/risk_backtest_311.json`）",
+   "text": "设计与 v2 回测相同：结果是每家餐厅最近一次 Cycle 初检，特征只用这次检查之前的信息。\n311 特征是检查前 365 天 / 730 天内匹配到的投诉数（含 hygiene、illness 分项）。\n要求 311 数据覆盖完整的 730 天回看期，样本 14,588 家（v2 全样本 14,717 家）。\n\n| 指标 | C 区间 | 非 A |\n|---|---:|---:|\n| v2 单独 | 0.686 | 0.701 |\n| 只用 12 个月投诉数 | 0.529 | 0.526 |\n| 5 折 CV：v2 | 0.6857 | 0.7006 |\n| 5 折 CV：v2 + 311 | 0.6867 | 0.7012 |\n| 提升（bootstrap 95% CI） | +0.001（−0.0004, +0.0023） | +0.0006（−0.0003, +0.0016） |\n| 时间外（2026-05-08 后）：v2 / v2 + 311 | 0.667 / 0.666 | 0.675 / 0.674 |\n\n同一风险等级内，有投诉的餐厅下次 routine 检查落入 C 区间的比例略高（High：37.4% vs 34.3%；\nElevated：28.5% vs 22.7%），但 v2 已经吸收了大部分信息，多出来的区分度很小。\n所以 311 适合用来回答\"这家店最近有没有居民投诉、投诉什么\"，不适合改分数。"
+  },
+  {
+   "id": "docs/neighborhood_triage_and_311.md#社区排序-src-neighborhood_triage-py-supabase-api_nta_risk_triage",
+   "path": "docs/neighborhood_triage_and_311.md",
+   "title": "社区排序清单与 311 投诉数据（Inspection Risk Analyzer，2026-11-24）",
+   "heading": "社区排序（`src/neighborhood_triage.py`，Supabase `api_nta_risk_triage` / `api_nta_risk_summary`）",
+   "text": "- **社区内排序**：只包括有风险等级（证据至少 moderate）且匹配到 NTA 的餐厅，共 22,851 家。\n  排序依次按风险分、证据等级、最近 routine 平均分。每行附 12 个月 311 投诉数。\n- **社区整体排名**：用 v2 回测各等级的实际 C 区间比例（Low 6.3%、Watch 12.6%、Elevated 24.1%、\n  High 35.3%）算出每个社区的\"预期 C 区间比例\"，按它排名；有等级的餐厅少于 20 家的社区不排名\n  （221 个社区中 188 个有排名）。\n  - `expected_c_range_rate` 看的是比例，小社区容易排前面。\n  - `expected_c_range_restaurants` 看的是绝对数量（工作量），Midtown、Flatiron、East Village、Flushing 排前面。\n  - `expected_c_range_in_top_25` 和随机挑 25 家的对比，说明排序在这个社区能带来多少提升。\n    在只有不到 25 家有等级餐厅的社区，两者相等，排序只改变先后。"
+  },
+  {
+   "id": "docs/neighborhood_triage_and_311.md#运行",
+   "path": "docs/neighborhood_triage_and_311.md",
+   "title": "社区排序清单与 311 投诉数据（Inspection Risk Analyzer，2026-11-24）",
+   "heading": "运行",
+   "text": "```bash\npython -m src.complaints_311 --extract --start 2021-01-01\npython -m src.complaints_311 --build --snapshot data/staging/<snapshot> --enrichment data/enrichment/staging/<enrichment>\npython -m src.risk_backtest_311 --snapshot data/staging/<snapshot> --complaints data/enrichment/staging/complaints_311/<run>__<snapshot>\npython -m src.neighborhood_triage --snapshot ... --enrichment ... --complaints ...\n# 发布（需要 SUPABASE_DB_URL；先应用 migration 20261124220000）\npython -m src.publish_complaints_311 --build data/enrichment/staging/complaints_311/<run>__<snapshot>\n```\n\n`publish_complaints_311` 会同时刷新 `mart_restaurant_risk_current`。之后每次重新加载核心快照或\nenrichment，都要运行 `python -m src.publish_complaints_311 --refresh-only`（或 `python -m src.refresh_serving_marts`，同时刷新户外餐饮候选表），社区排序才会更新。\n\nEdge Function 新增 `action=neighborhoods`（社区列表与排名）和 `action=triage&nta=MN0303&limit=25`\n（社区内排序）；`action=risk` 的返回多了 `complaints311`，311 层没部署时为 `null`，页面会显示\"未加载\"，不会报错。"
+  },
+  {
+   "id": "docs/neighborhood_triage_and_311.md#局限",
+   "path": "docs/neighborhood_triage_and_311.md",
+   "title": "社区排序清单与 311 投诉数据（Inspection Risk Analyzer，2026-11-24）",
+   "heading": "局限",
+   "text": "- 与 v2 回测一样：单一快照、只有在营餐厅（幸存者偏差）、历史约 3 年。\n- 311 是居民的未经核实的投诉，不等于违规。约 30% 的投诉匹配不到餐厅（地址缺失、地址写的是街角、或已关店）。\n- 社区排名用的是全市回测的等级比例，没有按社区单独校准。"
+  },
+  {
+   "id": "docs/outdoor_dining_opportunity.md#outdoor-dining-opportunity-analyzer-v1-market-view",
+   "path": "docs/outdoor_dining_opportunity.md",
+   "title": "Outdoor Dining Opportunity Analyzer (v1, market view)",
+   "heading": "Outdoor Dining Opportunity Analyzer (v1, market view)",
+   "text": "v1 answers a market question with existing free NYC open data: in which 2020 NTAs is outdoor\ndining already common, and which restaurants there do not hold an active Dining Out NYC license\nyet? It is supply-side evidence. It does not measure demand and does not decide whether a\nstorefront is legally eligible for sidewalk or roadway seating.\n\nWhether the mentor wants this market view or a per-restaurant compliance check is still open. v1\nbuilds the market view and leaves a compliance slot in the same API, so either framing can be\ncompleted without breaking the contract."
+  },
+  {
+   "id": "docs/outdoor_dining_opportunity.md#product-contract",
+   "path": "docs/outdoor_dining_opportunity.md",
+   "title": "Outdoor Dining Opportunity Analyzer (v1, market view)",
+   "heading": "Product contract",
+   "text": "```text\nGET /functions/v1/restaurant-comparison?action=outdoor\nGET /functions/v1/restaurant-comparison?action=outdoor_candidates&nta=<NTA code, e.g. MN0303>\n```\n\n`outdoor` returns every NTA with restaurants, its tier, and the compliance check catalogue.\n`outdoor_candidates` returns one NTA summary and up to 200 restaurants without a Dining Out\nmatch. Both read service-role-only `security_invoker` views through the Edge Function.\n\nThe portal page is `tools/restaurant/?tool=outdoor` (tab 05), with `&nta=<code>` deep links."
+  },
+  {
+   "id": "docs/outdoor_dining_opportunity.md#definitions-single-source-supabase-migrations-20261124230000",
+   "path": "docs/outdoor_dining_opportunity.md",
+   "title": "Outdoor Dining Opportunity Analyzer (v1, market view)",
+   "heading": "Definitions (single source: `supabase/migrations/20261124230000_outdoor_dining_opportunity.sql`)",
+   "text": "| Term | Definition |\n|---|---|\n| Restaurant count | Distinct CAMIS spatially matched to the NTA (`matched` or `ambiguous_boundary`); same rule as `mart_nta_restaurant_kpi.restaurant_count`. |\n| Outdoor | At least one `auto_accepted` match to an active Dining Out license; same rule as `outdoor_restaurant_count`. |\n| Pending review | Only `needs_review` matches. Excluded from both the outdoor count and the candidate list. |\n| Penetration | outdoor / restaurant count. |\n| Tier | Wilson 95% interval vs. the citywide rate: `high` if the lower bound is above it, `low` if the upper bound is below it, else `typical`; `insufficient_sample` under 30 restaurants. |\n| Candidate | Restaurant in the NTA with no Dining Out match at all. |\n| Outdoor within 100 m | Outdoor restaurants within 100 m straight-line distance of the candidate's geocoded point (city-wide, not limited to the NTA). |\n| Same-cuisine share | Outdoor share among restaurants of the same DOHMH cuisine in the same NTA. |"
+  },
+  {
+   "id": "docs/outdoor_dining_opportunity.md#adoption-score-outdoor_adoption_v1_2026_11",
+   "path": "docs/outdoor_dining_opportunity.md",
+   "title": "Outdoor Dining Opportunity Analyzer (v1, market view)",
+   "heading": "Adoption score (`outdoor_adoption_v1_2026_11`)",
+   "text": "Candidates are ranked by a 0–100 adoption score: how closely a restaurant resembles the\nrestaurants that went on to obtain a Dining Out license. It is not eligibility, demand or\nprofitability.\n\n| Component | Points | Value on 0..1 |\n|---|---|---|\n| Cuisine fit | 45 | citywide outdoor rate of the cuisine (shrunk, prior 20) / city rate, capped at 3× |\n| Neighborhood rate | 25 | NTA outdoor rate / city rate, capped at 3× |\n| Street cluster | 25 | outdoor restaurants within 250 m, capped at 5 |\n| Same cuisine here | 5 | same cuisine in the same NTA (self excluded, shrunk) / city rate, capped at 3× |\n\nGate: when five or more restaurants share an address (food hall, mall, airport) the score is\nhalved. As a weighted point it swamped the ranking (almost every restaurant passes it), while\nthe group itself adopted at 0.0–0.7%.\n\nBands: low < 25, moderate < 50, high < 75, very high ≥ 75. Missing components leave the\ndenominator, never count as zero.\n\nFlags (not scored): `possible_same_site` (an outdoor restaurant within 10 m or in the same\nBIN, a probable missed license match), `stale_record` (no inspection in 730 days)."
+  },
+  {
+   "id": "docs/outdoor_dining_opportunity.md#adoption-score-outdoor_adoption_v1_2026_11-back-test-src-out",
+   "path": "docs/outdoor_dining_opportunity.md",
+   "title": "Outdoor Dining Opportunity Analyzer (v1, market view)",
+   "heading": "Adoption score (`outdoor_adoption_v1_2026_11`) › Back-test (`src/outdoor_dining_backtest.py`, `reports/outdoor_dining_backtest.json`)",
+   "text": "Features are measured at a cutoff date using only licenses issued and inspections before it;\nthe outcome is a license issued within the next 180 days. Rates are indexed to the city rate at\nthe same cutoff so the scale does not drift as adoption grows. Weights are a logistic fit at\n2025-10-01, normalized to 100 points.\n\n| Cutoff | Role | Restaurants | Adopters | AUC | Top 5% lift | Bands 0–24 / 25–49 / 50–74 / 75–100 |\n|---|---|---|---|---|---|---|\n| 2025-10-01 | fit | 22,376 | 357 | 0.834 | 5.5× | 0.3% / 2.3% / 5.4% / 11.5% |\n| 2026-01-01 | holdout | 23,550 | 821 | 0.820 | 5.9× | 0.8% / 3.9% / 10.2% / 22.1% |\n| 2026-04-01 | holdout | 24,101 | 1,248 | 0.804 | 5.2× | 1.5% / 5.3% / 13.4% / 26.9% |\n\nEqual weights (25 each) reach AUC 0.811 / 0.798, so the fitted weights add little accuracy;\nthey are kept because their bands are steeper. Same cuisine here has the best single AUC\n(0.77) but overlaps the other two rates, which is why the fit leaves it 5 points. Inspection\ngrade (AUC 0.51) and restaurant tenure (0.50–0.54) did not help and are not scored.\n\nBack-test limits: one license snapshot (lapsed licenses are not matched), survivor bias,\nlicense issue dates may include renewals, and adoption surged in spring–summer 2026 when the\npermanent program ramped up, so the absolute rates per band are period-specific."
+  },
+  {
+   "id": "docs/outdoor_dining_opportunity.md#compliance-slot",
+   "path": "docs/outdoor_dining_opportunity.md",
+   "title": "Outdoor Dining Opportunity Analyzer (v1, market view)",
+   "heading": "Compliance slot",
+   "text": "`ref_outdoor_dining_compliance_checks` lists six checks and the free data each would need:\n\n| Check | Data needed | Status |\n|---|---|---|\n| Sidewalk width and clear path | NYC Planimetric sidewalk polygons | data not loaded |\n| Street furniture clearances | Hydrants, street trees, subway entrances, bus stops | data not loaded |\n| Roadway seating eligibility | DOT bus lanes, bike routes, LION, parking regulations | data not loaded |\n| Zoning district | DCP zoning districts / MapPLUTO | data not loaded |\n| Historic district review | LPC historic districts and landmarks | data not loaded |\n| Ground-floor street frontage | No reliable open dataset | manual only |\n\n`fact_outdoor_dining_compliance (restaurant_snapshot_id, camis, check_id, result, evidence,\nsource_version)` is created empty. When a compliance pipeline writes rows, each candidate's\n`compliance_status` changes from `not_assessed` to `partially_assessed`, `likely_eligible` or\n`likely_ineligible` with no API or UI change. The rule thresholds must be confirmed against the\ncurrent Dining Out NYC rules before any check is automated."
+  },
+  {
+   "id": "docs/outdoor_dining_opportunity.md#local-run-on-a-snapshot",
+   "path": "docs/outdoor_dining_opportunity.md",
+   "title": "Outdoor Dining Opportunity Analyzer (v1, market view)",
+   "heading": "Local run on a snapshot",
+   "text": "The local runner does not reimplement the logic. It applies every migration to a throwaway\nembedded PostgreSQL (`pgserver`), loads one validated transform snapshot and its enrichment bundle,\nand reads the same views. It also checks the counts against `mart_nta_restaurant_kpi`.\n\n```bash\nmake outdoor-dining SNAPSHOT_DIR=data/staging/<snapshot_id> \\\n    ENRICHMENT_DIR=data/enrichment/staging/<enrichment_id>\n```\n\nOutputs: `reports/outdoor_dining_opportunity_v1.json` (summary, top above-rate NTAs with their\nfirst candidates, consistency check) and `output/outdoor_dining/*.csv` (all NTAs, all candidates\nin above-rate NTAs)."
+  },
+  {
+   "id": "docs/outdoor_dining_opportunity.md#limitations",
+   "path": "docs/outdoor_dining_opportunity.md",
+   "title": "Outdoor Dining Opportunity Analyzer (v1, market view)",
+   "heading": "Limitations",
+   "text": "- Supply only: no foot traffic, weather, revenue, rent, reviews or customer data.\n- The score predicts adoption, which is not the same as a good business decision.\n- Compliance is not assessed; every candidate is `not_assessed`.\n- Dining Out has no CAMIS; matching is probabilistic and only `auto_accepted` counts.\n- One license snapshot: no history of openings, expirations or seasonality.\n- The DOHMH roster includes counter-service places (coffee, bakeries) that may not want seating."
+  },
+  {
+   "id": "docs/outdoor_dining_opportunity.md#deploying",
+   "path": "docs/outdoor_dining_opportunity.md",
+   "title": "Outdoor Dining Opportunity Analyzer (v1, market view)",
+   "heading": "Deploying",
+   "text": "1. Apply `20261124230000_outdoor_dining_opportunity.sql` (adds two tables, two indexes, three views).\n2. Apply `20261125040000_outdoor_dining_candidates_mart.sql`. It adds `mart_outdoor_dining_candidates`,\n   a precomputed copy of `api_outdoor_dining_candidates`, and fills it during the migration.\n3. Deploy the `restaurant-comparison` Edge Function.\n4. Rebuild and deploy the site bundle (`make trend-dashboard`)."
+  },
+  {
+   "id": "docs/outdoor_dining_opportunity.md#deploying-candidate-mart",
+   "path": "docs/outdoor_dining_opportunity.md",
+   "title": "Outdoor Dining Opportunity Analyzer (v1, market view)",
+   "heading": "Deploying › Candidate mart",
+   "text": "The live candidate view computes inspection, distance and score lookups for every candidate\nin the NTA. In production the largest NTA (MN0502, about 1,800 candidates) took about 8 s and\nhit the API statement timeout (HTTP 502). `action=outdoor_candidates` now reads the mart, which\nis indexed on `(nta_code, adoption_score desc)`.\n\nAfter each core snapshot, enrichment or compliance load, refresh it:\n\n```bash\npython -m src.refresh_serving_marts            # risk triage mart and outdoor candidate mart\npython -m src.refresh_serving_marts --only outdoor\n```\n\nIf the mart was built from a different snapshot or enrichment than `api_outdoor_dining_nta`,\nor has no rows for an NTA that has candidates, the Edge Function falls back to the live view.\nThe response says which source it used in `candidateSource` (`precomputed` or `live`), and\ngives `candidatesRefreshedAt`."
+  },
+  {
+   "id": "docs/neighborhood_opportunity.md#neighborhood-opportunity-v1-选址机会-菜系缺口",
+   "path": "docs/neighborhood_opportunity.md",
+   "title": "Neighborhood Opportunity v1（选址机会 + 菜系缺口）",
+   "heading": "Neighborhood Opportunity v1（选址机会 + 菜系缺口）",
+   "text": "把 mentor 清单里的 Location Opportunity Analyzer 和 Competition & Market Gap Analyzer 合成一个工具。\nv1 只用已有的免费公开数据，所以是**供给侧**版本：它能说“这里餐厅比相似社区少”，不能说“这里有需求”。\n\n- 假设的目标用户：准备在 NYC 开新店的老板（待 mentor 确认）。\n- 地理单位：2020 NTA。262 个 NTA 里，197 个居住型（`nta_type = 0`、人口 ≥ 5,000、收入覆盖 ≥ 50%）参与排名；\n  公园、机场、墓地等 65 个记录在 `excluded` 里并注明原因。\n- 入口：门户 06 · `tools/neighborhood/index.html`。"
+  },
+  {
+   "id": "docs/neighborhood_opportunity.md#回答的两个问题-1-选址-哪些社区值得先看",
+   "path": "docs/neighborhood_opportunity.md",
+   "title": "Neighborhood Opportunity v1（选址机会 + 菜系缺口）",
+   "heading": "回答的两个问题 › 1. 选址：哪些社区值得先看？",
+   "text": "每个因子先算 197 个社区里的百分位（0–1，平局取中位），再按权重加权平均成 0–100 分。权重在\n`config/neighborhood_opportunity.json` 里设默认值，页面上可以用滑块改，改完的排序和 Python 产出逐一核对过（197/197 一致）。\n\n| 因子 | 方向 | 默认权重 | 数据 |\n|---|---|---|---|\n| 常住人口 | 越高越好 | 30 | ACS 2024 tract 人口加总到 NTA |\n| 家庭收入（近似） | 越高越好 | 30 | tract 收入中位数按人口加权平均，**不是**真正的 NTA 中位数 |\n| 餐厅密度 | 越低越好 | 40 | 每千居民 DOHMH 餐厅数 |\n| 步行 + 公交通勤占比 | 越高越好 | 0 | 居民通勤方式，只是街面活跃度的弱代理，不是人流 |\n| 近一年新开店 | 越高越好 | 0 | 首次检查在最近 12 个月内的餐厅 / 千居民，反映其他经营者在往哪里开 |\n\n选了目标菜系后会多一个“菜系缺口”因子（默认权重 40）。"
+  },
+  {
+   "id": "docs/neighborhood_opportunity.md#回答的两个问题-2-缺口-这个社区比相似社区少哪些菜系",
+   "path": "docs/neighborhood_opportunity.md",
+   "title": "Neighborhood Opportunity v1（选址机会 + 菜系缺口）",
+   "heading": "回答的两个问题 › 2. 缺口：这个社区比相似社区少哪些菜系？",
+   "text": "1. **相似社区**：在 7 个标准化 ACS 特征上找欧氏距离最近的 15 个社区。特征是 log 收入、贫困率、租房比例、本科以上比例、\n   公交通勤、步行通勤、log 人口密度（人口 / NTA 面积）。没有用族裔构成。\n2. **期望数**：相似社区“每个居民对应多少家该菜系”的中位数 × 本社区人口。\n3. **可比**：至少 60% 的相似社区有这个菜系。\n4. **缺口**：可比，期望 ≥ 2，并且本社区实际数 ≤ 期望的 75%。按缺口大小（期望 − 实际）排序，每个社区展示前 5 个。\n5. **Headroom**（目标菜系模式用）：`(期望 − 实际) / (期望 + 2)`，截断到 [−1, 1]。分母加 2 是为了不让“期望 0.75 家、实际 0 家”这种小数被当成满分缺口。\n   不可比的社区记为 0（相似社区也很少有，不算机会）。\n\n`Other`、`Not Listed/Not Applicable`、`Bottled Beverages` 不参与缺口。"
+  },
+  {
+   "id": "docs/neighborhood_opportunity.md#回测-新开的店会去-缺口-吗",
+   "path": "docs/neighborhood_opportunity.md",
+   "title": "Neighborhood Opportunity v1（选址机会 + 菜系缺口）",
+   "heading": "回测：新开的店会去“缺口”吗？",
+   "text": "做法：把首次检查日期在截止日（2025-10-29）之前的餐厅当作当时的供给，重新算缺口；再看之后一年新开的 3,669 家店落在哪里。\n用“新开店数 / 期望供给”来比较，避免大菜系天然开得多。\n\n| 单元格 | 数量 | 每 100 家期望供给的新开店 | 相对全部可比单元格 |\n|---|---|---|---|\n| 全部可比 | 3,659 | 20.5 | 1.00 |\n| 被标为缺口 | 730 | 8.1 | **0.40** |\n| 已经偏多（实际 > 期望） | 1,806 | 32.5 | **1.59** |\n\n另外，默认选址分数和“近一年每千居民新开店数”的 Spearman 相关是 **−0.56**；餐厅密度和新开店数的相关是 **0.90**。\n\n**怎么读**：新店明显往已经扎堆的地方开，而不是去填补供给缺口。可能是因为聚集效应（商业街、人流、目的地餐饮），也可能是缺口处本来就没有外出就餐的需求。\n供给数据区分不了这两种情况，这正是要问 mentor 的第一个问题：“机会”只看供给不足够不够，还是必须要有需求证据。\n这项回测检验的是“经营者会不会去”，不是“去了能不能成功”。另外，过去一年关掉的店不在数据集里（幸存者偏差）。"
+  },
+  {
+   "id": "docs/neighborhood_opportunity.md#局限",
+   "path": "docs/neighborhood_opportunity.md",
+   "title": "Neighborhood Opportunity v1（选址机会 + 菜系缺口）",
+   "heading": "局限",
+   "text": "- 没有租金、人流、点评、搜索需求。\n- 人口和收入只描述居民；Midtown、FiDi 等就业中心白天人口远多于居民。下一步可以加免费的 LEHD LODES 就业人口。\n- 收入是近似值，ACS 在 250,001 美元截顶。\n- 相似社区没用族裔构成，Caribbean、Bangladeshi 等与特定社区相关的菜系，缺口判断偏弱。下一步可以在 enrichment 里加 ACS B03002。\n- 没有用地信息：Stuyvesant Town 这类大型住宅区商业空间很少，密度低是规划造成的，不是机会。\n- DOHMH 的菜系分类把咖啡、甜品等也算作一类。"
+  },
+  {
+   "id": "docs/neighborhood_opportunity.md#运行",
+   "path": "docs/neighborhood_opportunity.md",
+   "title": "Neighborhood Opportunity v1（选址机会 + 菜系缺口）",
+   "heading": "运行",
+   "text": "```bash\nmake neighborhood-opportunity          # 读最新 enrichment 和对应的 restaurant 快照，写 reports/neighborhood_opportunity.json\nmake trend-dashboard                   # 校验 artifact，复制到 dist/tools/neighborhood/data/\nmake publish-neighborhood-opportunity  # 在一个事务里写入 Supabase；同一个 artifact 重复发布只做校验\n```\n\nPython 会核对输入 Parquet 的 SHA-256 与 transform / enrichment manifest 一致，不一致就失败。artifact 里记录了快照 ID、\nenrichment ID、ACS 年份和每个输入文件的 hash。"
+  },
+  {
+   "id": "docs/neighborhood_opportunity.md#supabase",
+   "path": "docs/neighborhood_opportunity.md",
+   "title": "Neighborhood Opportunity v1（选址机会 + 菜系缺口）",
+   "heading": "Supabase",
+   "text": "Migration `20261125070000_neighborhood_opportunity.sql`（索引 `sql/062_…`）：\n\n- `private_neighborhood_opportunity.runs`：每次发布一行，`run_id` = artifact 的 SHA-256，保存完整 artifact。\n- `private_neighborhood_opportunity.nta_scores`、`nta_cuisine_cells`：同一份数字的关系表，方便 SQL 分析。\n- `published_at` 是提交标记，写完所有行才设置；RLS 只允许读已发布的 run。\n- 只读 API view（`security_invoker`，anon 只有 `SELECT`）：\n  `neighborhood_opportunity_latest_api`（页面读这个）、`neighborhood_opportunity_ranking_api`、`nta_cuisine_gap_api`。\n\n页面先读 live view，读不到就用打包的已校验快照，并在右上角标明来源。"
+  }
+ ]
+}
