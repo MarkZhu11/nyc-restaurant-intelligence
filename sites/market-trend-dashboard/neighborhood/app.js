@@ -391,6 +391,9 @@ async function main() {
     renderControls();
     renderProvenance();
     render();
+    import("../restaurant/lib/glossary.mjs")
+      .then(({ enhanceTerms }) => enhanceTerms())
+      .catch(() => {}); // terms stay plain underlined text if the module is unavailable
   } catch (error) {
     $("#ranking-sub").textContent = `Could not load the opportunity data (${error.message}).`;
     $("#data-source").textContent = "Unavailable";

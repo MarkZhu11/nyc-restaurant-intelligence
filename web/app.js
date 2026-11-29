@@ -23,6 +23,7 @@ import {
   isMainDriver,
   rankRiskDrivers,
 } from "./lib/insights.mjs";
+import { enhanceTerms } from "./lib/glossary.mjs";
 import { initReportGenerator } from "./report.js";
 import { initOutdoorAnalyzer } from "./outdoor.js";
 import { initNeighborhoodTriage } from "./triage.js";
@@ -1371,6 +1372,8 @@ document.addEventListener("keydown", (event) => {
 renderSelectedRestaurants();
 renderRiskSelection();
 comparisonSearch.close();
+
+enhanceTerms();
 
 const params = new URLSearchParams(window.location.search);
 const requestedTool = params.get("tool");
