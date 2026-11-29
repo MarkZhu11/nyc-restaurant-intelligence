@@ -464,6 +464,16 @@ test("ranks one neighborhood and opens a restaurant from the list", async ({ pag
   await expect(page.locator("#triage-bands .viz-stack-bar")).toBeVisible();
   await expect(page.locator("#triage-map-note")).not.toHaveText("Locating ranked restaurants…");
 
+  const downloadPromise = page.waitForEvent("download");
+  await page.getByRole("button", { name: "Download CSV" }).click();
+  const download = await downloadPromise;
+  expect(download.suggestedFilename()).toBe("risk-triage_MN0303_20261104T160158Z.csv");
+  const csv = await (await download.createReadStream()).toArray().then((chunks) => Buffer.concat(chunks).toString("utf8"));
+  const lines = csv.replace(/^\uFEFF/, "").trim().split("\n");
+  expect(lines).toHaveLength(3);
+  expect(lines[0]).toContain("nta_rank,camis,restaurant");
+  expect(lines[1]).toContain("UTSHOB");
+
   await page.getByRole("button", { name: "Open risk profile for UTSHOB" }).click();
   await expect(page.getByRole("heading", { name: "Inspection risk profile" })).toBeVisible();
   await expect(page.locator("#risk-311-headline")).toContainText("311 complaint layer is not loaded yet.");
