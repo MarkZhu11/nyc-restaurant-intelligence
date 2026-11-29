@@ -30,12 +30,15 @@ export class LlmError extends Error {
 }
 
 export const DEFAULT_BASE_URL = "https://api.groq.com/openai/v1";
-export const DEFAULT_MODEL = "llama-3.3-70b-versatile";
+// Groq shut down llama-3.3-70b-versatile for free/developer tiers in August 2026 and names
+// openai/gpt-oss-120b (open weights, tool use) as its replacement.
+export const DEFAULT_MODEL = "openai/gpt-oss-120b";
 
-// Gemini thinks before answering and cannot switch it off on 3.x models; "low" keeps the
-// thinking budget small. Other providers get no reasoning parameter unless configured.
-export function defaultReasoningEffort(baseUrl: string): string | undefined {
-  return isGemini(baseUrl) ? "low" : undefined;
+// Gemini 3.x and gpt-oss always reason before answering, and the reasoning counts against
+// max_tokens and the free-tier token quota; "low" keeps it short. Other models get no
+// reasoning parameter unless configured.
+export function defaultReasoningEffort(baseUrl: string, model = ""): string | undefined {
+  return isGemini(baseUrl) || /gpt-oss/.test(model) ? "low" : undefined;
 }
 
 function isGemini(baseUrl: string): boolean {
@@ -46,8 +49,13 @@ function isGemini(baseUrl: string): boolean {
 // widely available Flash model is the default fallback.
 export const DEFAULT_GEMINI_FALLBACK = "gemini-2.5-flash";
 
+// Groq's smaller gpt-oss model has its own free-tier quota.
+export const DEFAULT_GROQ_FALLBACK = "openai/gpt-oss-20b";
+
 export function defaultFallbackModel(baseUrl: string, model: string): string | undefined {
-  return isGemini(baseUrl) && model !== DEFAULT_GEMINI_FALLBACK ? DEFAULT_GEMINI_FALLBACK : undefined;
+  if (isGemini(baseUrl)) return model !== DEFAULT_GEMINI_FALLBACK ? DEFAULT_GEMINI_FALLBACK : undefined;
+  if (/api\.groq\.com/.test(baseUrl) && model === "openai/gpt-oss-120b") return DEFAULT_GROQ_FALLBACK;
+  return undefined;
 }
 
 const OVERLOADED = new Set([500, 502, 503]);

@@ -1,4 +1,4 @@
-// Analytics assistant (default model: Llama 3.3 70B on the Groq free tier):
+// Analytics assistant (default model: open-weights gpt-oss-120b on the Groq free tier):
 // answers natural-language questions about NYC restaurant inspections
 // and neighborhoods with cited sources. The model may only call two tools, a validated
 // read-only query over whitelisted service-role views and a keyword search over the
@@ -120,10 +120,10 @@ function configuration() {
   const effortSetting = Deno.env.get("LLM_REASONING_EFFORT") ?? "";
   const reasoningEffort = effortSetting === "off"
     ? undefined
-    : effortSetting || defaultReasoningEffort(baseUrl);
+    : effortSetting || defaultReasoningEffort(baseUrl, model);
   const maxTokens = envNumber("LLM_MAX_TOKENS", 2048);
-  // "off" disables the fallback; unset uses gemini-2.5-flash when the main model is Gemini and
-  // no fallback for other providers.
+  // "off" disables the fallback; unset uses gpt-oss-20b for gpt-oss-120b on Groq and
+  // gemini-2.5-flash for Gemini.
   const fallbackSetting = Deno.env.get("LLM_FALLBACK_MODEL") ?? "";
   const fallbackModel = fallbackSetting === "off"
     ? undefined

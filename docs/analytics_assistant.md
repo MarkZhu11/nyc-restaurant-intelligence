@@ -34,22 +34,22 @@
 
 ## 模型服务商
 
-默认用 **Groq 免费层**上的开源模型 Llama 3.3 70B（`llama-3.3-70b-versatile`）。函数只认下面几个配置，
+默认用 **Groq 免费层**上的开源权重模型 `openai/gpt-oss-120b`（Groq 已于 2026 年 8 月对免费层下线
+`llama-3.3-70b-versatile`，官方推荐用它替代）。函数只认下面几个配置，
 任何 OpenAI 兼容接口都能换上：
 
 | Secret | 默认 | 说明 |
 |---|---|---|
 | `LLM_API_KEY` | （必填） | 服务商密钥。本地 Ollama/vLLM 可以不填 |
 | `LLM_BASE_URL` | `https://api.groq.com/openai/v1` | 接口地址 |
-| `LLM_MODEL` | `llama-3.3-70b-versatile` | 模型名，需要支持 tool calling |
-| `LLM_FALLBACK_MODEL` | Groq 不设；Gemini 为 `gemini-2.5-flash` | 主模型被限流（429）或过载（5xx，先等 1.5 秒重试一次）时改用这个模型，并在这个问题剩下的轮次里继续用它。免费层额度按模型计算，所以第二个模型通常还有余量；填 `off` 关闭 |
-| `LLM_REASONING_EFFORT` | Gemini 为 `low`，其他服务商不发送 | 只对推理模型有意义；填 `off` 则不发送 |
+| `LLM_MODEL` | `openai/gpt-oss-120b` | 模型名，需要支持 tool calling |
+| `LLM_FALLBACK_MODEL` | gpt-oss-120b 为 `openai/gpt-oss-20b`；Gemini 为 `gemini-2.5-flash` | 主模型被限流（429）或过载（5xx，先等 1.5 秒重试一次）时改用这个模型，并在这个问题剩下的轮次里继续用它。免费层额度按模型计算，所以第二个模型通常还有余量；填 `off` 关闭 |
+| `LLM_REASONING_EFFORT` | gpt-oss 和 Gemini 为 `low`，其他模型不发送 | 推理模型的思考 token 也算进 `max_tokens` 和免费额度，`low` 让它少想；填 `off` 则不发送 |
 | `LLM_MAX_TOKENS` | `2048` | 单次回复上限 |
 
-**Groq 免费层额度**（第三方汇总，以 console.groq.com 的 Limits 页为准）：Llama 3.3 70B 大约每天 1,000 次
-请求、每分钟 12,000 tokens。估计一次提问用 6–9k tokens，所以同一时间大约每分钟能答 1–2 个问题，额度用完时
-页面提示稍后再试。想在限流时自动换一个模型，可以把 `LLM_FALLBACK_MODEL` 设成 Groq Limits 页上另一个支持
-tool calling 的模型（每个模型的额度是分开算的）。
+**Groq 免费层额度**（第三方汇总，以 console.groq.com 的 Limits 页为准）：gpt-oss-120b 和 gpt-oss-20b
+各自大约每天 1,000 次请求、每分钟 8,000 tokens。估计一次提问用 6–9k tokens，所以主模型大约每分钟能答 1 个
+问题，被限流时自动切到 gpt-oss-20b，合起来大约每分钟 2 个；都用完时页面提示稍后再试。
 
 错误处理：模型输出了格式错误的工具调用（Groq 的 `tool_use_failed`）会自动重试一次；密钥无效会提示
 "密钥缺失或无效"；其他错误会带上服务商返回的状态码和简短原因（已去掉任何像密钥的字符串）。
@@ -68,6 +68,7 @@ tool calling 的模型（每个模型的额度是分开算的）。
 # 1. 打开 https://console.groq.com/keys ，登录后点 "Create API Key"
 # 2. 写入 Supabase secrets（不会进前端代码或仓库）
 supabase secrets set LLM_API_KEY=<Groq key>
+# 旧部署若仍指向已下线的 Llama：supabase secrets set LLM_MODEL=openai/gpt-oss-120b
 # 换回 Gemini：supabase secrets set LLM_BASE_URL=https://generativelanguage.googleapis.com/v1beta/openai/ LLM_MODEL=gemini-3.8-flash
 # 3. 部署函数（config.toml 已设 verify_jwt = false）
 supabase functions deploy analytics-assistant

@@ -303,11 +303,14 @@ function fakeProvider(responses) {
 
 const GEMINI_URL = "https://generativelanguage.googleapis.com/v1beta/openai/";
 
-test("defaults target the Groq free tier; Gemini gets low reasoning effort", async () => {
+test("defaults target gpt-oss on the Groq free tier; reasoning models get low effort", async () => {
   assert.equal(DEFAULT_BASE_URL, "https://api.groq.com/openai/v1");
-  assert.equal(DEFAULT_MODEL, "llama-3.3-70b-versatile");
-  assert.equal(defaultReasoningEffort(DEFAULT_BASE_URL), undefined);
+  assert.equal(DEFAULT_MODEL, "openai/gpt-oss-120b");
+  assert.equal(defaultReasoningEffort(DEFAULT_BASE_URL, DEFAULT_MODEL), "low");
+  assert.equal(defaultReasoningEffort(DEFAULT_BASE_URL, "qwen/qwen3.8-27b"), undefined);
   assert.equal(defaultReasoningEffort(GEMINI_URL), "low");
+  assert.equal(defaultFallbackModel(DEFAULT_BASE_URL, DEFAULT_MODEL), "openai/gpt-oss-20b");
+  assert.equal(defaultFallbackModel(DEFAULT_BASE_URL, "openai/gpt-oss-20b"), undefined);
 
   const { requests, fetchImpl } = fakeProvider([
     {
@@ -391,7 +394,6 @@ test("provider errors surface a short reason and a missing model is named", asyn
 test("an overloaded Gemini model is retried, then the fallback model takes over and stays", async () => {
   assert.equal(defaultFallbackModel(GEMINI_URL, "gemini-3.8-flash"), "gemini-2.5-flash");
   assert.equal(defaultFallbackModel(GEMINI_URL, "gemini-2.5-flash"), undefined);
-  assert.equal(defaultFallbackModel(DEFAULT_BASE_URL, DEFAULT_MODEL), undefined);
 
   const busy = { status: 503, body: [{ error: { message: "This model is currently experiencing high demand." } }] };
   const ok = { status: 200, body: { choices: [{ message: { content: "ok" } }] } };
