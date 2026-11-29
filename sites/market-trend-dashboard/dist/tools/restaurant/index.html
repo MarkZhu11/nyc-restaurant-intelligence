@@ -484,6 +484,34 @@
                 <div id="risk-components" class="risk-components"></div>
               </section>
 
+              <section id="risk-model-section" class="result-section risk-model-section" aria-labelledby="risk-model-title" hidden>
+                <div class="subsection-heading">
+                  <h3 id="risk-model-title">Model second opinion</h3>
+                  <p>An XGBoost model trained on past inspections, explained with SHAP values. It sits beside the triage score above and does not change it.</p>
+                </div>
+                <div class="risk-model-summary">
+                  <div class="risk-model-figure" aria-hidden="true">
+                    <strong id="risk-model-probability">—</strong>
+                    <small>chance of 3+ critical violations</small>
+                  </div>
+                  <div>
+                    <p id="risk-model-headline" class="risk-model-headline"></p>
+                    <p id="risk-model-evidence" class="risk-model-evidence"></p>
+                  </div>
+                </div>
+                <div class="risk-model-drivers">
+                  <div>
+                    <h4>Pushes the estimate up</h4>
+                    <ul id="risk-model-raises" class="risk-model-driver-list is-raises"></ul>
+                  </div>
+                  <div>
+                    <h4>Pulls the estimate down</h4>
+                    <ul id="risk-model-lowers" class="risk-model-driver-list is-lowers"></ul>
+                  </div>
+                </div>
+                <p id="risk-model-validation" class="risk-model-validation"></p>
+              </section>
+
               <section class="result-section risk-context-section" aria-labelledby="risk-context-title">
                 <div class="subsection-heading">
                   <h3 id="risk-context-title">Evidence context</h3>
