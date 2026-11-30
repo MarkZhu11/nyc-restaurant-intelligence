@@ -23,6 +23,7 @@ import {
   isMainDriver,
   rankRiskDrivers,
 } from "./lib/insights.mjs";
+import { enhanceTerms } from "./lib/glossary.mjs";
 import { FRESHNESS_HINT, freshnessSummary } from "./lib/freshness.mjs";
 import {
   driverWidth,
@@ -1446,6 +1447,8 @@ document.addEventListener("keydown", (event) => {
 renderSelectedRestaurants();
 renderRiskSelection();
 comparisonSearch.close();
+
+enhanceTerms();
 
 const params = new URLSearchParams(window.location.search);
 const requestedTool = params.get("tool");
