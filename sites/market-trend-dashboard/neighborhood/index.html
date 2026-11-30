@@ -32,16 +32,18 @@
 
     <main class="no-shell">
       <section class="no-head" aria-labelledby="page-title">
-        <p class="kicker">06 · Neighborhood opportunity · Location + cuisine gap · v1</p>
+        <p class="kicker">06 · Neighborhood opportunity · Location + cuisine gap · v1.1</p>
         <h1 id="page-title">Where is there room for a new restaurant?</h1>
         <p class="no-lede">
-          Ranks 197 residential NYC neighborhoods (2020 NTAs) on resident market size, household
-          income and how many restaurants already serve each resident. Pick a cuisine to see where
-          demographically similar neighborhoods have more of it than this one does.
+          Ranks 197 residential NYC neighborhoods (2020 NTAs) on residents, household income,
+          daytime workers, subway riders and how many restaurants already serve the people who live
+          and work there. Pick a cuisine to see where demographically similar neighborhoods have
+          more of it than this one does.
         </p>
         <p class="no-warning" role="note">
-          <strong>Supply only.</strong> No rent, foot traffic, reviews or search demand yet. A gap
-          means fewer restaurants than similar neighborhoods, not proven demand.
+          <strong>Demand proxies only.</strong> Workers and subway entries stand in for demand. There
+          is no rent, foot traffic count, reviews or search demand. A gap means fewer restaurants
+          than similar neighborhoods, not proven demand.
           <span id="backtest-note"></span>
         </p>
       </section>
@@ -104,7 +106,8 @@
                   <th scope="col" class="score-col">Score</th>
                   <th scope="col" class="num">Residents</th>
                   <th scope="col" class="num">Income*</th>
-                  <th scope="col" class="num">Rest. / 1k</th>
+                  <th scope="col" class="num">Workers</th>
+                  <th scope="col" class="num" title="Restaurants per 1,000 residents plus daytime workers">Rest. / 1k*</th>
                   <th scope="col" id="gap-col-head">Top supply gaps</th>
                 </tr>
               </thead>
@@ -113,7 +116,8 @@
           </div>
           <p class="no-foot">
             * Income is the population-weighted mean of tract median household incomes
-            (approximation). Score = weighted average of each factor's percentile among the 197
+            (approximation). Workers are LODES 2024 jobs located in the neighborhood; Rest. / 1k
+            is restaurants per 1,000 residents plus workers. Score = weighted average of each factor's percentile among the 197
             neighborhoods, 0–100.
           </p>
 
