@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="What changed in NYC restaurant inspection data since the last update: new inspections, letter grade changes, DOHMH closures and new permits."
+    />
+    <title>What changed · Restaurant Intelligence</title>
+    <link rel="stylesheet" href="../../portal.css" />
+    <link rel="stylesheet" href="../neighborhood/styles.css" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#lists">Skip to the restaurant lists</a>
+    <header class="appbar">
+      <a class="brand" href="../../index.html" aria-label="Restaurant Intelligence home">
+        <span class="brand-mark" aria-hidden="true">RI</span>
+        <span class="brand-name">Restaurant Intelligence <small>NYC</small></span>
+      </a>
+      <nav class="tool-switch" aria-label="Platform navigation">
+        <a class="tool-tab" href="../restaurant/index.html?tool=comparison"><span class="tool-tab-index" aria-hidden="true">01</span> Restaurant comparison</a>
+        <a class="tool-tab" href="../restaurant/index.html?tool=risk"><span class="tool-tab-index" aria-hidden="true">02</span> Inspection risk analyzer</a>
+        <a class="tool-tab" href="../restaurant/index.html?tool=report"><span class="tool-tab-index" aria-hidden="true">03</span> Customer report generator</a>
+        <a class="tool-tab" href="../market-trends/index.html"><span class="tool-tab-index" aria-hidden="true">04</span> Market trends</a>
+        <a class="tool-tab" href="../restaurant/index.html?tool=outdoor"><span class="tool-tab-index" aria-hidden="true">05</span> Outdoor dining</a>
+        <a class="tool-tab" href="../neighborhood/index.html"><span class="tool-tab-index" aria-hidden="true">06</span> Neighborhood opportunity</a>
+        <a class="tool-tab is-active" href="./index.html" aria-current="page"><span class="tool-tab-index" aria-hidden="true">07</span> What changed</a>
+        <a class="tool-tab" href="../assistant/index.html"><span class="tool-tab-index" aria-hidden="true">AI</span> Analytics assistant</a>
+      </nav>
+      <a class="appbar-link" href="../../about.html">About</a>
+    </header>
+
+    <main class="no-shell">
+      <section class="no-head" aria-labelledby="page-title">
+        <p class="kicker">07 · What changed · Snapshot comparison</p>
+        <h1 id="page-title">What changed since the last data update?</h1>
+        <p class="no-lede" id="lede">Loading the comparison…</p>
+      </section>
+
+      <section class="ch-stats" aria-label="Summary">
+        <dl id="stats" class="ch-stat-grid"></dl>
+        <p class="no-foot" id="retired-note"></p>
+      </section>
+
+      <div class="ch-two">
+        <section aria-labelledby="borough-title">
+          <h2 id="borough-title" class="ch-h2">By borough</h2>
+          <div class="table-scroll">
+            <table class="no-table ch-static">
+              <thead>
+                <tr>
+                  <th scope="col">Borough</th>
+                  <th scope="col" class="num">New inspections</th>
+                  <th scope="col" class="num">Grade up</th>
+                  <th scope="col" class="num">Grade down</th>
+                  <th scope="col" class="num">Closures</th>
+                  <th scope="col" class="num">New permits</th>
+                  <th scope="col" class="num">No longer listed</th>
+                </tr>
+              </thead>
+              <tbody id="borough-body"></tbody>
+            </table>
+          </div>
+        </section>
+        <section aria-labelledby="matrix-title">
+          <h2 id="matrix-title" class="ch-h2">Current letter grade, before → after</h2>
+          <div class="table-scroll">
+            <table class="no-table ch-static ch-matrix">
+              <thead>
+                <tr>
+                  <th scope="col">From \ To</th>
+                  <th scope="col" class="num">A</th>
+                  <th scope="col" class="num">B</th>
+                  <th scope="col" class="num">C</th>
+                </tr>
+              </thead>
+              <tbody id="matrix-body"></tbody>
+            </table>
+          </div>
+          <p class="no-foot" id="first-grades"></p>
+        </section>
+      </div>
+
+      <section id="lists" class="ch-lists" aria-labelledby="lists-title">
+        <div class="no-canvas-head">
+          <h2 id="lists-title" class="ch-h2">Restaurants</h2>
+          <form class="ch-filters" id="filters">
+            <label class="no-field">
+              <span>Borough</span>
+              <select id="borough-filter"><option value="">All boroughs</option></select>
+            </label>
+            <label class="no-field" id="direction-field">
+              <span>Grade direction</span>
+              <select id="direction-filter">
+                <option value="">Improved or worsened</option>
+                <option value="improved">Improved</option>
+                <option value="worsened">Worsened</option>
+              </select>
+            </label>
+          </form>
+        </div>
+        <div class="ch-tabs" role="tablist" aria-label="Restaurant lists">
+          <button type="button" role="tab" id="tab-grades" aria-controls="panel" aria-selected="true" data-list="grade_changes">Grade changes</button>
+          <button type="button" role="tab" id="tab-closures" aria-controls="panel" aria-selected="false" data-list="closures">DOHMH closures</button>
+          <button type="button" role="tab" id="tab-new" aria-controls="panel" aria-selected="false" data-list="new_listings">New permits</button>
+        </div>
+        <div id="panel" role="tabpanel" aria-labelledby="tab-grades">
+          <p class="no-sub" id="list-sub"></p>
+          <div class="table-scroll">
+            <table class="no-table ch-static">
+              <thead id="list-head"></thead>
+              <tbody id="list-body"></tbody>
+            </table>
+          </div>
+          <button type="button" class="no-reset" id="show-more" hidden>Show all</button>
+        </div>
+      </section>
+
+      <section class="no-limits" aria-labelledby="limits-title">
+        <h2 id="limits-title">How to read this page</h2>
+        <ul id="limitations"></ul>
+        <dl class="no-stamp ch-stamp" id="provenance"></dl>
+        <p class="no-sub"><a href="../../about.html">About, method and disclaimer for every tool</a></p>
+      </section>
+    </main>
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>

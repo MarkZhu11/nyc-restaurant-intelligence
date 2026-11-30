@@ -119,8 +119,11 @@ def test_unified_site_routes_every_tool(tmp_path: Path) -> None:
         "report",
         "market-trends",
         "neighborhood",
+        "changes",
         "assistant",
     ]
+    assert (destination / "tools" / "changes" / "lib" / "changes.mjs").is_file()
+    assert "tools/changes/index.html" in (destination / "index.html").read_text(encoding="utf-8")
     assert "Restaurant Intelligence" in home
     assert "tools/restaurant/index.html?tool=comparison" in home
     assert "tools/restaurant/index.html?tool=risk" in home
