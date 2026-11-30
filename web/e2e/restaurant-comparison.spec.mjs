@@ -388,6 +388,11 @@ test("completes the explainable inspection risk workflow", async ({ page }) => {
   await expect(page.locator("#risk-verdict")).toContainText("of restaurants in this band scored 28 or more");
   await expect(page.getByText("Main driver", { exact: true }).first()).toBeVisible();
   await expect(page.locator(".risk-disclaimer")).toContainText("does not predict a specific inspection");
+  const howToRead = page.locator("#how-to-read-risk");
+  await expect(howToRead.locator("summary")).toHaveText("How to read this score");
+  await howToRead.locator("summary").click();
+  await expect(howToRead.locator(".how-to-read-table tbody tr")).toHaveCount(4);
+  await expect(howToRead).toContainText("Most High-band restaurants still avoid a C.");
   await expect(page.locator("#risk-map .map-pin")).toHaveText("48");
   await expect(page.locator("#risk-map-note")).toContainText("59-10 MYRTLE AVENUE");
 
