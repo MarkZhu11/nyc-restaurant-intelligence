@@ -1,3 +1,4 @@
+import { formatSnapshotDate } from "./lib/freshness.mjs";
 import {
   formatDate,
   formatDays,
@@ -10,6 +11,10 @@ import {
   buildCompetitorSummary,
   buildHealthSummary,
   buildNeighborhoodSummary,
+  buildOpportunityLines,
+  buildOutdoorLines,
+  opportunityContext,
+  outdoorContext,
   defaultReportSectionIds,
   normalizeReportText,
   reportFilename,
@@ -22,7 +27,49 @@ import { riskTone } from "./lib/risk.mjs";
 import { buildLocatorSvg, loadNtaBoundaries } from "./map.js";
 import { buildMetricSmallMultiples, buildScoreHistory } from "./charts.js";
 
+// Bundled with the portal at tools/neighborhood/data/; absent when web/ is served alone.
+const OPPORTUNITY_URL = "../neighborhood/data/neighborhood_opportunity.json";
+
 export function initReportGenerator({ functionUrl, requestJson, createElement }) {
+  const extras = { outdoor: null, opportunity: null };
+
+  async function loadOutdoorNtas() {
+    if (!extras.outdoor) {
+      const url = new URL(functionUrl);
+      url.searchParams.set("action", "outdoor");
+      extras.outdoor = requestJson(url, { timeoutMs: 20_000 }).then((body) => body.ntas ?? []);
+      extras.outdoor.catch(() => {
+        extras.outdoor = null;
+      });
+    }
+    return extras.outdoor;
+  }
+
+  async function loadOpportunity() {
+    if (!extras.opportunity) {
+      extras.opportunity = fetch(new URL(OPPORTUNITY_URL, window.location.href), {
+        headers: { Accept: "application/json" },
+      }).then((response) => {
+        if (!response.ok) throw new Error(`Opportunity data ${response.status}`);
+        return response.json();
+      });
+      extras.opportunity.catch(() => {
+        extras.opportunity = null;
+      });
+    }
+    return extras.opportunity;
+  }
+
+  // Optional chapters never block the report: a failed source becomes an "unavailable" note.
+  async function loadNeighborhoodExtras(body) {
+    const [outdoor, opportunity] = await Promise.allSettled([loadOutdoorNtas(), loadOpportunity()]);
+    return {
+      ...body,
+      outdoorNtas: outdoor.status === "fulfilled" ? outdoor.value : null,
+      opportunityReport: opportunity.status === "fulfilled" ? opportunity.value : null,
+    };
+  }
+
   const elements = {
     typeOptions: [...document.querySelectorAll("[data-report-type]")],
     search: document.querySelector("#report-search"),
@@ -279,8 +326,12 @@ export function initReportGenerator({ functionUrl, requestJson, createElement })
     elements.meta.replaceChildren();
     [
       `Data as of ${formatDate(body.dataVersion?.data_as_of_date)}`,
-      `Core ${body.dataVersion?.snapshot_id || "unavailable"}`,
-      body.dataVersion?.enrichment_id ? `Enrichment ${body.dataVersion.enrichment_id}` : null,
+      body.dataVersion?.snapshot_id
+        ? `Inspection update ${formatSnapshotDate(body.dataVersion.snapshot_id)} (${body.dataVersion.snapshot_id})`
+        : "Inspection update unavailable",
+      body.dataVersion?.enrichment_id
+        ? `Neighborhood data ${formatSnapshotDate(body.dataVersion.enrichment_id)} (${body.dataVersion.enrichment_id})`
+        : null,
       `Prepared ${new Intl.DateTimeFormat("en-US", { month: "short", day: "numeric", year: "numeric" }).format(new Date())}`,
     ].filter(Boolean).forEach((value) => elements.meta.append(createElement("span", "", value)));
     const clientName = normalizeReportText(elements.clientName.value, 80);
@@ -541,6 +592,52 @@ export function initReportGenerator({ functionUrl, requestJson, createElement })
       ["Outdoor dining", formatOutdoorStatus(restaurant.outdoor_dining_status)],
     ]));
 
+    const outdoorSection = reportSection(
+      "Outdoor dining market",
+      "Dining Out NYC licenses in the matched neighborhood, compared with the city. Market context only: sidewalk or roadway eligibility is not assessed.",
+    );
+    const outdoor = outdoorContext(body.outdoorNtas, restaurant.nta_code);
+    if (outdoor) {
+      outdoorSection.append(metricGrid([
+        { label: "Outdoor share", value: formatPercent(outdoor.penetration), note: `${formatNumber(outdoor.outdoor_count, { integer: true })} of ${formatNumber(outdoor.restaurant_count, { integer: true })} restaurants` },
+        { label: "City rate", value: formatPercent(outdoor.city_penetration), note: `Borough ${formatPercent(outdoor.borough_penetration)}` },
+        { label: "Unlicensed candidates", value: formatNumber(outdoor.candidate_count, { integer: true }), note: "Restaurants without a license" },
+      ]));
+      const notes = createElement("ul", "report-notes");
+      buildOutdoorLines(outdoor, restaurant).forEach((line) => notes.append(createElement("li", "", line)));
+      outdoorSection.append(notes);
+    } else {
+      outdoorSection.append(createElement("p", "report-section-intro", body.outdoorNtas === null
+        ? "Outdoor dining data could not be loaded for this report."
+        : "This neighborhood has no outdoor dining record in the current data."));
+    }
+
+    const opportunitySection = reportSection(
+      "Location opportunity and cuisine supply",
+      "From the Neighborhood Opportunity tool, at its default weights. Supply-side evidence only.",
+    );
+    const opportunity = opportunityContext(body.opportunityReport, restaurant.nta_code, restaurant.cuisine_description);
+    if (opportunity?.status === "ranked") {
+      opportunitySection.append(metricGrid([
+        { label: "Location score", value: `${formatNumber(opportunity.score)} / 100`, note: `Rank ${formatNumber(opportunity.rank, { integer: true })} of ${formatNumber(opportunity.total, { integer: true })}` },
+        ...opportunity.factors.filter((factor) => factor.weight > 0).map((factor) => ({
+          label: factor.label,
+          value: `${Math.round(factor.percentile * 100)}th`,
+          note: `percentile · weight ${factor.weight}`,
+        })),
+      ]));
+    }
+    const opportunityLines = buildOpportunityLines(opportunity);
+    if (opportunityLines.length) {
+      const notes = createElement("ul", "report-notes");
+      opportunityLines.forEach((line) => notes.append(createElement("li", "", line)));
+      opportunitySection.append(notes);
+    } else {
+      opportunitySection.append(createElement("p", "report-section-intro", body.opportunityReport === null
+        ? "Neighborhood Opportunity data could not be loaded for this report."
+        : "This neighborhood is not in the Neighborhood Opportunity ranking."));
+    }
+
     const interpretation = reportSection("Interpretation boundaries");
     const list = createElement("ul", "report-notes");
     [
@@ -554,6 +651,8 @@ export function initReportGenerator({ functionUrl, requestJson, createElement })
     appendEnabled(elements.body, "location", location);
     appendEnabled(elements.body, "demographics", demographics);
     appendEnabled(elements.body, "anchor", anchor);
+    appendEnabled(elements.body, "outdoor", outdoorSection);
+    appendEnabled(elements.body, "opportunity", opportunitySection);
     appendEnabled(elements.body, "boundaries", interpretation);
   }
 
@@ -590,7 +689,8 @@ export function initReportGenerator({ functionUrl, requestJson, createElement })
       const url = new URL(functionUrl);
       url.searchParams.set("action", state.type === "competitor" ? "compare" : "profile");
       url.searchParams.set("camis", state.selected.map((restaurant) => restaurant.camis).join(","));
-      const body = await requestJson(url, { timeoutMs: 20_000 });
+      let body = await requestJson(url, { timeoutMs: 20_000 });
+      if (state.type === "neighborhood") body = await loadNeighborhoodExtras(body);
       renderReport(body);
       elements.pickerMessage.textContent = "";
     } catch (error) {

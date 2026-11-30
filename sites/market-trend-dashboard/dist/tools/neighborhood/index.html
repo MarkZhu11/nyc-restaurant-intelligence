@@ -26,22 +26,25 @@
         <a class="tool-tab" href="../market-trends/index.html"><span class="tool-tab-index" aria-hidden="true">04</span> Market trends</a>
         <a class="tool-tab" href="../restaurant/index.html?tool=outdoor"><span class="tool-tab-index" aria-hidden="true">05</span> Outdoor dining</a>
         <a class="tool-tab is-active" href="./index.html" aria-current="page"><span class="tool-tab-index" aria-hidden="true">06</span> Neighborhood opportunity</a>
+        <a class="tool-tab" href="../changes/index.html"><span class="tool-tab-index" aria-hidden="true">07</span> What changed</a>
       </nav>
       <span class="appbar-link" id="data-source">Loading…</span>
     </header>
 
     <main class="no-shell">
       <section class="no-head" aria-labelledby="page-title">
-        <p class="kicker">06 · Neighborhood opportunity · Location + cuisine gap · v1</p>
+        <p class="kicker">06 · Neighborhood opportunity · Location + cuisine gap · v1.1</p>
         <h1 id="page-title">Where is there room for a new restaurant?</h1>
         <p class="no-lede">
-          Ranks 197 residential NYC neighborhoods (2020 NTAs) on resident market size, household
-          income and how many restaurants already serve each resident. Pick a cuisine to see where
-          demographically similar neighborhoods have more of it than this one does.
+          Ranks 197 residential NYC neighborhoods (2020 NTAs) on residents, household income,
+          daytime workers, subway riders and how many restaurants already serve the people who live
+          and work there. Pick a cuisine to see where demographically similar neighborhoods have
+          more of it than this one does.
         </p>
         <p class="no-warning" role="note">
-          <strong>Supply only.</strong> No rent, foot traffic, reviews or search demand yet. A gap
-          means fewer restaurants than similar neighborhoods, not proven demand.
+          <strong>Demand proxies only.</strong> Workers and subway entries stand in for demand. There
+          is no rent, foot traffic count, reviews or search demand. A gap means fewer restaurants
+          than similar neighborhoods, not proven demand.
           <span id="backtest-note"></span>
         </p>
       </section>
@@ -92,6 +95,17 @@
             <p id="ranking-sub" class="no-sub"></p>
             <button type="button" class="no-reset no-download" id="ranking-download">Download CSV</button>
           </div>
+          <details class="how-to-read" id="how-to-read-opportunity">
+            <summary>How to read the opportunity score</summary>
+            <div class="how-to-read-body">
+              <ul>
+                <li><strong>It is relative.</strong> Each factor is turned into a percentile among the 197 ranked neighborhoods, then the percentiles are averaged with your weights. A score of 70 means the neighborhood sits high on the factors you weighted, not that a restaurant has a 70% chance of success.</li>
+                <li><strong>Change the weights and the ranking changes.</strong> There is no single right answer. Turn up the factors that matter for your concept.</li>
+                <li><strong>A supply gap</strong> ("3 here vs 8 at peer rate") means similar neighborhoods have more of that cuisine per resident. It is a lead to investigate, not proof of demand.</li>
+                <li><strong>Rent is not included.</strong> High-ranked neighborhoods are often expensive ones.</li>
+              </ul>
+            </div>
+          </details>
           <section class="no-map-section" aria-labelledby="map-title">
             <h3 id="map-title">Opportunity score on the map</h3>
             <p class="no-sub" id="map-sub">
@@ -110,7 +124,8 @@
                   <th scope="col" class="score-col">Score</th>
                   <th scope="col" class="num">Residents</th>
                   <th scope="col" class="num">Income*</th>
-                  <th scope="col" class="num">Rest. / 1k</th>
+                  <th scope="col" class="num">Workers</th>
+                  <th scope="col" class="num" title="Restaurants per 1,000 residents plus daytime workers">Rest. / 1k*</th>
                   <th scope="col" id="gap-col-head">Top supply gaps</th>
                 </tr>
               </thead>
@@ -119,7 +134,8 @@
           </div>
           <p class="no-foot">
             * Income is the population-weighted mean of tract median household incomes
-            (approximation). Score = weighted average of each factor's percentile among the 197
+            (approximation). Workers are LODES 2024 jobs located in the neighborhood; Rest. / 1k
+            is restaurants per 1,000 residents plus workers. Score = weighted average of each factor's percentile among the 197
             neighborhoods, 0–100.
           </p>
 
@@ -166,6 +182,7 @@
           <section class="no-limits" aria-labelledby="limits-title">
             <h2 id="limits-title">Limits of this version</h2>
             <ul id="limitations"></ul>
+            <p class="no-sub"><a href="../../about.html">About, method and disclaimer for every tool</a></p>
           </section>
         </section>
       </div>

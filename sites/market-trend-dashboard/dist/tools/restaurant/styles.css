@@ -914,6 +914,34 @@ main {
   font-size: 11px;
 }
 
+/* Data age: a dot before "Oct 30, 2026 · 30 days ago". */
+.prov-age::before {
+  content: "";
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  margin-right: 5px;
+  border-radius: 50%;
+  background: var(--faint);
+  vertical-align: 1px;
+}
+
+.prov-age.is-current::before {
+  background: var(--positive);
+}
+
+.prov-age.is-aging::before {
+  background: var(--watch);
+}
+
+.prov-age.is-stale::before {
+  background: var(--negative);
+}
+
+.prov-age.is-stale {
+  color: var(--negative);
+}
+
 .takeaways {
   margin-top: 20px;
   padding: 16px 18px;
@@ -1444,7 +1472,8 @@ main {
   grid-template-areas:
     "summary meter"
     "verdict meter"
-    "disclaimer disclaimer";
+    "disclaimer disclaimer"
+    "howto howto";
   gap: 16px 32px;
   padding: 22px 0 4px;
 }
@@ -1595,6 +1624,11 @@ main {
 .risk-verdict span {
   color: var(--ink-2);
   font-size: 14px;
+}
+
+.risk-hero > .how-to-read {
+  grid-area: howto;
+  margin: 0;
 }
 
 .risk-disclaimer {
@@ -2614,7 +2648,8 @@ main {
       "summary"
       "meter"
       "verdict"
-      "disclaimer";
+      "disclaimer"
+      "howto";
   }
 
   .risk-summary h3 {
@@ -3151,6 +3186,75 @@ main {
 .outdoor-scoring-evidence {
   color: var(--muted);
   font-size: 13px;
+}
+
+/* "How to read" disclosures next to scores (B4). Shared with the neighborhood page. */
+.how-to-read {
+  margin: 10px 0 14px;
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--accent);
+  border-radius: 0 var(--radius, 6px) var(--radius, 6px) 0;
+  background: var(--surface);
+  font-size: 13.5px;
+}
+
+.how-to-read > summary {
+  padding: 8px 12px;
+  color: var(--accent-ink, var(--accent));
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.how-to-read > summary:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.how-to-read-body {
+  padding: 0 14px 12px;
+  color: var(--ink-2);
+}
+
+.how-to-read-body ul {
+  display: grid;
+  gap: 6px;
+  margin: 8px 0 0;
+  padding-left: 18px;
+}
+
+.how-to-read-body p {
+  margin: 4px 0 8px;
+}
+
+.how-to-read-table {
+  width: 100%;
+  max-width: 460px;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.how-to-read-table caption {
+  padding-bottom: 4px;
+  color: var(--muted);
+  font-size: 12px;
+  text-align: left;
+}
+
+.how-to-read-table th,
+.how-to-read-table td {
+  padding: 4px 8px;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+}
+
+.how-to-read-table .num {
+  text-align: right;
+}
+
+@media print {
+  .how-to-read {
+    display: none;
+  }
 }
 
 /* First-visit examples in empty states (B5). */

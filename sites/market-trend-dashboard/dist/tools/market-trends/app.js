@@ -33,6 +33,14 @@ const PAGE_COPY = {
 };
 
 const label = (value) => String(value ?? "unknown").replaceAll("_", " ");
+const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+// "2026-11-22" or an ISO timestamp -> "Nov 22, 2026"; parsed by hand so time zones cannot shift it.
+const readableDate = (value) => {
+  const match = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(value ?? ""));
+  if (!match) return value ?? null;
+  return `${MONTHS[Number(match[2]) - 1]} ${Number(match[3])}, ${match[1]}`;
+};
+const shortDate = (value) => String(readableDate(value) ?? "").replace(/, \d{4}$/, "");
 const percent = (value) => `${Math.round(Number(value ?? 0) * 100)}%`;
 const confidenceLabel = (value) => {
   if (value == null) return "Unknown";
@@ -206,7 +214,7 @@ function candidateEvidence(card) {
         null,
         [
           evidence.publisher || evidence.source,
-          evidence.published_at?.slice(0, 10),
+          readableDate(evidence.published_at),
           label(evidence.evidence_window),
         ]
           .filter(Boolean)
@@ -289,7 +297,7 @@ function candidateCard(card, index) {
   const footer = element("footer", "candidate-card-footer");
   footer.append(
     element("span", null, `Evidence coverage: ${confidenceLabel(card.trend_confidence)}`),
-    element("span", null, `Week ending ${card.week_end}`),
+    element("span", null, `Week ending ${readableDate(card.week_end)}`),
   );
   article.append(header, status, reason, metrics, gates, candidateEvidence(card), footer);
   return article;
@@ -329,7 +337,7 @@ function renderCatalog() {
         "span",
         null,
         topic.card_id
-          ? `${topic.week_end} · ${label(topic.decision_readiness)}`
+          ? `${readableDate(topic.week_end)} · ${label(topic.decision_readiness)}`
           : "Awaiting first eligible run",
       ),
       element("small", null, label(topic.tracking_status)),
@@ -385,7 +393,7 @@ function renderEvidence(rows) {
       element(
         "p",
         null,
-        [evidence.source, evidence.published_at?.slice(0, 10), evidence.scope]
+        [evidence.source, readableDate(evidence.published_at), evidence.scope]
           .filter(Boolean)
           .join(" · "),
       ),
@@ -446,7 +454,7 @@ function historyChart(rows) {
     week.append(
       element("strong", null, String(values[index])),
       bar,
-      element("span", null, row.week_end),
+      element("span", null, shortDate(row.week_end)),
     );
     root.append(week);
   });
@@ -460,7 +468,7 @@ function renderMonitoringCard(wrapper) {
   const card = wrapper.card_json || wrapper;
   document.querySelector("#headline").textContent = card.headline;
   document.querySelector("#scope-line").textContent =
-    `${card.entity.name} · ${card.geography.name} (${card.geography.code}) · week ending ${card.week_end || card.as_of}`;
+    `${card.entity.name} · ${card.geography.name} (${card.geography.code}) · week ending ${readableDate(card.week_end || card.as_of)}`;
   document.querySelector("#refresh-line").textContent =
     `${STATE.monitoringSource} · refreshed ${STATE.refreshedAt.toLocaleTimeString()}`;
   document.querySelector("#readiness strong").textContent = label(

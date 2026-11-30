@@ -113,7 +113,16 @@ def test_unified_site_routes_every_tool(tmp_path: Path) -> None:
     destination = tmp_path / "site"
     result = build_unified_site(destination)
     home = (destination / "index.html").read_text(encoding="utf-8")
-    assert result["tools"] == ["comparison", "risk", "report", "market-trends", "neighborhood"]
+    assert result["tools"] == [
+        "comparison",
+        "risk",
+        "report",
+        "market-trends",
+        "neighborhood",
+        "changes",
+    ]
+    assert (destination / "tools" / "changes" / "lib" / "changes.mjs").is_file()
+    assert "tools/changes/index.html" in (destination / "index.html").read_text(encoding="utf-8")
     assert "Restaurant Intelligence" in home
     assert "tools/restaurant/index.html?tool=comparison" in home
     assert "tools/restaurant/index.html?tool=risk" in home
@@ -125,3 +134,15 @@ def test_unified_site_routes_every_tool(tmp_path: Path) -> None:
     assert (destination / "tools" / "neighborhood" / "lib" / "opportunity.mjs").is_file()
     assert "tools/neighborhood/index.html" in home
     assert not (destination / "tools" / "restaurant" / "tests").exists()
+
+
+def test_unified_site_links_about_page_from_every_tool(tmp_path: Path) -> None:
+    destination = tmp_path / "site"
+    build_unified_site(destination)
+    about = (destination / "about.html").read_text(encoding="utf-8")
+    for section in ("audience", "method", "sources", "disclaimer", "privacy"):
+        assert f'id="{section}"' in about
+    assert "./about.html" in (destination / "index.html").read_text(encoding="utf-8")
+    for tool in ("restaurant", "market-trends", "neighborhood"):
+        page = (destination / "tools" / tool / "index.html").read_text(encoding="utf-8")
+        assert "../../about.html" in page, tool
