@@ -41,6 +41,8 @@ const configs = {
       { id: "location", label: "Neighborhood map" },
       { id: "demographics", label: "Population and commute context" },
       { id: "anchor", label: "Anchor restaurant context" },
+      { id: "outdoor", label: "Outdoor dining market" },
+      { id: "opportunity", label: "Location opportunity and cuisine supply" },
       { id: "boundaries", label: "Interpretation boundaries" },
     ],
   },
@@ -206,4 +208,125 @@ export function reportFilename(type, restaurants, dataVersion) {
     .slice(0, 48) || "restaurant";
   const date = String(dataVersion?.data_as_of_date || "current").replace(/[^0-9-]/g, "");
   return `${type}-${slug}-${date}`;
+}
+
+// ---- Optional chapters for the Neighborhood Market Profile -------------------------
+
+// Tiers come from api_outdoor_dining_nta (Wilson 95% interval against the city rate).
+const tierText = {
+  high: "clearly above the city rate",
+  typical: "not clearly different from the city rate",
+  low: "clearly below the city rate",
+  insufficient_sample: "too few restaurants to compare with the city rate",
+};
+
+export function outdoorTierText(tier) {
+  return tierText[tier] ?? "not classified";
+}
+
+// One NTA row from action=outdoor, plus its rank by penetration among classified NTAs.
+export function outdoorContext(ntas, ntaCode) {
+  if (!Array.isArray(ntas) || !ntaCode) return null;
+  const row = ntas.find((nta) => nta.nta_code === ntaCode);
+  if (!row) return null;
+  const ranked = ntas
+    .filter((nta) => hasNumber(nta.penetration) && Number(nta.restaurant_count) >= 30)
+    .sort((a, b) => Number(b.penetration) - Number(a.penetration));
+  const index = ranked.findIndex((nta) => nta.nta_code === ntaCode);
+  return { ...row, rank: index >= 0 ? index + 1 : null, rankedCount: ranked.length };
+}
+
+export function buildOutdoorLines(context, restaurant) {
+  if (!context) return [];
+  const nta = context.nta_name || "The matched neighborhood";
+  const lines = [
+    `${nta}: ${number(context.outdoor_count)} of ${number(context.restaurant_count)} restaurants (${percent(context.penetration)}) hold a Dining Out NYC license, ${outdoorTierText(context.penetration_tier)} of ${percent(context.city_penetration)}.`,
+  ];
+  if (hasNumber(context.penetration_lower_95) && hasNumber(context.penetration_upper_95)) {
+    lines.push(`The 95% interval for this rate is ${percent(context.penetration_lower_95)} to ${percent(context.penetration_upper_95)}; the borough rate is ${percent(context.borough_penetration)}.`);
+  }
+  if (context.rank) {
+    lines.push(`It ranks ${number(context.rank)} of ${number(context.rankedCount)} neighborhoods with at least 30 restaurants by outdoor-dining share.`);
+  }
+  const status = restaurant?.outdoor_dining_status;
+  if (status === "confirmed") {
+    lines.push(`${restaurantName(restaurant)} already has an accepted Dining Out match.`);
+  } else if (status === "needs_review") {
+    lines.push(`${restaurantName(restaurant)} has a possible Dining Out match that is still under review.`);
+  } else if (Number(context.candidate_count) > 0) {
+    lines.push(`${number(context.candidate_count)} restaurants here have no license yet and appear on the outdoor-dining candidate list.`);
+  }
+  return lines;
+}
+
+// Location ranking and cuisine supply for one NTA from the Neighborhood Opportunity artifact.
+export function opportunityContext(report, ntaCode, cuisine = null) {
+  if (!report || !Array.isArray(report.neighborhoods) || !ntaCode) return null;
+  const excluded = (report.excluded ?? []).find((row) => row.nta_code === ntaCode);
+  if (excluded) return { status: "excluded", reason: excluded.reason, nta_name: excluded.nta_name };
+  const row = report.neighborhoods.find((nta) => nta.nta_code === ntaCode);
+  if (!row) return null;
+  const factors = (report.factors ?? [])
+    .filter((factor) => row.percentiles?.[factor.id] !== undefined && row.percentiles?.[factor.id] !== null)
+    .map((factor) => ({
+      id: factor.id,
+      label: factor.label,
+      direction: factor.direction,
+      weight: factor.default_weight,
+      percentile: Number(row.percentiles[factor.id]),
+    }));
+  let cuisineCell = null;
+  const matrix = cuisine ? report.cuisine_matrix?.[cuisine] : null;
+  const index = (report.nta_order ?? []).indexOf(ntaCode);
+  if (matrix && index >= 0) {
+    cuisineCell = {
+      cuisine,
+      observed: matrix.observed[index],
+      expected: matrix.expected[index],
+      comparable: matrix.headroom[index] !== null && matrix.headroom[index] !== undefined,
+      isGap: Boolean(matrix.is_gap[index]),
+    };
+  }
+  return {
+    status: "ranked",
+    nta_name: row.nta_name,
+    rank: row.default_rank,
+    total: report.neighborhoods.length,
+    score: row.default_score,
+    factors,
+    topGaps: (row.top_gaps ?? []).slice(0, 3),
+    cuisineCell,
+    backtest: report.backtest?.status === "ok" ? report.backtest : null,
+    snapshot: report.restaurant_snapshot_id,
+  };
+}
+
+export function buildOpportunityLines(context) {
+  if (!context) return [];
+  if (context.status === "excluded") {
+    return [`${context.nta_name || "This NTA"} is not ranked (${String(context.reason || "excluded").replaceAll("_", " ")}): parks, airports and mostly non-residential areas are left out.`];
+  }
+  const lines = [
+    `${context.nta_name} ranks ${number(context.rank)} of ${number(context.total)} residential neighborhoods on the default location score (${number(context.score, 1)} / 100).`,
+  ];
+  const cell = context.cuisineCell;
+  if (cell) {
+    if (!cell.comparable) {
+      lines.push(`${cell.cuisine} is rare in similar neighborhoods too, so there is no comparable peer rate for it here.`);
+    } else {
+      const relation = cell.isGap
+        ? "a flagged supply gap"
+        : Number(cell.observed) > Number(cell.expected)
+          ? "more than its peers"
+          : "close to its peers";
+      lines.push(`${cell.cuisine}: ${number(cell.observed)} here versus about ${number(cell.expected, 1)} at the rate of 15 demographically similar neighborhoods, ${relation}.`);
+    }
+  }
+  if (context.topGaps.length) {
+    lines.push(`Largest cuisine shortfalls against peers: ${context.topGaps.map((gap) => `${gap.cuisine} (${number(gap.observed)} vs ${number(gap.expected, 1)})`).join(", ")}.`);
+  }
+  if (context.backtest && hasNumber(context.backtest.gap_lift)) {
+    lines.push(`Caution: in the back-test, new restaurants opened in flagged gaps at ${number(context.backtest.gap_lift, 2)}× the expected rate and in crowded cells at ${number(context.backtest.oversupplied_lift, 2)}×. A gap is supply-side evidence, not proven demand.`);
+  }
+  return lines;
 }
