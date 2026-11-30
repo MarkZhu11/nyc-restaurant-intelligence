@@ -126,14 +126,14 @@
               <h2 id="comparison-empty-title">Pick two to four restaurants to open the ledger.</h2>
               <p>
                 Each restaurant gets its own column. Every number below is read from the same validated
-                snapshot, and the snapshot ID is printed on the result so it can be traced later.
+                <dfn class="term" data-term="snapshot">snapshot</dfn>, and the snapshot ID is printed on the result so it can be traced later.
               </p>
               <ol class="preview-list">
                 <li><strong>At a glance</strong><span>A plain-language answer, with cautions when evidence is thin.</span></li>
-                <li><strong>Core inspection metrics</strong><span>Grades, routine averages, critical rate; the best value is marked.</span></li>
+                <li><strong>Core inspection metrics</strong><span>Grades, <dfn class="term" data-term="routine">routine</dfn> averages, <dfn class="term" data-term="critical">critical</dfn> rate; the best value is marked.</span></li>
                 <li><strong>Score trend</strong><span>Up to five scored inspections per restaurant.</span></li>
                 <li><strong>Repeated violations</strong><span>Codes cited in at least two distinct inspections.</span></li>
-                <li><strong>Neighborhood context</strong><span>NTA density, demographics, and commute mix.</span></li>
+                <li><strong>Neighborhood context</strong><span><dfn class="term" data-term="nta">NTA</dfn> density, demographics, and commute mix.</span></li>
               </ol>
               <div class="example-links" aria-labelledby="comparison-examples-title">
                 <p class="step-label" id="comparison-examples-title">New here? Try an example</p>
@@ -236,7 +236,7 @@
               <section class="result-section" aria-labelledby="neighborhood-title">
                 <div class="subsection-heading">
                   <h3 id="neighborhood-title">Neighborhood context</h3>
-                  <p>NTA metrics use 2020 geography and additive 2024 ACS measures.</p>
+                  <p>NTA metrics use 2020 geography and additive 2024 <dfn class="term" data-term="acs">ACS</dfn> measures.</p>
                 </div>
                 <div class="table-scroll">
                   <table id="neighborhood-table" class="comparison-table">
@@ -614,7 +614,7 @@
                   <div><strong>Non-A grades · 20 points</strong><p>Share of B or C grades among valid A, B, or C grades.</p></div>
                   <div><strong>Recent repeats · 10 points</strong><p>Codes cited in at least two of the last three scored inspections, capped at three.</p></div>
                   <div><strong>Bands</strong><p>Low under 25, Watch under 50, Elevated under 75, High 75+. Shown only with moderate or high evidence.</p></div>
-                  <div><strong>Evidence</strong><p>Back-test on 14,717 restaurants: AUC 0.69 for a C-range next routine inspection, versus 0.63 for rules v1.</p></div>
+                  <div><strong>Evidence</strong><p>Back-test on 14,717 restaurants: <dfn class="term" data-term="auc">AUC</dfn> 0.69 for a <dfn class="term" data-term="c_range">C-range</dfn> next routine inspection, versus 0.63 for rules v1.</p></div>
                   <div><strong>Context only</strong><p>Score change, days since inspection, critical rate, and neighborhood peers are shown but not scored; none improved the back-test.</p></div>
                   <div><strong>Use limit</strong><p>Prioritize review and questions; do not treat this as a compliance decision.</p></div>
                 </div>
@@ -823,7 +823,7 @@
             <h1 id="outdoor-question">Where is outdoor dining already common, and who there has not joined yet?</h1>
           </div>
           <ul class="reading-rules" aria-label="How to read this tool">
-            <li><span class="rule-glyph" aria-hidden="true">±</span> Tiers use a 95% interval against the city rate</li>
+            <li><span class="rule-glyph" aria-hidden="true">±</span> Tiers use a <dfn class="term" data-term="interval">95% interval</dfn> against the city rate</li>
             <li><span class="rule-glyph" aria-hidden="true">S</span> Score is back-tested, supply only</li>
             <li><span class="rule-glyph" aria-hidden="true">?</span> Sidewalk compliance not yet assessed</li>
           </ul>
@@ -968,7 +968,7 @@
               <details class="methodology">
                 <summary>Definitions and limitations</summary>
                 <div class="methodology-grid">
-                  <div><strong>Restaurants</strong><p>Distinct CAMIS spatially matched to the 2020 NTA, the same count as the neighborhood KPI mart.</p></div>
+                  <div><strong>Restaurants</strong><p>Distinct <dfn class="term" data-term="camis">CAMIS</dfn> spatially matched to the 2020 NTA, the same count as the neighborhood KPI mart.</p></div>
                   <div><strong>Outdoor</strong><p>At least one auto-accepted match to an active Dining Out NYC license. Matches pending review are left out of both lists.</p></div>
                   <div><strong>Tier</strong><p>Wilson 95% interval of the neighborhood rate against the city rate. Under 30 restaurants is too few to tier.</p></div>
                   <div><strong>Distances</strong><p>Straight-line distance between geocoded points, not block faces or sidewalk length.</p></div>

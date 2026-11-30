@@ -766,3 +766,56 @@
     display: none;
   }
 }
+
+/* Glossary terms (web/lib/glossary.mjs). Shared by every tool that links this file. */
+dfn.term {
+  position: relative;
+  font-style: normal;
+  text-decoration: underline dotted;
+  text-decoration-color: var(--muted, #66706b);
+  text-underline-offset: 3px;
+  white-space: nowrap;
+  cursor: help;
+}
+
+dfn.term:focus-visible {
+  outline: 2px solid var(--accent, #0f5b45);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+dfn.term .term-tip {
+  position: absolute;
+  z-index: 50;
+  bottom: calc(100% + 6px);
+  left: 0;
+  display: none;
+  width: max-content;
+  max-width: min(320px, 80vw);
+  padding: 8px 10px;
+  border-radius: 6px;
+  color: #fff;
+  background: var(--appbar, #131d19);
+  box-shadow: 0 4px 14px rgb(0 0 0 / 18%);
+  font: 400 12.5px/1.45 var(--sans, system-ui, sans-serif);
+  text-align: left;
+  text-transform: none;
+  letter-spacing: normal;
+  white-space: normal;
+  pointer-events: none;
+}
+
+dfn.term:hover .term-tip,
+dfn.term:focus .term-tip {
+  display: block;
+}
+
+@media print {
+  dfn.term {
+    text-decoration: none;
+  }
+
+  dfn.term .term-tip {
+    display: none !important;
+  }
+}

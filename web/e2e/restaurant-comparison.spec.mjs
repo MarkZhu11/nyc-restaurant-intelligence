@@ -596,6 +596,20 @@ test("first-visit examples link to working deep links", async ({ page }) => {
   await expect(page.locator("#triage-rows tr")).toHaveCount(2);
 });
 
+test("glossary terms explain themselves on focus", async ({ page }) => {
+  await installApiMock(page);
+  await page.goto("/");
+  const term = page.locator('dfn.term[data-term="nta"]').first();
+  const tip = term.locator('[role="tooltip"]');
+  await expect(tip).toBeHidden();
+  await term.focus();
+  await expect(tip).toBeVisible();
+  await expect(tip).toContainText("Neighborhood Tabulation Area");
+  await expect(term).toHaveAttribute("aria-describedby", /term-tip-/);
+  await term.press("Escape");
+  await expect(tip).toBeHidden();
+});
+
 test("picks restaurants with the keyboard and highlights the match", async ({ page }) => {
   await installApiMock(page);
   await page.goto("/");
