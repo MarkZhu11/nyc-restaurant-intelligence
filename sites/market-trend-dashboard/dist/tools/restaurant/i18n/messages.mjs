@@ -33,6 +33,14 @@ export const MESSAGES = {
     zh: "最近变化", es: "Qué cambió", ja: "最近の変化", ko: "최근 변화",
     it: "Cosa è cambiato", bn: "কী বদলেছে",
   },
+  "Analytics assistant": {
+    zh: "数据问答助手", es: "Asistente de análisis", ja: "分析アシスタント", ko: "분석 도우미",
+    it: "Assistente di analisi", bn: "বিশ্লেষণ সহকারী",
+  },
+  "Analytics assistant · beta": {
+    zh: "数据问答助手 · 测试版", es: "Asistente de análisis · beta", ja: "分析アシスタント・ベータ版",
+    ko: "분석 도우미 · 베타", it: "Assistente di analisi · beta", bn: "বিশ্লেষণ সহকারী · বেটা",
+  },
   "Data lineage": {
     zh: "数据来源", es: "Origen de los datos", ja: "データの出典", ko: "데이터 출처",
     it: "Origine dei dati", bn: "ডেটার উৎস",
@@ -320,6 +328,38 @@ export const MESSAGES = {
     ko: "DOHMH 점검 기록 두 스냅샷을 건별로 비교",
     it: "Confronto riga per riga di due istantanee delle ispezioni DOHMH",
     bn: "দুটি DOHMH পরিদর্শন স্ন্যাপশটের সারি ধরে তুলনা",
+  },
+  "直接用一句话问数据？": {
+    en: "Ask the data a question in plain words?",
+    es: "¿Preguntar a los datos con una sola frase?",
+    ja: "データに一言で質問する？",
+    ko: "데이터에 한 문장으로 물어볼까요?",
+    it: "Fare una domanda ai dati con una sola frase?",
+    bn: "এক বাক্যে ডেটাকে প্রশ্ন করবেন?",
+  },
+  "任意语言的问题": {
+    en: "A question in any language",
+    es: "Una pregunta en cualquier idioma",
+    ja: "どの言語の質問でも",
+    ko: "어떤 언어로든 질문",
+    it: "Una domanda in qualsiasi lingua",
+    bn: "যেকোনো ভাষায় প্রশ্ন",
+  },
+  "比较社区、解释风险分数、可导出的带引用简报": {
+    en: "Neighborhood comparisons, risk scores explained, an exportable brief with citations",
+    es: "Comparaciones de barrios, puntuaciones de riesgo explicadas y un informe exportable con citas",
+    ja: "地域の比較、リスクスコアの説明、出典付きで書き出せる要約",
+    ko: "동네 비교, 위험 점수 설명, 출처가 달린 내보내기용 요약",
+    it: "Confronti tra quartieri, punteggi di rischio spiegati, un riepilogo esportabile con fonti",
+    bn: "পাড়ার তুলনা, ঝুঁকি স্কোরের ব্যাখ্যা, সূত্রসহ রপ্তানিযোগ্য সারাংশ",
+  },
+  "只读白名单查询 + 方法文档与 NYC 评级规则；每句都标来源": {
+    en: "Read-only allow-listed queries + method docs and NYC grading rules; every sentence cites a source",
+    es: "Consultas de solo lectura en lista permitida + documentos de método y reglas de calificación de NYC; cada frase cita su fuente",
+    ja: "読み取り専用の許可済みクエリ＋手法文書と NYC の評価基準。各文に出典を付ける",
+    ko: "읽기 전용 허용 목록 조회 + 방법 문서와 NYC 등급 규칙; 문장마다 출처 표시",
+    it: "Query di sola lettura da elenco consentito + documenti di metodo e regole di valutazione di NYC; ogni frase cita la fonte",
+    bn: "শুধু-পড়া অনুমোদিত কোয়েরি + পদ্ধতির নথি ও NYC গ্রেডিং নিয়ম; প্রতিটি বাক্যে সূত্র",
   },
   "ACS 2024 · 2020 NTA · DOHMH 餐厅；只看供给，不含需求": {
     en: "ACS 2024 · 2020 NTA · DOHMH restaurants; supply only, no demand",
