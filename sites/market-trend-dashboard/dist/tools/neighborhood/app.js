@@ -132,6 +132,39 @@ function renderControls() {
   });
 }
 
+// Example buttons and ?cuisine=Thai&borough=Queens links set the same controls a user would.
+function applyFilters({ cuisine = "", borough = "" }) {
+  const { report } = STATE;
+  const cuisineSelect = $("#cuisine-select");
+  const boroughSelect = $("#borough-select");
+  cuisineSelect.value = report.cuisines.includes(cuisine) ? cuisine : "";
+  boroughSelect.value = [...boroughSelect.options].some((o) => o.value === borough) ? borough : "";
+  cuisineSelect.dispatchEvent(new Event("change"));
+  boroughSelect.dispatchEvent(new Event("change"));
+}
+
+function bindExamples() {
+  for (const button of document.querySelectorAll(".no-example")) {
+    if (!STATE.report.cuisines.includes(button.dataset.cuisine)) {
+      button.hidden = true;
+      continue;
+    }
+    button.addEventListener("click", () => {
+      applyFilters({ cuisine: button.dataset.cuisine, borough: button.dataset.borough });
+      const url = new URL(window.location.href);
+      url.searchParams.set("cuisine", button.dataset.cuisine);
+      if (button.dataset.borough) url.searchParams.set("borough", button.dataset.borough);
+      else url.searchParams.delete("borough");
+      window.history.replaceState({}, "", url);
+      $("#ranking-title").scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+  }
+  const params = new URLSearchParams(window.location.search);
+  if (params.get("cuisine") || params.get("borough")) {
+    applyFilters({ cuisine: params.get("cuisine") ?? "", borough: params.get("borough") ?? "" });
+  }
+}
+
 function renderProvenance() {
   const { report } = STATE;
   const stamp = $("#provenance");
@@ -430,6 +463,7 @@ async function main() {
     renderProvenance();
     $("#ranking-download")?.addEventListener("click", exportRanking);
     render();
+    bindExamples();
   } catch (error) {
     $("#ranking-sub").textContent = `Could not load the opportunity data (${error.message}).`;
     $("#data-source").textContent = "Unavailable";

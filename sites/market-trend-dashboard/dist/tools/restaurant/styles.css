@@ -3257,6 +3257,56 @@ main {
   }
 }
 
+/* First-visit examples in empty states (B5). */
+.example-links {
+  display: grid;
+  gap: 8px;
+  margin-top: 20px;
+}
+
+.example-links .step-label {
+  margin: 0;
+}
+
+.example-link {
+  display: grid;
+  gap: 2px;
+  max-width: 420px;
+  padding: 10px 14px;
+  border: 1px solid var(--line-strong);
+  border-left: 3px solid var(--accent);
+  border-radius: 0 8px 8px 0;
+  color: var(--ink);
+  background: var(--surface);
+  text-decoration: none;
+}
+
+.example-link:hover,
+.example-link:focus-visible {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.example-link strong {
+  font-size: 14px;
+}
+
+.example-link span {
+  color: var(--muted);
+  font-size: 12.5px;
+}
+
+.example-link strong::after {
+  content: " →";
+  color: var(--accent);
+}
+
+.example-hint {
+  margin-top: 14px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
 /* Inspection Risk Model (XGBoost) second opinion */
 .risk-model-summary {
   display: grid;
