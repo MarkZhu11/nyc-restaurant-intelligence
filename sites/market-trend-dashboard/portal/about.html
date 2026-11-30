@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#131d19">
+    <meta
+      name="description"
+      content="About NYC Restaurant Intelligence: who it is for, how each score is calculated, where the data comes from, and what the tools cannot tell you."
+    >
+    <title>About, method and disclaimer · Restaurant Intelligence</title>
+    <link rel="stylesheet" href="./portal.css">
+  </head>
+  <body>
+    <a class="skip-link" href="#disclaimer">Skip to disclaimer</a>
+
+    <header class="appbar">
+      <a class="brand" href="./" aria-label="Restaurant Intelligence home">
+        <span class="brand-mark" aria-hidden="true">RI</span>
+        <span class="brand-name">Restaurant Intelligence <small>NYC</small></span>
+      </a>
+      <nav class="tool-switch" aria-label="Page sections">
+        <a class="tool-tab" href="#audience">Who it is for</a>
+        <a class="tool-tab" href="#method">Method</a>
+        <a class="tool-tab" href="#sources">Data sources</a>
+        <a class="tool-tab" href="#disclaimer">Disclaimer</a>
+        <a class="tool-tab" href="#privacy">Privacy</a>
+      </nav>
+      <a class="appbar-link" href="./">All tools</a>
+    </header>
+
+    <main class="about">
+      <section class="intro" aria-labelledby="about-title">
+        <div class="intro-copy">
+          <p class="kicker">About this site</p>
+          <h1 id="about-title">What these tools do, and what they cannot tell you.</h1>
+          <p class="lede">
+            NYC Restaurant Intelligence turns New York City public records into decision aids for
+            restaurant owners, operators, consultants and analysts. Every number on the site comes
+            from a dated public dataset and a published rule. This page explains both.
+          </p>
+        </div>
+        <dl class="intro-facts" aria-label="Site at a glance">
+          <div><dt>Independent</dt><dd>Yes</dd><small>Not affiliated with any NYC agency</small></div>
+          <div><dt>Data</dt><dd>Public</dd><small>NYC Open Data, U.S. Census, media feeds</small></div>
+          <div><dt>Accounts</dt><dd>None</dd><small>No sign-up and no tracking scripts</small></div>
+        </dl>
+      </section>
+
+      <section id="audience" aria-labelledby="audience-title">
+        <div class="section-head">
+          <p class="kicker">Who it is for</p>
+          <h2 id="audience-title">Built for people who make restaurant decisions</h2>
+        </div>
+        <ul class="rule-grid">
+          <li><span aria-hidden="true">1</span><strong>Owners and operators</strong><p>See how your inspection record compares with similar restaurants nearby, and which issues keep coming back.</p></li>
+          <li><span aria-hidden="true">2</span><strong>People opening a new place</strong><p>Shortlist neighborhoods, see which cuisines are under-supplied, and check the outdoor dining market.</p></li>
+          <li><span aria-hidden="true">3</span><strong>Consultants and advisors</strong><p>Prepare a printable client report that keeps the evidence and the limits attached.</p></li>
+          <li><span aria-hidden="true">4</span><strong>Analysts and students</strong><p>Every rule, back-test and data snapshot is documented and reproducible.</p></li>
+        </ul>
+      </section>
+
+      <section id="method" aria-labelledby="method-title">
+        <div class="section-head">
+          <p class="kicker">Method</p>
+          <h2 id="method-title">How each tool reaches its answer</h2>
+        </div>
+        <div class="table-scroll">
+          <table class="lineage-table method-table">
+            <thead>
+              <tr>
+                <th scope="col">Tool</th>
+                <th scope="col">How it works</th>
+                <th scope="col">How we checked it</th>
+                <th scope="col">Main limit</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Restaurant comparison</th>
+                <td>Puts 2 to 4 restaurants side by side using their DOHMH inspection history: latest grade and score, routine average, critical violation rate and repeated violation codes. Lower inspection scores are better (A is 0 to 13 points, C is 28 or more).</td>
+                <td>The same validated snapshot feeds the comparison, risk and report tools, so the numbers match across them.</td>
+                <td>Inspection history only. No reviews, revenue or customer data.</td>
+              </tr>
+              <tr>
+                <th scope="row">Inspection risk analyzer</th>
+                <td>A 0 to 100 triage score built from four parts: recent routine average (45), latest scored inspection (25), share of B or C grades (20) and violations repeated in recent inspections (10). Missing parts are left out of the total, never counted as zero risk.</td>
+                <td>Back-tested on 14,717 restaurants using only inspections before each one's latest routine inspection. AUC 0.69 for a C-range result.</td>
+                <td>It ranks what to review first. It is not a prediction of the next grade and not a food safety finding.</td>
+              </tr>
+              <tr>
+                <th scope="row">Customer report generator</th>
+                <td>Assembles the comparison, risk and neighborhood sections you choose into a printable report, with the data date and the limits printed in the footer.</td>
+                <td>Uses the same API responses as the other tools.</td>
+                <td>The report is only as current as its snapshot date.</td>
+              </tr>
+              <tr>
+                <th scope="row">Market trends</th>
+                <td>Finds candidate topics in NYC food media and menu feeds, then tracks reviewed topics week over week. Attention, supply, menus and demand are reported separately.</td>
+                <td>Every signal links to its original source.</td>
+                <td>Signal strength is not the same as a business opportunity.</td>
+              </tr>
+              <tr>
+                <th scope="row">Outdoor dining</th>
+                <td>Compares each neighborhood's share of restaurants with an active Dining Out NYC license with the citywide rate (using a 95% interval, and only for neighborhoods with 30 or more restaurants), then ranks restaurants without a license by how closely they resemble current outdoor diners.</td>
+                <td>Licenses are matched to restaurants by name and address. Only confident matches count.</td>
+                <td>One license snapshot. It does not assess whether a site is allowed or suitable for seating.</td>
+              </tr>
+              <tr>
+                <th scope="row">Neighborhood opportunity</th>
+                <td>Ranks 197 residential neighborhoods by population, income, restaurant density and other factors you can weight, and compares each neighborhood's cuisine mix with its 15 most similar neighborhoods.</td>
+                <td>Back-tested against the 3,669 restaurants that opened in the following year. New openings went to crowded areas more than to supply gaps.</td>
+                <td>Supply only. No rent, foot traffic or search demand.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="sources" aria-labelledby="sources-title">
+        <div class="section-head">
+          <p class="kicker">Data sources</p>
+          <h2 id="sources-title">Where the data comes from, and how fresh it is</h2>
+        </div>
+        <p class="about-note">
+          Each tool shows the date its data was published next to the results. City records can
+          change after that date: a restaurant may have been re-inspected, closed or re-graded.
+          For the official, current record of any restaurant, check the
+          <a href="https://a816-health.nyc.gov/ABCEatsRestaurants/" rel="noopener">NYC Health restaurant grade lookup</a>.
+        </p>
+        <div class="table-scroll">
+          <table class="lineage-table">
+            <thead>
+              <tr><th scope="col">Source</th><th scope="col">Publisher</th><th scope="col">Used for</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">Restaurant Inspection Results (<code>43nn-pn8j</code>)</th><td>NYC Department of Health and Mental Hygiene, via NYC Open Data</td><td>Scores, grades and violation codes for every inspection tool</td></tr>
+              <tr><th scope="row">2020 Neighborhood Tabulation Areas (<code>9nt8-h7nd</code>)</th><td>NYC Department of City Planning</td><td>Matching restaurants to neighborhoods</td></tr>
+              <tr><th scope="row">2020 Census tract to NTA crosswalk (<code>hm78-6dwm</code>)</th><td>NYC Department of City Planning</td><td>Adding tract statistics up to neighborhoods</td></tr>
+              <tr><th scope="row">American Community Survey 2024 5-year estimates</th><td>U.S. Census Bureau</td><td>Population, income, renters, commuting and education</td></tr>
+              <tr><th scope="row">Dining Out NYC (<code>fpeh-f7ci</code>)</th><td>NYC Department of Transportation, via NYC Open Data</td><td>Outdoor dining licenses</td></tr>
+              <tr><th scope="row">311 Service Requests</th><td>NYC 311, via NYC Open Data</td><td>Food-related complaints shown as neighborhood context</td></tr>
+              <tr><th scope="row">NYC food media and menu feeds</th><td>Individual publishers</td><td>Market trend candidates, always linked to the original article</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="disclaimer" class="disclaimer" aria-labelledby="disclaimer-title">
+        <div class="section-head">
+          <p class="kicker">Disclaimer</p>
+          <h2 id="disclaimer-title">Please read before you rely on a number</h2>
+        </div>
+        <ul class="disclaimer-list">
+          <li><strong>Not an official source.</strong> This site is an independent project. It is not operated by, affiliated with or endorsed by the NYC Department of Health and Mental Hygiene, any other City of New York agency, or the U.S. Census Bureau.</li>
+          <li><strong>Not a food safety finding.</strong> Risk scores and comparisons describe past inspection records. They do not say whether a restaurant is safe to eat at today, and they do not replace an inspection or a grade card.</li>
+          <li><strong>Not professional advice.</strong> Nothing here is legal, financial, real estate or regulatory advice. Talk to a qualified professional before signing a lease, investing or responding to a violation.</li>
+          <li><strong>Data can be wrong or out of date.</strong> Public records contain errors, late updates and missing values. We show missing values as "—" and never treat them as zero, but we cannot correct the source records. Disputes about an inspection go to the NYC Health Department, not to this site.</li>
+          <li><strong>Scores are estimates with limits.</strong> Each tool states its back-test results and main limits. A high or low score is a reason to look closer, not a conclusion.</li>
+          <li><strong>Provided as is.</strong> The tools are offered without warranty of any kind. Use them at your own judgment.</li>
+        </ul>
+      </section>
+
+      <section id="privacy" aria-labelledby="privacy-title">
+        <div class="section-head">
+          <p class="kicker">Privacy</p>
+          <h2 id="privacy-title">What happens to what you type</h2>
+        </div>
+        <p class="about-note">
+          There are no accounts, cookies for tracking or analytics scripts. Restaurant searches are
+          sent to our data API so it can look up public records. The client name and analyst notes
+          you type into the report generator stay in your browser and are not sent anywhere.
+          Downloads and printed reports are created on your device. Map backgrounds are loaded from CARTO, a third-party map tile service, which receives the usual request details such as your IP address.
+        </p>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p>NYC Restaurant Intelligence · Public administrative data, presented with explicit limits.</p>
+      <p><a href="./">All tools</a> · <a href="./index.html#lineage">Data lineage</a></p>
+    </footer>
+  </body>
+</html>

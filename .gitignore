@@ -61,3 +61,5 @@ data/public_context/staging/*
 
 # Large per-restaurant outdoor dining export; regenerate with make outdoor-dining
 output/outdoor_dining/candidates_high_penetration_ntas.csv
+data/demand/*
+!data/demand/README.md

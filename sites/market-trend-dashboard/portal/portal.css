@@ -623,3 +623,33 @@ main {
     transition: none;
   }
 }
+
+/* About page */
+
+.about-note {
+  max-width: 72ch;
+  margin: 0 0 16px;
+  color: var(--ink-2);
+  font-size: 14.5px;
+}
+
+.method-table {
+  min-width: 860px;
+}
+
+.method-table td {
+  max-width: 34ch;
+}
+
+.disclaimer-list {
+  display: grid;
+  gap: 10px;
+  max-width: 80ch;
+  margin: 0;
+  padding: 16px 20px 16px 36px;
+  border: 1px solid var(--line-strong);
+  border-left: 3px solid var(--watch);
+  border-radius: 8px;
+  background: var(--surface);
+  font-size: 14px;
+}
