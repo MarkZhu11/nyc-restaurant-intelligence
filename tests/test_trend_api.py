@@ -113,7 +113,16 @@ def test_unified_site_routes_every_tool(tmp_path: Path) -> None:
     destination = tmp_path / "site"
     result = build_unified_site(destination)
     home = (destination / "index.html").read_text(encoding="utf-8")
-    assert result["tools"] == ["comparison", "risk", "report", "market-trends", "neighborhood"]
+    assert result["tools"] == [
+        "comparison",
+        "risk",
+        "report",
+        "market-trends",
+        "neighborhood",
+        "changes",
+    ]
+    assert (destination / "tools" / "changes" / "lib" / "changes.mjs").is_file()
+    assert "tools/changes/index.html" in (destination / "index.html").read_text(encoding="utf-8")
     assert "Restaurant Intelligence" in home
     assert "tools/restaurant/index.html?tool=comparison" in home
     assert "tools/restaurant/index.html?tool=risk" in home

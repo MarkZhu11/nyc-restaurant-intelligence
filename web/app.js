@@ -23,6 +23,7 @@ import {
   isMainDriver,
   rankRiskDrivers,
 } from "./lib/insights.mjs";
+import { FRESHNESS_HINT, freshnessSummary } from "./lib/freshness.mjs";
 import {
   driverWidth,
   formatModelValue,
@@ -798,22 +799,26 @@ function renderDataVersion(version, target = elements.dataVersion) {
     target.textContent = "Data version unavailable";
     return;
   }
+  const fresh = freshnessSummary(version);
+  // [label, shown text, copy value (full ID) or null]
   const items = [
-    ["Data as of", formatDate(version.data_as_of_date), false],
-    ["Core snapshot", version.snapshot_id, true],
-    version.enrichment_id ? ["Enrichment", version.enrichment_id, true] : null,
+    ["Data as of", fresh.dataAsOfText, null],
+    ["Inspection update", fresh.update, version.snapshot_id],
+    version.enrichment_id ? ["Neighborhood data", fresh.neighborhoodUpdate, version.enrichment_id] : null,
   ].filter(Boolean);
   target.replaceChildren(
-    ...items.map(([label, value, copyable]) => {
+    ...items.map(([label, value, copyValue]) => {
       const item = createElement("span", "prov-item");
-      const valueElement = copyable && value
+      const valueElement = copyValue
         ? createElement("button", "prov-value prov-copy", value)
-        : createElement("code", "prov-value", value);
-      if (copyable && value) {
+        : createElement("code", `prov-value prov-age is-${fresh.level}`, value);
+      if (copyValue) {
         valueElement.type = "button";
-        valueElement.dataset.copyValue = String(value);
-        valueElement.title = `Copy ${label.toLowerCase()} ID`;
-        valueElement.setAttribute("aria-label", `Copy ${label.toLowerCase()} ID ${value}`);
+        valueElement.dataset.copyValue = String(copyValue);
+        valueElement.title = `${label} ID ${copyValue}. Click to copy.`;
+        valueElement.setAttribute("aria-label", `Copy ${label.toLowerCase()} ID ${copyValue}`);
+      } else {
+        valueElement.title = FRESHNESS_HINT[fresh.level];
       }
       item.append(createElement("span", "prov-label", label), valueElement);
       return item;

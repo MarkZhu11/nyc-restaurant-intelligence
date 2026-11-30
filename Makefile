@@ -2,6 +2,7 @@
 .PHONY: enrichment enrichment-geography market-trends outdoor-dining attention-signals two-sided-trends weekly-market-trends trend-discovery discovery-history trend-discovery-benchmark audit-trend-discovery
 .PHONY: test-web test-e2e build-web verify-web serve-web nta-boundaries
 .PHONY: neighborhood-opportunity publish-neighborhood-opportunity risk-model publish-risk-model
+.PHONY: snapshot-changes
 .PHONY: architecture-diagram final-summary
 .PHONY: complaints-311 risk-backtest-311 neighborhood-triage publish-complaints-311
 .PHONY: public-context public-context-replay
@@ -81,6 +82,10 @@ neighborhood-opportunity:
 
 publish-neighborhood-opportunity:
 	$(PYTHON) -m src.publish_neighborhood_opportunity
+
+# Compare the two newest validated snapshots under data/staging (or PREVIOUS=... CURRENT=...).
+snapshot-changes:
+	$(PYTHON) -m src.snapshot_changes $(if $(PREVIOUS),--previous $(PREVIOUS)) $(if $(CURRENT),--current $(CURRENT))
 
 # Usage: make risk-model SNAPSHOT_DIR=data/staging/<id> ENRICHMENT_DIR=data/enrichment/staging/<id>
 risk-model:

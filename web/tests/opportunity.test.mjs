@@ -3,6 +3,8 @@ import assert from "node:assert/strict";
 
 import {
   CUISINE_FACTOR_ID,
+  readableIdDate,
+  readableIsoDate,
   demandProvenance,
   demandSummary,
   formatFactorValue,
@@ -95,6 +97,12 @@ test("formatting is stable product language", () => {
     "1 here vs 3.9 at peer rate",
   );
   assert.equal(gapPhrase({ observed: 1, expected: 0.2, headroom: null }), "1 here · peers rarely have it");
+});
+
+test("provenance dates are readable", () => {
+  assert.equal(readableIdDate("20261104T160158Z"), "Nov 4, 2026");
+  assert.equal(readableIsoDate("2026-11-29T04:20:07+00:00"), "Nov 29, 2026");
+  assert.equal(readableIdDate(undefined), "—");
 });
 
 test("demand signals are summarized with sources and no-station wording", () => {
