@@ -49,7 +49,7 @@ test("the portal home is fully translated into every language", () => {
     "utf8",
   );
   const translate = createTranslator(MESSAGES);
-  const keep = new Set(["Restaurant Intelligence", "RI", "NYC", "A", "B", "DOHMH Restaurant Inspection Results", "2020 Neighborhood Tabulation Areas", "2020 Census tract → NTA crosswalk", "ACS 2024 5-year estimates", "Dining Out NYC"]);
+  const keep = new Set(["Restaurant Intelligence", "RI", "NYC", "A", "B", "AI", "DOHMH Restaurant Inspection Results", "2020 Neighborhood Tabulation Areas", "2020 Census tract → NTA crosswalk", "ACS 2024 5-year estimates", "Dining Out NYC"]);
   const fragments = extractFragments(html).filter((text) => !keep.has(text));
   for (const code of CODES) {
     const missing = fragments.filter((text) => {
