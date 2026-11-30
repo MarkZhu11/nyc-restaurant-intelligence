@@ -571,18 +571,17 @@ test("ranks one neighborhood and opens a restaurant from the list", async ({ pag
   expect(widths.scroll).toBe(widths.client);
 });
 
-test("glossary terms explain themselves on focus", async ({ page }) => {
+test("switches language and remembers the choice", async ({ page }) => {
   await installApiMock(page);
+  await page.goto("/?lang=zh");
+  await expect(page.locator("html")).toHaveAttribute("lang", "zh-CN");
+  await expect(page.locator('[data-tool="risk"]')).toContainText("检查风险分析");
+  await page.getByRole("combobox", { name: /Language/ }).selectOption("es");
+  await expect(page.locator('[data-tool="risk"]')).toContainText("Análisis de riesgo de inspección");
   await page.goto("/");
-  const term = page.locator('dfn.term[data-term="nta"]').first();
-  const tip = term.locator('[role="tooltip"]');
-  await expect(tip).toBeHidden();
-  await term.focus();
-  await expect(tip).toBeVisible();
-  await expect(tip).toContainText("Neighborhood Tabulation Area");
-  await expect(term).toHaveAttribute("aria-describedby", /term-tip-/);
-  await term.press("Escape");
-  await expect(tip).toBeHidden();
+  await expect(page.locator("html")).toHaveAttribute("lang", "es");
+  await page.getByRole("combobox", { name: /Language/ }).selectOption("en");
+  await expect(page.locator('[data-tool="risk"]')).toContainText("Inspection risk analyzer");
 });
 
 test("first-visit examples link to working deep links", async ({ page }) => {
@@ -595,6 +594,20 @@ test("first-visit examples link to working deep links", async ({ page }) => {
   await expect(page.getByRole("heading", { name: "Where to look first in this neighborhood" })).toBeVisible();
   await expect(page.getByLabel(/Neighborhood \(ranked/)).toHaveValue("MN0303");
   await expect(page.locator("#triage-rows tr")).toHaveCount(2);
+});
+
+test("glossary terms explain themselves on focus", async ({ page }) => {
+  await installApiMock(page);
+  await page.goto("/");
+  const term = page.locator('dfn.term[data-term="nta"]').first();
+  const tip = term.locator('[role="tooltip"]');
+  await expect(tip).toBeHidden();
+  await term.focus();
+  await expect(tip).toBeVisible();
+  await expect(tip).toContainText("Neighborhood Tabulation Area");
+  await expect(term).toHaveAttribute("aria-describedby", /term-tip-/);
+  await term.press("Escape");
+  await expect(tip).toBeHidden();
 });
 
 test("picks restaurants with the keyboard and highlights the match", async ({ page }) => {
