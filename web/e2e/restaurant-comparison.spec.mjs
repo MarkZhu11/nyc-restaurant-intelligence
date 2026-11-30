@@ -388,6 +388,11 @@ test("completes the explainable inspection risk workflow", async ({ page }) => {
   await expect(page.locator("#risk-verdict")).toContainText("of restaurants in this band scored 28 or more");
   await expect(page.getByText("Main driver", { exact: true }).first()).toBeVisible();
   await expect(page.locator(".risk-disclaimer")).toContainText("does not predict a specific inspection");
+  const howToRead = page.locator("#how-to-read-risk");
+  await expect(howToRead.locator("summary")).toHaveText("How to read this score");
+  await howToRead.locator("summary").click();
+  await expect(howToRead.locator(".how-to-read-table tbody tr")).toHaveCount(4);
+  await expect(howToRead).toContainText("Most High-band restaurants still avoid a C.");
   await expect(page.locator("#risk-map .map-pin")).toHaveText("48");
   await expect(page.locator("#risk-map-note")).toContainText("59-10 MYRTLE AVENUE");
 
@@ -578,6 +583,18 @@ test("glossary terms explain themselves on focus", async ({ page }) => {
   await expect(term).toHaveAttribute("aria-describedby", /term-tip-/);
   await term.press("Escape");
   await expect(tip).toBeHidden();
+});
+
+test("first-visit examples link to working deep links", async ({ page }) => {
+  await installApiMock(page);
+  await page.goto("/?tool=risk");
+  const example = page.getByRole("link", { name: /Where to look first in a neighborhood/ });
+  await expect(example).toHaveAttribute("href", "?tool=risk&nta=MN0302");
+
+  await page.goto("/?tool=risk&nta=MN0303");
+  await expect(page.getByRole("heading", { name: "Where to look first in this neighborhood" })).toBeVisible();
+  await expect(page.getByLabel(/Neighborhood \(ranked/)).toHaveValue("MN0303");
+  await expect(page.locator("#triage-rows tr")).toHaveCount(2);
 });
 
 test("picks restaurants with the keyboard and highlights the match", async ({ page }) => {

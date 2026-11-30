@@ -134,6 +134,13 @@
                 <li><strong>Repeated violations</strong><span>Codes cited in at least two distinct inspections.</span></li>
                 <li><strong>Neighborhood context</strong><span><dfn class="term" data-term="nta">NTA</dfn> density, demographics, and commute mix.</span></li>
               </ol>
+              <div class="example-links" aria-labelledby="comparison-examples-title">
+                <p class="step-label" id="comparison-examples-title">New here? Try an example</p>
+                <a class="example-link" href="?tool=comparison&amp;camis=40732665,50009513">
+                  <strong>Two Lower East Side delis</strong>
+                  <span>Katz's Delicatessen vs Russ &amp; Daughters Cafe</span>
+                </a>
+              </div>
             </section>
 
             <section id="comparison-results" class="comparison-results" aria-labelledby="results-title" hidden>
@@ -162,6 +169,18 @@
                 <div class="subsection-heading">
                   <h3 id="overview-title">Restaurant overview</h3>
                 </div>
+                <details class="how-to-read" id="how-to-read-inspection">
+                  <summary>How to read inspection scores and grades</summary>
+                  <div class="how-to-read-body">
+                    <ul>
+                      <li><strong>Lower is better.</strong> Inspectors add points for each violation. 0–13 points earns an A, 14–27 a B, 28 or more a C.</li>
+                      <li><strong>A grade comes from routine inspections.</strong> A restaurant that scores 14 or more on its first visit is re-inspected and posts the grade from the second visit, so its grade can look better than its first score.</li>
+                      <li><strong>"Grade pending" is normal</strong> while a restaurant waits for a re-inspection or appeals a result. It does not mean the restaurant failed.</li>
+                      <li><strong>Critical violations</strong> are the ones most likely to make people sick, such as food held at the wrong temperature. The critical rate is the share of inspections with at least one.</li>
+                      <li><strong>One inspection is one day.</strong> Compare averages and repeated violations over several inspections rather than a single score.</li>
+                    </ul>
+                  </div>
+                </details>
                 <div id="restaurant-cards" class="restaurant-cards"></div>
               </section>
 
@@ -368,6 +387,17 @@
                 <span class="seg elevated">Elevated<small>50–74</small></span>
                 <span class="seg high">High<small>75–100</small></span>
               </div>
+              <div class="example-links" aria-labelledby="risk-examples-title">
+                <p class="step-label" id="risk-examples-title">New here? Try an example</p>
+                <a class="example-link" href="?tool=risk&amp;camis=50088759">
+                  <strong>One restaurant's risk profile</strong>
+                  <span>Bleecker Street Pizza, West Village</span>
+                </a>
+                <a class="example-link" href="?tool=risk&amp;nta=MN0302">
+                  <strong>Where to look first in a neighborhood</strong>
+                  <span>Lower East Side triage list</span>
+                </a>
+              </div>
               <div class="empty-map">
                 <p class="step-label">Or pick a neighborhood on the map</p>
                 <div id="risk-overview-map" class="map-frame"></div>
@@ -387,6 +417,16 @@
                 </div>
               </div>
               <p id="triage-summary" class="triage-summary"></p>
+              <details class="how-to-read" id="how-to-read-triage">
+                <summary>How to read this list</summary>
+                <div class="how-to-read-body">
+                  <ul>
+                    <li><strong>It ranks, it does not judge.</strong> Restaurants are ordered by the same 0–100 triage score as the risk analyzer, highest first. Restaurants with limited evidence are left out.</li>
+                    <li><strong>The expected count</strong> in the summary uses back-test rates for each band: how many C-range inspections a visit to the top 25 should find, compared with 25 restaurants picked at random.</li>
+                    <li><strong>Open a restaurant</strong> to see why it scored as it did before drawing any conclusion.</li>
+                  </ul>
+                </div>
+              </details>
               <dl id="triage-stats" class="risk-context triage-stats"></dl>
               <div class="triage-bands-block">
                 <p class="map-side-heading">Rated restaurants by risk band</p>
@@ -471,6 +511,27 @@
                   A back-tested triage score for prioritizing review. It does not predict a specific
                   inspection and is not a statement of food safety.
                 </p>
+                <details class="how-to-read" id="how-to-read-risk">
+                  <summary>How to read this score</summary>
+                  <div class="how-to-read-body">
+                    <p>The score ranks restaurants by how closely their recent record matches restaurants that later scored in the C range (28+ points) at a routine inspection. Higher means look sooner.</p>
+                    <table class="how-to-read-table">
+                      <caption>What happened next in the back-test (14,717 restaurants)</caption>
+                      <thead><tr><th scope="col">Band</th><th scope="col">Score</th><th scope="col" class="num">Next routine inspection in C range</th></tr></thead>
+                      <tbody>
+                        <tr><th scope="row">Low</th><td>0–24</td><td class="num">6.3%</td></tr>
+                        <tr><th scope="row">Watch</th><td>25–49</td><td class="num">12.6%</td></tr>
+                        <tr><th scope="row">Elevated</th><td>50–74</td><td class="num">24.1%</td></tr>
+                        <tr><th scope="row">High</th><td>75–100</td><td class="num">35.3%</td></tr>
+                      </tbody>
+                    </table>
+                    <ul>
+                      <li><strong>Most High-band restaurants still avoid a C.</strong> About two in three did. The band says where to look first, not what will happen.</li>
+                      <li><strong>Evidence level</strong> says how much history stands behind the score. With limited evidence no band is shown.</li>
+                      <li><strong>"Why this score"</strong> below shows how many points each part added, so you can see what to fix first.</li>
+                    </ul>
+                  </div>
+                </details>
               </div>
 
               <section class="result-section" aria-labelledby="risk-map-title">
@@ -690,6 +751,10 @@
                 It opens with an executive summary, then only the sections you keep. The footer carries
                 the data snapshot and the limits of what the numbers can say.
               </p>
+              <p class="example-hint">
+                New here? Open the <a href="?tool=comparison&amp;camis=40732665,50009513">deli comparison example</a>,
+                then come back to this tab: the report can reuse those restaurants.
+              </p>
               <div class="paper-skeleton" aria-hidden="true">
                 <span class="sk sk-kicker"></span>
                 <span class="sk sk-title"></span>
@@ -827,6 +892,13 @@
                 <li><strong>Candidates</strong><span>Restaurants with no Dining Out match, ranked by a back-tested adoption score.</span></li>
                 <li><strong>Compliance gaps</strong><span>The checks that still need sidewalk, street and zoning data.</span></li>
               </ol>
+              <div class="example-links" aria-labelledby="outdoor-examples-title">
+                <p class="step-label" id="outdoor-examples-title">New here? Try an example</p>
+                <a class="example-link" href="?tool=outdoor&amp;nta=QN0103">
+                  <strong>An outdoor dining market</strong>
+                  <span>Astoria (Central), Queens</span>
+                </a>
+              </div>
             </section>
 
             <section id="outdoor-results" class="comparison-results outdoor-results" aria-labelledby="outdoor-results-title" hidden>
