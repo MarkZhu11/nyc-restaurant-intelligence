@@ -5,6 +5,10 @@ import {
   CUISINE_FACTOR_ID,
   readableIdDate,
   readableIsoDate,
+  demandProvenance,
+  demandSummary,
+  formatFactorValue,
+  openingsAlignmentNote,
   cuisinePercentiles,
   defaultWeights,
   formatMoney,
@@ -101,6 +105,51 @@ test("provenance dates are readable", () => {
   assert.equal(readableIdDate(undefined), "—");
 });
 
+test("demand signals are summarized with sources and no-station wording", () => {
+  assert.deepEqual(
+    demandProvenance({
+      lodes_year: 2024,
+      ridership_window_start: "2025-11-01",
+      ridership_window_end: "2026-10-31",
+    }),
+    [
+      ["Workers", "LODES 2024"],
+      ["Subway", "2025-11-01 to 2026-10-31"],
+    ],
+  );
+  assert.deepEqual(demandProvenance(undefined), []);
+  const row = {
+    daytime_workers: 157116,
+    subway_riders_daily: 118303.4,
+    subway_stations_nearby: 3,
+    restaurants_per_1000_daytime: 4.567,
+  };
+  assert.equal(
+    demandSummary(row),
+    " · 157,116 daytime workers · 118,303 subway entries a day at 3 nearby stations · " +
+      "4.57 restaurants per 1,000 residents + workers",
+  );
+  assert.match(
+    demandSummary({ ...row, subway_stations_nearby: 0, subway_riders_daily: 0 }),
+    /no subway station within 400 m/,
+  );
+  assert.equal(demandSummary({}), "");
+  assert.equal(formatFactorValue("daytime_workers", row), "157,116");
+  assert.equal(formatFactorValue("subway_riders_daily", row), "118,303");
+});
+
+test("openings alignment note states direction and sign", () => {
+  assert.match(
+    openingsAlignmentNote({ score_vs_recent_openings_count_spearman: 0.298 }),
+    /saw more openings last year \(Spearman \+0\.30\)/,
+  );
+  assert.match(
+    openingsAlignmentNote({ score_vs_recent_openings_count_spearman: -0.255 }),
+    /fewer openings .*-0\.26/,
+  );
+  assert.equal(openingsAlignmentNote({}), "");
+});
+
 test("ranking export keeps rank, weights and data versions", () => {
   const withMeta = {
     ...report,
@@ -115,6 +164,7 @@ test("ranking export keeps rank, weights and data versions", () => {
   const lines = csv.trim().split("\n");
   assert.equal(lines.length, 4);
   assert.ok(lines[0].startsWith("rank,nta_code,nta_name,borough,score,"));
+  assert.ok(lines[0].includes(",daytime_workers,subway_riders_daily,restaurants_per_1000_daytime,"));
   assert.ok(lines[0].includes(",target_cuisine,target_cuisine_observed,target_cuisine_expected,target_cuisine_is_gap,"));
   assert.ok(lines[1].startsWith("1,"));
   assert.ok(lines[1].includes(",Thai 0/4,Thai,"));

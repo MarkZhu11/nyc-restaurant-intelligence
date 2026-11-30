@@ -49,6 +49,10 @@ def _nta(code: str, population: float, income: float, density: float, **extra) -
         "walk_transit_share": 0.6,
         "land_area_km2": 2.0,
         "population_density": population / 2.0,
+        "daytime_workers": int(population / 4),
+        "subway_riders_daily": population / 10,
+        "subway_stations_nearby": 1,
+        "restaurants_per_1000_daytime": density * 0.8,
     }
     row.update(extra)
     return row
@@ -210,6 +214,12 @@ def test_build_report_end_to_end() -> None:
     assert by_code["QN0101"]["recent_openings_per_1000"] == round(1000 / 40000, 2)
     assert report["backtest"]["status"] == "ok"
     assert report["backtest"]["openings_in_eligible_ntas"] == 4
+    assert set(report["backtest"]["factor_vs_recent_openings_count_spearman"]) >= {
+        "daytime_workers",
+        "subway_riders_daily",
+        "restaurants_per_1000_daytime",
+    }
+    assert by_code["QN0101"]["daytime_workers"] == 10000
     # The artifact is JSON-serializable and its publish rows line up.
     json.dumps(report, default=str)
     assert len(run_id_for(json.loads(json.dumps(report, default=str)))) == 64

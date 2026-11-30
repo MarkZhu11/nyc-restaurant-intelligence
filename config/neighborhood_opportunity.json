@@ -1,5 +1,5 @@
 {
-  "version": 1,
+  "version": 2,
   "target_user": "Someone planning to open a new restaurant in NYC (assumed; pending mentor confirmation).",
   "eligibility": {
     "residential_nta_type": "0",
@@ -12,7 +12,7 @@
       "label": "Resident population",
       "label_zh": "常住人口",
       "direction": "higher_is_better",
-      "default_weight": 30,
+      "default_weight": 20,
       "unit": "people",
       "description": "ACS 2024 5-year population summed from census tracts. A proxy for the size of the local resident market."
     },
@@ -21,18 +21,45 @@
       "label": "Household income (approx.)",
       "label_zh": "家庭收入（近似）",
       "direction": "higher_is_better",
-      "default_weight": 30,
+      "default_weight": 20,
       "unit": "USD",
       "description": "Population-weighted mean of tract median household incomes. This is an approximation, not the NTA median; ACS top-codes tract medians at 250,001."
+    },
+    {
+      "id": "daytime_workers",
+      "label": "Daytime workers",
+      "label_zh": "白天就业人口",
+      "direction": "higher_is_better",
+      "default_weight": 15,
+      "unit": "jobs located in the NTA",
+      "description": "LEHD LODES 2024 jobs whose workplace is in the NTA, summed from census tracts. Counts people who are here during the working day, which resident figures miss. A job is counted where the employer reports it, so some remote work is included."
+    },
+    {
+      "id": "subway_riders_daily",
+      "label": "Subway riders",
+      "label_zh": "地铁客流",
+      "direction": "higher_is_better",
+      "default_weight": 15,
+      "unit": "average daily entries at nearby stations",
+      "description": "Average daily MTA subway entries over the last 12 complete months at station complexes inside the NTA or within 400 m of it. A station near a boundary is shared equally among the NTAs it serves. Entries only; exits and buses are not counted. NTAs with no nearby station score 0."
+    },
+    {
+      "id": "restaurants_per_1000_daytime",
+      "label": "Restaurants per resident + worker",
+      "label_zh": "餐厅密度（居民+就业）",
+      "direction": "lower_is_better",
+      "default_weight": 30,
+      "unit": "restaurants per 1,000 residents plus daytime workers",
+      "description": "DOHMH restaurants per 1,000 residents plus LODES daytime workers. Unlike the resident-only density, it does not treat job centres as oversupplied just because few people live there."
     },
     {
       "id": "restaurants_per_1000",
       "label": "Restaurant density",
       "label_zh": "餐厅密度",
       "direction": "lower_is_better",
-      "default_weight": 40,
+      "default_weight": 0,
       "unit": "restaurants per 1,000 residents",
-      "description": "DOHMH-permitted restaurants matched to the NTA per 1,000 residents. Lower density means less existing supply per resident (supply headroom), not proven unmet demand."
+      "description": "DOHMH-permitted restaurants matched to the NTA per 1,000 residents. Lower density means less existing supply per resident (supply headroom), not proven unmet demand. Off by default since v1.1: it treats job centres as oversupplied; the resident-plus-worker density below replaces it."
     },
     {
       "id": "walk_transit_share",

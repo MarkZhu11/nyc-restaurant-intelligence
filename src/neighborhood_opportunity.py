@@ -1,14 +1,17 @@
-"""Neighborhood Opportunity v1: location ranking plus cuisine supply gaps per NTA.
+"""Neighborhood Opportunity v1.1: location ranking plus cuisine supply gaps per NTA.
 
-Supply-side only. The tool answers two questions for someone planning a new restaurant:
+The tool answers two questions for someone planning a new restaurant:
 
-1. Location: which residential NTAs combine a large resident market, higher household
-   income, and fewer restaurants per resident? Every factor is a percentile among eligible
-   NTAs, and the weights are configurable (config file and the portal sliders).
+1. Location: which residential NTAs combine a large resident and daytime market (residents,
+   workers, subway riders), higher household income, and fewer restaurants per resident
+   plus worker? Every factor is a percentile among eligible NTAs, and the weights are
+   configurable (config file and the portal sliders). Demand inputs come from
+   ``src.demand_signals``.
 2. Gap: within one NTA, which cuisines do demographically similar NTAs have that this one
    under-indexes on? "Similar" is k nearest neighbors on standardized ACS features.
 
-Nothing here observes demand. A gap means "less supply than peers", not "proven demand".
+Demand is observed only through proxies (jobs and subway entries). A gap means "less supply
+than peers", not "proven demand".
 A light back-test checks whether restaurants that opened in the last year landed in
 flagged gaps more often than the peer baseline would expect.
 """
@@ -20,13 +23,21 @@ import json
 import math
 import statistics
 from collections import defaultdict
-from dataclasses import dataclass
-from datetime import UTC, datetime, timedelta
+from dataclasses import dataclass, field
+from datetime import UTC, date, datetime, timedelta
 from pathlib import Path
 from typing import Any
 
 import duckdb
 
+from src.demand_signals import (
+    DEFAULT_DEMAND_DIR,
+    STATION_RADIUS_M,
+    jobs_by_nta,
+    load_demand_files,
+    ridership_by_nta,
+    stations_near_ntas,
+)
 from src.snapshot import sha256_file
 
 ARTIFACT_NAME = "neighborhood_opportunity"
@@ -38,10 +49,13 @@ DEFAULT_ENRICHMENT_ROOT = Path("data/enrichment/staging")
 DIRECTIONS = {"higher_is_better", "lower_is_better"}
 
 LIMITATIONS = [
-    "Supply side only: no rent, foot traffic, reviews or search demand. A gap means fewer "
-    "restaurants than similar neighborhoods, not proven demand.",
-    "Population and income describe residents. Job centers such as Midtown and FiDi have far "
-    "more daytime visitors than residents, so their density looks higher than the market is.",
+    "Demand is measured only through proxies: daytime workers (LODES 2024) and subway entries "
+    "near the NTA. There is no rent, foot traffic count, review or search demand data. A gap "
+    "means fewer restaurants than similar neighborhoods, not proven demand.",
+    "LODES counts jobs where employers report them (2024), so remote and hybrid work can "
+    "overstate how many workers are present on a given day.",
+    "Subway ridership counts entries only, at station complexes within 400 m. Bus riders, "
+    "drivers and pedestrians are not counted, so areas far from the subway score low.",
     "Income is the population-weighted mean of tract median incomes, not a true NTA median; "
     "ACS top-codes tract medians at 250,001 USD.",
     "Peers are matched on income, poverty, renting, education, commuting and population "
@@ -68,6 +82,7 @@ class Inputs:
     neighborhoods: list[dict[str, Any]]
     restaurants: list[dict[str, Any]]
     input_hashes: dict[str, str]
+    demand_sources: dict[str, Any] = field(default_factory=dict)
 
 
 # ---------------------------------------------------------------- config and inputs
@@ -116,8 +131,10 @@ def _latest_dir(root: Path) -> Path:
     return candidates[-1]
 
 
-def load_inputs(snapshot_dir: Path, enrichment_dir: Path) -> Inputs:
-    """Read the validated restaurant snapshot and enrichment bundle (hash-checked)."""
+def load_inputs(
+    snapshot_dir: Path, enrichment_dir: Path, demand_dir: Path = DEFAULT_DEMAND_DIR
+) -> Inputs:
+    """Read the restaurant snapshot, enrichment bundle and demand files (hash-checked)."""
 
     transform = json.loads((snapshot_dir / "transform_manifest.json").read_text("utf-8"))
     enrichment = json.loads((enrichment_dir / "enrichment_manifest.json").read_text("utf-8"))
@@ -205,14 +222,38 @@ def load_inputs(snapshot_dir: Path, enrichment_dir: Path) -> Inputs:
             where b.nta_code is not null
             """,
         )
+        tract_to_nta = dict(
+            con.execute("select geoid, nta_code from ref_census_tract_nta2020").fetchall()
+        )
+        geometries = {
+            code: json.loads(geometry)
+            for code, geometry in con.execute(
+                "select nta_code, geometry_geojson from ref_nta2020 "
+                "where geometry_geojson is not null"
+            ).fetchall()
+        }
     finally:
         con.close()
+
+    demand = load_demand_files(demand_dir)
+    hashes.update(demand.hashes)
+    jobs = jobs_by_nta(demand.jobs_by_tract, tract_to_nta)
+    window_start, window_end = demand.ridership_window
+    days = (date.fromisoformat(window_end) - date.fromisoformat(window_start)).days + 1
+    near = stations_near_ntas(demand.stations, geometries)
+    riders, station_counts = ridership_by_nta(demand.stations, near, days)
 
     for row in neighborhoods:
         geometry = row.pop("geometry_geojson")
         row["land_area_km2"] = geojson_area_km2(json.loads(geometry)) if geometry else None
         area = row["land_area_km2"]
         row["population_density"] = row["population"] / area if area else None
+        add_demand_fields(
+            row,
+            jobs.get(row["nta_code"], 0),
+            riders.get(row["nta_code"], 0.0),
+            station_counts.get(row["nta_code"], 0),
+        )
     vintages = {row["acs_vintage"] for row in neighborhoods if row["acs_vintage"] is not None}
     return Inputs(
         restaurant_snapshot_id=transform["snapshot_id"],
@@ -221,6 +262,31 @@ def load_inputs(snapshot_dir: Path, enrichment_dir: Path) -> Inputs:
         neighborhoods=neighborhoods,
         restaurants=restaurants,
         input_hashes=hashes,
+        demand_sources={
+            "lodes_year": demand.lodes_year,
+            "lodes_jobs_total": sum(demand.jobs_by_tract.values()),
+            "ridership_dataset": demand.ridership_dataset,
+            "ridership_window_start": window_start,
+            "ridership_window_end": window_end,
+            "ridership_days": days,
+            "station_complexes": len(demand.stations),
+            "station_complexes_matched": sum(1 for codes in near.values() if codes),
+            "station_radius_m": STATION_RADIUS_M,
+        },
+    )
+
+
+def add_demand_fields(
+    row: dict[str, Any], daytime_workers: int, subway_riders_daily: float, stations: int
+) -> None:
+    """Attach demand signals and the residents-plus-workers restaurant density to one NTA."""
+
+    row["daytime_workers"] = daytime_workers
+    row["subway_riders_daily"] = subway_riders_daily
+    row["subway_stations_nearby"] = stations
+    market = (row["population"] or 0) + daytime_workers
+    row["restaurants_per_1000_daytime"] = (
+        row["restaurant_count"] * 1000 / market if market > 0 else None
     )
 
 
@@ -606,6 +672,10 @@ def build_report(inputs: Inputs, config: dict[str, Any], generated_at: datetime)
                 "population_density": _round(row["population_density"], 0),
                 "recent_openings_per_1000": _round(row["recent_openings_per_1000"], 2),
                 "cuisine_hhi": _round(row["cuisine_hhi"], 3),
+                "daytime_workers": int(row["daytime_workers"]),
+                "subway_riders_daily": _round(row["subway_riders_daily"], 0),
+                "subway_stations_nearby": int(row["subway_stations_nearby"]),
+                "restaurants_per_1000_daytime": _round(row["restaurants_per_1000_daytime"], 2),
                 "percentiles": pct,
                 "default_score": weighted_score(pct, weights),
                 "peers": [{"nta_code": p, "nta_name": names[p]} for p in peers[code]],
@@ -627,6 +697,18 @@ def build_report(inputs: Inputs, config: dict[str, Any], generated_at: datetime)
         [row["recent_openings_per_1000"] for row in neighborhoods],
     )
 
+    # Where did operators actually open last year? Count, not a per-resident rate, so job
+    # centres are not inflated by their small resident base.
+    openings = [row["recent_openings_per_1000"] * row["population"] / 1000 for row in neighborhoods]
+    backtest["factor_vs_recent_openings_count_spearman"] = {
+        f["id"]: spearman([row[f["id"]] for row in neighborhoods], openings)
+        for f in factors
+        if all(row.get(f["id"]) is not None for row in neighborhoods)
+    }
+    backtest["score_vs_recent_openings_count_spearman"] = spearman(
+        [row["default_score"] for row in neighborhoods], openings
+    )
+
     codes = [row["nta_code"] for row in neighborhoods]
     cuisine_matrix = {
         cuisine: {
@@ -645,6 +727,7 @@ def build_report(inputs: Inputs, config: dict[str, Any], generated_at: datetime)
         "enrichment_id": inputs.enrichment_id,
         "acs_vintage": inputs.acs_vintage,
         "input_sha256": inputs.input_hashes,
+        "demand_sources": inputs.demand_sources,
         "config": config,
         "summary": {
             "nta_total": len(inputs.neighborhoods),
@@ -719,6 +802,7 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--snapshot", type=Path, help="data/staging/<snapshot_id>")
     parser.add_argument("--enrichment", type=Path, help="data/enrichment/staging/<id>")
+    parser.add_argument("--demand", type=Path, default=DEFAULT_DEMAND_DIR, help="data/demand")
     parser.add_argument("--config", type=Path, default=DEFAULT_CONFIG_PATH)
     parser.add_argument("--output", type=Path, default=DEFAULT_OUTPUT)
     args = parser.parse_args()
@@ -726,7 +810,9 @@ def main() -> None:
     manifest = json.loads((enrichment_dir / "enrichment_manifest.json").read_text("utf-8"))
     snapshot_dir = args.snapshot or DEFAULT_SNAPSHOT_ROOT / manifest["restaurant_snapshot_id"]
     report = build_report(
-        load_inputs(snapshot_dir, enrichment_dir), load_config(args.config), datetime.now(UTC)
+        load_inputs(snapshot_dir, enrichment_dir, args.demand),
+        load_config(args.config),
+        datetime.now(UTC),
     )
     write_report(report, args.output)
     top = report["neighborhoods"][:5]
