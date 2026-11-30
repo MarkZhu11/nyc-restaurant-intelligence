@@ -1,3 +1,5 @@
+import { toCsv } from "./csv.mjs";
+
 // Pure scoring helpers for the Neighborhood Opportunity page.
 // The artifact carries per-factor percentiles (0–1) computed in Python; the browser only
 // re-weights them, so the ranking stays identical to src/neighborhood_opportunity.py.
@@ -115,7 +117,42 @@ export function formatFactorValue(factorId, row) {
   if (factorId === "median_income_approx") return formatMoney(value);
   if (factorId === "population") return formatInteger(value);
   if (factorId === "walk_transit_share") return formatShare(value);
+  if (factorId === "daytime_workers" || factorId === "subway_riders_daily") {
+    return formatInteger(value);
+  }
   return formatDecimal(value, 2);
+}
+
+// Demand signals (v1.1): LODES daytime workers and MTA subway ridership.
+export function demandProvenance(sources) {
+  if (!sources?.lodes_year) return [];
+  return [
+    ["Workers", `LODES ${sources.lodes_year}`],
+    ["Subway", `${sources.ridership_window_start} to ${sources.ridership_window_end}`],
+  ];
+}
+
+export function demandSummary(row) {
+  if (row.daytime_workers == null) return "";
+  const riders =
+    row.subway_stations_nearby > 0
+      ? `${formatInteger(row.subway_riders_daily)} subway entries a day at ` +
+        `${row.subway_stations_nearby} nearby station${row.subway_stations_nearby === 1 ? "" : "s"}`
+      : "no subway station within 400 m";
+  return (
+    ` · ${formatInteger(row.daytime_workers)} daytime workers · ${riders} · ` +
+    `${formatDecimal(row.restaurants_per_1000_daytime, 2)} restaurants per 1,000 residents + workers`
+  );
+}
+
+export function openingsAlignmentNote(backtest) {
+  const rho = backtest?.score_vs_recent_openings_count_spearman;
+  if (rho == null) return "";
+  const direction = rho >= 0 ? "more" : "fewer";
+  return (
+    ` With the default weights, higher-ranked neighborhoods saw ${direction} openings last year ` +
+    `(Spearman ${rho > 0 ? "+" : ""}${rho.toFixed(2)}).`
+  );
 }
 
 export function gapPhrase(cell) {
@@ -123,4 +160,45 @@ export function gapPhrase(cell) {
   const expected = formatDecimal(cell.expected, 1);
   if (cell.headroom == null) return `${cell.observed} here · peers rarely have it`;
   return `${cell.observed} here vs ${expected} at peer rate`;
+}
+
+// One row per ranked neighborhood, with the weights and data versions that produced it, so
+// an exported list can be traced back to the exact view on screen.
+export function rankingCsv(rows, report, { weights = {}, cuisine = null, cuisineWeight = 0 } = {}) {
+  const weightText = Object.entries({ ...weights, ...(cuisine ? { [CUISINE_FACTOR_ID]: cuisineWeight } : {}) })
+    .filter(([, value]) => Number(value) > 0)
+    .map(([id, value]) => `${id}=${value}`)
+    .join("; ");
+  const columns = [
+    "rank",
+    "nta_code",
+    "nta_name",
+    "borough",
+    "score",
+    "population",
+    "median_income_approx",
+    "restaurants_per_1000",
+    "walk_transit_share",
+    "recent_openings_per_1000",
+    "daytime_workers",
+    "subway_riders_daily",
+    "restaurants_per_1000_daytime",
+    {
+      key: "top_supply_gaps",
+      value: (row) => row.top_gaps.slice(0, 5).map((gap) => `${gap.cuisine} ${gap.observed}/${Math.round(gap.expected)}`).join("; "),
+    },
+  ];
+  if (cuisine) {
+    columns.push({ key: "target_cuisine", value: () => cuisine });
+    columns.push({ key: "target_cuisine_observed", value: (row) => row.cell?.observed });
+    columns.push({ key: "target_cuisine_expected", value: (row) => (row.cell ? Math.round(row.cell.expected * 10) / 10 : null) });
+    columns.push({ key: "target_cuisine_is_gap", value: (row) => (row.cell ? Boolean(row.cell.isGap) : null) });
+  }
+  columns.push(
+    { key: "weights", value: () => weightText },
+    { key: "restaurant_snapshot_id", value: () => report.restaurant_snapshot_id },
+    { key: "enrichment_id", value: () => report.enrichment_id },
+    { key: "acs_vintage", value: () => report.acs_vintage },
+  );
+  return toCsv(rows, columns);
 }

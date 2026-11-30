@@ -295,11 +295,18 @@ async function analyzeRisk(
     limit: "1",
   });
 
-  const [profiles, violationPatterns, versions, complaints] = await Promise.all([
+  const modelParams = new URLSearchParams({
+    select: "camis,model_version,as_of_date,probability,percentile,prior_scored_inspections,drivers,base_rate,test_auc,v2_test_auc",
+    camis: `eq.${camis[0]}`,
+    limit: "1",
+  });
+
+  const [profiles, violationPatterns, versions, complaints, models] = await Promise.all([
     fetchView("api_restaurant_risk_profile", profileParams, environment),
     fetchView("api_restaurant_violation_patterns", patternParams, environment),
     fetchView("api_data_version", versionParams, environment),
     fetchOptionalView("api_restaurant_311_summary", complaintParams, environment),
+    fetchOptionalView("api_restaurant_risk_model", modelParams, environment),
   ]);
 
   const profile = profiles[0];
@@ -315,6 +322,9 @@ async function analyzeRisk(
     // null when the 311 layer is not deployed; summary is null when the layer is loaded
     // but no complaint is matched to this restaurant.
     complaints311: complaints === null ? null : { available: true, summary: complaints[0] ?? null },
+    // Same optional contract: null when the model layer is not deployed; score is null when
+    // the model has no score for this restaurant (no earlier scored inspection).
+    riskModel: models === null ? null : { available: true, score: models[0] ?? null },
   });
 }
 

@@ -264,6 +264,27 @@ export const MESSAGES = {
     it: "197 quartieri residenziali in classifica e le cucine meno presenti rispetto a quartieri simili",
     bn: "১৯৭টি আবাসিক পাড়ার ক্রম, আর মিল আছে এমন পাড়ার তুলনায় যে খাবার কম",
   },
+  "ACS 2024 · LODES 就业 · MTA 地铁客流 · DOHMH 餐厅；需求只有代理指标": {
+    en: "ACS 2024 · LODES jobs · MTA subway ridership · DOHMH restaurants; demand by proxy only",
+    es: "ACS 2024 · empleos LODES · viajeros del metro MTA · restaurantes DOHMH; la demanda solo por indicadores aproximados",
+    ja: "ACS 2024・LODES 雇用・MTA 地下鉄利用者・DOHMH 店舗。需要は代理指標のみ",
+    ko: "ACS 2024 · LODES 일자리 · MTA 지하철 이용객 · DOHMH 식당; 수요는 대리 지표만",
+    it: "ACS 2024 · posti di lavoro LODES · passeggeri metro MTA · ristoranti DOHMH; domanda solo tramite indicatori indiretti",
+    bn: "ACS 2024 · LODES কর্মসংস্থান · MTA সাবওয়ে যাত্রী · DOHMH রেস্তোরাঁ; চাহিদা শুধু পরোক্ষ সূচকে",
+  },
+  "About · Method · Disclaimer": {
+    zh: "关于 · 方法 · 免责声明", es: "Acerca de · Método · Aviso legal", ja: "概要・方法・免責事項",
+    ko: "소개 · 방법 · 면책 조항", it: "Chi siamo · Metodo · Avvertenze", bn: "পরিচিতি · পদ্ধতি · দায়মুক্তি",
+  },
+  "About, method and disclaimer": {
+    zh: "关于、方法与免责声明", es: "Acerca de, método y aviso legal", ja: "概要、方法、免責事項",
+    ko: "소개, 방법, 면책 조항", it: "Chi siamo, metodo e avvertenze", bn: "পরিচিতি, পদ্ধতি ও দায়মুক্তি",
+  },
+  "· Evidence before assumptions.": {
+    zh: "· 先有证据，再下判断。", es: "· Primero la evidencia, después las conclusiones.",
+    ja: "・推測より先に証拠を。", ko: "· 가정보다 증거가 먼저입니다.", it: "· Prima le prove, poi le ipotesi.",
+    bn: "· অনুমানের আগে প্রমাণ।",
+  },
   "ACS 2024 · 2020 NTA · DOHMH 餐厅；只看供给，不含需求": {
     en: "ACS 2024 · 2020 NTA · DOHMH restaurants; supply only, no demand",
     es: "ACS 2024 · NTA 2020 · restaurantes DOHMH; solo oferta, sin demanda",

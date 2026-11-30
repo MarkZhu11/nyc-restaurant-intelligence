@@ -222,6 +222,50 @@ const triageResponse = {
   ],
 };
 
+const opportunityArtifact = {
+  restaurant_snapshot_id: "20261104T160158Z",
+  factors: [
+    { id: "population", label: "Resident population", direction: "higher_is_better", default_weight: 30 },
+    { id: "restaurants_per_1000", label: "Restaurant density", direction: "lower_is_better", default_weight: 40 },
+    { id: "walk_transit_share", label: "Walk + transit commuters", direction: "higher_is_better", default_weight: 0 },
+  ],
+  nta_order: ["QN0502"],
+  neighborhoods: [
+    {
+      nta_code: "QN0502",
+      nta_name: "Ridgewood",
+      default_rank: 12,
+      default_score: 71.3,
+      percentiles: { population: 0.81, restaurants_per_1000: 0.62, walk_transit_share: 0.7 },
+      top_gaps: [{ cuisine: "Thai", observed: 0, expected: 3.4 }],
+    },
+    ...Array.from({ length: 196 }, (_, index) => ({ nta_code: `XX${index}`, nta_name: `Other ${index}`, default_rank: index + 13, percentiles: {}, top_gaps: [] })),
+  ],
+  cuisine_matrix: { Pizza: { observed: [9], expected: [14.5], headroom: [0.3], is_gap: [true] } },
+  excluded: [],
+  backtest: { status: "ok", gap_lift: 0.4, oversupplied_lift: 1.59 },
+};
+
+const riskModelResponse = {
+  available: true,
+  score: {
+    camis: "50043922",
+    model_version: "risk_model_xgb_v1_2026_11",
+    as_of_date: "2026-10-30",
+    probability: 0.54,
+    percentile: 90.4,
+    prior_scored_inspections: 4,
+    base_rate: 0.27,
+    test_auc: 0.7043,
+    v2_test_auc: 0.6839,
+    drivers: [
+      { feature: "critical_rate_all", value: 3.25, shap: 0.41, direction: "raises" },
+      { feature: "pest_ever", value: true, shap: 0.22, direction: "raises" },
+      { feature: "days_since_first", value: 1186, shap: -0.3, direction: "lowers" },
+    ],
+  },
+};
+
 async function installApiMock(page, { failFirstComparison = false } = {}) {
   let comparisonCalls = 0;
   await page.route("**/functions/v1/restaurant-comparison**", async (route) => {
@@ -232,7 +276,7 @@ async function installApiMock(page, { failFirstComparison = false } = {}) {
     }
 
     if (url.searchParams.get("action") === "risk") {
-      await route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify(riskResponse) });
+      await route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({ ...riskResponse, riskModel: riskModelResponse }) });
       return;
     }
 
@@ -347,6 +391,16 @@ test("completes the explainable inspection risk workflow", async ({ page }) => {
   await expect(page.locator("#risk-map .map-pin")).toHaveText("48");
   await expect(page.locator("#risk-map-note")).toContainText("59-10 MYRTLE AVENUE");
 
+  // Model second opinion: probability, SHAP drivers in both directions, out-of-time AUC.
+  const model = page.locator("#risk-model-section");
+  await expect(model).toBeVisible();
+  await expect(page.locator("#risk-model-probability")).toHaveText("54%");
+  await expect(page.locator("#risk-model-headline")).toContainText("2.0× the citywide rate of 27%");
+  await expect(page.locator("#risk-model-raises .risk-model-driver")).toHaveCount(2);
+  await expect(page.locator("#risk-model-raises")).toContainText("Pest violation on record");
+  await expect(page.locator("#risk-model-lowers")).toContainText("3.2 years");
+  await expect(page.locator("#risk-model-validation")).toContainText("AUC 0.70, against 0.68");
+
   const widths = await page.evaluate(() => ({
     client: document.documentElement.clientWidth,
     scroll: document.documentElement.scrollWidth,
@@ -433,6 +487,17 @@ test("reuses comparison data for a competitor report", async ({ page }) => {
 
 test("reuses profile data for a neighborhood market report", async ({ page }) => {
   await installApiMock(page);
+  await page.route((url) => url.pathname.endsWith("/restaurant-comparison") && url.searchParams.get("action") === "outdoor", async (route) => {
+    const nta = (code, name, restaurants, outdoor) => ({
+      nta_code: code, nta_name: name, borough: "Queens", restaurant_count: restaurants, outdoor_count: outdoor,
+      candidate_count: 4, penetration: outdoor / restaurants, penetration_lower_95: 0.039, penetration_upper_95: 0.137,
+      city_penetration: 0.066, borough_penetration: 0.055, penetration_tier: "typical",
+    });
+    await route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({ ntas: [nta("QN0101", "Astoria", 200, 40), nta("QN0502", "Ridgewood", 120, 9)], complianceChecks: [] }) });
+  });
+  await page.route("**/neighborhood_opportunity.json", async (route) => {
+    await route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify(opportunityArtifact) });
+  });
   await page.goto("/");
   const report = await openReportGenerator(page);
   await report.getByRole("radio", { name: /Neighborhood Market Profile/i }).click();
@@ -445,6 +510,22 @@ test("reuses profile data for a neighborhood market report", async ({ page }) =>
   await expect(report.getByText("66,747", { exact: true })).toBeVisible();
   await expect(report.getByText("4.2", { exact: true }).first()).toBeVisible();
   await expect(report.getByRole("heading", { name: "Interpretation boundaries" })).toBeVisible();
+
+  // Optional chapters: outdoor dining market and location opportunity.
+  const outdoor = report.locator(".report-section", { has: page.getByRole("heading", { name: "Outdoor dining market" }) });
+  await expect(outdoor).toContainText("9 of 120 restaurants (7.5%) hold a Dining Out NYC license");
+  await expect(outdoor).toContainText("ranks 2 of 2 neighborhoods");
+  const opportunity = report.locator(".report-section", { has: page.getByRole("heading", { name: "Location opportunity and cuisine supply" }) });
+  await expect(opportunity).toContainText("Ridgewood ranks 12 of 197 residential neighborhoods");
+  await expect(opportunity).toContainText("Pizza: 9 here versus about 14.5");
+  await expect(opportunity).toContainText("a flagged supply gap");
+  await expect(opportunity).toContainText("0.4×");
+
+  // Turning a chapter off removes it from the generated report.
+  await report.getByRole("checkbox", { name: "Outdoor dining market" }).uncheck();
+  await report.getByRole("button", { name: "Generate customer report" }).click();
+  await expect(report.getByRole("heading", { name: "Location opportunity and cuisine supply" })).toBeVisible();
+  await expect(report.locator("#report-body").getByRole("heading", { name: "Outdoor dining market" })).toHaveCount(0);
 });
 
 test("ranks one neighborhood and opens a restaurant from the list", async ({ page }) => {
@@ -463,6 +544,16 @@ test("ranks one neighborhood and opens a restaurant from the list", async ({ pag
   await expect(page.locator("#triage-rows")).toContainText("2 complaints (2 hygiene)");
   await expect(page.locator("#triage-bands .viz-stack-bar")).toBeVisible();
   await expect(page.locator("#triage-map-note")).not.toHaveText("Locating ranked restaurants…");
+
+  const downloadPromise = page.waitForEvent("download");
+  await page.getByRole("button", { name: "Download CSV" }).click();
+  const download = await downloadPromise;
+  expect(download.suggestedFilename()).toBe("risk-triage_MN0303_20261104T160158Z.csv");
+  const csv = await (await download.createReadStream()).toArray().then((chunks) => Buffer.concat(chunks).toString("utf8"));
+  const lines = csv.replace(/^\uFEFF/, "").trim().split("\n");
+  expect(lines).toHaveLength(3);
+  expect(lines[0]).toContain("nta_rank,camis,restaurant");
+  expect(lines[1]).toContain("UTSHOB");
 
   await page.getByRole("button", { name: "Open risk profile for UTSHOB" }).click();
   await expect(page.getByRole("heading", { name: "Inspection risk profile" })).toBeVisible();
