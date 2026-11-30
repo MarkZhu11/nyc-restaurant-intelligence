@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Ask questions about NYC restaurant inspections and neighborhoods in plain language. Every answer cites the data queries and methodology passages it used."
+    />
+    <title>Analytics Assistant · Restaurant Intelligence</title>
+    <link rel="stylesheet" href="../../portal.css" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#question">Skip to the question box</a>
+    <header class="appbar">
+      <a class="brand" href="../../index.html" aria-label="Restaurant Intelligence home">
+        <span class="brand-mark" aria-hidden="true">RI</span>
+        <span class="brand-name">Restaurant Intelligence <small>NYC</small></span>
+      </a>
+      <nav class="tool-switch" aria-label="Platform navigation">
+        <a class="tool-tab" href="../restaurant/index.html?tool=comparison"><span class="tool-tab-index" aria-hidden="true">01</span> Restaurant comparison</a>
+        <a class="tool-tab" href="../restaurant/index.html?tool=risk"><span class="tool-tab-index" aria-hidden="true">02</span> Inspection risk analyzer</a>
+        <a class="tool-tab" href="../restaurant/index.html?tool=report"><span class="tool-tab-index" aria-hidden="true">03</span> Customer report generator</a>
+        <a class="tool-tab" href="../market-trends/index.html"><span class="tool-tab-index" aria-hidden="true">04</span> Market trends</a>
+        <a class="tool-tab" href="../restaurant/index.html?tool=outdoor"><span class="tool-tab-index" aria-hidden="true">05</span> Outdoor dining</a>
+        <a class="tool-tab" href="../neighborhood/index.html"><span class="tool-tab-index" aria-hidden="true">06</span> Neighborhood opportunity</a>
+        <a class="tool-tab" href="../changes/index.html"><span class="tool-tab-index" aria-hidden="true">07</span> What changed</a>
+        <a class="tool-tab is-active" href="./index.html" aria-current="page"><span class="tool-tab-index" aria-hidden="true">AI</span> Analytics assistant</a>
+      </nav>
+      <span class="appbar-link" id="assistant-status">Checking…</span>
+    </header>
+
+    <main class="aa-shell">
+      <section class="aa-head" aria-labelledby="page-title">
+        <p class="kicker">AI · Analytics assistant · Retrieval + read-only queries · beta</p>
+        <h1 id="page-title">Ask the inspection and neighborhood data</h1>
+        <p class="aa-lede">
+          Ask in any language. The assistant looks up the latest published inspection snapshot
+          through read-only queries, searches the methodology and the NYC grading rules, and
+          cites every source it used. Use it to compare locations, explain a risk score or draft
+          a short report.
+        </p>
+        <p class="aa-warning" role="note">
+          <strong>Written by a language model.</strong> It can misread a question or
+          a number, so check the cited sources before you rely on an answer. The risk score is a
+          triage ranking, not a food-safety rating. Questions are not stored.
+        </p>
+      </section>
+
+      <div class="aa-layout">
+        <section class="aa-main" aria-label="Conversation">
+          <ol class="aa-log" id="log" aria-live="polite"></ol>
+
+          <form class="aa-form" id="ask-form">
+            <label class="aa-label" for="question">Your question</label>
+            <textarea
+              id="question"
+              name="question"
+              rows="3"
+              maxlength="500"
+              required
+              placeholder="For example: Which neighborhoods in Queens have the most outdoor dining?"
+            ></textarea>
+            <div class="aa-form-row">
+              <span class="aa-count" id="char-count">0 / 500</span>
+              <button type="button" class="aa-secondary" id="clear-button">New conversation</button>
+              <button type="submit" class="aa-primary" id="ask-button">Ask</button>
+            </div>
+            <p class="aa-message" id="form-message" role="status"></p>
+          </form>
+        </section>
+
+        <aside class="aa-rail" aria-labelledby="examples-title">
+          <h2 id="examples-title">Try a question</h2>
+          <ul class="aa-examples" id="examples"></ul>
+          <h2>What it can read</h2>
+          <ul class="aa-scope">
+            <li>Restaurants: grades, scores, inspection history, repeated violations, risk score</li>
+            <li>Neighborhoods (2020 NTAs): risk mix, 311 complaints, outdoor dining, opportunity rank, cuisine gaps</li>
+            <li>Docs: NYC grading rules, KPI definitions, risk and opportunity methodology</li>
+          </ul>
+          <h2>What it cannot do</h2>
+          <ul class="aa-scope">
+            <li>City-wide totals or custom aggregates beyond these datasets</li>
+            <li>Rent, reviews or foot traffic</li>
+            <li>Say whether a restaurant is safe</li>
+          </ul>
+        </aside>
+      </div>
+    </main>
+
+    <template id="turn-template">
+      <li class="aa-turn">
+        <p class="aa-question"></p>
+        <article class="aa-answer">
+          <div class="aa-answer-body"></div>
+          <div class="aa-answer-actions" hidden>
+            <button type="button" class="aa-secondary" data-action="copy">Copy as report</button>
+            <button type="button" class="aa-secondary" data-action="download">Download .md</button>
+            <span class="aa-meta"></span>
+          </div>
+          <details class="aa-sources" hidden>
+            <summary></summary>
+            <ol class="aa-source-list"></ol>
+          </details>
+        </article>
+      </li>
+    </template>
+
+    <footer class="site-footer">
+      <p>NYC Restaurant Intelligence &amp; Business Analytics Platform</p>
+      <p>Evidence before assumptions.</p>
+    </footer>
+
+    <script src="./runtime-config.js"></script>
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>

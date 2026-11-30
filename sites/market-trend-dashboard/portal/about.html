@@ -109,9 +109,15 @@
               </tr>
               <tr>
                 <th scope="row">Neighborhood opportunity</th>
-                <td>Ranks 197 residential neighborhoods by population, income, restaurant density and other factors you can weight, and compares each neighborhood's cuisine mix with its 15 most similar neighborhoods.</td>
-                <td>Back-tested against the 3,669 restaurants that opened in the following year. New openings went to crowded areas more than to supply gaps.</td>
-                <td>Supply only. No rent, foot traffic or search demand.</td>
+                <td>Ranks 197 residential neighborhoods by residents, income, daytime workers, subway riders and restaurants per 1,000 residents plus workers (weights you can change), and compares each neighborhood's cuisine mix with its 15 most similar neighborhoods.</td>
+                <td>Back-tested against the 3,669 restaurants that opened in the following year: the default score lines up with where they opened (Spearman +0.32, up from &minus;0.23 before the demand factors). Cuisine gaps did not attract more openings than crowded areas.</td>
+                <td>Workers and subway entries are demand proxies. No rent, foot traffic counts or search demand.</td>
+              </tr>
+              <tr>
+                <th scope="row">Analytics assistant (beta)</th>
+                <td>Answers a question in plain language by calling read-only queries on the datasets above and searching the methodology and the NYC grading rules. It never writes SQL; every query is checked against a whitelist.</td>
+                <td>Every sentence cites the data query or document passage it came from, and the sources are shown under the answer.</td>
+                <td>Written by an open-weights language model that can misread a question or a number. Check the sources before relying on an answer.</td>
               </tr>
             </tbody>
           </table>

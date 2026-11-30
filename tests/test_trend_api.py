@@ -120,6 +120,7 @@ def test_unified_site_routes_every_tool(tmp_path: Path) -> None:
         "market-trends",
         "neighborhood",
         "changes",
+        "assistant",
     ]
     assert (destination / "tools" / "changes" / "lib" / "changes.mjs").is_file()
     assert "tools/changes/index.html" in (destination / "index.html").read_text(encoding="utf-8")
@@ -133,6 +134,8 @@ def test_unified_site_routes_every_tool(tmp_path: Path) -> None:
     assert (destination / "tools" / "market-trends" / "app.js").is_file()
     assert (destination / "tools" / "neighborhood" / "lib" / "opportunity.mjs").is_file()
     assert "tools/neighborhood/index.html" in home
+    assert (destination / "tools" / "assistant" / "lib" / "assistant.mjs").is_file()
+    assert "tools/assistant/index.html" in home
     assert not (destination / "tools" / "restaurant" / "tests").exists()
 
 

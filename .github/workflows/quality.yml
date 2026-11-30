@@ -44,8 +44,10 @@ jobs:
           npm run test:web
           npm run build:web
 
-      - name: Type-check Edge Function
-        run: deno check supabase/functions/restaurant-comparison/index.ts
+      - name: Type-check Edge Functions
+        run: |
+          deno check supabase/functions/restaurant-comparison/index.ts
+          deno check supabase/functions/analytics-assistant/index.ts
 
       - name: Install Playwright Chromium
         run: npx playwright install --with-deps chromium

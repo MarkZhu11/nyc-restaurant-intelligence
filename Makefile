@@ -3,6 +3,7 @@
 .PHONY: test-web test-e2e build-web verify-web serve-web nta-boundaries
 .PHONY: neighborhood-opportunity publish-neighborhood-opportunity risk-model publish-risk-model
 .PHONY: snapshot-changes
+.PHONY: assistant-corpus
 .PHONY: architecture-diagram final-summary
 .PHONY: complaints-311 risk-backtest-311 neighborhood-triage publish-complaints-311
 .PHONY: public-context public-context-replay
@@ -86,6 +87,9 @@ publish-neighborhood-opportunity:
 # Compare the two newest validated snapshots under data/staging (or PREVIOUS=... CURRENT=...).
 snapshot-changes:
 	$(PYTHON) -m src.snapshot_changes $(if $(PREVIOUS),--previous $(PREVIOUS)) $(if $(CURRENT),--current $(CURRENT))
+
+assistant-corpus:
+	$(PYTHON) -m src.build_assistant_corpus
 
 # Usage: make risk-model SNAPSHOT_DIR=data/staging/<id> ENRICHMENT_DIR=data/enrichment/staging/<id>
 risk-model:

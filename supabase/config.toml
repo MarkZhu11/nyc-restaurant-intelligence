@@ -429,3 +429,8 @@ enabled = true
 # off. The function only reads service-role-only views through a validated contract.
 [functions.restaurant-comparison]
 verify_jwt = false
+
+# Same public, session-less access. The function holds the LLM key as a secret, only reads
+# whitelisted service-role views and rate-limits each visitor.
+[functions.analytics-assistant]
+verify_jwt = false
