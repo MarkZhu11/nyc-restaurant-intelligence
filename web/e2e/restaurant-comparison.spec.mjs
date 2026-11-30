@@ -571,6 +571,18 @@ test("ranks one neighborhood and opens a restaurant from the list", async ({ pag
   expect(widths.scroll).toBe(widths.client);
 });
 
+test("first-visit examples link to working deep links", async ({ page }) => {
+  await installApiMock(page);
+  await page.goto("/?tool=risk");
+  const example = page.getByRole("link", { name: /Where to look first in a neighborhood/ });
+  await expect(example).toHaveAttribute("href", "?tool=risk&nta=MN0302");
+
+  await page.goto("/?tool=risk&nta=MN0303");
+  await expect(page.getByRole("heading", { name: "Where to look first in this neighborhood" })).toBeVisible();
+  await expect(page.getByLabel(/Neighborhood \(ranked/)).toHaveValue("MN0303");
+  await expect(page.locator("#triage-rows tr")).toHaveCount(2);
+});
+
 test("picks restaurants with the keyboard and highlights the match", async ({ page }) => {
   await installApiMock(page);
   await page.goto("/");

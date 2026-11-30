@@ -511,6 +511,61 @@ main {
   font-size: 12.5px;
 }
 
+/* First-visit examples */
+
+.example-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.example-grid a {
+  display: grid;
+  gap: 4px;
+  height: 100%;
+  padding: 14px 16px;
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--accent);
+  border-radius: 0 8px 8px 0;
+  color: var(--ink);
+  background: var(--surface);
+  text-decoration: none;
+}
+
+.example-grid a:hover,
+.example-grid a:focus-visible {
+  border-color: var(--accent);
+}
+
+.example-grid strong {
+  font-size: 14.5px;
+}
+
+.example-grid strong::after {
+  content: " →";
+  color: var(--accent);
+}
+
+.example-grid span {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+@media (max-width: 1000px) {
+  .example-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 760px) {
+  .example-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
 /* Responsive */
 
 @media (max-width: 1000px) {
