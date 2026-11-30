@@ -606,7 +606,7 @@
    "path": "docs/neighborhood_opportunity.md",
    "title": "Neighborhood Opportunity v1（选址机会 + 菜系缺口）",
    "heading": "回答的两个问题 › 1. 选址：哪些社区值得先看？",
-   "text": "每个因子先算 197 个社区里的百分位（0–1，平局取中位），再按权重加权平均成 0–100 分。权重在\n`config/neighborhood_opportunity.json` 里设默认值，页面上可以用滑块改，改完的排序和 Python 产出逐一核对过（197/197 一致）。\n\n| 因子 | 方向 | 默认权重 | 数据 |\n|---|---|---|---|\n| 常住人口 | 越高越好 | 30 | ACS 2024 tract 人口加总到 NTA |\n| 家庭收入（近似） | 越高越好 | 30 | tract 收入中位数按人口加权平均，**不是**真正的 NTA 中位数 |\n| 餐厅密度 | 越低越好 | 40 | 每千居民 DOHMH 餐厅数 |\n| 步行 + 公交通勤占比 | 越高越好 | 0 | 居民通勤方式，只是街面活跃度的弱代理，不是人流 |\n| 近一年新开店 | 越高越好 | 0 | 首次检查在最近 12 个月内的餐厅 / 千居民，反映其他经营者在往哪里开 |\n\n选了目标菜系后会多一个“菜系缺口”因子（默认权重 40）。"
+   "text": "每个因子先算 197 个社区里的百分位（0–1，平局取中位），再按权重加权平均成 0–100 分。权重在\n`config/neighborhood_opportunity.json` 里设默认值，页面上可以用滑块改，改完的排序和 Python 产出逐一核对过（197/197 一致）。\n\n| 因子 | 方向 | 默认权重 | 数据 |\n|---|---|---|---|\n| 常住人口 | 越高越好 | 20 | ACS 2024 tract 人口加总到 NTA |\n| 家庭收入（近似） | 越高越好 | 20 | tract 收入中位数按人口加权平均，**不是**真正的 NTA 中位数 |\n| 白天就业人口（v1.1） | 越高越好 | 15 | LEHD LODES 2024 WAC，按工作地统计的就业数，tract 加总到 NTA |\n| 地铁客流（v1.1） | 越高越好 | 15 | MTA `5wq4-mkjj` 最近 12 个完整月，NTA 内或 400 m 内站点的日均进站；跨界站点平分 |\n| 餐厅密度：居民 + 就业（v1.1） | 越低越好 | 30 | 每千“居民 + 白天就业人口”的 DOHMH 餐厅数 |\n| 餐厅密度：仅居民 | 越低越好 | 0 | 每千居民 DOHMH 餐厅数。v1 默认 40，会把就业中心误判为饱和，v1.1 起默认关闭 |\n| 步行 + 公交通勤占比 | 越高越好 | 0 | 居民通勤方式，只是街面活跃度的弱代理，不是人流 |\n| 近一年新开店 | 越高越好 | 0 | 首次检查在最近 12 个月内的餐厅 / 千居民，反映其他经营者在往哪里开 |\n\n选了目标菜系后会多一个“菜系缺口”因子（默认权重 40）。"
   },
   {
    "id": "docs/neighborhood_opportunity.md#回答的两个问题-2-缺口-这个社区比相似社区少哪些菜系",
@@ -623,18 +623,25 @@
    "text": "做法：把首次检查日期在截止日（2025-10-29）之前的餐厅当作当时的供给，重新算缺口；再看之后一年新开的 3,669 家店落在哪里。\n用“新开店数 / 期望供给”来比较，避免大菜系天然开得多。\n\n| 单元格 | 数量 | 每 100 家期望供给的新开店 | 相对全部可比单元格 |\n|---|---|---|---|\n| 全部可比 | 3,659 | 20.5 | 1.00 |\n| 被标为缺口 | 730 | 8.1 | **0.40** |\n| 已经偏多（实际 > 期望） | 1,806 | 32.5 | **1.59** |\n\n另外，默认选址分数和“近一年每千居民新开店数”的 Spearman 相关是 **−0.56**；餐厅密度和新开店数的相关是 **0.90**。\n\n**怎么读**：新店明显往已经扎堆的地方开，而不是去填补供给缺口。可能是因为聚集效应（商业街、人流、目的地餐饮），也可能是缺口处本来就没有外出就餐的需求。\n供给数据区分不了这两种情况，这正是要问 mentor 的第一个问题：“机会”只看供给不足够不够，还是必须要有需求证据。\n这项回测检验的是“经营者会不会去”，不是“去了能不能成功”。另外，过去一年关掉的店不在数据集里（幸存者偏差）。"
   },
   {
+   "id": "docs/neighborhood_opportunity.md#需求信号-v1-1-2026-11-29",
+   "path": "docs/neighborhood_opportunity.md",
+   "title": "Neighborhood Opportunity v1（选址机会 + 菜系缺口）",
+   "heading": "需求信号（v1.1，2026-11-29）",
+   "text": "v1 只有供给侧，人口和收入只描述居民，Midtown、FiDi 这类就业中心会被当成“餐厅已经太多”。v1.1 加入两个免费的需求代理，\n代码在 `src/demand_signals.py`，输入文件说明见 `data/demand/README.md`：\n\n- **白天就业人口**：LODES 2024 全纽约 4,835,447 个就业岗位，2,305 个 tract 全部对上 NTA crosswalk。\n- **地铁客流**：428 个车站综合体（含 2 个 Staten Island Railway、2 个缆车站），2025-11-01 至 2026-10-31。\n  车站只用一个坐标点，但它服务周边街区，所以只要 NTA 包含该站或边界在 400 m（约步行 5 分钟）内就算“附近”，\n  一站对应多个 NTA 时平分客流，全市合计不变。197 个参与排名的社区里有 48 个 400 m 内没有地铁站，这一项为 0。\n\n**默认权重怎么定的**：对比几组权重，看默认分数和“过去一年实际新开店数”的 Spearman 相关（为避免泄漏，密度用截止日前的供给重算）：\n\n| 权重方案 | 与新开店数的相关 | 前 5 |\n|---|---:|---|\n| v1（人口 30 / 收入 30 / 居民密度 40） | −0.23 | Queens Village, Annadale, St. Albans, Canarsie, Great Kills |\n| **v1.1（人口 20 / 收入 20 / 就业 15 / 地铁 15 / 居民+就业密度 30）** | **+0.32** | Upper West Side-Lincoln Square, Murray Hill-Kips Bay, Forest Hills, Borough Park, FiDi |\n\n这只说明新排序和“经营者实际去哪开店”方向一致，不说明在这些地方开店更容易成功；也没有租金，排在前面的地方通常租金更高。\n各因子单独与新开店数的相关写在 artifact 的 `backtest.factor_vs_recent_openings_count_spearman`。"
+  },
+  {
    "id": "docs/neighborhood_opportunity.md#局限",
    "path": "docs/neighborhood_opportunity.md",
    "title": "Neighborhood Opportunity v1（选址机会 + 菜系缺口）",
    "heading": "局限",
-   "text": "- 没有租金、人流、点评、搜索需求。\n- 人口和收入只描述居民；Midtown、FiDi 等就业中心白天人口远多于居民。下一步可以加免费的 LEHD LODES 就业人口。\n- 收入是近似值，ACS 在 250,001 美元截顶。\n- 相似社区没用族裔构成，Caribbean、Bangladeshi 等与特定社区相关的菜系，缺口判断偏弱。下一步可以在 enrichment 里加 ACS B03002。\n- 没有用地信息：Stuyvesant Town 这类大型住宅区商业空间很少，密度低是规划造成的，不是机会。\n- DOHMH 的菜系分类把咖啡、甜品等也算作一类。"
+   "text": "- 需求只有代理：白天就业人口和地铁进站。没有租金、实际人流、点评、搜索需求。\n- LODES 按雇主申报的工作地计数，远程和混合办公会让实际在场人数偏少于数字。\n- 地铁只算进站，不含公交、开车、步行；离地铁远的社区这一项会偏低。\n- 收入是近似值，ACS 在 250,001 美元截顶。\n- 相似社区没用族裔构成，Caribbean、Bangladeshi 等与特定社区相关的菜系，缺口判断偏弱。下一步可以在 enrichment 里加 ACS B03002。\n- 没有用地信息：Stuyvesant Town 这类大型住宅区商业空间很少，密度低是规划造成的，不是机会。\n- DOHMH 的菜系分类把咖啡、甜品等也算作一类。"
   },
   {
    "id": "docs/neighborhood_opportunity.md#运行",
    "path": "docs/neighborhood_opportunity.md",
    "title": "Neighborhood Opportunity v1（选址机会 + 菜系缺口）",
    "heading": "运行",
-   "text": "```bash\nmake neighborhood-opportunity          # 读最新 enrichment 和对应的 restaurant 快照，写 reports/neighborhood_opportunity.json\nmake trend-dashboard                   # 校验 artifact，复制到 dist/tools/neighborhood/data/\nmake publish-neighborhood-opportunity  # 在一个事务里写入 Supabase；同一个 artifact 重复发布只做校验\n```\n\nPython 会核对输入 Parquet 的 SHA-256 与 transform / enrichment manifest 一致，不一致就失败。artifact 里记录了快照 ID、\nenrichment ID、ACS 年份和每个输入文件的 hash。"
+   "text": "```bash\nmake neighborhood-opportunity          # 读最新 enrichment 和对应的 restaurant 快照，写 reports/neighborhood_opportunity.json\nmake trend-dashboard                   # 校验 artifact，复制到 dist/tools/neighborhood/data/\nmake publish-neighborhood-opportunity  # 在一个事务里写入 Supabase；同一个 artifact 重复发布只做校验\n```\n\n需求文件默认读 `data/demand/`（可用 `--demand` 指定）。Python 会核对输入 Parquet 的 SHA-256 与 transform / enrichment manifest 一致，不一致就失败。artifact 里记录了快照 ID、\nenrichment ID、ACS 年份、需求数据的年份和时间窗（`demand_sources`），以及每个输入文件（含两个需求 CSV）的 hash。"
   },
   {
    "id": "docs/neighborhood_opportunity.md#supabase",
