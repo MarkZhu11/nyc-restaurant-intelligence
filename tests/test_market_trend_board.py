@@ -146,7 +146,7 @@ def _news_payload(recent: int, prior: int) -> dict:
             {
                 "title": f"{tag} {index}",
                 "url": "https://example.com",
-                "publisher": "Eater",
+                "publisher": "Eater NY",
                 "published_at": f"{day.isoformat()}T12:00:00+00:00",
             }
             for index in range(count)

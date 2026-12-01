@@ -160,3 +160,20 @@ def test_build_discovery_falls_back_to_a_template_summary() -> None:
     matcha = next(row for row in board["topics"] if "matcha" in row["name"])
     assert matcha["new_places"] == 1 and matcha["watchlist_id"] == "matcha_cafe"
     assert board["documents"]["recent"] == 8
+
+
+def test_is_nyc_keeps_nyc_titles_and_outlets_only() -> None:
+    nyc = {"terms": ["nyc", "brooklyn"], "publishers": ["Eater NY"]}
+    assert (
+        d.is_nyc({"title": "10 Must-Try Restaurants in Houston", "publisher": "KHOU"}, nyc) is False
+    )
+    assert d.is_nyc({"title": "Smash burgers take over Brooklyn", "publisher": "KHOU"}, nyc)
+    assert d.is_nyc({"title": "A new pasta bar", "publisher": "Eater NY"}, nyc)
+    assert d.is_nyc({"title": "Anything", "publisher": "X"}, None)
+
+
+def test_parse_json_reply_tolerates_fences_and_prose() -> None:
+    assert d.parse_json_reply('```json\n{"a": 1}\n```') == {"a": 1}
+    assert d.parse_json_reply('Here you go: {"a": {"b": 2}} Thanks') == {"a": {"b": 2}}
+    with pytest.raises(ValueError):
+        d.parse_json_reply("no json here")

@@ -102,7 +102,9 @@ def test_published_market_trends_page_reads_the_free_source_board() -> None:
     html = (trend_root / "index.html").read_text(encoding="utf-8")
     script = (trend_root / "app.js").read_text(encoding="utf-8")
     assert all(f'data-verdict="{view}"' in html for view in ("rising", "steady", "cooling"))
-    assert 'id="policy-heading"' in html and 'id="sources-heading"' in html
+    assert all(f'data-view="{view}"' in html for view in ("discover", "watchlist", "policy"))
+    method = (trend_root / "method.html").read_text(encoding="utf-8")
+    assert 'id="sources-heading"' in method and 'id="rules-table"' in method
     assert "market_trend_board.json" in script
     assert (trend_root / "data" / "market_trend_board.json").exists()
 

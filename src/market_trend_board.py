@@ -462,7 +462,9 @@ def extract_board_sources(
             "feeds": len(topics["discovery"]["feeds"]),
             "queries": len(topics["discovery"]["news_queries"]),
         }
-        documents = discovery.collect_documents(batches, as_of, topics["discovery"])
+        documents = discovery.collect_documents(
+            batches, as_of, topics["discovery"], topics.get("nyc_filter")
+        )
         measured = discovery.rank_candidates(documents, as_of, topics["discovery"])
         ai = discovery.ai_summary(documents, measured, as_of, topics["discovery"], http)
         _write_json(incomplete / "ai_summary.json", ai)
@@ -597,13 +599,17 @@ def supply_signal(
     }
 
 
-def _news_items_in(items: list[dict[str, Any]], start: date, end: date) -> list[dict[str, Any]]:
+def _news_items_in(
+    items: list[dict[str, Any]], start: date, end: date, nyc: dict[str, Any] | None = None
+) -> list[dict[str, Any]]:
     kept = []
     seen = set()
     for item in items:
         published = _parse_date(item.get("published_at"))
         key = (item.get("title") or "").lower()
         if published is None or not (start <= published < end) or key in seen:
+            continue
+        if not discovery.is_nyc(item, nyc):
             continue
         seen.add(key)
         kept.append(item)
@@ -616,11 +622,12 @@ def news_signal(payload: dict[str, Any] | None, topics: dict[str, Any]) -> dict[
     settings = topics["thresholds"]["news"]
     windows = payload["windows"]
     recent_w, prior_w = windows["recent"], windows["prior"]
+    nyc = topics.get("nyc_filter")
     recent = _news_items_in(
-        recent_w["items"], _parse_date(recent_w["start"]), _parse_date(recent_w["end"])
+        recent_w["items"], _parse_date(recent_w["start"]), _parse_date(recent_w["end"]), nyc
     )
     prior = _news_items_in(
-        prior_w["items"], _parse_date(prior_w["start"]), _parse_date(prior_w["end"])
+        prior_w["items"], _parse_date(prior_w["start"]), _parse_date(prior_w["end"]), nyc
     )
     enough = len(recent) + len(prior) >= int(settings["min_articles"])
     # +1 smoothing keeps a topic that went from 0 to a few articles finite and comparable.
@@ -1029,7 +1036,9 @@ def build_board(
     discovery_board = None
     if "discovery" in payloads:
         settings = topics["discovery"]
-        documents_found = discovery.collect_documents(payloads["discovery"], as_of, settings)
+        documents_found = discovery.collect_documents(
+            payloads["discovery"], as_of, settings, topics.get("nyc_filter")
+        )
         discovery_board = discovery.build_discovery(
             documents_found,
             payloads.get("ai_summary"),

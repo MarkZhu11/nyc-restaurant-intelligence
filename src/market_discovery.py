@@ -98,6 +98,18 @@ def clean_title(title: str, publisher: str | None) -> str:
     return re.sub(r"\s+-\s+[^-]{2,40}$", "", title).strip()
 
 
+def is_nyc(item: dict[str, Any], nyc: dict[str, Any] | None) -> bool:
+    """True when the title names an NYC place or the publisher is an NYC outlet."""
+
+    if not nyc:
+        return True
+    publisher = (item.get("publisher") or "").strip().lower()
+    if publisher and publisher in {name.lower() for name in nyc["publishers"]}:
+        return True
+    title = (item.get("title") or "").lower().replace("’", "'")
+    return any(phrase_pattern(term).search(title) for term in nyc["terms"])
+
+
 def discovery_windows(as_of: date, settings: dict[str, Any]) -> dict[str, tuple[date, date]]:
     recent_days = int(settings["recent_days"])
     base_days = int(settings["baseline_days"])
@@ -111,9 +123,15 @@ def discovery_windows(as_of: date, settings: dict[str, Any]) -> dict[str, tuple[
 
 
 def collect_documents(
-    batches: list[dict[str, Any]], as_of: date, settings: dict[str, Any]
+    batches: list[dict[str, Any]],
+    as_of: date,
+    settings: dict[str, Any],
+    nyc: dict[str, Any] | None = None,
 ) -> list[dict[str, Any]]:
-    """Merge every fetched batch, drop duplicates and anything outside the windows."""
+    """Merge every fetched batch, drop duplicates, non-NYC news and anything outside the windows.
+
+    NYC outlet feeds are kept whole; broad news searches keep only NYC items.
+    """
 
     windows = discovery_windows(as_of, settings)
     start, end = windows["baseline"][0], windows["recent"][1]
@@ -123,6 +141,8 @@ def collect_documents(
         for item in batch.get("items", []):
             published = item.get("published_at")
             if not published:
+                continue
+            if str(batch.get("id", "")).startswith("news:") and not is_nyc(item, nyc):
                 continue
             day = datetime.fromisoformat(published).date()
             if not (start <= day < end):
@@ -472,9 +492,30 @@ def call_llm(prompt: str, settings: dict[str, str], session: requests.Session) -
         },
     )
     response.raise_for_status()
-    content = response.json()["choices"][0]["message"]["content"]
-    content = re.sub(r"^```(?:json)?|```$", "", content.strip()).strip()
-    return json.loads(content)
+    try:
+        content = response.json()["choices"][0]["message"]["content"]
+    except ValueError as exc:
+        raise LlmResponseError(response.status_code, response.text[:300]) from exc
+    return parse_json_reply(content)
+
+
+class LlmResponseError(ValueError):
+    """The endpoint answered, but not with the expected chat-completion JSON."""
+
+    def __init__(self, status: int, body: str) -> None:
+        super().__init__(f"HTTP {status}: {body}")
+        self.status = status
+        self.body = body
+
+
+def parse_json_reply(content: str) -> Any:
+    """Models sometimes wrap JSON in prose or code fences; take the outermost object."""
+
+    text = (content or "").strip()
+    start, end = text.find("{"), text.rfind("}")
+    if start < 0 or end <= start:
+        raise LlmResponseError(200, text[:300])
+    return json.loads(text[start : end + 1])
 
 
 def ai_summary(
@@ -503,6 +544,10 @@ def ai_summary(
         if response is not None:
             # Status and the start of the body only; the request (with the key) is never stored.
             detail.update(http_status=response.status_code, body=response.text[:300])
+        elif isinstance(exc, LlmResponseError):
+            detail.update(http_status=exc.status, body=exc.body)
+        else:
+            detail.update(message=str(exc)[:300])
         print(f"AI summary skipped: {json.dumps(detail)}")
         return detail
     checked = validate_ai(payload, documents)
