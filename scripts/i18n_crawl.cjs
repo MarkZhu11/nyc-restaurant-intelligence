@@ -33,6 +33,9 @@ const PAGES = [
   ["risk-triage", "/tools/restaurant/index.html?tool=risk&nta=MN0302"],
   ["risk-profile", "/tools/restaurant/index.html?tool=risk&camis=40732665"],
   ["report", "/tools/restaurant/index.html?tool=report&camis=40732665"],
+  ["report-health", "/tools/restaurant/index.html?tool=report&camis=40732665", "health"],
+  ["report-competitor", "/tools/restaurant/index.html?tool=report&camis=40732665,50009513", "competitor"],
+  ["report-neighborhood", "/tools/restaurant/index.html?tool=report&camis=40732665", "neighborhood"],
   ["outdoor", "/tools/restaurant/index.html?tool=outdoor&nta=QN0103"],
   ["neighborhood", "/tools/neighborhood/index.html?cuisine=Thai&borough=Queens"],
   ["changes", "/tools/changes/index.html"],
@@ -65,7 +68,7 @@ function collect() {
 (async () => {
   const browser = await chromium.launch();
   const result = {};
-  for (const [name, url] of PAGES) {
+  for (const [name, url, reportType] of PAGES) {
     const page = await browser.newPage({ viewport: { width: 1440, height: 1000 } });
     await page.addInitScript(() => localStorage.setItem("ri-lang", "zh"));
     const errors = [];
@@ -73,6 +76,19 @@ function collect() {
     await page.goto(`http://127.0.0.1:4300${url}`);
     await page.waitForLoadState("networkidle").catch(() => {});
     await page.waitForTimeout(4000);
+    if (reportType) {
+      await page.click(`[data-report-type="${reportType}"]`).catch((e) => errors.push(`click type: ${e.message}`));
+      await page.waitForTimeout(1500);
+      for (const box of await page.$$("#report-tool input[type=checkbox]")) await box.check().catch(() => {});
+      const button = page.locator("#report-generate-button");
+      if (await button.isEnabled().catch(() => false)) {
+        await button.click();
+        await page.waitForSelector("#report-output:not([hidden])", { timeout: 30000 }).catch((e) => errors.push(`report: ${e.message}`));
+        await page.waitForTimeout(3000);
+      } else {
+        errors.push("generate button disabled");
+      }
+    }
     for (const d of await page.$$("details")) await d.evaluate((el) => (el.open = true));
     await page.waitForTimeout(500);
     result[name] = { errors, text: await page.evaluate(collect) };
