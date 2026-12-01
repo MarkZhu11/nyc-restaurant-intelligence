@@ -79,6 +79,11 @@ function collect() {
     if (reportType) {
       await page.click(`[data-report-type="${reportType}"]`).catch((e) => errors.push(`click type: ${e.message}`));
       await page.waitForTimeout(1500);
+      for (const query of reportType === "competitor" ? ["katz", "russ"] : ["katz"]) {
+        await page.fill("#report-search", query).catch((e) => errors.push(`search: ${e.message}`));
+        await page.locator("#report-tool [role=option]").first().click({ timeout: 15000 }).catch((e) => errors.push(`pick: ${e.message}`));
+        await page.waitForTimeout(800);
+      }
       for (const box of await page.$$("#report-tool input[type=checkbox]")) await box.check().catch(() => {});
       const button = page.locator("#report-generate-button");
       if (await button.isEnabled().catch(() => false)) {
