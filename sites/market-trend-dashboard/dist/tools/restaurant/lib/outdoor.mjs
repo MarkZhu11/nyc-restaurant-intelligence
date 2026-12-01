@@ -33,6 +33,35 @@ export function formatCompliance(value) {
   return complianceLabels[value] ?? "Not assessed";
 }
 
+// Per-restaurant "before you apply" list: what the public data already answers (ok or
+// warn) and what still has to be checked on site (check). Every line says why.
+export function complianceChecklist(candidate) {
+  const items = [];
+  items.push(
+    candidate.stale_record
+      ? { id: "open", status: "warn", label: "Still open?", note: "No inspection in over two years. Confirm it is open." }
+      : { id: "open", status: "ok", label: "Open and inspected", note: "Inspected in the last two years." },
+  );
+  items.push(
+    candidate.possible_same_site
+      ? { id: "license", status: "warn", label: "Maybe licensed already", note: "An outdoor restaurant is within 10 m or in the same building." }
+      : { id: "license", status: "ok", label: "No outdoor license", note: "No Dining Out NYC license found for this place." },
+  );
+  const sharing = Number(candidate.restaurants_at_address ?? 1);
+  items.push(
+    candidate.shared_address_venue
+      ? { id: "frontage", status: "warn", label: "Shared building", note: `${sharing} restaurants share this address, so it may have no street frontage.` }
+      : { id: "frontage", status: "ok", label: "Own address", note: "No other restaurant at this address." },
+  );
+  items.push({
+    id: "site",
+    status: "check",
+    label: "Sidewalk, street and zoning",
+    note: "Not in public data yet. Check on site; the list below says what to measure.",
+  });
+  return items;
+}
+
 export function boroughOptions(ntas) {
   return [...new Set(ntas.map((nta) => nta.borough).filter(Boolean))].sort();
 }

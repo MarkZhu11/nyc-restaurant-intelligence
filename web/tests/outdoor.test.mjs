@@ -8,6 +8,7 @@ import {
   candidatesCsv,
   cityPenetration,
   filterNtas,
+  complianceChecklist,
   formatCompliance,
   formatTier,
   sortNtas,
@@ -103,4 +104,15 @@ test("adoption score helpers label bands, components and flags", () => {
   });
   assert.deepEqual(flags.map((flag) => flag.id), ["shared_address", "same_site"]);
   assert.ok(flags[0].label.includes("7 restaurants"));
+});
+
+test("complianceChecklist says what public data answers and what to check on site", () => {
+  const items = complianceChecklist({ stale_record: false, possible_same_site: true, shared_address_venue: true, restaurants_at_address: 12 });
+  assert.deepEqual(items.map((item) => [item.id, item.status]), [
+    ["open", "ok"],
+    ["license", "warn"],
+    ["frontage", "warn"],
+    ["site", "check"],
+  ]);
+  assert.match(items[2].note, /12 restaurants share this address/);
 });

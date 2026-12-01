@@ -15,35 +15,37 @@
  */
 
 :root {
-  --bg: #f1f1ec;
+  --bg: #f4f6fa;
   --surface: #ffffff;
-  --surface-2: #f7f7f3;
-  --surface-3: #eeeee8;
-  --ink: #16201c;
-  --ink-2: #3a4540;
-  --muted: #66706b;
-  --faint: #939b96;
-  --line: #e2e3dd;
-  --line-strong: #c8ccc4;
-  --appbar: #131d19;
+  --surface-2: #f8f9fc;
+  --surface-3: #eef1f7;
+  --ink: #141b2d;
+  --ink-2: #344055;
+  --muted: #5b6679;
+  --faint: #8a94a6;
+  --line: #e3e7ef;
+  --line-strong: #c9d0dd;
+  --appbar: #111a2e;
 
-  --accent: #0f5b45;
-  --accent-ink: #0a4232;
-  --accent-soft: #e4efe9;
-  --accent-bright: #8fd6b1;
+  --accent: #4253c9;
+  --accent-ink: #2f3ca0;
+  --accent-soft: #e8ebfb;
+  --accent-bright: #a9b4ff;
 
-  --positive: #276f45;
-  --positive-soft: #e3f0e7;
-  --watch: #8a5f00;
-  --watch-soft: #f8eccb;
-  --warning: #a94d17;
-  --warning-soft: #f9e2d2;
-  --negative: #a3302a;
-  --negative-soft: #f7dedb;
+  --positive: #1f7a52;
+  --positive-soft: #e2f3ea;
+  --watch: #8a5d0e;
+  --watch-soft: #f7edd5;
+  --warning: #b4541a;
+  --warning-soft: #fbe6d6;
+  --negative: #b93a34;
+  --negative-soft: #fbe3e1;
+  --highlight: #e07a2e;
+  --highlight-soft: #fcebdd;
 
-  --series-1: #0f6b50;
-  --series-2: #b36212;
-  --series-3: #315d79;
+  --series-1: #4253c9;
+  --series-2: #e07a2e;
+  --series-3: #1f8a8a;
   --series-4: #8a4d79;
 
   --sans: "Inter", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
@@ -238,7 +240,7 @@ a {
 
 .tool-tab.is-active {
   color: white;
-  border-bottom-color: var(--accent-bright);
+  border-bottom-color: var(--highlight);
 }
 
 .tool-tab-index {
@@ -247,7 +249,7 @@ a {
 }
 
 .tool-tab.is-active .tool-tab-index {
-  color: var(--accent-bright);
+  color: var(--highlight);
 }
 
 .tool-tab-link::after {
@@ -466,7 +468,7 @@ main {
   border: 1px solid var(--line-strong);
   border-radius: var(--radius);
   background: var(--surface);
-  box-shadow: 0 16px 40px rgba(19, 29, 25, 0.16);
+  box-shadow: 0 16px 40px rgba(17, 26, 46, 0.16);
 }
 
 .search-result {
@@ -628,7 +630,7 @@ main {
 .primary-button:disabled {
   border-color: transparent;
   color: rgba(255, 255, 255, 0.85);
-  background: #a9b6b0;
+  background: #a9b1c2;
 }
 
 .primary-button.is-loading::after {
@@ -703,7 +705,7 @@ main {
   border-radius: var(--radius-lg);
   /* Faint ruled lines: the "ledger page" waiting for entries. */
   background:
-    repeating-linear-gradient(to bottom, transparent 0 31px, rgba(22, 32, 28, 0.045) 31px 32px),
+    repeating-linear-gradient(to bottom, transparent 0 31px, rgba(20, 27, 45, 0.045) 31px 32px),
     var(--surface-2);
 }
 
@@ -817,7 +819,7 @@ main {
   padding: 22px 20px;
   border: 1px solid var(--line);
   background: var(--surface);
-  box-shadow: 0 10px 28px rgba(19, 29, 25, 0.08);
+  box-shadow: 0 10px 28px rgba(17, 26, 46, 0.08);
 }
 
 .sk {
@@ -836,7 +838,7 @@ main {
 .sk-title {
   width: 80%;
   height: 16px;
-  background: #dcded7;
+  background: #dce1ea;
 }
 
 .sk-line.short {
@@ -1215,7 +1217,7 @@ main {
 }
 
 .comparison-table td.is-best {
-  background: #f1f8f3;
+  background: #f1f3fd;
 }
 
 .comparison-table td.is-best::after {
@@ -1670,10 +1672,10 @@ main {
   background: var(--slot);
 }
 
-.slot-1 { --slot: #0f5b45; }
+.slot-1 { --slot: #4253c9; }
 .slot-2 { --slot: #3d8068; }
 .slot-3 { --slot: #74a593; }
-.slot-4 { --slot: #a9c9bc; }
+.slot-4 { --slot: #aab5ea; }
 
 .composition-slot.is-unavailable {
   background: repeating-linear-gradient(135deg, var(--surface-2) 0 4px, var(--line) 4px 6px);
@@ -2023,7 +2025,7 @@ main {
 }
 
 .report-section-option.is-selected {
-  border-color: #b9d3c6;
+  border-color: #bcc5ef;
   background: var(--accent-soft);
 }
 
@@ -2057,7 +2059,7 @@ main {
   padding: 0.6in 0.65in 0.5in;
   border: 1px solid var(--line);
   background: white;
-  box-shadow: 0 1px 2px rgba(19, 29, 25, 0.06), 0 16px 40px rgba(19, 29, 25, 0.08);
+  box-shadow: 0 1px 2px rgba(17, 26, 46, 0.06), 0 16px 40px rgba(17, 26, 46, 0.08);
   font-size: 13.5px;
 }
 
@@ -2426,7 +2428,7 @@ main {
   border-radius: var(--radius);
   color: #4f3800;
   background: var(--watch-soft);
-  box-shadow: 0 6px 18px rgba(19, 29, 25, 0.08);
+  box-shadow: 0 6px 18px rgba(17, 26, 46, 0.08);
   font-size: 13.5px;
 }
 
@@ -2491,7 +2493,7 @@ main {
 /* Column hover: read one restaurant down the table. */
 .comparison-table td.is-column-hover,
 .comparison-table th.is-column-hover {
-  background-color: #f3f7f4;
+  background-color: #f3f5fc;
 }
 
 .comparison-table thead th.is-column-hover {
@@ -2499,7 +2501,7 @@ main {
 }
 
 .comparison-table td.is-best.is-column-hover {
-  background-color: #e6f2ea;
+  background-color: #e6eafa;
 }
 
 /* Toast */
@@ -2513,7 +2515,7 @@ main {
   border-radius: var(--radius);
   color: white;
   background: var(--appbar);
-  box-shadow: 0 10px 30px rgba(19, 29, 25, 0.25);
+  box-shadow: 0 10px 30px rgba(17, 26, 46, 0.25);
   font-size: 13px;
   opacity: 0;
   pointer-events: none;
@@ -2737,7 +2739,7 @@ main {
 
   body.printing-report {
     min-width: 0;
-    color: #16201c;
+    color: #141b2d;
     background: white;
     -webkit-print-color-adjust: exact;
     print-color-adjust: exact;
@@ -3423,3 +3425,34 @@ main {
     text-align: left;
   }
 }
+
+/* Outdoor dining: per-restaurant "before you apply" checklist */
+.outdoor-checklist {
+  display: grid;
+  gap: 3px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 12.5px;
+  white-space: nowrap;
+}
+
+.outdoor-checklist li {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--ink-2);
+}
+
+.outdoor-checklist .check-mark {
+  display: inline-grid;
+  place-items: center;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  font: 700 10.5px var(--sans);
+}
+
+.outdoor-checklist .check-ok .check-mark { color: var(--positive); background: var(--positive-soft); }
+.outdoor-checklist .check-warn .check-mark { color: var(--watch); background: var(--watch-soft); }
+.outdoor-checklist .check-check .check-mark { color: var(--muted); background: var(--surface-3); }

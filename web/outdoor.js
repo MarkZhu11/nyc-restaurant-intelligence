@@ -14,7 +14,7 @@ import {
   candidatesCsv,
   cityPenetration,
   filterNtas,
-  formatCompliance,
+  complianceChecklist,
   formatTier,
   sortNtas,
   tierCounts,
@@ -24,10 +24,10 @@ import { RAMPS, TONE_COLORS, buildChoroplethScale } from "./lib/geo.mjs";
 import { buildLegend, createMap } from "./map.js";
 
 const ADOPTION_PIN_COLORS = {
-  very_high: "#0f5b45",
-  high: "#3f8a6a",
+  very_high: "#4253c9",
+  high: "#5d6fd6",
   moderate: TONE_COLORS.warning,
-  low: "#939b96",
+  low: "#8a94a6",
 };
 
 function formatPoints(value) {
@@ -174,7 +174,7 @@ export function initOutdoorAnalyzer({ functionUrl, requestJson, createElement, l
       ["With outdoor license", formatNumber(nta.outdoor_count, { integer: true })],
       ["Sidewalk / roadway", `${formatNumber(nta.sidewalk_outdoor_count, { integer: true })} / ${formatNumber(nta.roadway_outdoor_count, { integer: true })}`],
       ["Without any match", formatNumber(nta.candidate_count, { integer: true })],
-      ["Match pending review", formatNumber(nta.pending_review_count, { integer: true })],
+      ["Possible license match (not counted)", formatNumber(nta.pending_review_count, { integer: true })],
       ["Outdoor vs. borough", formatPoints(Number(nta.penetration) - Number(nta.borough_penetration))],
     ];
     for (const [label, value] of rows) {
@@ -234,7 +234,7 @@ export function initOutdoorAnalyzer({ functionUrl, requestJson, createElement, l
 
     if (shown === 0) {
       const row = createElement("tr");
-      const cell = createElement("td", "", "Every restaurant here already has a Dining Out license or a match under review.");
+      const cell = createElement("td", "", "Every restaurant here already has a Dining Out license or a possible license match.");
       cell.colSpan = 5;
       row.append(cell);
       elements.candidatesBody.append(row);
@@ -254,8 +254,18 @@ export function initOutdoorAnalyzer({ functionUrl, requestJson, createElement, l
       for (const flag of candidateFlags(candidate)) {
         why.append(createElement("span", `outdoor-flag outdoor-flag-${flag.id}`, flag.label));
       }
-      const compliance = createElement("td");
-      compliance.append(createElement("span", "metric-badge", formatCompliance(candidate.compliance_status)));
+      const compliance = createElement("td", "outdoor-checklist-cell");
+      const list = createElement("ul", "outdoor-checklist");
+      for (const item of complianceChecklist(candidate)) {
+        const line = createElement("li", `check-${item.status}`);
+        line.title = item.note;
+        line.append(
+          createElement("span", "check-mark", { ok: "✓", warn: "!", check: "?" }[item.status]),
+          createElement("span", "", item.label),
+        );
+        list.append(line);
+      }
+      compliance.append(list);
       row.append(scoreCell(candidate), name, createElement("td", "", candidate.cuisine_description ?? "—"), why, compliance);
       elements.candidatesBody.append(row);
     }
@@ -313,7 +323,7 @@ export function initOutdoorAnalyzer({ functionUrl, requestJson, createElement, l
     });
     elements.mapLegend.replaceChildren(buildLegend({
       title: "Share of restaurants with a Dining Out license",
-      items: [...scale.legend, { color: "#eeeee8", label: "Under 30 restaurants or none" }],
+      items: [...scale.legend, { color: "#eef1f7", label: "Under 30 restaurants or none" }],
       note: "Quantile classes. Darker means outdoor dining is more common.",
     }));
     fitBorough();
@@ -370,7 +380,7 @@ export function initOutdoorAnalyzer({ functionUrl, requestJson, createElement, l
     elements.compliance.replaceChildren();
     for (const check of state.complianceChecks) {
       const item = createElement("li");
-      const status = check.data_status === "manual_only" ? "Manual check" : "Data not loaded";
+      const status = check.data_status === "manual_only" ? "Check on site" : "Not in public data yet";
       item.append(
         createElement("strong", "", check.label),
         createElement("span", "metric-badge warning", status),

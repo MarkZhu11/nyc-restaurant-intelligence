@@ -11,7 +11,6 @@ import {
   sharedScoreDomain,
 } from "./lib/metrics.mjs";
 import {
-  formatEvidenceConfidence,
   formatRiskBand,
   formatRiskObserved,
   riskTone,
@@ -93,7 +92,6 @@ const elements = {
   riskScoreRing: document.querySelector("#risk-score-ring"),
   riskScoreValue: document.querySelector("#risk-score-value"),
   riskBand: document.querySelector("#risk-band"),
-  riskConfidence: document.querySelector("#risk-confidence"),
   riskRestaurantName: document.querySelector("#risk-restaurant-name"),
   riskRestaurantDetail: document.querySelector("#risk-restaurant-detail"),
   riskVerdict: document.querySelector("#risk-verdict"),
@@ -1205,7 +1203,6 @@ function renderRiskProfile(body) {
   elements.riskBand.textContent = ["unavailable", "insufficient_evidence"].includes(profile.risk_band)
     ? band
     : `${band} band`;
-  elements.riskConfidence.textContent = `${formatEvidenceConfidence(profile.evidence_confidence)} evidence confidence`;
   elements.riskRestaurantName.textContent = profile.dba || "Unnamed restaurant";
   elements.riskRestaurantDetail.textContent = [
     profile.cuisine_description,

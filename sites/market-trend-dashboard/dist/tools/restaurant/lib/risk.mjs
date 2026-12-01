@@ -3,7 +3,7 @@ const riskBandLabels = {
   watch: "Watch",
   elevated: "Elevated",
   high: "High",
-  insufficient_evidence: "Insufficient evidence",
+  insufficient_evidence: "No band yet",
   unavailable: "Unavailable",
 };
 

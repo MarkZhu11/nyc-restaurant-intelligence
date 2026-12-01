@@ -133,11 +133,11 @@ export function createMap(container, { view = MANHATTAN_VIEW, ariaLabel = "Map" 
       style.opacity = 1;
     }
     if (state.highlighted.has(code)) {
-      style.color = "#16201c";
+      style.color = "#141b2d";
       style.weight = 2.4;
       style.opacity = 1;
       if (!state.choropleth) {
-        style.fillColor = "#0f5b45";
+        style.fillColor = "#4253c9";
         style.fillOpacity = 0.08;
       }
     }
@@ -155,7 +155,7 @@ export function createMap(container, { view = MANHATTAN_VIEW, ariaLabel = "Map" 
     layer.on({
       mouseover() {
         if (!state.choropleth) return;
-        layer.setStyle({ weight: 2, color: "#16201c" });
+        layer.setStyle({ weight: 2, color: "#141b2d" });
         layer.bringToFront();
       },
       mouseout() {
@@ -418,7 +418,7 @@ export function buildLocatorSvg({ boundaries, focusCodes = [], points = [], widt
   for (const point of located) {
     const [x, y] = projector.project(point.point);
     const marker = svg("g", { class: "locator-point", transform: `translate(${x} ${y})` });
-    marker.append(svg("circle", { r: 11, fill: point.color ?? "#0f5b45" }));
+    marker.append(svg("circle", { r: 11, fill: point.color ?? "#4253c9" }));
     const text = svg("text", { "text-anchor": "middle", dy: "0.35em" });
     text.textContent = point.label ?? "";
     marker.append(text);

@@ -97,16 +97,16 @@ def test_dashboard_build_copies_manifest_validated_discovery(tmp_path: Path) -> 
     )
 
 
-def test_dashboard_has_four_discovery_monitoring_views() -> None:
+def test_published_market_trends_page_reads_the_free_source_board() -> None:
     trend_root = Path("sites/market-trend-dashboard/dist/tools/market-trends")
     html = (trend_root / "index.html").read_text(encoding="utf-8")
     script = (trend_root / "app.js").read_text(encoding="utf-8")
-    assert all(
-        f'data-view="{view}"' in html
-        for view in ("discover", "watchlist", "validated", "monitored")
-    )
-    assert "trend_discovery_latest_api" in script
-    assert "discovery_score" in script
+    assert all(f'data-verdict="{view}"' in html for view in ("rising", "steady", "cooling"))
+    assert all(f'data-view="{view}"' in html for view in ("discover", "watchlist", "policy"))
+    method = (trend_root / "method.html").read_text(encoding="utf-8")
+    assert 'id="sources-heading"' in method and 'id="rules-table"' in method
+    assert "market_trend_board.json" in script
+    assert (trend_root / "data" / "market_trend_board.json").exists()
 
 
 def test_unified_site_routes_every_tool(tmp_path: Path) -> None:

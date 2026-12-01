@@ -1,0 +1,193 @@
+{
+  "version": 1,
+  "description": "Topics and thresholds for the Market Trends board. Every signal comes from a free public source. Edit this file to add or remove a topic; no review step is needed.",
+  "thresholds": {
+    "supply": { "up": 1.15, "down": 0.87, "min_openings": 20 },
+    "news": { "up": 1.25, "down": 0.8, "min_articles": 6 },
+    "interest": { "up": 1.15, "down": 0.87, "min_prior_views": 3000 }
+  },
+  "windows": {
+    "openings_months": 12,
+    "news_days": 14,
+    "interest_months": 3,
+    "series_months": 24,
+    "news_series_weeks": 12
+  },
+  "nyc_filter": {"_why": "Google News searches return other cities too. A news item counts only when its title names an NYC place or it comes from an NYC outlet.", "terms": ["nyc", "new york", "manhattan", "brooklyn", "queens", "bronx", "staten island", "harlem", "astoria", "williamsburg", "bushwick", "flushing", "soho", "tribeca", "chelsea", "east village", "west village", "lower east side", "upper east side", "upper west side", "chinatown", "greenpoint", "long island city", "jackson heights", "park slope", "midtown", "greenwich village", "nolita", "dumbo", "bed-stuy", "crown heights", "ridgewood", "sunset park", "bay ridge", "red hook", "financial district", "hell's kitchen", "koreatown", "little italy", "rockefeller", "times square", "union square", "fort greene", "prospect heights", "carroll gardens", "cobble hill", "elmhurst", "sunnyside", "forest hills", "jamaica", "the rockaways", "rockaway", "st. george", "coney island", "washington heights", "inwood", "east harlem", "gramercy", "flatiron", "noho", "murray hill", "kips bay"], "publishers": ["Eater NY", "Eater New York", "Gothamist", "Secret NYC", "Time Out New York", "New York Post", "The New York Times", "amNY", "amNewYork", "Grub Street", "The Infatuation", "Brooklyn Paper", "QNS.com", "Bronx Times", "What Now New York", "New York Magazine", "Curbed", "Untapped New York", "THE CITY", "Brownstoner", "EV Grieve", "West Side Rag", "PIX11", "NY1", "News 12", "NBC New York", "ABC7 New York", "CBS New York", "FOX 5 New York", "Hell Gate", "Crain's New York Business", "The Real Deal", "Commercial Observer", "Upper East Site", "I Love the Upper West Side", "Bklyner", "Greenpointers", "LIC Post", "Queens Post", "Brooklyn Magazine", "Village Voice", "New York Daily News", "Daily News", "Staten Island Advance", "silive.com", "East Side Feed"]},
+  "discovery": {
+    "_why": "Discover tab: real-time windows (this week, last 2 weeks) against the 4 weeks before. Candidates must appear in at least min_articles headlines from min_publishers publishers.",
+    "recent_days": 14,
+    "baseline_days": 28,
+    "min_articles": 2,
+    "min_publishers": 2,
+    "growing_at": 1.5,
+    "top_n": 12,
+    "openings_weeks": 8,
+    "ai_headline_limit": 160,
+    "feeds": [
+      { "id": "eater_ny", "publisher": "Eater NY", "url": "https://ny.eater.com/rss/index.xml" },
+      { "id": "gothamist", "publisher": "Gothamist", "url": "https://cms.prod.nypr.digital/feed/" },
+      { "id": "what_now_ny", "publisher": "What Now New York", "url": "https://whatnow.com/new-york/feed/" },
+      { "id": "secret_nyc", "publisher": "Secret NYC", "url": "https://secretnyc.co/feed/" }
+    ],
+    "news_queries": [
+      "new restaurant NYC",
+      "restaurant opening New York City",
+      "NYC food trend",
+      "NYC cafe opening",
+      "Brooklyn restaurant opening",
+      "Queens restaurant opening",
+      "Manhattan restaurant opening",
+      "NYC dessert shop",
+      "NYC bar opening",
+      "viral food NYC",
+      "NYC bakery opening",
+      "NYC coffee shop opening",
+      "NYC dessert trend",
+      "NYC new menu item",
+      "NYC food pop-up",
+      "NYC restaurant line around the block",
+      "TikTok viral NYC restaurant",
+      "NYC drink trend",
+      "NYC chef new restaurant",
+      "best new restaurants NYC"
+    ],
+    "head_words": ["bar", "bakery", "bagel", "bowl", "bread", "brunch", "bun", "burger", "burrito", "cafe", "café", "cake", "chicken", "chocolate", "cocktail", "coffee", "cookie", "counter", "croissant", "cuisine", "curry", "dessert", "diner", "donut", "doughnut", "drink", "dumpling", "gelato", "hall", "kitchen", "latte", "market", "menu", "noodle", "omakase", "pastry", "pie", "pizza", "pizzeria", "ramen", "rice", "roll", "sandwich", "shop", "soup", "steakhouse", "sushi", "taco", "taqueria", "tea", "toast", "wine"],
+    "single_words": ["matcha", "ube", "birria", "omakase", "boba", "mochi", "croffle", "tteokbokki", "onigiri", "kimbap", "empanada", "arepa", "pierogi", "khachapuri", "baklava", "churro", "cannoli", "focaccia", "sourdough", "kombucha", "mezcal", "natural wine", "pistachio", "yuzu", "hojicha", "taro", "halo-halo", "bao", "dim sum", "hot pot", "soft serve"],
+    "generic_words": ["a", "an", "the", "and", "or", "of", "for", "to", "in", "on", "at", "with", "by", "from", "new", "best", "top", "good", "great", "nyc", "ny", "new york", "york", "city", "brooklyn", "queens", "manhattan", "bronx", "staten", "island", "this", "that", "these", "its", "his", "her", "their", "our", "your", "my", "first", "last", "open", "opens", "opening", "opened", "now", "soon", "coming", "closing", "closed", "local", "popular", "famous", "beloved", "iconic", "classic", "favorite", "favourite", "only", "one", "more", "most", "big", "little", "old", "is", "are", "was", "be", "it", "as", "how", "why", "what", "where", "who", "s", "full", "next", "neighborhood", "street", "avenue", "east", "west", "north", "south", "upper", "lower", "village", "side", "restaurant", "restaurants", "food", "dining"],
+    "stop_phrases": ["new york", "food hall", "happy hour", "the bar", "a bar", "coffee shop", "pizza shop"]
+  },
+  "cuisine_topics": {
+    "top_n": 14,
+    "exclude": ["Other", "Not Listed/Not Applicable", "American", "Bottled Beverages"],
+    "overrides": {
+      "Chinese": { "label": "Chinese", "news": "Chinese restaurant NYC", "wikipedia": "Chinese_cuisine" },
+      "Coffee/Tea": { "label": "Coffee & tea shops", "news": "coffee shop NYC opening", "wikipedia": "Coffeehouse" },
+      "Pizza": { "label": "Pizza", "news": "pizza NYC opening", "wikipedia": "Pizza" },
+      "Mexican": { "label": "Mexican", "news": "Mexican restaurant NYC", "wikipedia": "Mexican_cuisine" },
+      "Italian": { "label": "Italian", "news": "Italian restaurant NYC", "wikipedia": "Italian_cuisine" },
+      "Japanese": { "label": "Japanese", "news": "Japanese restaurant NYC", "wikipedia": "Japanese_cuisine" },
+      "Korean": { "label": "Korean", "news": "Korean restaurant NYC", "wikipedia": "Korean_cuisine" },
+      "Thai": { "label": "Thai", "news": "Thai restaurant NYC", "wikipedia": "Thai_cuisine" },
+      "Indian": { "label": "Indian", "news": "Indian restaurant NYC", "wikipedia": "Indian_cuisine" },
+      "Caribbean": { "label": "Caribbean", "news": "Caribbean restaurant NYC", "wikipedia": "Caribbean_cuisine" },
+      "Latin American": { "label": "Latin American", "news": "Latin American restaurant NYC", "wikipedia": "Latin_American_cuisine" },
+      "Mediterranean": { "label": "Mediterranean", "news": "Mediterranean restaurant NYC", "wikipedia": "Mediterranean_cuisine" },
+      "Middle Eastern": { "label": "Middle Eastern", "news": "Middle Eastern restaurant NYC", "wikipedia": "Middle_Eastern_cuisine" },
+      "Bakery Products/Desserts": { "label": "Bakeries & desserts", "news": "bakery NYC opening", "wikipedia": "Bakery" },
+      "Chicken": { "label": "Chicken shops", "news": "chicken restaurant NYC opening", "wikipedia": "Fried_chicken" },
+      "Hamburgers": { "label": "Burgers", "news": "burger NYC opening", "wikipedia": "Hamburger" },
+      "Sandwiches": { "label": "Sandwiches", "news": "sandwich shop NYC", "wikipedia": "Sandwich" },
+      "Donuts": { "label": "Donuts", "news": "donut shop NYC", "wikipedia": "Doughnut" },
+      "Juice, Smoothies, Fruit Salads": { "label": "Juice & smoothies", "news": "juice bar NYC", "wikipedia": "Smoothie" },
+      "Frozen Desserts": { "label": "Frozen desserts", "news": "ice cream shop NYC", "wikipedia": "Ice_cream" },
+      "Spanish": { "label": "Spanish", "news": "Spanish restaurant NYC", "wikipedia": "Spanish_cuisine" },
+      "Asian/Asian Fusion": { "label": "Asian fusion", "news": "Asian fusion restaurant NYC", "wikipedia": "Asian_cuisine" },
+      "Bagels/Pretzels": { "label": "Bagels", "news": "bagel shop NYC", "wikipedia": "Bagel" },
+      "Salads": { "label": "Salads", "news": "salad chain NYC", "wikipedia": "Salad" },
+      "Vegan": { "label": "Vegan", "news": "vegan restaurant NYC", "wikipedia": "Veganism" },
+      "French": { "label": "French", "news": "French restaurant NYC", "wikipedia": "French_cuisine" },
+      "Seafood": { "label": "Seafood", "news": "seafood restaurant NYC", "wikipedia": "Seafood" },
+      "Jewish/Kosher": { "label": "Kosher", "news": "kosher restaurant NYC", "wikipedia": "Kosher_foods" },
+      "Tex-Mex": { "label": "Tex-Mex", "news": "Tex-Mex NYC", "wikipedia": "Tex-Mex" },
+      "Peruvian": { "label": "Peruvian", "news": "Peruvian restaurant NYC", "wikipedia": "Peruvian_cuisine" },
+      "Halal": { "label": "Halal", "news": "halal food NYC", "wikipedia": "Halal" },
+      "Vietnamese/Cambodian/Malaysia": { "label": "Southeast Asian", "news": "Vietnamese restaurant NYC", "wikipedia": "Vietnamese_cuisine" },
+      "Greek": { "label": "Greek", "news": "Greek restaurant NYC", "wikipedia": "Greek_cuisine" },
+      "Soul Food": { "label": "Soul food", "news": "soul food NYC", "wikipedia": "Soul_food" },
+      "Steakhouse": { "label": "Steakhouses", "news": "steakhouse NYC opening", "wikipedia": "Steakhouse" }
+    }
+  },
+  "concept_topics": [
+    {
+      "id": "matcha_cafe",
+      "label": "Matcha cafés",
+      "rules": [{ "name_any": ["matcha"] }],
+      "news": "matcha cafe NYC",
+      "wikipedia": "Matcha"
+    },
+    {
+      "id": "bubble_tea",
+      "label": "Bubble tea",
+      "rules": [{ "name_any": ["boba", "bubble tea", "milk tea", "chatime", "gong cha", "tiger sugar", "kung fu tea", "coco fresh"] }],
+      "news": "bubble tea NYC",
+      "wikipedia": "Bubble_tea"
+    },
+    {
+      "id": "omakase",
+      "label": "Omakase & sushi bars",
+      "rules": [{ "name_any": ["omakase", "sushi"] }],
+      "news": "omakase NYC",
+      "wikipedia": "Omakase"
+    },
+    {
+      "id": "korean_fried_chicken",
+      "label": "Korean fried chicken",
+      "rules": [
+        { "cuisines": ["Korean"], "name_any": ["chicken"] },
+        { "name_any": ["bonchon", "bb.q chicken", "bbq chicken", "pelicana", "kyochon", "coqodaq", "cheogajip"] }
+      ],
+      "news": "Korean fried chicken NYC",
+      "wikipedia": "Korean_fried_chicken"
+    },
+    {
+      "id": "birria_tacos",
+      "label": "Birria & taquerias",
+      "rules": [{ "name_any": ["birria", "taqueria", "tacos"] }],
+      "news": "birria tacos NYC",
+      "wikipedia": "Birria"
+    },
+    {
+      "id": "hot_pot",
+      "label": "Hot pot",
+      "rules": [{ "name_any": ["hot pot", "hotpot", "shabu", "haidilao"] }],
+      "news": "hot pot restaurant NYC",
+      "wikipedia": "Hot_pot"
+    },
+    {
+      "id": "ramen",
+      "label": "Ramen",
+      "rules": [{ "name_any": ["ramen"] }],
+      "news": "ramen NYC opening",
+      "wikipedia": "Ramen"
+    },
+    {
+      "id": "smash_burger",
+      "label": "Smash burgers",
+      "rules": [{ "name_any": ["smash"] }],
+      "news": "smash burger NYC",
+      "wikipedia": "Smash_burger"
+    },
+    {
+      "id": "dumplings",
+      "label": "Dumplings",
+      "rules": [{ "name_any": ["dumpling", "xiao long bao", "soup dumpling"] }],
+      "news": "dumpling restaurant NYC",
+      "wikipedia": "Dumpling"
+    },
+    {
+      "id": "natural_wine_bar",
+      "label": "Wine bars",
+      "rules": [{ "name_any": ["wine bar", "vino", "enoteca"] }],
+      "news": "wine bar NYC opening",
+      "wikipedia": "Wine_bar"
+    }
+  ],
+  "policy_exclude": {
+    "_why": "Federal Register keyword hits that are not about NYC restaurants: tribal liquor codes, WIC and school-meal programs, paperwork notices, federal-contractor wages.",
+    "agencies": ["Indian Affairs Bureau", "Food and Nutrition Service", "Food and Nutrition Administration"],
+    "title_patterns": ["Agency Information Collection Activities", "Federal Contracts", "Paperwork Reduction Act"]
+  },
+  "policy_theme_labels": {
+    "food_safety_inspection": "Food safety & letter grades",
+    "outdoor_dining_sidewalk": "Outdoor dining",
+    "delivery_and_apps": "Delivery apps",
+    "pricing_fees_disclosure": "Fees, surcharges & menu labeling",
+    "labor_and_wages": "Wages & tips",
+    "licensing_permits": "Licenses & permits",
+    "sanitation_waste_packaging": "Waste, compost & packaging",
+    "alcohol": "Alcohol",
+    "fire_and_building_safety": "Fire & building safety",
+    "nutrition_and_allergen": "Nutrition & allergens"
+  }
+}

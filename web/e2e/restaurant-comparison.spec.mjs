@@ -383,7 +383,7 @@ test("completes the explainable inspection risk workflow", async ({ page }) => {
   await expect(page.getByRole("heading", { name: "Inspection risk profile" })).toBeVisible();
   await expect(page.locator("#risk-score-ring")).toHaveAttribute("aria-label", "Risk score 48 out of 100");
   await expect(page.getByText("Watch band", { exact: true })).toBeVisible();
-  await expect(page.getByText("High evidence confidence", { exact: true })).toBeVisible();
+  await expect(page.getByText("High evidence confidence", { exact: true })).toHaveCount(0);
   await expect(page.getByRole("heading", { name: "Recent routine inspection average" })).toBeVisible();
   await expect(page.locator("#risk-verdict")).toContainText("of restaurants in this band scored 28 or more");
   await expect(page.getByText("Main driver", { exact: true }).first()).toBeVisible();

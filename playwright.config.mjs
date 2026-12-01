@@ -13,12 +13,21 @@ export default defineConfig({
     trace: "retain-on-failure",
     video: "retain-on-failure",
   },
-  webServer: {
-    command: "npm run serve:web",
-    url: "http://127.0.0.1:4173",
-    reuseExistingServer: !process.env.CI,
-    timeout: 15_000,
-  },
+  webServer: [
+    {
+      command: "npm run serve:web",
+      url: "http://127.0.0.1:4173",
+      reuseExistingServer: !process.env.CI,
+      timeout: 15_000,
+    },
+    {
+      // The built unified site (portal + every tool), as it is published.
+      command: "python3 -m http.server 4174 --bind 127.0.0.1 --directory sites/market-trend-dashboard/dist",
+      url: "http://127.0.0.1:4174/index.html",
+      reuseExistingServer: !process.env.CI,
+      timeout: 15_000,
+    },
+  ],
   projects: [
     {
       name: "desktop-chromium",

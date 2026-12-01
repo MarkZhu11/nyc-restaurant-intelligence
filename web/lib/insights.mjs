@@ -17,7 +17,7 @@ const BAND_SENTENCES = {
   watch: "Mostly routine findings, with a few signals worth watching.",
   elevated: "Inspection results have been weaker than typical.",
   high: "Recent inspections point to persistent problems.",
-  insufficient_evidence: "There is not enough inspection history to place this restaurant in a band.",
+  insufficient_evidence: "Fewer than two scored inspections, so no band yet.",
   unavailable: "No scored inspection is available yet.",
 };
 

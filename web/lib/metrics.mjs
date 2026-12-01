@@ -38,7 +38,7 @@ export function formatDays(value) {
 
 export function formatOutdoorStatus(value) {
   if (value === "confirmed") return "Confirmed match";
-  if (value === "needs_review") return "Match under review";
+  if (value === "needs_review") return "Possible match";
   return "No accepted match";
 }
 

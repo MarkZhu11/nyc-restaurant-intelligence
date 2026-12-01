@@ -53,10 +53,10 @@ export function formatDistance(meters) {
 // Green follows the accent (more is the "good"/opportunity direction);
 // rust is used where more means more inspection risk.
 export const RAMPS = Object.freeze({
-  green: ["#e4efe9", "#b6d8c6", "#7fb79c", "#3f8a6a", "#0f5b45"],
+  green: ["#e8ebfb", "#c3cbf5", "#8e9ce6", "#5d6fd6", "#4253c9"],
   rust: ["#f9e6d6", "#f0c3a0", "#e0915f", "#bf5f2a", "#86340f"],
 });
-export const NO_DATA_FILL = "#eeeee8";
+export const NO_DATA_FILL = "#eef1f7";
 
 function finiteValues(values) {
   return values.map(Number).filter((value) => Number.isFinite(value)).sort((a, b) => a - b);
@@ -125,13 +125,13 @@ export function buildChoroplethScale(values, { ramp = RAMPS.green, classes = 5, 
 
 // Pin colours reuse the status tokens of the design system (styles.css :root).
 export const TONE_COLORS = Object.freeze({
-  positive: "#276f45",
-  watch: "#8a5f00",
-  warning: "#a94d17",
-  negative: "#a3302a",
-  neutral: "#66706b",
+  positive: "#1f7a52",
+  watch: "#8a5d0e",
+  warning: "#b4541a",
+  negative: "#b93a34",
+  neutral: "#5b6679",
 });
-export const SERIES_COLORS = Object.freeze(["#0f6b50", "#b36212", "#315d79", "#8a4d79"]);
+export const SERIES_COLORS = Object.freeze(["#4253c9", "#e07a2e", "#1f8a8a", "#8a4d79"]);
 
 // ---------------------------------------------------------------------------
 // Static SVG locator (used by the printable report, where map tiles do not

@@ -6,7 +6,7 @@ import {
   formatOutdoorStatus,
   formatPercent,
 } from "./lib/metrics.mjs";
-import { formatEvidenceConfidence, formatRiskBand, formatRiskObserved } from "./lib/risk.mjs";
+import { formatRiskBand, formatRiskObserved } from "./lib/risk.mjs";
 import {
   buildCompetitorSummary,
   buildHealthSummary,
@@ -424,7 +424,7 @@ export function initReportGenerator({ functionUrl, requestJson, createElement })
       { label: "Latest grade", value: restaurant.latest_grade || "—", note: formatDate(restaurant.latest_inspection_date) },
       { label: "Latest scored inspection", value: formatNumber(restaurant.latest_scored_score ?? restaurant.latest_score, { integer: true }), note: "Lower is better" },
       { label: "Recent routine average", value: formatNumber(restaurant.recent_routine_mean_score), note: "Up to three routine inspections" },
-      { label: "Risk profile", value: risk.risk_score === null ? "—" : `${risk.risk_score} / 100`, note: `${formatRiskBand(risk.risk_band)} · ${formatEvidenceConfidence(risk.evidence_confidence)} confidence` },
+      { label: "Risk profile", value: risk.risk_score === null ? "—" : `${risk.risk_score} / 100`, note: formatRiskBand(risk.risk_band) },
       { label: "Critical event rate", value: formatPercent(restaurant.critical_inspection_rate), note: `${restaurant.critical_inspection_count ?? "—"} of ${restaurant.inspection_count ?? "—"} events` },
       { label: "Since inspection", value: formatDays(restaurant.days_since_last_inspection), note: "From source data date" },
       { label: "Repeated codes", value: formatNumber(restaurant.repeated_violation_code_count, { integer: true }), note: "Seen in at least two events" },

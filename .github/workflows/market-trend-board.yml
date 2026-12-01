@@ -1,0 +1,72 @@
+name: Market trend board
+
+# Refreshes the Market Trends page from free public sources only (DOHMH, Google News RSS,
+# Wikipedia page views, NYC food media RSS, NYS taxable sales and liquor licenses, City Record,
+# Federal Register). The Discover tab's weekly summary is written by a free GitHub Models model
+# through this workflow's own token (models: read); no other secret is needed. The result is a
+# static JSON file committed with the site.
+on:
+  workflow_dispatch:
+  schedule:
+    # Daily 11:00 UTC (06:00 ET in winter) so "this week" on the Discover tab stays current.
+    - cron: "0 11 * * *"
+  push:
+    branches: ["claude/market-trend-board"]
+    paths:
+      - ".github/workflows/market-trend-board.yml"
+      - "src/market_trend_board.py"
+      - "src/market_discovery.py"
+      - "config/market_trend_topics.json"
+
+concurrency:
+  group: market-trend-board
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+  models: read
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: python -m pip install -r requirements-lock.txt pytest
+      - name: Fetch free sources and build the board
+        env:
+          NYC_COUNCIL_LEGISTAR_TOKEN: ${{ secrets.NYC_COUNCIL_LEGISTAR_TOKEN }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          # Optional: any OpenAI-compatible endpoint instead of GitHub Models.
+          LLM_BASE_URL: ${{ vars.LLM_BASE_URL }}
+          LLM_MODEL: ${{ vars.LLM_MODEL }}
+          LLM_API_KEY: ${{ secrets.LLM_API_KEY }}
+        run: python -m src.market_trend_board --extract
+      - name: Board contract tests
+        run: python -m pytest tests/test_market_trend_board.py tests/test_market_discovery.py -q
+      - name: Rebuild the static site
+        run: python -m src.build_trend_dashboard
+      - name: Commit the refreshed board
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add reports/market_trend_board.json sites/market-trend-dashboard/dist
+          if git diff --cached --quiet; then
+            echo "Board unchanged"
+            exit 0
+          fi
+          git commit -m "Refresh market trend board ($(date -u +%F))"
+          git push origin "HEAD:${GITHUB_REF_NAME}"
+      - name: Keep the raw source bundle
+        uses: actions/upload-artifact@v6
+        with:
+          name: market-trend-board-${{ github.run_id }}
+          path: |
+            data/market_board/raw
+            data/public_context/raw
+            reports/market_trend_board.json
+          retention-days: 30
