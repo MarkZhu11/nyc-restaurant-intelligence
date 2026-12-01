@@ -5,14 +5,14 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta
       name="description"
-      content="Evidence-backed NYC restaurant market context with supply, attention, menu, and demand shown separately."
+      content="Which NYC cuisines and restaurant concepts are heating up or cooling down, judged from free public data, plus a summary of restaurant policy keywords."
     />
     <title>Market Trends · Restaurant Intelligence</title>
     <link rel="stylesheet" href="./styles.css" />
     <link rel="stylesheet" href="../restaurant/viz.css" />
   </head>
   <body>
-    <a class="skip-link" href="#workspace">Skip to market intelligence workspace</a>
+    <a class="skip-link" href="#workspace">Skip to market trends</a>
     <header class="appbar">
       <a class="brand" href="../../index.html" aria-label="Restaurant Intelligence home">
         <span class="brand-mark" aria-hidden="true">RI</span>
@@ -29,164 +29,128 @@
         <a class="tool-tab" href="../assistant/index.html"><span class="tool-tab-index" aria-hidden="true">AI</span> Analytics assistant</a>
       </nav>
       <span class="lang-slot" data-lang-switch></span>
-      <div class="live-indicator" id="live-indicator"><span aria-hidden="true"></span> Connecting</div>
     </header>
 
-    <section class="catalog-band" aria-labelledby="workspace-heading">
-      <div class="catalog-inner">
-        <div>
-          <p class="eyebrow">04 · Market trends · Discovery + monitoring</p>
-          <h1 id="workspace-heading">Which market signals deserve a closer look this week?</h1>
-          <p class="catalog-intro">General NYC restaurant feeds surface candidates first. Human-reviewed topics then move into cross-week monitoring. Attention, supply, menu, and demand are always stated separately.</p>
-        </div>
-        <div>
-          <nav id="workspace-tabs" class="workspace-tabs" aria-label="Market trend workspace">
-            <button type="button" class="workspace-tab selected" data-view="discover">Discover</button>
-            <button type="button" class="workspace-tab" data-view="watchlist">Watchlist</button>
-            <button type="button" class="workspace-tab" data-view="validated">Validated trends</button>
-            <button type="button" class="workspace-tab" data-view="monitored">Monitored topics</button>
-          </nav>
-          <p id="workspace-source" class="workspace-source">Connecting to the evidence APIs…</p>
-        </div>
+    <section class="page-head" aria-labelledby="page-heading">
+      <div class="page-inner">
+        <p class="eyebrow">04 · Market trends</p>
+        <h1 id="page-heading">Which cuisines and concepts are heating up in NYC?</h1>
+        <p class="intro">
+          Every topic is judged by three free public signals: new restaurant openings, news coverage
+          and public interest. Each signal is compared with its own earlier period, and the rules
+          are listed at the bottom of the page so you can check every call.
+        </p>
+        <p class="as-of" id="as-of">Loading the latest data…</p>
+        <nav class="jump-links" aria-label="Sections on this page">
+          <a href="#pulse-heading">Market pulse</a>
+          <a href="#topics-heading">Cuisine and concept trends</a>
+          <a href="#policy-heading">Policy keywords</a>
+          <a href="#sources-heading">Method and sources</a>
+        </nav>
       </div>
     </section>
 
-    <main id="workspace" class="page-shell" aria-live="polite">
-      <section id="discovery-workspace" class="discovery-workspace" aria-labelledby="discovery-heading">
-        <div class="discovery-heading">
-          <div>
-            <p id="view-kicker" class="eyebrow">This week's review queue</p>
-            <h2 id="discovery-heading">Candidates ranked for investigation</h2>
-            <p id="view-description">Discovery Score ranks what deserves review; it does not certify a market trend.</p>
+    <main id="workspace" class="page-inner" aria-live="polite">
+      <section class="block" aria-labelledby="pulse-heading">
+        <div class="block-head">
+          <p class="eyebrow">01</p>
+          <h2 id="pulse-heading">Market pulse</h2>
+          <p>How big is the NYC restaurant market, and is it adding places?</p>
+        </div>
+        <div id="pulse-grid" class="pulse-grid"></div>
+      </section>
+
+      <section class="block" aria-labelledby="topics-heading">
+        <div class="block-head">
+          <p class="eyebrow">02</p>
+          <h2 id="topics-heading">Cuisine and concept trends</h2>
+          <p>Select a row to see the numbers behind it, the newest places and the latest headlines.</p>
+        </div>
+        <div class="topic-toolbar">
+          <div class="segmented" role="group" aria-label="Filter by verdict">
+            <button type="button" class="seg is-on" data-verdict="all">All</button>
+            <button type="button" class="seg" data-verdict="rising">Rising</button>
+            <button type="button" class="seg" data-verdict="steady">Steady</button>
+            <button type="button" class="seg" data-verdict="cooling">Cooling</button>
           </div>
-          <div class="candidate-count"><strong id="candidate-count">0</strong><span>candidates</span></div>
-        </div>
-        <div id="candidate-grid" class="candidate-grid"></div>
-        <div id="candidate-empty" class="empty-state" hidden>
-          <h3>No candidate currently meets this view.</h3>
-          <p>The system preserves an empty result instead of lowering validation gates.</p>
-        </div>
-      </section>
-
-      <section id="monitoring-workspace" hidden>
-        <section class="monitoring-catalog" aria-labelledby="catalog-heading">
-          <div>
-            <p class="eyebrow">Known-topic monitoring</p>
-            <h2 id="catalog-heading">Promoted topics under weekly observation</h2>
-            <p>Choose a reviewed concept. Every card preserves scope, history, evidence, and missing demand data.</p>
+          <div class="segmented" role="group" aria-label="Filter by topic type">
+            <button type="button" class="seg is-on" data-kind="all">All topics</button>
+            <button type="button" class="seg" data-kind="cuisine">Cuisines</button>
+            <button type="button" class="seg" data-kind="concept">Concepts</button>
           </div>
-          <div id="trend-catalog" class="trend-catalog" role="list" aria-label="Tracked market trends"></div>
-        </section>
-
-      <div id="brief">
-      <section class="hero" aria-labelledby="headline">
-        <div>
-          <p class="eyebrow">NYC restaurant decision brief</p>
-          <h1 id="headline">Loading validated Trend Card…</h1>
-          <p id="scope-line" class="scope-line"></p>
-          <p id="refresh-line" class="refresh-line"></p>
         </div>
-        <div class="readiness" id="readiness">
-          <span>Decision readiness</span>
-          <strong>Loading</strong>
-          <small>Business inference is gated by available evidence.</small>
-        </div>
-      </section>
-
-      <section class="decision-note" aria-labelledby="bottom-line-heading">
-        <div class="note-index">01</div>
-        <div>
-          <h2 id="bottom-line-heading">What this evidence can support</h2>
-          <p id="why-it-matters"></p>
-        </div>
-      </section>
-
-      <section aria-labelledby="signals-heading">
-        <div class="section-heading">
-          <div>
-            <p class="eyebrow">Separate the signals</p>
-            <h2 id="signals-heading">Supply is not demand</h2>
+        <div class="topic-table" role="table" aria-label="Trend verdict per topic">
+          <div class="topic-row topic-header" role="row">
+            <span role="columnheader">Topic</span>
+            <span role="columnheader">Verdict</span>
+            <span role="columnheader">New openings</span>
+            <span role="columnheader">News coverage</span>
+            <span role="columnheader">Public interest</span>
           </div>
-          <p>Each panel preserves its own geography, time window, and evidence limits.</p>
-        </div>
-        <div id="signal-grid" class="signal-grid"></div>
-      </section>
-
-      <section class="two-column signal-visuals" aria-label="Signal direction and geography">
-        <div class="panel">
-          <p class="eyebrow">Direction of each signal</p>
-          <h2>Change against its own baseline</h2>
-          <div id="signal-direction" class="signal-direction"></div>
-          <p class="viz-caption">Bars start at zero and are scaled to the largest measured change. "Not measured" stays empty: it is never drawn as zero.</p>
-        </div>
-        <div class="panel">
-          <p class="eyebrow">Geography</p>
-          <h2 id="geo-heading">Where this card applies</h2>
-          <div id="geo-locator" class="report-map trend-locator"></div>
-          <p id="geo-caption" class="viz-caption"></p>
+          <div id="topic-rows" role="rowgroup"></div>
         </div>
       </section>
 
-      <section class="history-panel" aria-labelledby="history-heading">
-        <div class="section-heading">
-          <div>
-            <p class="eyebrow">Immutable weekly history</p>
-            <h2 id="history-heading">Comparable runs accumulate here</h2>
+      <section class="block" aria-labelledby="policy-heading">
+        <div class="block-head">
+          <p class="eyebrow">03</p>
+          <h2 id="policy-heading">Policy keywords</h2>
+          <p>What NYC agencies and federal regulators published about restaurants in the last 12 months, grouped by theme.</p>
+        </div>
+        <p id="policy-summary" class="policy-summary"></p>
+        <div class="policy-layout">
+          <div class="panel">
+            <h3>Most frequent keywords</h3>
+            <div id="policy-terms" class="term-bars"></div>
           </div>
-          <p id="history-note">A single week is evidence collection, not a trend.</p>
+          <div id="policy-themes" class="theme-grid"></div>
         </div>
-        <div id="history-chart" class="history-chart"></div>
+        <p class="footnote">Keyword counts, not legal advice. Open the document for the actual rule text.</p>
       </section>
 
-      <section class="confidence-panel" aria-labelledby="confidence-heading">
-        <div>
-          <p class="eyebrow">Confidence decomposition</p>
-          <h2 id="confidence-heading">Strong data can still support a weak business inference</h2>
+      <section class="block" aria-labelledby="sources-heading">
+        <div class="block-head">
+          <p class="eyebrow">04</p>
+          <h2 id="sources-heading">Method and sources</h2>
+          <p>How each verdict is calculated and where every number comes from.</p>
         </div>
-        <div id="confidence-grid" class="confidence-grid"></div>
-      </section>
-
-      <section class="two-column">
-        <div class="panel actions-panel">
-          <p class="eyebrow">Next investigation</p>
-          <h2>What to validate before acting</h2>
-          <ol id="actions"></ol>
-        </div>
-        <div class="panel limitations-panel">
-          <p class="eyebrow">Guardrails</p>
-          <h2>What this card does not claim</h2>
-          <ul id="limitations"></ul>
-        </div>
-      </section>
-
-      <section class="evidence-section" aria-labelledby="evidence-heading">
-        <div class="section-heading">
-          <div>
-            <p class="eyebrow">Traceable evidence</p>
-            <h2 id="evidence-heading">Open the source behind every signal</h2>
+        <div class="method-grid">
+          <div class="panel">
+            <h3>Rules for each signal</h3>
+            <div id="rules-table"></div>
+            <p class="footnote">
+              Rising: more signals up than down. Cooling: more signals down than up. Otherwise steady.
+              A dash means the signal had too few records (fewer than the minimum shown) and is left
+              out of the verdict.
+            </p>
           </div>
-          <p id="evidence-count"></p>
+          <div class="panel">
+            <h3>Why these signals</h3>
+            <ul class="plain-list">
+              <li>New openings use the share of all new NYC restaurants, so a citywide boom or slowdown does not make every topic look like a trend.</li>
+              <li>The city file keeps only restaurants that are still open. Comparing shares removes that bias because it affects every topic alike.</li>
+              <li>Public interest uses Wikipedia page views, compared with the same months a year earlier so seasons cancel out. It is worldwide, not NYC only.</li>
+              <li>No paid data is used. Wikipedia page views stand in for search trends.</li>
+            </ul>
+          </div>
         </div>
-        <div id="evidence-list" class="evidence-list"></div>
-      </section>
-      </div>
+        <div id="sources-table" class="sources-table"></div>
       </section>
     </main>
 
     <footer>
-      <span>NYC Restaurant Intelligence and Business Analytics Platform</span>
-      <span id="card-meta"></span>
+      <span>NYC Restaurant Intelligence</span>
+      <span id="footer-meta"></span>
       <a href="../../about.html">About, method and disclaimer</a>
     </footer>
 
     <template id="error-template">
       <section class="error-card" role="alert">
-        <h1>Trend Card unavailable</h1>
-        <p>The validated evidence artifact could not be loaded. No fallback conclusion was generated.</p>
+        <h2>Market trends could not be loaded</h2>
+        <p>The data file did not load. Refresh the page, or try again later.</p>
       </section>
     </template>
-    <script src="./runtime-config.js"></script>
-    <script src="./app.js" defer></script>
+    <script type="module" src="./app.js"></script>
     <script type="module" src="../restaurant/lib/i18n-boot.mjs"></script>
   </body>
 </html>
