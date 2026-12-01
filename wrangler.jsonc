@@ -1,0 +1,11 @@
+// Cloudflare Workers static site. Workers Builds runs `npx wrangler deploy`, which publishes
+// the unified site that `python -m src.build_trend_dashboard` builds and commits. No build step.
+{
+  "name": "nyc-restaurant-intelligence",
+  "compatibility_date": "2026-10-01",
+  "assets": {
+    "directory": "./sites/market-trend-dashboard/dist"
+  },
+  // Branch builds run `npx wrangler preview`, which needs this block (it can stay empty).
+  "previews": {}
+}

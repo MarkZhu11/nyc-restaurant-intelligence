@@ -23,6 +23,18 @@ Cloudflare Pages 直接读取这个目录，不需要在 Cloudflare 上安装 Py
    - Build output directory：`sites/market-trend-dashboard/dist`
 4. 点 **Save and Deploy**。一两分钟后网站就在 `https://<name>.pages.dev` 上线。
 
+## 如果建成了 Worker（网址是 `*.workers.dev`）
+
+Cloudflare 现在默认把 "Import a repository" 建成 Worker，而不是 Pages。这也可以，仓库根目录的
+`wrangler.jsonc` 已经指定发布 `sites/market-trend-dashboard/dist`：
+
+- Worker 名称要和 `wrangler.jsonc` 里的 `name` 一致：`nyc-restaurant-intelligence`。
+- **Settings → Build**：Build command 留空（或删掉 `npm run build:web` 之类），
+  Deploy command 用默认的 `npx wrangler deploy`。
+- 没有 `wrangler.jsonc` 时，Cloudflare 会自己猜目录，结果只发布了旧的单工具页面，
+  其他页面都是 404。
+- `.html` 地址会被 307 跳转到不带后缀的地址（例如 `/about.html` → `/about`），页面照常打开。
+
 ## 之后怎么更新
 
 - `main` 分支每次有新提交，Cloudflare 自动重新发布。

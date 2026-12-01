@@ -1,0 +1,39 @@
+name: Live site smoke test
+
+# Opens every page of the published site on desktop and phone width.
+on:
+  workflow_dispatch:
+    inputs:
+      site_url:
+        description: Published address, e.g. https://name.workers.dev
+        required: false
+  schedule:
+    - cron: "30 12 * * *"
+
+permissions:
+  contents: read
+
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      SITE_URL: ${{ inputs.site_url || vars.SITE_URL || 'https://nyc-restaurant-intelligence.yz11501.workers.dev' }}
+    steps:
+      - name: Show what each address returns
+        run: |
+          for path in / /index.html /about.html /tools/market-trends/index.html /tools/restaurant/index.html \
+            /tools/market-trends/data/market_trend_board.json /sites/market-trend-dashboard/dist/index.html \
+            /web/index.html /README.md; do
+            curl -s -o page.txt -w "%{http_code} %{url_effective} " "$SITE_URL$path"
+            grep -o "<title>[^<]*</title>" page.txt | head -1 || true
+            echo
+          done
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: "22"
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: npx playwright test -c playwright.live.config.mjs
