@@ -29,12 +29,14 @@ from collections import defaultdict
 from datetime import UTC, date, datetime, timedelta
 from email.utils import parsedate_to_datetime
 from typing import Any
-from urllib.parse import urljoin
+from urllib.parse import urljoin, urlparse
 
 import requests
 
 GITHUB_MODELS_URL = "https://models.github.ai/inference/chat/completions"
 DEFAULT_MODEL = "openai/gpt-4.1-mini"
+# Older GitHub Models address; it takes the same GITHUB_TOKEN and is tried when the first fails.
+GITHUB_MODELS_FALLBACK = ("https://models.inference.ai.azure.com/chat/completions", "gpt-4o-mini")
 ATOM = "{http://www.w3.org/2005/Atom}"
 TOKEN = re.compile(r"[a-z0-9][a-z0-9'’-]*")
 
@@ -387,12 +389,17 @@ def llm_settings() -> dict[str, str] | None:
         return None
     base = os.getenv("LLM_BASE_URL", "").rstrip("/")
     url = f"{base}/chat/completions" if base else GITHUB_MODELS_URL
+    fallbacks = []
+    if not base:
+        fallback_url, fallback_model = GITHUB_MODELS_FALLBACK
+        fallbacks.append({"url": fallback_url, "model": fallback_model})
     return {
         "url": url,
         "key": key,
         "model": os.getenv("LLM_MODEL") or DEFAULT_MODEL,
         "provider": "GitHub Models" if not base else base.split("/")[2],
         "provider_url": "https://github.com/marketplace/models" if not base else base,
+        "fallbacks": fallbacks,
     }
 
 
@@ -501,17 +508,25 @@ def call_llm(prompt: str, settings: dict[str, str], session: requests.Session) -
     try:
         content = response.json()["choices"][0]["message"]["content"]
     except ValueError as exc:
-        raise LlmResponseError(response.status_code, response.text[:300]) from exc
+        raise LlmResponseError(response, url) from exc
     return parse_json_reply(content)
 
 
 class LlmResponseError(ValueError):
     """The endpoint answered, but not with the expected chat-completion JSON."""
 
-    def __init__(self, status: int, body: str) -> None:
-        super().__init__(f"HTTP {status}: {body}")
-        self.status = status
-        self.body = body
+    def __init__(self, response: Any, url: str) -> None:
+        self.status = response.status_code
+        self.body = response.text[:300]
+        headers = getattr(response, "headers", {}) or {}
+        # Response metadata only, to tell a proxy or health page from the model service.
+        self.meta = {
+            "host": urlparse(url).netloc,
+            "content_type": headers.get("Content-Type"),
+            "server": headers.get("Server"),
+            "request_id": headers.get("x-github-request-id") or headers.get("x-request-id"),
+        }
+        super().__init__(f"HTTP {self.status}: {self.body}")
 
 
 def parse_json_reply(content: str) -> Any:
@@ -520,7 +535,7 @@ def parse_json_reply(content: str) -> Any:
     text = (content or "").strip()
     start, end = text.find("{"), text.rfind("}")
     if start < 0 or end <= start:
-        raise LlmResponseError(200, text[:300])
+        raise ValueError(f"model reply has no JSON object: {text[:200]!r}")
     return json.loads(text[start : end + 1])
 
 
@@ -537,24 +552,18 @@ def ai_summary(
     if model is None:
         return {"status": "not_configured"}
     prompt = build_prompt(documents, candidates, as_of, int(settings["ai_headline_limit"]))
-    try:
-        payload = call_llm(prompt, model, session)
-    except (requests.RequestException, ValueError, KeyError, IndexError) as exc:
-        response = getattr(exc, "response", None)
-        detail = {
-            "status": "failed",
-            "model": model["model"],
-            "provider": model["provider"],
-            "error": type(exc).__name__,
-        }
-        if response is not None:
-            # Status and the start of the body only; the request (with the key) is never stored.
-            detail.update(http_status=response.status_code, body=response.text[:300])
-        elif isinstance(exc, LlmResponseError):
-            detail.update(http_status=exc.status, body=exc.body)
-        else:
-            detail.update(message=str(exc)[:300])
-        print(f"AI summary skipped: {json.dumps(detail)}")
+    attempts = [model] + [{**model, **extra} for extra in model.get("fallbacks", [])]
+    payload, detail = None, {}
+    for attempt in attempts:
+        try:
+            payload = call_llm(prompt, attempt, session)
+        except (requests.RequestException, ValueError, KeyError, IndexError) as exc:
+            detail = _failure_detail(exc, attempt)
+            print(f"AI summary skipped: {json.dumps(detail)}")
+            continue
+        model = attempt
+        break
+    if payload is None:
         return detail
     checked = validate_ai(payload, documents)
     if checked is None:
@@ -568,6 +577,26 @@ def ai_summary(
         "generated_at_utc": datetime.now(UTC).isoformat(timespec="seconds"),
         **checked,
     }
+
+
+def _failure_detail(exc: Exception, model: dict[str, Any]) -> dict[str, Any]:
+    """Status and the start of the body only; the request (with the key) is never stored."""
+
+    detail = {
+        "status": "failed",
+        "model": model["model"],
+        "provider": model["provider"],
+        "host": urlparse(model["url"]).netloc,
+        "error": type(exc).__name__,
+    }
+    response = getattr(exc, "response", None)
+    if isinstance(exc, LlmResponseError):
+        detail.update(http_status=exc.status, body=exc.body, **exc.meta)
+    elif response is not None:
+        detail.update(http_status=response.status_code, body=response.text[:300])
+    else:
+        detail.update(message=str(exc)[:300])
+    return detail
 
 
 def template_summary(rows: list[dict[str, Any]]) -> dict[str, str]:

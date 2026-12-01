@@ -31,6 +31,8 @@
 | 19 · Final summary | 完成 | Mentor 总结 PDF、mentor 问题清单与主架构图（见 `reports/` 与 `docs/architecture/`） |
 | 20 · Neighborhood Opportunity v1 | 供给侧 MVP | 197 个居住型 NTA 可调权重排名、相似社区菜系缺口、新开店回测、Supabase 发布与门户 06 页面，见 [docs/neighborhood_opportunity.md](docs/neighborhood_opportunity.md) |
 | 21 · Public Context & Policy | Pipeline + 测试 | SLA 酒牌、NYS 餐饮应税销售、City Record 规则公告、Federal Register、NYC Council Legistar（需 token） |
+| 22 · Market Trends on free data | 完成 | Discover（近 2 周新闻发现新话题 + AI 本周总结）、Watchlist（新开店 / 新闻 / Wikipedia 三信号判断升温或降温）、政策关键词；每天由 GitHub Actions 刷新，不写 Supabase，见 [docs/market_trends_free_sources.md](docs/market_trends_free_sources.md) |
+| 23 · UI cleanup + hosting | 完成 | 去掉“证据不足 / 待审核”类标签、户外餐饮申请前检查清单、Hudson Dusk 配色、Cloudflare Pages 部署说明见 [docs/deploy_cloudflare_pages.md](docs/deploy_cloudflare_pages.md) |
 
 前三阶段检查结果见 [reports/stages_01_03_completion_report.md](reports/stages_01_03_completion_report.md)。
 阶段 04 检查结果见 [reports/stage04_completion_report.md](reports/stage04_completion_report.md)。
@@ -117,7 +119,7 @@ Snapshot 的 Inspection candidate key；`CAMIS + INSPECTION DATE` 仍不被假�
 | Inspection Risk Analyzer | `tools/restaurant/?tool=risk` | Supabase Edge Function `risk` |
 | Customer Report Generator | `tools/restaurant/?tool=report` | Supabase Edge Function `profile` / `compare` |
 | Outdoor Dining Opportunity (v1) | `tools/restaurant/?tool=outdoor` | Supabase Edge Function `outdoor` / `outdoor_candidates`；见 [docs/outdoor_dining_opportunity.md](docs/outdoor_dining_opportunity.md) |
-| Market Trend Explorer | `tools/market-trends/` | read-only views，失败时显式使用 validated snapshots |
+| Market Trends | `tools/market-trends/` | 静态文件 `data/market_trend_board.json`（每天由 `market-trend-board.yml` 生成）；规则与来源见 `method.html` |
 | Neighborhood Opportunity | `tools/neighborhood/` | `neighborhood_opportunity_latest_api`，失败时使用 validated snapshot |
 
 构建并在本地运行完整站点：
