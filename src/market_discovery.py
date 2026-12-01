@@ -268,7 +268,8 @@ def _openings_with(phrase: str, openings: list[dict[str, Any]], as_of: date, wee
     return sum(
         1
         for row in openings
-        if row["opened"] >= start and pattern.search((row["dba"] or "").lower())
+        if row["opened"] >= start
+        and pattern.search((row.get("name") or row.get("dba") or "").lower())
     )
 
 

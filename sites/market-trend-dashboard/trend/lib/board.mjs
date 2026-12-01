@@ -64,10 +64,33 @@ export function signalDetail(key, signal) {
   if (!signal) return "Not tracked for this topic";
   let text = "";
   if (key === "supply") text = `${signal.recent_count} new places vs ${signal.prior_count} a year before`;
-  if (key === "news") text = `${signal.recent_count}${signal.capped ? "+" : ""} articles vs ${signal.prior_count} in the 6 weeks before`;
+  if (key === "news") {
+    const weeks = Math.round((signal.window_days ?? 42) / 7);
+    text = `${signal.recent_count}${signal.capped ? "+" : ""} articles vs ${signal.prior_count} in the ${weeks} weeks before`;
+    if (signal.week_count != null) text += `; ${signal.week_count} this week`;
+  }
   if (key === "interest") text = `${Math.round(signal.recent_views / 1000)}k views vs ${Math.round(signal.prior_views / 1000)}k a year earlier`;
-  if (text && signal.board_baseline != null) text += `; typical topic ${changeLabel(signal.board_baseline)}`;
   return text;
+}
+
+// Discover tab -------------------------------------------------------------
+
+export const DISCOVERY_LABEL = { new: "New", growing: "Growing", ongoing: "Ongoing" };
+
+// "+120% share of headlines vs the 4 weeks before", or that it was not seen before.
+export function discoveryChange(row) {
+  if (!row.articles_baseline) return "Not in the 4 weeks before";
+  if (row.growth == null) return "";
+  return `${changeLabel(row.growth)} share of headlines vs the 4 weeks before`;
+}
+
+export function discoveryCounts(row) {
+  const publishers = row.publishers?.length ?? 0;
+  return `${row.articles_2w} articles in 2 weeks · ${row.articles_week} this week · ${publishers} ${publishers === 1 ? "publisher" : "publishers"}`;
+}
+
+export function filterDiscovery(rows, status = "all") {
+  return (rows || []).filter((row) => status === "all" || row.status === status);
 }
 
 // "1 up · 0 down", plus which way a steady topic leans when one source has moved.

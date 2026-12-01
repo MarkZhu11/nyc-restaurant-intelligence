@@ -63,16 +63,16 @@ test("safeLink only allows web links", () => {
 test("the Market Trends page carries none of the removed review labels", () => {
   const html = readFileSync(new URL("../../sites/market-trend-dashboard/trend/index.html", import.meta.url), "utf8");
   const script = readFileSync(new URL("../../sites/market-trend-dashboard/trend/app.js", import.meta.url), "utf8");
-  for (const banned of ["Human review", "Insufficient evidence", "Discovery score", "Watchlist", "Decision readiness"]) {
+  for (const banned of ["Human review", "Insufficient evidence", "Discovery score", "Decision readiness", "needs_review"]) {
     assert.ok(!html.includes(banned), `index.html still contains ${banned}`);
     assert.ok(!script.includes(banned), `app.js still contains ${banned}`);
   }
 });
 
-test("signalDetail spells out the typical-topic baseline when one is used", () => {
+test("signalDetail shows the real-time window and this week's count", () => {
   assert.equal(
-    board.signalDetail("news", { recent_count: 51, prior_count: 10, capped: false, board_baseline: 1.41 }),
-    "51 articles vs 10 in the 6 weeks before; typical topic +41%",
+    board.signalDetail("news", { recent_count: 21, prior_count: 10, capped: false, window_days: 14, week_count: 12 }),
+    "21 articles vs 10 in the 2 weeks before; 12 this week",
   );
   assert.equal(board.signalDetail("supply", { recent_count: 3, prior_count: 4 }), "3 new places vs 4 a year before");
   assert.equal(board.signalDetail("interest", null), "Not tracked for this topic");
@@ -82,4 +82,12 @@ test("verdictNote shows which way a steady topic leans", () => {
   assert.equal(board.verdictNote({ verdict: "steady", signals_up: 1, signals_down: 0 }), "1 up · 0 down · leaning up");
   assert.equal(board.verdictNote({ verdict: "steady", signals_up: 1, signals_down: 1 }), "1 up · 1 down");
   assert.equal(board.verdictNote({ verdict: "rising", signals_up: 2, signals_down: 0 }), "2 up · 0 down");
+});
+
+test("discovery labels say what changed in plain words", () => {
+  const row = { articles_2w: 5, articles_week: 3, articles_baseline: 2, growth: 2.2, publishers: ["Eater NY", "Gothamist"], status: "growing" };
+  assert.equal(board.discoveryCounts(row), "5 articles in 2 weeks · 3 this week · 2 publishers");
+  assert.equal(board.discoveryChange(row), "+120% share of headlines vs the 4 weeks before");
+  assert.equal(board.discoveryChange({ ...row, articles_baseline: 0, growth: null }), "Not in the 4 weeks before");
+  assert.deepEqual(board.filterDiscovery([row, { status: "new" }], "new"), [{ status: "new" }]);
 });

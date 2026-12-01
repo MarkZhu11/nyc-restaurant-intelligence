@@ -314,13 +314,51 @@ def test_build_board_end_to_end(tmp_path: Path) -> None:
     board_dir = _write_snapshot(
         tmp_path / "board",
         run_id,
-        {"dohmh_openings": rows, "news": news, "wikipedia": {}},
+        {
+            "dohmh_openings": rows,
+            "news": news,
+            "wikipedia": {},
+            "discovery": [
+                {
+                    "id": "eater_ny",
+                    "publisher": "Eater NY",
+                    "status": "loaded",
+                    "items": [
+                        {
+                            "title": "Matcha lines wrap around the block",
+                            "url": "https://e/1",
+                            "published_at": "2026-11-28T12:00:00+00:00",
+                            "publisher": "Eater NY",
+                        }
+                    ],
+                },
+                {
+                    "id": "news:matcha:recent",
+                    "status": "loaded",
+                    "items": [
+                        {
+                            "title": "Where to drink matcha in Brooklyn - Gothamist",
+                            "url": "https://g/1",
+                            "published_at": "2026-11-25T12:00:00+00:00",
+                            "publisher": "Gothamist",
+                        }
+                    ],
+                },
+            ],
+            "ai_summary": {"status": "not_configured"},
+        },
         {
             "board_version": 1,
             "run_id": run_id,
             "extracted_at_utc": datetime(2026, 12, 1, 12, tzinfo=UTC).isoformat(),
             "topics": ["cuisine_thai", "cuisine_pizza", "matcha_cafe", "ramen"],
-            "sources": {"dohmh_openings": {}, "news": {}, "wikipedia": {}},
+            "sources": {
+                "dohmh_openings": {},
+                "news": {},
+                "wikipedia": {},
+                "discovery": {},
+                "ai_summary": {},
+            },
         },
     )
     board = build_board(board_dir, None, topics=topics)
@@ -331,6 +369,13 @@ def test_build_board_end_to_end(tmp_path: Path) -> None:
     assert board["pulse"]["openings"]["last_12m"] == 120
     assert board["pulse"]["taxable_sales"] is None
     assert board["policy"]["themes"] == []
+    discovered = {row["id"]: row for row in board["discovery"]["topics"]}
+    assert discovered["matcha"]["status"] == "new"
+    assert discovered["matcha"]["watchlist_id"] == "matcha_cafe"
+    assert board["discovery"]["summary"]["written_by"] == "template"
+    assert board["discovery"]["feeds"] == [
+        {"id": "eater_ny", "publisher": "Eater NY", "status": "loaded"}
+    ]
     assert {source["id"] for source in board["sources"]} >= {
         "dohmh_openings",
         "google_news",

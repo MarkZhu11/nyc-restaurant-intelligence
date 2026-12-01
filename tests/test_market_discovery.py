@@ -150,7 +150,7 @@ def test_ai_summary_without_a_model_is_recorded_not_raised(monkeypatch) -> None:
 
 
 def test_build_discovery_falls_back_to_a_template_summary() -> None:
-    openings = [{"dba": "MATCHA HOUSE", "opened": date(2026, 11, 10)}]
+    openings = [{"name": "MATCHA HOUSE", "opened": date(2026, 11, 10)}]
     watch = [
         {"id": "matcha_cafe", "label": "Matcha cafés", "match_rules": [{"name_any": ["matcha"]}]}
     ]

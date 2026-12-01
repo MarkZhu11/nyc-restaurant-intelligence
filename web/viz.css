@@ -15,7 +15,7 @@
   overflow: hidden;
   border: 1px solid var(--line);
   border-radius: var(--radius-lg, 10px);
-  background: #e9ece7;
+  background: #e8ecf3;
 }
 
 .map-frame-short { height: 300px; }
@@ -24,7 +24,7 @@
 .ri-map-canvas {
   position: absolute;
   inset: 0;
-  background: #e9ece7;
+  background: #e8ecf3;
   font: inherit;
 }
 
@@ -46,7 +46,7 @@
 
 .ri-map .leaflet-container {
   font-family: var(--sans);
-  background: #e9ece7;
+  background: #e8ecf3;
 }
 
 .ri-map .leaflet-control-attribution {
@@ -82,7 +82,7 @@
   border-radius: 50%;
   color: #ffffff;
   background: var(--pin, var(--ink));
-  box-shadow: 0 1px 4px rgb(19 29 25 / 0.35);
+  box-shadow: 0 1px 4px rgb(17 26 46 / 0.35);
   font: 700 11.5px/1 var(--mono);
 }
 
@@ -92,7 +92,7 @@
   border-radius: var(--radius, 6px);
   color: var(--ink);
   background: var(--surface);
-  box-shadow: 0 4px 14px rgb(19 29 25 / 0.12);
+  box-shadow: 0 4px 14px rgb(17 26 46 / 0.12);
   font: 12px/1.35 var(--sans);
 }
 
@@ -116,7 +116,7 @@
 
 .ri-map .leaflet-popup-content-wrapper {
   border-radius: var(--radius, 6px);
-  box-shadow: 0 6px 20px rgb(19 29 25 / 0.16);
+  box-shadow: 0 6px 20px rgb(17 26 46 / 0.16);
 }
 
 .ri-map .leaflet-popup-content {
@@ -297,7 +297,7 @@
   display: inline-block;
   width: 18px;
   height: 12px;
-  border: 1px solid rgb(19 29 25 / 0.12);
+  border: 1px solid rgb(17 26 46 / 0.12);
   border-radius: 2px;
   background: var(--swatch);
 }
@@ -308,7 +308,7 @@
   height: 12px;
   border: 2px solid #ffffff;
   border-radius: 50%;
-  box-shadow: 0 0 0 1px rgb(19 29 25 / 0.2);
+  box-shadow: 0 0 0 1px rgb(17 26 46 / 0.2);
 }
 
 .map-legend-note {
@@ -607,9 +607,9 @@
   margin: 8px 0 6px;
   padding: 0;
   overflow: hidden;
-  border: 1px solid #dfe1da;
+  border: 1px solid #dfe3eb;
   border-radius: 6px;
-  background: #f6f6f2;
+  background: #f6f7fb;
 }
 
 .report-map-status {
@@ -634,18 +634,18 @@
 
 .locator-nta {
   fill: #ffffff;
-  stroke: #b9beb6;
+  stroke: #b6bdca;
   stroke-width: 0.8;
 }
 
 .locator-nta.is-context {
-  fill: #eeeee8;
-  stroke: #d6d8d1;
+  fill: #eef1f7;
+  stroke: #d5dae4;
 }
 
 .locator-nta.is-focus {
-  fill: #cfe3d8;
-  stroke: #0f5b45;
+  fill: #cfd6f5;
+  stroke: #4253c9;
   stroke-width: 1.8;
 }
 
@@ -753,11 +753,11 @@
 }
 
 .lang-switch select option {
-  color: #16201c;
+  color: #141b2d;
 }
 
 .lang-switch select:focus-visible {
-  outline: 2px solid var(--accent-bright, #8fd6b1);
+  outline: 2px solid var(--accent-bright, #a9b4ff);
   outline-offset: 2px;
 }
 
@@ -772,14 +772,14 @@ dfn.term {
   position: relative;
   font-style: normal;
   text-decoration: underline dotted;
-  text-decoration-color: var(--muted, #66706b);
+  text-decoration-color: var(--muted, #5b6679);
   text-underline-offset: 3px;
   white-space: nowrap;
   cursor: help;
 }
 
 dfn.term:focus-visible {
-  outline: 2px solid var(--accent, #0f5b45);
+  outline: 2px solid var(--accent, #4253c9);
   outline-offset: 2px;
   border-radius: 2px;
 }
@@ -795,7 +795,7 @@ dfn.term .term-tip {
   padding: 8px 10px;
   border-radius: 6px;
   color: #fff;
-  background: var(--appbar, #131d19);
+  background: var(--appbar, #111a2e);
   box-shadow: 0 4px 14px rgb(0 0 0 / 18%);
   font: 400 12.5px/1.45 var(--sans, system-ui, sans-serif);
   text-align: left;
