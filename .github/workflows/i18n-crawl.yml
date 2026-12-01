@@ -16,6 +16,7 @@ jobs:
       - run: npm ci
       - run: npx playwright install --with-deps chromium
       - run: node scripts/i18n_crawl.cjs
+      - run: python3 -c "import json; d=json.load(open('i18n-crawl.json')); [print('CRAWL', json.dumps([k, t], ensure_ascii=False)) for k, v in d.items() for t in v['text'] + ['ERROR ' + e for e in v['errors']]]"
       - uses: actions/upload-artifact@v4
         with:
           name: i18n-crawl
