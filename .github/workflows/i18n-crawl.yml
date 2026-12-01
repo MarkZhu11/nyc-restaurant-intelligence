@@ -1,0 +1,22 @@
+name: i18n crawl (temporary)
+on:
+  push:
+    branches: [claude/i18n-crawl]
+permissions:
+  contents: read
+jobs:
+  crawl:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: "22"
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: node scripts/i18n_crawl.cjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: i18n-crawl
+          path: i18n-crawl.json
