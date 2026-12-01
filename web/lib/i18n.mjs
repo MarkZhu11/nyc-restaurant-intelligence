@@ -8,7 +8,10 @@
 //
 // Mark a subtree with data-no-i18n to leave it alone (restaurant names, codes, user input).
 
-export const LANGUAGES = [
+// Every language the dictionary has a column for. Only English and Chinese cover the whole
+// site (page text and the sentences the tools build), so only those two are offered for now.
+// The other columns stay so they can be finished and switched back on later.
+export const DICTIONARY_LANGUAGES = [
   { code: "en", label: "English" },
   { code: "zh", label: "中文" },
   { code: "es", label: "Español" },
@@ -17,6 +20,8 @@ export const LANGUAGES = [
   { code: "it", label: "Italiano" },
   { code: "bn", label: "বাংলা" },
 ];
+const OFFERED = new Set(["en", "zh"]);
+export const LANGUAGES = DICTIONARY_LANGUAGES.filter((l) => OFFERED.has(l.code));
 
 export const DEFAULT_LANGUAGE = "en";
 export const STORAGE_KEY = "ri-lang";
@@ -54,7 +59,10 @@ export function createTranslator(messages, patterns = []) {
     if (row?.[lang]) return row[lang];
     for (const pattern of patterns) {
       const match = pattern.re.exec(key);
-      if (match && pattern[lang]) return pattern[lang](...match.slice(1));
+      if (!match || !pattern[lang]) continue;
+      // A pattern may decline (return null) when an embedded value is not one it knows.
+      const translated = pattern[lang](...match.slice(1));
+      if (translated != null) return translated;
     }
     return null;
   };
@@ -190,7 +198,7 @@ export function renderSwitcher(container, lang, onChange) {
   hidden.className = "lang-switch-label";
   hidden.textContent = "Language / 语言";
   const select = doc.createElement("select");
-  select.setAttribute("aria-label", "Language / 语言 / Idioma / 言語 / 언어 / Lingua / ভাষা");
+  select.setAttribute("aria-label", "Language / 语言");
   for (const { code, label: name } of LANGUAGES) {
     const option = doc.createElement("option");
     option.value = code;

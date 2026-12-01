@@ -1,25 +1,26 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="en">
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#111a2e">
     <meta
       name="description"
-      content="Restaurant Intelligence：统一访问餐厅比较、检查风险、客户报告和市场趋势工具。"
+      content="Free tools for opening and running a restaurant in New York City, built on public data."
     >
     <title>Restaurant Intelligence</title>
+    <link rel="icon" href="./tools/restaurant/favicon.svg" type="image/svg+xml">
     <link rel="stylesheet" href="./portal.css">
   </head>
   <body>
-    <a class="skip-link" href="#tools">跳转到工具</a>
+    <a class="skip-link" href="#tools">Skip to the tools</a>
 
     <header class="appbar">
-      <a class="brand" href="./" aria-label="Restaurant Intelligence 首页">
+      <a class="brand" href="./" aria-label="Restaurant Intelligence home">
         <span class="brand-mark" aria-hidden="true">RI</span>
         <span class="brand-name">Restaurant Intelligence <small>NYC</small></span>
       </a>
-      <nav class="tool-switch" aria-label="主导航">
+      <nav class="tool-switch" aria-label="Main navigation">
         <a class="tool-tab" href="./tools/restaurant/index.html?tool=comparison"><span class="tool-tab-index" aria-hidden="true">01</span> Restaurant comparison</a>
         <a class="tool-tab" href="./tools/restaurant/index.html?tool=risk"><span class="tool-tab-index" aria-hidden="true">02</span> Inspection risk analyzer</a>
         <a class="tool-tab" href="./tools/restaurant/index.html?tool=report"><span class="tool-tab-index" aria-hidden="true">03</span> Customer report generator</a>
@@ -33,212 +34,88 @@
       <a class="appbar-link" href="./about.html">About · Method · Disclaimer</a>
     </header>
 
+    <section class="cover" aria-labelledby="cover-heading">
+      <img
+        class="cover-art"
+        src="./cover.svg"
+        width="1920"
+        height="800"
+        alt="Pixel-art New York street at dusk: a brick restaurant with a striped awning, a yellow cab and a hot-dog cart"
+      >
+      <div class="cover-copy">
+        <p class="cover-kicker">NYC Restaurant Intelligence</p>
+        <h1 id="cover-heading">Open and run a restaurant in New York, with public data on your side.</h1>
+        <p class="cover-lede">
+          Free tools built on NYC inspection records, neighborhood statistics and food news.
+          Pick the question you need answered.
+        </p>
+        <div class="cover-actions">
+          <a class="cover-button primary" href="#tools">See all tools</a>
+          <a class="cover-button" href="./tools/market-trends/index.html">What is catching on now</a>
+        </div>
+      </div>
+    </section>
+
     <main>
-      <section class="intro" aria-labelledby="intro-title">
-        <div class="intro-copy">
-          <p class="kicker">NYC restaurant decision workspace</p>
-          <h1 id="intro-title">Restaurant decisions, with the evidence attached.</h1>
-          <p class="lede">
-            把 NYC 公开数据 pipeline 与非结构化市场信号放进同一个工作台。先选你要回答的问题，
-            每个答案都会带上它所依据的数据快照、规则和局限。
-          </p>
-        </div>
-        <dl class="intro-facts" aria-label="平台概况">
-          <div><dt>工具</dt><dd>4</dd><small>比较 · 风险 · 报告 · 趋势</small></div>
-          <div><dt>证据路径</dt><dd>2</dd><small>公开数据集 + 市场信号</small></div>
-          <div><dt>数据快照</dt><dd>1</dd><small>三个运营工具读同一份已验证快照</small></div>
-        </dl>
-      </section>
-
-      <section class="examples" aria-labelledby="examples-title">
+      <section id="tools" aria-labelledby="tools-title">
         <div class="section-head">
-          <p class="kicker">New here?</p>
-          <h2 id="examples-title">第一次来？从一个示例开始</h2>
+          <p class="kicker">Tools</p>
+          <h2 id="tools-title">Pick a tool</h2>
         </div>
-        <ul class="example-grid">
-          <li><a href="./tools/restaurant/index.html?tool=comparison&amp;camis=40732665,50009513"><strong>比较两家餐厅</strong><span>Lower East Side 的两家老牌熟食店：Katz's 与 Russ &amp; Daughters Cafe</span></a></li>
-          <li><a href="./tools/restaurant/index.html?tool=risk&amp;nta=MN0302"><strong>一个社区先查哪几家</strong><span>Lower East Side 的风险分诊清单</span></a></li>
-          <li><a href="./tools/restaurant/index.html?tool=outdoor&amp;nta=QN0103"><strong>户外餐饮市场</strong><span>Astoria (Central) 还有哪些餐厅没申请户外座位</span></a></li>
-          <li><a href="./tools/neighborhood/index.html?cuisine=Thai&amp;borough=Queens"><strong>新店开在哪</strong><span>Queens 哪些社区的泰国菜相对偏少</span></a></li>
-        </ul>
-      </section>
-
-      <section id="tools" class="question-index" aria-labelledby="tools-title">
-        <div class="section-head">
-          <p class="kicker">Start from the question</p>
-          <h2 id="tools-title">你想回答哪个问题？</h2>
-        </div>
-
-        <ol class="question-list">
-          <li>
-            <a class="question-row" href="./tools/restaurant/index.html?tool=comparison">
-              <span class="q-index">01</span>
-              <span class="q-main">
-                <strong>这几家餐厅，谁的检查记录更扎实？</strong>
-                <span class="q-tool">Restaurant comparison</span>
-              </span>
-              <span class="q-meta"><em>输入</em>2–4 家餐厅</span>
-              <span class="q-meta"><em>得到</em>结论摘要、指标表与最佳值、分数趋势、重复违规、社区背景</span>
-              <span class="q-meta"><em>证据</em>DOHMH 检查记录 · 2020 NTA · ACS 2024</span>
-              <span class="q-go" aria-hidden="true">→</span>
-            </a>
+        <ul class="tool-grid">
+          <li class="tool-card">
+            <span class="tool-number" aria-hidden="true">01</span>
+            <h3><a href="./tools/restaurant/index.html?tool=comparison">Restaurant comparison</a></h3>
+            <p>Compare 2 to 4 restaurants' inspection scores, grades and repeat violations side by side.</p>
+            <a class="tool-example" href="./tools/restaurant/index.html?tool=comparison&amp;camis=40732665,50009513">Example: Katz's vs Russ &amp; Daughters Cafe</a>
           </li>
-          <li>
-            <a class="question-row" href="./tools/restaurant/index.html?tool=risk">
-              <span class="q-index">02</span>
-              <span class="q-main">
-                <strong>审查这家餐厅，应该从哪里入手？</strong>
-                <span class="q-tool">Inspection risk analyzer</span>
-              </span>
-              <span class="q-meta"><em>输入</em>1 家餐厅</span>
-              <span class="q-meta"><em>得到</em>0–100 分诊分数、风险档位、4 个组件各贡献了多少分</span>
-              <span class="q-meta"><em>证据</em>Rules v2 · 回测 14,717 家 · AUC 0.69</span>
-              <span class="q-go" aria-hidden="true">→</span>
-            </a>
+          <li class="tool-card">
+            <span class="tool-number" aria-hidden="true">02</span>
+            <h3><a href="./tools/restaurant/index.html?tool=risk">Inspection risk analyzer</a></h3>
+            <p>See which restaurants in a neighborhood are most likely to have a poor next inspection, and why.</p>
+            <a class="tool-example" href="./tools/restaurant/index.html?tool=risk&amp;nta=MN0302">Example: Lower East Side</a>
           </li>
-          <li>
-            <a class="question-row" href="./tools/restaurant/index.html?tool=report">
-              <span class="q-index">03</span>
-              <span class="q-main">
-                <strong>客户应该拿到什么，又不该被告知什么？</strong>
-                <span class="q-tool">Customer report generator</span>
-              </span>
-              <span class="q-meta"><em>输入</em>1–4 家餐厅，可选客户名与分析师备注</span>
-              <span class="q-meta"><em>得到</em>可打印 / 存为 PDF 的客户报告，三种模板</span>
-              <span class="q-meta"><em>证据</em>与上面两个工具相同的已验证指标</span>
-              <span class="q-go" aria-hidden="true">→</span>
-            </a>
+          <li class="tool-card">
+            <span class="tool-number" aria-hidden="true">03</span>
+            <h3><a href="./tools/restaurant/index.html?tool=report">Customer report generator</a></h3>
+            <p>Turn a comparison into a client-ready report you can print or save as PDF.</p>
           </li>
-          <li>
-            <a class="question-row is-market" href="./tools/market-trends/index.html">
-              <span class="q-index">04</span>
-              <span class="q-main">
-                <strong>现在纽约餐饮流行什么？</strong>
-                <span class="q-tool">Market trends</span>
-              </span>
-              <span class="q-meta"><em>输入</em>无，每天自动更新</span>
-              <span class="q-meta"><em>得到</em>AI 本周总结、新出现的话题、关注清单的升温 / 降温判断、政策关键词</span>
-              <span class="q-meta"><em>证据</em>餐饮媒体 RSS、Google 新闻、DOHMH 新店、Wikipedia 浏览量、政策文件</span>
-              <span class="q-go" aria-hidden="true">→</span>
-            </a>
+          <li class="tool-card">
+            <span class="tool-number" aria-hidden="true">04</span>
+            <h3><a href="./tools/market-trends/index.html">Market trends</a></h3>
+            <p>New dishes and formats NYC food media are writing about, and which known concepts are rising or cooling.</p>
+            <span class="tool-badge">Updated daily</span>
           </li>
-          <li>
-            <a class="question-row" href="./tools/neighborhood/index.html">
-              <span class="q-index">06</span>
-              <span class="q-main">
-                <strong>新店开在哪个社区，还缺哪种菜系？</strong>
-                <span class="q-tool">Neighborhood opportunity</span>
-              </span>
-              <span class="q-meta"><em>输入</em>可选目标菜系、行政区、各因子权重</span>
-              <span class="q-meta"><em>得到</em>197 个居住型社区排序、每个社区相对相似社区偏少的菜系</span>
-              <span class="q-meta"><em>证据</em>ACS 2024 · LODES 就业 · MTA 地铁客流 · DOHMH 餐厅；需求只有代理指标</span>
-              <span class="q-go" aria-hidden="true">→</span>
-            </a>
+          <li class="tool-card">
+            <span class="tool-number" aria-hidden="true">05</span>
+            <h3><a href="./tools/restaurant/index.html?tool=outdoor">Outdoor dining</a></h3>
+            <p>Which restaurants have not applied for outdoor seating yet, with a checklist before you apply.</p>
+            <a class="tool-example" href="./tools/restaurant/index.html?tool=outdoor&amp;nta=QN0103">Example: Astoria (Central)</a>
           </li>
-          <li>
-            <a class="question-row" href="./tools/changes/index.html">
-              <span class="q-index">07</span>
-              <span class="q-main">
-                <strong>上次数据更新以来，发生了什么变化？</strong>
-                <span class="q-tool">What changed</span>
-              </span>
-              <span class="q-meta"><em>输入</em>无，对比最近两次 DOHMH 快照</span>
-              <span class="q-meta"><em>得到</em>新检查、评级升降、DOHMH 关停与重开、新许可证，按行政区汇总</span>
-              <span class="q-meta"><em>证据</em>DOHMH 检查记录两次快照逐条对比</span>
-              <span class="q-go" aria-hidden="true">→</span>
-            </a>
+          <li class="tool-card">
+            <span class="tool-number" aria-hidden="true">06</span>
+            <h3><a href="./tools/neighborhood/index.html">Neighborhood opportunity</a></h3>
+            <p>Rank 197 neighborhoods for a new restaurant and see which cuisines are missing there.</p>
+            <a class="tool-example" href="./tools/neighborhood/index.html?cuisine=Thai&amp;borough=Queens">Example: Thai food in Queens</a>
           </li>
-          <li>
-            <a class="question-row" href="./tools/assistant/index.html">
-              <span class="q-index">AI</span>
-              <span class="q-main">
-                <strong>直接用一句话问数据？</strong>
-                <span class="q-tool">Analytics assistant · beta</span>
-              </span>
-              <span class="q-meta"><em>输入</em>任意语言的问题</span>
-              <span class="q-meta"><em>得到</em>比较社区、解释风险分数、可导出的带引用简报</span>
-              <span class="q-meta"><em>证据</em>只读白名单查询 + 方法文档与 NYC 评级规则；每句都标来源</span>
-              <span class="q-go" aria-hidden="true">→</span>
-            </a>
+          <li class="tool-card">
+            <span class="tool-number" aria-hidden="true">07</span>
+            <h3><a href="./tools/changes/index.html">What changed</a></h3>
+            <p>New inspections, grade changes, closings and reopenings since the last data update.</p>
           </li>
-        </ol>
-      </section>
-
-      <section class="paths" aria-labelledby="paths-title">
-        <div class="section-head">
-          <p class="kicker">Two evidence paths</p>
-          <h2 id="paths-title">两条证据路径，分开陈述</h2>
-        </div>
-        <div class="path-grid">
-          <article class="path-card">
-            <header>
-              <span class="path-letter">A</span>
-              <div>
-                <h3>公开数据集 pipeline</h3>
-                <p>Operational intelligence · 工具 01–03</p>
-              </div>
-              <span class="status-tag">Live API</span>
-            </header>
-            <p>
-              官方检查记录经过验证、去重和版本化后发布到 Supabase。比较、风险和报告读同一份快照，
-              所以三处的数字一致，并且都能追溯到同一个 snapshot ID。
-            </p>
-          </article>
-          <article class="path-card">
-            <header>
-              <span class="path-letter">B</span>
-              <div>
-                <h3>非数据集市场信号</h3>
-                <p>Market intelligence · 工具 04</p>
-              </div>
-              <span class="status-tag status-soft">每天更新</span>
-            </header>
-            <p>
-              每天从纽约餐饮媒体和新闻搜索里自动发现新话题，AI 写出本周总结，每条结论都链接到原文。关注清单用新开店、新闻热度和大众兴趣三个免费信号判断升温或降温。
-            </p>
-          </article>
-        </div>
-      </section>
-
-      <section id="lineage" class="lineage" aria-labelledby="lineage-title">
-        <div class="section-head">
-          <p class="kicker">Data lineage</p>
-          <h2 id="lineage-title">数据从哪里来</h2>
-        </div>
-        <div class="table-scroll">
-          <table class="lineage-table">
-            <thead>
-              <tr><th scope="col">来源</th><th scope="col">标识</th><th scope="col">用于</th></tr>
-            </thead>
-            <tbody>
-              <tr><th scope="row">DOHMH Restaurant Inspection Results</th><td><code>43nn-pn8j</code></td><td>检查分数、评级、违规代码，三个运营工具的核心</td></tr>
-              <tr><th scope="row">2020 Neighborhood Tabulation Areas</th><td><code>9nt8-h7nd</code></td><td>把餐厅匹配到社区（NTA）</td></tr>
-              <tr><th scope="row">2020 Census tract → NTA crosswalk</th><td><code>hm78-6dwm</code></td><td>把 tract 级 ACS 指标加总到 NTA</td></tr>
-              <tr><th scope="row">ACS 2024 5-year estimates</th><td><code>tract</code></td><td>人口、租房比例、通勤方式、教育程度（可加总指标）</td></tr>
-              <tr><th scope="row">Dining Out NYC</th><td><code>fpeh-f7ci</code></td><td>户外餐饮匹配与供给动量</td></tr>
-              <tr><th scope="row">NYC 餐饮媒体 feeds</th><td><code>RSS</code></td><td>市场趋势的候选主题与可追溯证据</td></tr>
-            </tbody>
-          </table>
-        </div>
-      </section>
-
-      <section class="rules" aria-labelledby="rules-title">
-        <div class="section-head">
-          <p class="kicker">Reading rules</p>
-          <h2 id="rules-title">读数之前的四条规则</h2>
-        </div>
-        <ul class="rule-grid">
-          <li><span aria-hidden="true">↓</span><strong>检查分数越低越好</strong><p>A 档是 0–13 分，C 档是 28 分及以上。</p></li>
-          <li><span aria-hidden="true">—</span><strong>缺失就是缺失</strong><p>缺失值显示为“—”，从不被当作 0 参与计算。</p></li>
-          <li><span aria-hidden="true">!</span><strong>分诊不是结论</strong><p>风险分数用于安排审查顺序，不代表食品安全判断。</p></li>
-          <li><span aria-hidden="true">≠</span><strong>信号不等于机会</strong><p>趋势工具只陈述证据强度，商业判断留给人。</p></li>
+          <li class="tool-card">
+            <span class="tool-number" aria-hidden="true">AI</span>
+            <h3><a href="./tools/assistant/index.html">Analytics assistant</a></h3>
+            <p>Ask the data a question in plain words. Every answer cites its source.</p>
+            <span class="tool-badge">Beta</span>
+          </li>
         </ul>
       </section>
     </main>
 
     <footer class="site-footer">
-      <p>NYC Restaurant Intelligence &amp; Business Analytics Platform</p>
-      <p><a href="./about.html">About, method and disclaimer</a> · Evidence before assumptions.</p>
+      <p>NYC Restaurant Intelligence · Free public data</p>
+      <p><a href="./about.html">About, method and disclaimer</a> · <a href="./about.html#sources">Data sources</a></p>
     </footer>
     <script type="module" src="./tools/restaurant/lib/i18n-boot.mjs"></script>
   </body>

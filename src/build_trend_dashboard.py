@@ -68,7 +68,7 @@ def build_unified_site(destination: Path = DEFAULT_STATIC_DIR) -> dict[str, obje
     shutil.copytree(
         RESTAURANT_SOURCE,
         destination / "tools" / "restaurant",
-        ignore=shutil.ignore_patterns("tests", "e2e", "tools"),
+        ignore=shutil.ignore_patterns("tests", "e2e", "live", "tools"),
     )
     return {
         "output": str(destination),
