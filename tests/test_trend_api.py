@@ -137,6 +137,7 @@ def test_unified_site_routes_every_tool(tmp_path: Path) -> None:
     assert (destination / "tools" / "assistant" / "lib" / "assistant.mjs").is_file()
     assert "tools/assistant/index.html" in home
     assert not (destination / "tools" / "restaurant" / "tests").exists()
+    assert not (destination / "tools" / "restaurant" / "live").exists()
 
 
 def test_unified_site_links_about_page_from_every_tool(tmp_path: Path) -> None:

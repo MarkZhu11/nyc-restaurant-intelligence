@@ -30,6 +30,13 @@ import { buildMetricSmallMultiples, buildScoreHistory } from "./charts.js";
 // Bundled with the portal at tools/neighborhood/data/; absent when web/ is served alone.
 const OPPORTUNITY_URL = "../neighborhood/data/neighborhood_opportunity.json";
 
+// 1st, 2nd, 3rd, 4th ... 11th, 12th, 13th ... 21st.
+function ordinal(n) {
+  const tens = n % 100;
+  const suffix = tens >= 11 && tens <= 13 ? "th" : ({ 1: "st", 2: "nd", 3: "rd" })[n % 10] ?? "th";
+  return `${n}${suffix}`;
+}
+
 export function initReportGenerator({ functionUrl, requestJson, createElement }) {
   const extras = { outdoor: null, opportunity: null };
 
@@ -622,7 +629,7 @@ export function initReportGenerator({ functionUrl, requestJson, createElement })
         { label: "Location score", value: `${formatNumber(opportunity.score)} / 100`, note: `Rank ${formatNumber(opportunity.rank, { integer: true })} of ${formatNumber(opportunity.total, { integer: true })}` },
         ...opportunity.factors.filter((factor) => factor.weight > 0).map((factor) => ({
           label: factor.label,
-          value: `${Math.round(factor.percentile * 100)}th`,
+          value: ordinal(Math.round(factor.percentile * 100)),
           note: `percentile · weight ${factor.weight}`,
         })),
       ]));

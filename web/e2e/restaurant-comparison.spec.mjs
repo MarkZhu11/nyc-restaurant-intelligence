@@ -576,12 +576,17 @@ test("switches language and remembers the choice", async ({ page }) => {
   await page.goto("/?lang=zh");
   await expect(page.locator("html")).toHaveAttribute("lang", "zh-CN");
   await expect(page.locator('[data-tool="risk"]')).toContainText("检查风险分析");
-  await page.getByRole("combobox", { name: /Language/ }).selectOption("es");
-  await expect(page.locator('[data-tool="risk"]')).toContainText("Análisis de riesgo de inspección");
+  const menu = page.getByRole("combobox", { name: /Language/ });
+  // Only languages that cover the whole site are offered.
+  await expect(menu.locator("option")).toHaveText(["English", "中文"]);
+  await menu.selectOption("en");
+  await menu.selectOption("zh");
   await page.goto("/");
-  await expect(page.locator("html")).toHaveAttribute("lang", "es");
-  await page.getByRole("combobox", { name: /Language/ }).selectOption("en");
+  await expect(page.locator("html")).toHaveAttribute("lang", "zh-CN");
+  await menu.selectOption("en");
   await expect(page.locator('[data-tool="risk"]')).toContainText("Inspection risk analyzer");
+  await page.goto("/?lang=es");
+  await expect(page.locator("html")).toHaveAttribute("lang", "en");
 });
 
 test("first-visit examples link to working deep links", async ({ page }) => {

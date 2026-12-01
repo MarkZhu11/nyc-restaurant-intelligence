@@ -2,23 +2,26 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 
-import { createTranslator, LANGUAGES, normalize, pickLanguage } from "../lib/i18n.mjs";
+import { createTranslator, DICTIONARY_LANGUAGES, LANGUAGES, normalize, pickLanguage } from "../lib/i18n.mjs";
 import { extractFragments } from "../lib/i18n-extract.mjs";
 import { MESSAGES } from "../i18n/messages.mjs";
 
 const CODES = LANGUAGES.map((l) => l.code);
+const DICTIONARY_CODES = DICTIONARY_LANGUAGES.map((l) => l.code);
 
 test("language choice: URL, then saved, then browser, then English", () => {
-  assert.equal(pickLanguage({ search: "?lang=ja", stored: "es", preferred: ["ko"] }), "ja");
-  assert.equal(pickLanguage({ search: "?lang=xx", stored: "es", preferred: ["ko"] }), "es");
+  assert.equal(pickLanguage({ search: "?lang=zh", stored: "en", preferred: ["en"] }), "zh");
+  assert.equal(pickLanguage({ search: "?lang=xx", stored: "zh", preferred: ["en"] }), "zh");
   assert.equal(pickLanguage({ stored: "fr", preferred: ["zh-TW", "en"] }), "zh");
-  assert.equal(pickLanguage({ preferred: ["bn-BD"] }), "bn");
+  // Languages that are not offered yet fall back to English, even when saved earlier.
+  assert.equal(pickLanguage({ search: "?lang=ja", stored: "es", preferred: ["bn-BD"] }), "en");
   assert.equal(pickLanguage({ preferred: ["fr-FR"] }), "en");
   assert.equal(pickLanguage(), "en");
 });
 
-test("seven languages including the two added for restaurant owners", () => {
-  assert.deepEqual(CODES, ["en", "zh", "es", "ja", "ko", "it", "bn"]);
+test("the menu offers English and Chinese; the dictionary keeps columns for five more", () => {
+  assert.deepEqual(CODES, ["en", "zh"]);
+  assert.deepEqual(DICTIONARY_CODES, ["en", "zh", "es", "ja", "ko", "it", "bn"]);
 });
 
 test("translator looks up normalized source text and falls back to null", () => {
@@ -37,13 +40,13 @@ test("every dictionary row uses known languages and non-empty text", () => {
   for (const [source, row] of Object.entries(MESSAGES)) {
     assert.equal(normalize(source), source, `source must be normalized: ${source}`);
     for (const [code, text] of Object.entries(row)) {
-      assert.ok(CODES.includes(code), `${code} in ${source}`);
+      assert.ok(DICTIONARY_CODES.includes(code), `${code} in ${source}`);
       assert.ok(normalize(text).length > 0, `${code} empty for ${source}`);
     }
   }
 });
 
-test("the portal home is fully translated into every language", () => {
+test("the portal home is fully translated into every offered language", () => {
   const html = readFileSync(
     new URL("../../sites/market-trend-dashboard/portal/index.html", import.meta.url),
     "utf8",
