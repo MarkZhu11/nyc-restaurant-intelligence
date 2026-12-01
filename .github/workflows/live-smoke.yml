@@ -24,7 +24,7 @@ jobs:
         run: |
           for path in / /index.html /about.html /tools/market-trends/index.html /tools/restaurant/index.html \
             /tools/market-trends/data/market_trend_board.json /sites/market-trend-dashboard/dist/index.html \
-            /web/index.html /README.md; do
+            /web/index.html /README.md /cover.svg; do
             curl -s -o page.txt -w "%{http_code} %{url_effective} " "$SITE_URL$path"
             grep -o "<title>[^<]*</title>" page.txt | head -1 || true
             echo

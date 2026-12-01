@@ -36,6 +36,13 @@ for (const path of PAGES) {
   });
 }
 
+test("the home page shows the cover and a card for every tool", async ({ page }) => {
+  await page.goto(`${SITE}/`);
+  await expect(page.locator("img.cover-art")).toBeVisible();
+  expect(await page.locator("img.cover-art").evaluate((img) => img.naturalWidth)).toBeGreaterThan(0);
+  await expect(page.locator(".tool-card")).toHaveCount(8);
+});
+
 test("the trend board data is fresh and sent with a short cache", async ({ request }) => {
   const response = await request.get(`${SITE}/tools/market-trends/data/market_trend_board.json`);
   expect(response.status()).toBe(200);

@@ -17,7 +17,6 @@ import {
 } from "./lib/opportunity.mjs";
 import { csvFilename, downloadCsv } from "./lib/csv.mjs";
 
-const CONFIG = window.NEIGHBORHOOD_CONFIG || {};
 const PAGE_SIZE = 40;
 
 const STATE = {
@@ -40,23 +39,10 @@ function element(tag, className, text) {
   return node;
 }
 
+// The ranking is published with the site as a validated snapshot. The Supabase view that could
+// serve it live (neighborhood_opportunity_latest_api) is not deployed, and asking for it only
+// produced a 404 on every visit.
 async function loadReport() {
-  if (CONFIG.supabaseUrl && CONFIG.publishableKey) {
-    try {
-      const response = await fetch(
-        `${CONFIG.supabaseUrl}/rest/v1/neighborhood_opportunity_latest_api?select=artifact`,
-        { headers: { Accept: "application/json", apikey: CONFIG.publishableKey } },
-      );
-      if (response.ok) {
-        const rows = await response.json();
-        if (rows.length && rows[0].artifact?.neighborhoods?.length) {
-          return { report: rows[0].artifact, source: "Live API" };
-        }
-      }
-    } catch {
-      // fall through to the validated snapshot
-    }
-  }
   const response = await fetch("./data/neighborhood_opportunity.json");
   if (!response.ok) throw new Error(`neighborhood_opportunity.json ${response.status}`);
   return { report: await response.json(), source: "Validated snapshot" };
