@@ -1,6 +1,5 @@
 from __future__ import annotations
 
-import json
 from datetime import date
 
 import pytest
@@ -226,37 +225,23 @@ class _HealthPage(_FakeResponse):
         raise ValueError("not json")
 
 
-class _FallbackSession:
-    def __init__(self, reply: dict) -> None:
-        self.urls = []
-        self.reply = reply
+class _RecordingSession:
+    def __init__(self) -> None:
+        self.headers = []
 
     def post(self, url, **kwargs):
-        self.urls.append((url, kwargs["json"]["model"]))
-        if url == d.GITHUB_MODELS_URL:
-            return _HealthPage(200)
-        content = json.dumps(self.reply)
-        return _FakeResponse(200, {"choices": [{"message": {"content": content}}]})
+        self.headers.append(kwargs["headers"])
+        return _HealthPage(200)
 
 
-def test_ai_summary_tries_the_fallback_endpoint(monkeypatch, capsys) -> None:
+def test_ai_summary_logs_a_health_page_reply_without_the_key(monkeypatch, capsys) -> None:
     monkeypatch.delenv("LLM_API_KEY", raising=False)
     monkeypatch.delenv("LLM_BASE_URL", raising=False)
     monkeypatch.setenv("GITHUB_TOKEN", "secret-token")
-    docs = _documents()
-    ids = [doc["id"] for doc in docs if "Dubai" in doc["title"] and doc["window"] == "recent"]
-    reply = {
-        "summary_en": "Dubai chocolate is everywhere.",
-        "summary_zh": "迪拜巧克力到处都是。",
-        "trends": [
-            {"name": "Dubai chocolate", "match_terms": ["dubai chocolate"], "headline_ids": ids}
-        ],
-    }
-    session = _FallbackSession(reply)
-    result = d.ai_summary(docs, [], AS_OF, SETTINGS, session)
-    fallback_url, fallback_model = d.GITHUB_MODELS_FALLBACK
-    assert session.urls == [(d.GITHUB_MODELS_URL, d.DEFAULT_MODEL), (fallback_url, fallback_model)]
-    assert result["status"] == "ok" and result["model"] == fallback_model
-    assert [trend["name"] for trend in result["trends"]] == ["Dubai chocolate"]
+    session = _RecordingSession()
+    result = d.ai_summary(_documents(), [], AS_OF, SETTINGS, session)
+    assert result["status"] == "failed" and result["http_status"] == 200
+    assert result["host"] == "models.github.ai" and result["body"] == "OK"
+    assert session.headers[0]["Accept"] == "application/vnd.github+json"
     log = capsys.readouterr().out
-    assert '"host": "models.github.ai"' in log and "secret-token" not in log
+    assert "AI summary skipped" in log and "secret-token" not in log

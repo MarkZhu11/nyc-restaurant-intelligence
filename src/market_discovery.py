@@ -35,8 +35,6 @@ import requests
 
 GITHUB_MODELS_URL = "https://models.github.ai/inference/chat/completions"
 DEFAULT_MODEL = "openai/gpt-4.1-mini"
-# Older GitHub Models address; it takes the same GITHUB_TOKEN and is tried when the first fails.
-GITHUB_MODELS_FALLBACK = ("https://models.inference.ai.azure.com/chat/completions", "gpt-4o-mini")
 ATOM = "{http://www.w3.org/2005/Atom}"
 TOKEN = re.compile(r"[a-z0-9][a-z0-9'’-]*")
 
@@ -389,17 +387,14 @@ def llm_settings() -> dict[str, str] | None:
         return None
     base = os.getenv("LLM_BASE_URL", "").rstrip("/")
     url = f"{base}/chat/completions" if base else GITHUB_MODELS_URL
-    fallbacks = []
-    if not base:
-        fallback_url, fallback_model = GITHUB_MODELS_FALLBACK
-        fallbacks.append({"url": fallback_url, "model": fallback_model})
     return {
         "url": url,
         "key": key,
         "model": os.getenv("LLM_MODEL") or DEFAULT_MODEL,
         "provider": "GitHub Models" if not base else base.split("/")[2],
         "provider_url": "https://github.com/marketplace/models" if not base else base,
-        "fallbacks": fallbacks,
+        # GitHub's own endpoint answers with a plain "OK" unless the GitHub media type is asked for.
+        "accept": "application/json" if base else "application/vnd.github+json",
     }
 
 
@@ -493,7 +488,7 @@ def call_llm(prompt: str, settings: dict[str, str], session: requests.Session) -
     headers = {
         "Authorization": f"Bearer {settings['key']}",
         "Content-Type": "application/json",
-        "Accept": "application/json",
+        "Accept": settings.get("accept", "application/json"),
         "X-GitHub-Api-Version": "2022-11-28",
     }
     url = settings["url"]
@@ -552,18 +547,11 @@ def ai_summary(
     if model is None:
         return {"status": "not_configured"}
     prompt = build_prompt(documents, candidates, as_of, int(settings["ai_headline_limit"]))
-    attempts = [model] + [{**model, **extra} for extra in model.get("fallbacks", [])]
-    payload, detail = None, {}
-    for attempt in attempts:
-        try:
-            payload = call_llm(prompt, attempt, session)
-        except (requests.RequestException, ValueError, KeyError, IndexError) as exc:
-            detail = _failure_detail(exc, attempt)
-            print(f"AI summary skipped: {json.dumps(detail)}")
-            continue
-        model = attempt
-        break
-    if payload is None:
+    try:
+        payload = call_llm(prompt, model, session)
+    except (requests.RequestException, ValueError, KeyError, IndexError) as exc:
+        detail = _failure_detail(exc, model)
+        print(f"AI summary skipped: {json.dumps(detail)}")
         return detail
     checked = validate_ai(payload, documents)
     if checked is None:
