@@ -493,10 +493,22 @@ def ai_summary(
     try:
         payload = call_llm(prompt, model, session)
     except (requests.RequestException, ValueError, KeyError, IndexError) as exc:
-        return {"status": "failed", "model": model["model"], "error": type(exc).__name__}
+        response = getattr(exc, "response", None)
+        detail = {
+            "status": "failed",
+            "model": model["model"],
+            "provider": model["provider"],
+            "error": type(exc).__name__,
+        }
+        if response is not None:
+            # Status and the start of the body only; the request (with the key) is never stored.
+            detail.update(http_status=response.status_code, body=response.text[:300])
+        print(f"AI summary skipped: {json.dumps(detail)}")
+        return detail
     checked = validate_ai(payload, documents)
     if checked is None:
-        return {"status": "rejected", "model": model["model"]}
+        print(f"AI summary rejected: {json.dumps(payload)[:600]}")
+        return {"status": "rejected", "model": model["model"], "provider": model["provider"]}
     return {
         "status": "ok",
         "model": model["model"],

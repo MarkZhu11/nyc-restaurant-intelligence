@@ -39,7 +39,17 @@
       "Manhattan restaurant opening",
       "NYC dessert shop",
       "NYC bar opening",
-      "viral food NYC"
+      "viral food NYC",
+      "NYC bakery opening",
+      "NYC coffee shop opening",
+      "NYC dessert trend",
+      "NYC new menu item",
+      "NYC food pop-up",
+      "NYC restaurant line around the block",
+      "TikTok viral NYC restaurant",
+      "NYC drink trend",
+      "NYC chef new restaurant",
+      "best new restaurants NYC"
     ],
     "head_words": ["bar", "bakery", "bagel", "bowl", "bread", "brunch", "bun", "burger", "burrito", "cafe", "café", "cake", "chicken", "chocolate", "cocktail", "coffee", "cookie", "counter", "croissant", "cuisine", "curry", "dessert", "diner", "donut", "doughnut", "drink", "dumpling", "gelato", "hall", "kitchen", "latte", "market", "menu", "noodle", "omakase", "pastry", "pie", "pizza", "pizzeria", "ramen", "rice", "roll", "sandwich", "shop", "soup", "steakhouse", "sushi", "taco", "taqueria", "tea", "toast", "wine"],
     "single_words": ["matcha", "ube", "birria", "omakase", "boba", "mochi", "croffle", "tteokbokki", "onigiri", "kimbap", "empanada", "arepa", "pierogi", "khachapuri", "baklava", "churro", "cannoli", "focaccia", "sourdough", "kombucha", "mezcal", "natural wine", "pistachio", "yuzu", "hojicha", "taro", "halo-halo", "bao", "dim sum", "hot pot", "soft serve"],
