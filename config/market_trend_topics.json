@@ -1,0 +1,144 @@
+{
+  "version": 1,
+  "description": "Topics and thresholds for the Market Trends board. Every signal comes from a free public source. Edit this file to add or remove a topic; no review step is needed.",
+  "thresholds": {
+    "supply": { "up": 1.15, "down": 0.87, "min_openings": 20 },
+    "news": { "up": 1.25, "down": 0.8, "min_articles": 6 },
+    "interest": { "up": 1.15, "down": 0.87, "min_prior_views": 3000 }
+  },
+  "windows": {
+    "openings_months": 12,
+    "news_days": 42,
+    "interest_months": 3,
+    "series_months": 24,
+    "news_series_weeks": 12
+  },
+  "cuisine_topics": {
+    "top_n": 14,
+    "exclude": ["Other", "Not Listed/Not Applicable", "American", "Bottled Beverages"],
+    "overrides": {
+      "Chinese": { "label": "Chinese", "news": "Chinese restaurant NYC", "wikipedia": "Chinese_cuisine" },
+      "Coffee/Tea": { "label": "Coffee & tea shops", "news": "coffee shop NYC opening", "wikipedia": "Coffeehouse" },
+      "Pizza": { "label": "Pizza", "news": "pizza NYC opening", "wikipedia": "Pizza" },
+      "Mexican": { "label": "Mexican", "news": "Mexican restaurant NYC", "wikipedia": "Mexican_cuisine" },
+      "Italian": { "label": "Italian", "news": "Italian restaurant NYC", "wikipedia": "Italian_cuisine" },
+      "Japanese": { "label": "Japanese", "news": "Japanese restaurant NYC", "wikipedia": "Japanese_cuisine" },
+      "Korean": { "label": "Korean", "news": "Korean restaurant NYC", "wikipedia": "Korean_cuisine" },
+      "Thai": { "label": "Thai", "news": "Thai restaurant NYC", "wikipedia": "Thai_cuisine" },
+      "Indian": { "label": "Indian", "news": "Indian restaurant NYC", "wikipedia": "Indian_cuisine" },
+      "Caribbean": { "label": "Caribbean", "news": "Caribbean restaurant NYC", "wikipedia": "Caribbean_cuisine" },
+      "Latin American": { "label": "Latin American", "news": "Latin American restaurant NYC", "wikipedia": "Latin_American_cuisine" },
+      "Mediterranean": { "label": "Mediterranean", "news": "Mediterranean restaurant NYC", "wikipedia": "Mediterranean_cuisine" },
+      "Middle Eastern": { "label": "Middle Eastern", "news": "Middle Eastern restaurant NYC", "wikipedia": "Middle_Eastern_cuisine" },
+      "Bakery Products/Desserts": { "label": "Bakeries & desserts", "news": "bakery NYC opening", "wikipedia": "Bakery" },
+      "Chicken": { "label": "Chicken shops", "news": "chicken restaurant NYC opening", "wikipedia": "Fried_chicken" },
+      "Hamburgers": { "label": "Burgers", "news": "burger NYC opening", "wikipedia": "Hamburger" },
+      "Sandwiches": { "label": "Sandwiches", "news": "sandwich shop NYC", "wikipedia": "Sandwich" },
+      "Donuts": { "label": "Donuts", "news": "donut shop NYC", "wikipedia": "Doughnut" },
+      "Juice, Smoothies, Fruit Salads": { "label": "Juice & smoothies", "news": "juice bar NYC", "wikipedia": "Smoothie" },
+      "Frozen Desserts": { "label": "Frozen desserts", "news": "ice cream shop NYC", "wikipedia": "Ice_cream" },
+      "Spanish": { "label": "Spanish", "news": "Spanish restaurant NYC", "wikipedia": "Spanish_cuisine" },
+      "Asian/Asian Fusion": { "label": "Asian fusion", "news": "Asian fusion restaurant NYC", "wikipedia": "Asian_cuisine" },
+      "Bagels/Pretzels": { "label": "Bagels", "news": "bagel shop NYC", "wikipedia": "Bagel" },
+      "Salads": { "label": "Salads", "news": "salad chain NYC", "wikipedia": "Salad" },
+      "Vegan": { "label": "Vegan", "news": "vegan restaurant NYC", "wikipedia": "Veganism" },
+      "French": { "label": "French", "news": "French restaurant NYC", "wikipedia": "French_cuisine" },
+      "Seafood": { "label": "Seafood", "news": "seafood restaurant NYC", "wikipedia": "Seafood" },
+      "Jewish/Kosher": { "label": "Kosher", "news": "kosher restaurant NYC", "wikipedia": "Kosher_foods" },
+      "Tex-Mex": { "label": "Tex-Mex", "news": "Tex-Mex NYC", "wikipedia": "Tex-Mex" },
+      "Peruvian": { "label": "Peruvian", "news": "Peruvian restaurant NYC", "wikipedia": "Peruvian_cuisine" },
+      "Halal": { "label": "Halal", "news": "halal food NYC", "wikipedia": "Halal" },
+      "Vietnamese/Cambodian/Malaysia": { "label": "Southeast Asian", "news": "Vietnamese restaurant NYC", "wikipedia": "Vietnamese_cuisine" },
+      "Greek": { "label": "Greek", "news": "Greek restaurant NYC", "wikipedia": "Greek_cuisine" },
+      "Soul Food": { "label": "Soul food", "news": "soul food NYC", "wikipedia": "Soul_food" },
+      "Steakhouse": { "label": "Steakhouses", "news": "steakhouse NYC opening", "wikipedia": "Steakhouse" }
+    }
+  },
+  "concept_topics": [
+    {
+      "id": "matcha_cafe",
+      "label": "Matcha cafés",
+      "rules": [{ "name_any": ["matcha"] }],
+      "news": "matcha cafe NYC",
+      "wikipedia": "Matcha"
+    },
+    {
+      "id": "bubble_tea",
+      "label": "Bubble tea",
+      "rules": [{ "name_any": ["boba", "bubble tea", "milk tea", "chatime", "gong cha", "tiger sugar", "kung fu tea", "coco fresh"] }],
+      "news": "bubble tea NYC",
+      "wikipedia": "Bubble_tea"
+    },
+    {
+      "id": "omakase",
+      "label": "Omakase & sushi bars",
+      "rules": [{ "name_any": ["omakase", "sushi"] }],
+      "news": "omakase NYC",
+      "wikipedia": "Omakase"
+    },
+    {
+      "id": "korean_fried_chicken",
+      "label": "Korean fried chicken",
+      "rules": [
+        { "cuisines": ["Korean"], "name_any": ["chicken"] },
+        { "name_any": ["bonchon", "bb.q chicken", "bbq chicken", "pelicana", "kyochon", "coqodaq", "cheogajip"] }
+      ],
+      "news": "Korean fried chicken NYC",
+      "wikipedia": "Korean_fried_chicken"
+    },
+    {
+      "id": "birria_tacos",
+      "label": "Birria & taquerias",
+      "rules": [{ "name_any": ["birria", "taqueria", "tacos"] }],
+      "news": "birria tacos NYC",
+      "wikipedia": "Birria"
+    },
+    {
+      "id": "hot_pot",
+      "label": "Hot pot",
+      "rules": [{ "name_any": ["hot pot", "hotpot", "shabu", "haidilao"] }],
+      "news": "hot pot restaurant NYC",
+      "wikipedia": "Hot_pot"
+    },
+    {
+      "id": "ramen",
+      "label": "Ramen",
+      "rules": [{ "name_any": ["ramen"] }],
+      "news": "ramen NYC opening",
+      "wikipedia": "Ramen"
+    },
+    {
+      "id": "smash_burger",
+      "label": "Smash burgers",
+      "rules": [{ "name_any": ["smash"] }],
+      "news": "smash burger NYC",
+      "wikipedia": "Smash_burger"
+    },
+    {
+      "id": "dumplings",
+      "label": "Dumplings",
+      "rules": [{ "name_any": ["dumpling", "xiao long bao", "soup dumpling"] }],
+      "news": "dumpling restaurant NYC",
+      "wikipedia": "Dumpling"
+    },
+    {
+      "id": "natural_wine_bar",
+      "label": "Wine bars",
+      "rules": [{ "name_any": ["wine bar", "vino", "enoteca"] }],
+      "news": "wine bar NYC opening",
+      "wikipedia": "Wine_bar"
+    }
+  ],
+  "policy_theme_labels": {
+    "food_safety_inspection": "Food safety & letter grades",
+    "outdoor_dining_sidewalk": "Outdoor dining",
+    "delivery_and_apps": "Delivery apps",
+    "pricing_fees_disclosure": "Fees, surcharges & menu labeling",
+    "labor_and_wages": "Wages & tips",
+    "licensing_permits": "Licenses & permits",
+    "sanitation_waste_packaging": "Waste, compost & packaging",
+    "alcohol": "Alcohol",
+    "fire_and_building_safety": "Fire & building safety",
+    "nutrition_and_allergen": "Nutrition & allergens"
+  }
+}

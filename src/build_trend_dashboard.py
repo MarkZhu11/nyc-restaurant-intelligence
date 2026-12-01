@@ -7,6 +7,7 @@ import json
 import shutil
 from pathlib import Path
 
+from src.market_trend_board import validate_board
 from src.neighborhood_opportunity import validate_report as validate_opportunity_report
 from src.publish_trend_discovery import validate_discovery_report
 from src.snapshot_changes import validate_report as validate_changes_report
@@ -34,6 +35,8 @@ DEFAULT_DISCOVERY_INPUT = Path("reports/trend_discovery.json")
 DEFAULT_DISCOVERY_OUTPUT = TREND_STATIC_DIR / "data" / "trend_discovery.json"
 DEFAULT_OPPORTUNITY_INPUT = Path("reports/neighborhood_opportunity.json")
 DEFAULT_OPPORTUNITY_OUTPUT = NEIGHBORHOOD_STATIC_DIR / "data" / "neighborhood_opportunity.json"
+DEFAULT_BOARD_INPUT = Path("reports/market_trend_board.json")
+DEFAULT_BOARD_OUTPUT = TREND_STATIC_DIR / "data" / "market_trend_board.json"
 DEFAULT_CHANGES_INPUT = Path("reports/snapshot_changes.json")
 DEFAULT_CHANGES_OUTPUT = CHANGES_STATIC_DIR / "data" / "snapshot_changes.json"
 
@@ -140,6 +143,21 @@ def build_opportunity_dashboard_data(source: Path, destination: Path) -> dict[st
     }
 
 
+def build_board_dashboard_data(source: Path, destination: Path) -> dict[str, object]:
+    """Copy the free-source Market Trends board; the page explains a missing file itself."""
+
+    if not source.is_file():
+        return {"status": "missing", "input": str(source)}
+    board = json.loads(source.read_text(encoding="utf-8"))
+    validate_board(board)
+    destination.parent.mkdir(parents=True, exist_ok=True)
+    destination.write_text(
+        json.dumps(board, ensure_ascii=False, separators=(",", ":")) + "\n",
+        encoding="utf-8",
+    )
+    return {"as_of": board["as_of"], "topics": len(board["topics"]), "output": str(destination)}
+
+
 def build_changes_dashboard_data(source: Path, destination: Path) -> dict[str, object]:
     report = json.loads(source.read_text(encoding="utf-8"))
     validate_changes_report(report)
@@ -165,6 +183,8 @@ def main() -> None:
     parser.add_argument("--discovery-output", type=Path, default=DEFAULT_DISCOVERY_OUTPUT)
     parser.add_argument("--opportunity-input", type=Path, default=DEFAULT_OPPORTUNITY_INPUT)
     parser.add_argument("--opportunity-output", type=Path, default=DEFAULT_OPPORTUNITY_OUTPUT)
+    parser.add_argument("--board-input", type=Path, default=DEFAULT_BOARD_INPUT)
+    parser.add_argument("--board-output", type=Path, default=DEFAULT_BOARD_OUTPUT)
     parser.add_argument("--changes-input", type=Path, default=DEFAULT_CHANGES_INPUT)
     parser.add_argument("--changes-output", type=Path, default=DEFAULT_CHANGES_OUTPUT)
     args = parser.parse_args()
@@ -181,6 +201,7 @@ def main() -> None:
                     args.opportunity_input, args.opportunity_output
                 ),
                 "changes": build_changes_dashboard_data(args.changes_input, args.changes_output),
+                "market_board": build_board_dashboard_data(args.board_input, args.board_output),
             },
             indent=2,
         )

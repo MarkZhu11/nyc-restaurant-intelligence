@@ -63,3 +63,4 @@ data/public_context/staging/*
 output/outdoor_dining/candidates_high_penetration_ntas.csv
 data/demand/*
 !data/demand/README.md
+data/market_board/raw/*
