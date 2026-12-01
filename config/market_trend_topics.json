@@ -8,10 +8,43 @@
   },
   "windows": {
     "openings_months": 12,
-    "news_days": 42,
+    "news_days": 14,
     "interest_months": 3,
     "series_months": 24,
     "news_series_weeks": 12
+  },
+  "discovery": {
+    "_why": "Discover tab: real-time windows (this week, last 2 weeks) against the 4 weeks before. Candidates must appear in at least min_articles headlines from min_publishers publishers.",
+    "recent_days": 14,
+    "baseline_days": 28,
+    "min_articles": 2,
+    "min_publishers": 2,
+    "growing_at": 1.5,
+    "top_n": 12,
+    "openings_weeks": 8,
+    "ai_headline_limit": 160,
+    "feeds": [
+      { "id": "eater_ny", "publisher": "Eater NY", "url": "https://ny.eater.com/rss/index.xml" },
+      { "id": "gothamist", "publisher": "Gothamist", "url": "https://cms.prod.nypr.digital/feed/" },
+      { "id": "what_now_ny", "publisher": "What Now New York", "url": "https://whatnow.com/new-york/feed/" },
+      { "id": "secret_nyc", "publisher": "Secret NYC", "url": "https://secretnyc.co/feed/" }
+    ],
+    "news_queries": [
+      "new restaurant NYC",
+      "restaurant opening New York City",
+      "NYC food trend",
+      "NYC cafe opening",
+      "Brooklyn restaurant opening",
+      "Queens restaurant opening",
+      "Manhattan restaurant opening",
+      "NYC dessert shop",
+      "NYC bar opening",
+      "viral food NYC"
+    ],
+    "head_words": ["bar", "bakery", "bagel", "bowl", "bread", "brunch", "bun", "burger", "burrito", "cafe", "café", "cake", "chicken", "chocolate", "cocktail", "coffee", "cookie", "counter", "croissant", "cuisine", "curry", "dessert", "diner", "donut", "doughnut", "drink", "dumpling", "gelato", "hall", "kitchen", "latte", "market", "menu", "noodle", "omakase", "pastry", "pie", "pizza", "pizzeria", "ramen", "rice", "roll", "sandwich", "shop", "soup", "steakhouse", "sushi", "taco", "taqueria", "tea", "toast", "wine"],
+    "single_words": ["matcha", "ube", "birria", "omakase", "boba", "mochi", "croffle", "tteokbokki", "onigiri", "kimbap", "empanada", "arepa", "pierogi", "khachapuri", "baklava", "churro", "cannoli", "focaccia", "sourdough", "kombucha", "mezcal", "natural wine", "pistachio", "yuzu", "hojicha", "taro", "halo-halo", "bao", "dim sum", "hot pot", "soft serve"],
+    "generic_words": ["a", "an", "the", "and", "or", "of", "for", "to", "in", "on", "at", "with", "by", "from", "new", "best", "top", "good", "great", "nyc", "ny", "new york", "york", "city", "brooklyn", "queens", "manhattan", "bronx", "staten", "island", "this", "that", "these", "its", "his", "her", "their", "our", "your", "my", "first", "last", "open", "opens", "opening", "opened", "now", "soon", "coming", "closing", "closed", "local", "popular", "famous", "beloved", "iconic", "classic", "favorite", "favourite", "only", "one", "more", "most", "big", "little", "old", "is", "are", "was", "be", "it", "as", "how", "why", "what", "where", "who", "s", "full", "next", "neighborhood", "street", "avenue", "east", "west", "north", "south", "upper", "lower", "village", "side", "restaurant", "restaurants", "food", "dining"],
+    "stop_phrases": ["new york", "food hall", "happy hour", "the bar", "a bar", "coffee shop", "pizza shop"]
   },
   "cuisine_topics": {
     "top_n": 14,

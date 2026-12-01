@@ -1,18 +1,21 @@
 name: Market trend board
 
 # Refreshes the Market Trends page from free public sources only (DOHMH, Google News RSS,
-# Wikipedia page views, NYS taxable sales and liquor licenses, City Record, Federal Register).
-# No database secret is needed: the result is a static JSON file committed with the site.
+# Wikipedia page views, NYC food media RSS, NYS taxable sales and liquor licenses, City Record,
+# Federal Register). The Discover tab's weekly summary is written by a free GitHub Models model
+# through this workflow's own token (models: read); no other secret is needed. The result is a
+# static JSON file committed with the site.
 on:
   workflow_dispatch:
   schedule:
-    # Monday 12:00 UTC: 07:00 ET in standard time.
-    - cron: "0 12 * * 1"
+    # Daily 11:00 UTC (06:00 ET in winter) so "this week" on the Discover tab stays current.
+    - cron: "0 11 * * *"
   push:
     branches: ["claude/market-trend-board"]
     paths:
       - ".github/workflows/market-trend-board.yml"
       - "src/market_trend_board.py"
+      - "src/market_discovery.py"
       - "config/market_trend_topics.json"
 
 concurrency:
@@ -21,6 +24,7 @@ concurrency:
 
 permissions:
   contents: write
+  models: read
 
 jobs:
   refresh:
@@ -36,9 +40,14 @@ jobs:
       - name: Fetch free sources and build the board
         env:
           NYC_COUNCIL_LEGISTAR_TOKEN: ${{ secrets.NYC_COUNCIL_LEGISTAR_TOKEN }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          # Optional: any OpenAI-compatible endpoint instead of GitHub Models.
+          LLM_BASE_URL: ${{ vars.LLM_BASE_URL }}
+          LLM_MODEL: ${{ vars.LLM_MODEL }}
+          LLM_API_KEY: ${{ secrets.LLM_API_KEY }}
         run: python -m src.market_trend_board --extract
       - name: Board contract tests
-        run: python -m pytest tests/test_market_trend_board.py -q
+        run: python -m pytest tests/test_market_trend_board.py tests/test_market_discovery.py -q
       - name: Rebuild the static site
         run: python -m src.build_trend_dashboard
       - name: Commit the refreshed board

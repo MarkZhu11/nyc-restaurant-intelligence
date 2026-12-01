@@ -46,6 +46,7 @@ from typing import Any
 
 import requests
 
+from src import market_discovery as discovery
 from src.config import PROJECT_ROOT
 from src.public_context import (
     build_policy_documents,
@@ -376,6 +377,39 @@ def candidate_topics(
     return result
 
 
+def extract_discovery_batches(
+    session: requests.Session, as_of: date, settings: dict[str, Any]
+) -> list[dict[str, Any]]:
+    """Fetch the media feeds and broad news searches; a failing feed is recorded, not fatal."""
+
+    batches: list[dict[str, Any]] = []
+    for feed in settings["feeds"]:
+        batch = {"id": feed["id"], "publisher": feed["publisher"], "url": feed["url"]}
+        try:
+            response = _get(session, feed["url"], attempts=3)
+            items = (
+                discovery.parse_feed(response.text, feed["publisher"])
+                if response.status_code == 200
+                else []
+            )
+            batches.append({**batch, "status": "loaded", "items": items})
+        except (MarketBoardError, ET.ParseError):
+            batches.append({**batch, "status": "unavailable", "items": []})
+    windows = discovery.discovery_windows(as_of, settings)
+    for query in settings["news_queries"]:
+        payload = extract_news(session, query, windows)
+        for name, window in payload.get("windows", {}).items():
+            batches.append(
+                {
+                    "id": f"news:{query}:{name}",
+                    "url": NEWS_URL,
+                    "status": payload["status"],
+                    "items": window["items"],
+                }
+            )
+    return batches
+
+
 def extract_board_sources(
     *,
     output_root: Path = RAW_ROOT,
@@ -422,7 +456,25 @@ def extract_board_sources(
         _write_json(incomplete / "wikipedia.json", wiki)
         sources["wikipedia"] = {"topics": len(wiki), "url": "https://wikimedia.org/api/rest_v1/"}
 
-        for name in ("dohmh_openings.json", "news.json", "wikipedia.json"):
+        batches = extract_discovery_batches(http, as_of, topics["discovery"])
+        _write_json(incomplete / "discovery.json", batches)
+        sources["discovery"] = {
+            "feeds": len(topics["discovery"]["feeds"]),
+            "queries": len(topics["discovery"]["news_queries"]),
+        }
+        documents = discovery.collect_documents(batches, as_of, topics["discovery"])
+        measured = discovery.rank_candidates(documents, as_of, topics["discovery"])
+        ai = discovery.ai_summary(documents, measured, as_of, topics["discovery"], http)
+        _write_json(incomplete / "ai_summary.json", ai)
+        sources["ai_summary"] = {"status": ai["status"], "model": ai.get("model")}
+
+        for name in (
+            "dohmh_openings.json",
+            "news.json",
+            "wikipedia.json",
+            "discovery.json",
+            "ai_summary.json",
+        ):
             key = name.removesuffix(".json")
             sources[key].update(sha256=sha256_file(incomplete / name), file_name=name)
         _write_json(
@@ -585,6 +637,12 @@ def news_signal(payload: dict[str, Any] | None, topics: dict[str, Any]) -> dict[
         "status": classify(value, settings["up"], settings["down"]),
         "recent_count": len(recent),
         "prior_count": len(prior),
+        "week_count": sum(
+            1
+            for item in recent
+            if _parse_date(item["published_at"]) >= _parse_date(recent_w["end"]) - timedelta(days=7)
+        ),
+        "window_days": (_parse_date(recent_w["end"]) - _parse_date(recent_w["start"])).days,
         "capped": capped,
         "query": payload["query"],
         "recent_window": [recent_w["start"], recent_w["end"]],
@@ -968,6 +1026,24 @@ def build_board(
         openings, payloads["news"], payloads["wikipedia"], topic_defs, as_of, topics
     )
 
+    discovery_board = None
+    if "discovery" in payloads:
+        settings = topics["discovery"]
+        documents_found = discovery.collect_documents(payloads["discovery"], as_of, settings)
+        discovery_board = discovery.build_discovery(
+            documents_found,
+            payloads.get("ai_summary"),
+            openings,
+            topic_rows,
+            as_of,
+            settings,
+        )
+        discovery_board["feeds"] = [
+            {"id": batch["id"], "publisher": batch.get("publisher"), "status": batch["status"]}
+            for batch in payloads["discovery"]
+            if not batch["id"].startswith("news:")
+        ]
+
     public_manifest: dict[str, Any] = {"sources": {}}
     public_payloads: dict[str, Any] = {}
     if public_dir is not None:
@@ -1031,7 +1107,8 @@ def build_board(
                 for window in topic["windows"].values()
             ),
             "status": "loaded",
-            "used_for": "News coverage per topic, last 6 weeks vs the 6 weeks before",
+            "used_for": "Watchlist news coverage, last 2 weeks vs the 2 weeks before; "
+            "Discover headlines from broad searches",
         },
         {
             "id": "wikipedia_pageviews",
@@ -1043,6 +1120,44 @@ def build_board(
             "status": "loaded",
             "used_for": "Public interest per topic (worldwide), last 3 months vs a year earlier",
         },
+        *(
+            [
+                {
+                    "id": "food_media_rss",
+                    "title": "NYC food media RSS feeds",
+                    "publisher": ", ".join(
+                        feed["publisher"]
+                        for feed in discovery_board["feeds"]
+                        if feed["status"] == "loaded"
+                    ),
+                    "url": "https://ny.eater.com/",
+                    "as_of": as_of.isoformat(),
+                    "records": discovery_board["documents"]["recent"]
+                    + discovery_board["documents"]["baseline"],
+                    "status": "loaded",
+                    "used_for": "Discover: headlines from the last 6 weeks",
+                }
+            ]
+            if discovery_board
+            else []
+        ),
+        *(
+            [
+                {
+                    "id": "ai_summary",
+                    "title": f"AI weekly summary ({discovery_board['summary']['model']})",
+                    "publisher": discovery_board["summary"].get("provider") or "AI model",
+                    "url": discovery_board["summary"].get("provider_url")
+                    or "https://github.com/marketplace/models",
+                    "as_of": as_of.isoformat(),
+                    "records": len(discovery_board["topics"]),
+                    "status": "loaded",
+                    "used_for": "Discover: the written summary; every claim links to headlines",
+                }
+            ]
+            if discovery_board and discovery_board["summary"]["written_by"] == "ai"
+            else []
+        ),
         public_source(
             "nys_taxable_sales",
             title="NYS Taxable Sales and Purchases, quarterly",
@@ -1089,6 +1204,7 @@ def build_board(
         },
         "windows": topics["windows"],
         "pulse": pulse,
+        "discovery": discovery_board,
         "topics": topic_rows,
         "policy": policy,
         "sources": sources,
@@ -1156,6 +1272,15 @@ def main() -> None:
                 "topics": len(board["topics"]),
                 "verdicts": dict(Counter(topic["verdict"] for topic in board["topics"])),
                 "policy_documents_12m": board["policy"]["documents_12m"],
+                "discovery": {
+                    "documents": (board["discovery"] or {}).get("documents"),
+                    "feeds": (board["discovery"] or {}).get("feeds"),
+                    "summary": (board["discovery"] or {}).get("summary"),
+                    "topics": [
+                        (row["name"], row["status"], row["articles_2w"], row["found_by"])
+                        for row in (board["discovery"] or {}).get("topics", [])
+                    ],
+                },
                 "cuisines_seen": dict(
                     Counter(
                         row["cuisine"]

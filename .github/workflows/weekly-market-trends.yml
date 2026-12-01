@@ -1,10 +1,10 @@
 name: Weekly market trends
 
+# The Market Trends page now reads the free-source board (market-trend-board.yml), so this
+# Supabase pipeline only runs by hand. Its schedule was off to stop weekly failures and
+# keep the free Supabase database under its 0.5 GB limit.
 on:
   workflow_dispatch:
-  schedule:
-    # Monday 11:00 UTC: 06:00 ET in standard time, 07:00 ET in daylight time.
-    - cron: "0 11 * * 1"
 
 concurrency:
   group: weekly-market-trends
