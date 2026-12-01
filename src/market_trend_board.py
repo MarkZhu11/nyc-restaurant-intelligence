@@ -189,14 +189,20 @@ def topic_matches(opening: dict[str, Any], rules: list[dict[str, Any]]) -> bool:
 
 
 def _get(
-    session: requests.Session, url: str, *, params: Any = None, attempts: int = 3
+    session: requests.Session, url: str, *, params: Any = None, attempts: int = 5
 ) -> requests.Response:
+    """GET with backoff; honours Retry-After on 429 so free APIs are not hammered."""
+
     last: Exception | None = None
     for attempt in range(1, attempts + 1):
         try:
             response = session.get(url, params=params, timeout=90)
             if response.status_code == 404:
                 return response
+            if response.status_code == 429 and attempt < attempts:
+                wait = response.headers.get("Retry-After")
+                time.sleep(min(60, int(wait)) if wait and wait.isdigit() else 5 * attempt)
+                continue
             response.raise_for_status()
             return response
         except requests.RequestException as exc:
@@ -264,12 +270,16 @@ def news_windows(as_of: date, days: int) -> dict[str, tuple[date, date]]:
 def extract_news(
     session: requests.Session, query: str, windows: dict[str, tuple[date, date]]
 ) -> dict[str, Any]:
-    result: dict[str, Any] = {"query": query, "windows": {}}
+    result: dict[str, Any] = {"query": query, "status": "loaded", "windows": {}}
     for name, (start, end) in windows.items():
         q = f"{query} after:{start.isoformat()} before:{end.isoformat()}"
         params = {"q": q, "hl": "en-US", "gl": "US", "ceid": "US:en"}
-        response = _get(session, NEWS_URL, params=params)
-        items = parse_news_rss(response.text) if response.status_code == 200 else []
+        try:
+            response = _get(session, NEWS_URL, params=params)
+            items = parse_news_rss(response.text) if response.status_code == 200 else []
+        except (MarketBoardError, ET.ParseError):
+            result["status"] = "unavailable"
+            return result
         result["windows"][name] = {
             "start": start.isoformat(),
             "end": end.isoformat(),
@@ -288,7 +298,12 @@ def extract_wikipedia(
         start=start.strftime("%Y%m%d00"),
         end=end.strftime("%Y%m%d00"),
     )
-    response = _get(session, url)
+    try:
+        response = _get(session, url)
+    except MarketBoardError:
+        return {"article": article, "status": "unavailable", "items": []}
+    finally:
+        time.sleep(1.5)
     if response.status_code == 404:
         return {"article": article, "status": "not_found", "items": []}
     items = [
@@ -516,7 +531,7 @@ def _news_items_in(items: list[dict[str, Any]], start: date, end: date) -> list[
 
 
 def news_signal(payload: dict[str, Any] | None, topics: dict[str, Any]) -> dict[str, Any] | None:
-    if not payload:
+    if not payload or payload.get("status", "loaded") != "loaded":
         return None
     settings = topics["thresholds"]["news"]
     windows = payload["windows"]
