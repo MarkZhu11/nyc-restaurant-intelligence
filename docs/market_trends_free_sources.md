@@ -33,6 +33,13 @@ Code: `src/market_trend_board.py` (extract and build), `src/market_discovery.py`
   only the headlines and the measured phrases. A trend is kept only if its terms appear in at
   least two cited headlines; counts always come from the program. When the model is not
   available a template summary is used and the page says so.
+- As of 2026-12-01 GitHub Models answers every request from this repository's workflow with
+  `200 OK` and a plain-text body (checked with curl using the documented headers), so the board
+  falls back to the template summary. To turn the AI summary on with another free provider, add
+  repository variables `LLM_BASE_URL` and `LLM_MODEL` and the secret `LLM_API_KEY`
+  (Settings > Secrets and variables > Actions). Any OpenAI-compatible `/chat/completions`
+  endpoint works, for example a free Google AI Studio (Gemini) key with
+  `LLM_BASE_URL=https://generativelanguage.googleapis.com/v1beta/openai`.
 
 ## Watchlist
 
