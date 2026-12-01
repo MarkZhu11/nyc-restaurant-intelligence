@@ -29,6 +29,7 @@ from collections import defaultdict
 from datetime import UTC, date, datetime, timedelta
 from email.utils import parsedate_to_datetime
 from typing import Any
+from urllib.parse import urljoin
 
 import requests
 
@@ -473,24 +474,29 @@ def validate_ai(payload: Any, documents: list[dict[str, Any]]) -> dict[str, Any]
 
 
 def call_llm(prompt: str, settings: dict[str, str], session: requests.Session) -> Any:
-    response = session.post(
-        settings["url"],
-        timeout=120,
-        headers={
-            "Authorization": f"Bearer {settings['key']}",
-            "Content-Type": "application/json",
-            "Accept": "application/json",
-        },
-        json={
-            "model": settings["model"],
-            "temperature": 0.2,
-            "response_format": {"type": "json_object"},
-            "messages": [
-                {"role": "system", "content": SYSTEM_PROMPT},
-                {"role": "user", "content": prompt},
-            ],
-        },
-    )
+    body = {
+        "model": settings["model"],
+        "temperature": 0.2,
+        "response_format": {"type": "json_object"},
+        "messages": [
+            {"role": "system", "content": SYSTEM_PROMPT},
+            {"role": "user", "content": prompt},
+        ],
+    }
+    headers = {
+        "Authorization": f"Bearer {settings['key']}",
+        "Content-Type": "application/json",
+        "Accept": "application/json",
+        "X-GitHub-Api-Version": "2022-11-28",
+    }
+    url = settings["url"]
+    # requests turns a POST into a GET when it follows a 301/302, which reaches a health
+    # page ("OK") instead of the model. Follow redirects by hand and keep the POST.
+    for _ in range(4):
+        response = session.post(url, timeout=120, headers=headers, json=body, allow_redirects=False)
+        if not response.is_redirect:
+            break
+        url = urljoin(url, response.headers["Location"])
     response.raise_for_status()
     try:
         content = response.json()["choices"][0]["message"]["content"]

@@ -177,3 +177,44 @@ def test_parse_json_reply_tolerates_fences_and_prose() -> None:
     assert d.parse_json_reply('Here you go: {"a": {"b": 2}} Thanks') == {"a": {"b": 2}}
     with pytest.raises(ValueError):
         d.parse_json_reply("no json here")
+
+
+class _FakeResponse:
+    def __init__(self, status: int, payload=None, location: str | None = None) -> None:
+        self.status_code = status
+        self._payload = payload
+        self.headers = {"Location": location} if location else {}
+        self.is_redirect = location is not None
+        self.text = "OK"
+
+    def raise_for_status(self) -> None:
+        return None
+
+    def json(self):
+        return self._payload
+
+
+class _FakeSession:
+    def __init__(self) -> None:
+        self.calls = []
+
+    def post(self, url, **kwargs):
+        self.calls.append((url, kwargs["allow_redirects"]))
+        if len(self.calls) == 1:
+            return _FakeResponse(301, location="/v2/chat/completions")
+        reply = {"choices": [{"message": {"content": '{"summary_en": "ok", "trends": []}'}}]}
+        return _FakeResponse(200, reply)
+
+
+def test_call_llm_keeps_the_post_across_a_redirect() -> None:
+    session = _FakeSession()
+    settings = {
+        "url": "https://models.example/inference/chat/completions",
+        "key": "k",
+        "model": "m",
+    }
+    assert d.call_llm("prompt", settings, session) == {"summary_en": "ok", "trends": []}
+    assert session.calls == [
+        ("https://models.example/inference/chat/completions", False),
+        ("https://models.example/v2/chat/completions", False),
+    ]
