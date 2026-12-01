@@ -7,8 +7,6 @@ on:
       site_url:
         description: Published address, e.g. https://name.workers.dev
         required: false
-  push:
-    branches: [claude/live-smoke]
   schedule:
     - cron: "30 12 * * *"
 
