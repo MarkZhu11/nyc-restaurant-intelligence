@@ -33,11 +33,6 @@ export const GLOSSARY = {
     definition:
       "The restaurant is waiting for a re-inspection or contesting a result at a hearing. It can post a Grade Pending card meanwhile.",
   },
-  evidence: {
-    term: "Evidence level",
-    definition:
-      "How much inspection history stands behind a score. High: all four parts available and at least two routine inspections. Limited: too little history, so no band is shown.",
-  },
   snapshot: {
     term: "Snapshot",
     definition:
