@@ -55,13 +55,16 @@ def test_classify_uses_inclusive_thresholds() -> None:
     ("statuses", "expected"),
     [
         (["up", "up", "down"], "rising"),
-        (["up", None, None], "rising"),
-        (["down", "flat", None], "cooling"),
+        (["up", "up", None], "rising"),
+        (["up", None, None], "steady"),
+        (["up", "flat", "flat"], "steady"),
+        (["down", "down", "flat"], "cooling"),
+        (["down", "flat", None], "steady"),
         (["up", "down", "flat"], "steady"),
         (["flat", "flat", "flat"], "steady"),
     ],
 )
-def test_verdict_is_majority_of_measured_signals(statuses: list, expected: str) -> None:
+def test_verdict_needs_two_signals_agreeing(statuses: list, expected: str) -> None:
     result = verdict(statuses)
     assert result["verdict"] == expected
     assert result["signals_measured"] == sum(status is not None for status in statuses)
@@ -348,3 +351,62 @@ def test_validate_board_rejects_a_board_without_topics() -> None:
                 "sources": [],
             }
         )
+
+
+def test_news_and_interest_are_judged_against_the_board_median() -> None:
+    from src.market_trend_board import relative_to_board
+
+    signals = [{"value": v, "status": None} for v in (0.5, 0.5, 0.5, 0.6, 0.25)] + [None]
+    assert relative_to_board(signals, 1.15, 0.87) == 0.5
+    assert [s["status"] for s in signals[:5]] == ["flat", "flat", "flat", "up", "down"]
+    assert signals[3]["raw_value"] == 0.6 and signals[3]["value"] == 1.2
+    few = [{"value": 0.5, "status": None}] * 3
+    assert relative_to_board(few, 1.15, 0.87) is None
+
+
+def test_policy_exclusions_drop_non_restaurant_federal_notices() -> None:
+    from src.market_trend_board import policy_excluded
+
+    exclude = {
+        "agencies": ["Indian Affairs Bureau"],
+        "title_patterns": ["Agency Information Collection Activities"],
+    }
+    tribal = {"agency": "Interior Department; Indian Affairs Bureau", "title": "Liquor Code"}
+    paperwork = {"agency": "FDA", "title": "Agency Information Collection Activities; Comment"}
+    city = {"agency": "Consumer and Worker Protection", "title": "Rules on Restaurant Surcharges"}
+    assert policy_excluded(tribal, exclude)
+    assert policy_excluded(paperwork, exclude)
+    assert not policy_excluded(city, exclude)
+    assert not policy_excluded(tribal, None)
+
+
+def test_daily_views_roll_up_to_whole_months_only() -> None:
+    from src.market_trend_board import monthly_from_daily
+
+    daily = [{"timestamp": f"202611{day:02d}00", "views": 10} for day in range(1, 31)]
+    daily.append({"timestamp": "2026120100", "views": 99})
+    months = monthly_from_daily(daily)
+    assert months == [
+        {"month": "2026-11", "views": 300, "days": 30},
+        {"month": "2026-12", "views": 99, "days": 1},
+    ]
+
+
+def test_interest_signal_steps_back_past_a_partial_month() -> None:
+    items = []
+    for offset in range(1, 40):
+        month = add_months(date(2026, 12, 1), -offset)
+        days = 29 if (month.year, month.month) == (2026, 11) else 31
+        recent = (month.year, month.month) in ((2026, 8), (2026, 9), (2026, 10))
+        items.append(
+            {
+                "month": f"{month.year}-{month.month:02d}",
+                "views": 2000 if recent else 1000,
+                "days": days,
+            }
+        )
+    # November 2026 is a day short, so the window steps back to August-October.
+    signal = interest_signal({"article": "X", "status": "loaded", "items": items}, AS_OF, TOPICS)
+    assert signal["recent_months"] == ["2026-08", "2026-09", "2026-10"]
+    assert signal["prior_months"] == ["2025-08", "2025-09", "2025-10"]
+    assert signal["value"] == 2.0

@@ -119,9 +119,9 @@
             <h3>Rules for each signal</h3>
             <div id="rules-table"></div>
             <p class="footnote">
-              Rising: more signals up than down. Cooling: more signals down than up. Otherwise steady.
-              A dash means the signal had too few records (fewer than the minimum shown) and is left
-              out of the verdict.
+              Rising: at least two signals up, and more up than down. Cooling: at least two signals
+              down, and more down than up. Otherwise steady. A dash means the signal had too few
+              records (fewer than the minimum shown) and is left out of the verdict.
             </p>
           </div>
           <div class="panel">
@@ -130,6 +130,8 @@
               <li>New openings use the share of all new NYC restaurants, so a citywide boom or slowdown does not make every topic look like a trend.</li>
               <li>The city file keeps only restaurants that are still open. Comparing shares removes that bias because it affects every topic alike.</li>
               <li>Public interest uses Wikipedia page views, compared with the same months a year earlier so seasons cancel out. It is worldwide, not NYC only.</li>
+              <li>Wikipedia traffic and Google News volume rise and fall for reasons that have nothing to do with food. Both signals are therefore measured against the typical topic on this board, so a swing that hits every topic alike does not count as a trend.</li>
+              <li>One signal can be noise. A topic is called rising or cooling only when two independent sources agree.</li>
               <li>No paid data is used. Wikipedia page views stand in for search trends.</li>
             </ul>
           </div>

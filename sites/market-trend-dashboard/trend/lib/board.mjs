@@ -58,12 +58,24 @@ export function verdictReason(topic) {
   return parts.join(", ");
 }
 
+// News and interest are shown relative to the typical topic, so the raw counts and the
+// board's typical change are both spelled out for the reader to check the arithmetic.
 export function signalDetail(key, signal) {
   if (!signal) return "Not tracked for this topic";
-  if (key === "supply") return `${signal.recent_count} new places vs ${signal.prior_count} a year before`;
-  if (key === "news") return `${signal.recent_count}${signal.capped ? "+" : ""} articles vs ${signal.prior_count} in the 6 weeks before`;
-  if (key === "interest") return `${Math.round(signal.recent_views / 1000)}k views vs ${Math.round(signal.prior_views / 1000)}k a year earlier`;
-  return "";
+  let text = "";
+  if (key === "supply") text = `${signal.recent_count} new places vs ${signal.prior_count} a year before`;
+  if (key === "news") text = `${signal.recent_count}${signal.capped ? "+" : ""} articles vs ${signal.prior_count} in the 6 weeks before`;
+  if (key === "interest") text = `${Math.round(signal.recent_views / 1000)}k views vs ${Math.round(signal.prior_views / 1000)}k a year earlier`;
+  if (text && signal.board_baseline != null) text += `; typical topic ${changeLabel(signal.board_baseline)}`;
+  return text;
+}
+
+// "1 up · 0 down", plus which way a steady topic leans when one source has moved.
+export function verdictNote(topic) {
+  const ups = topic.signals_up ?? 0;
+  const downs = topic.signals_down ?? 0;
+  const lean = topic.verdict === "steady" && ups !== downs ? (ups > downs ? " · leaning up" : " · leaning down") : "";
+  return `${ups} up · ${downs} down${lean}`;
 }
 
 export function verdictCounts(topics) {

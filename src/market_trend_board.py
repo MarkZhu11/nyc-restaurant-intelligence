@@ -35,6 +35,7 @@ import json
 import os
 import re
 import shutil
+import statistics
 import time
 import xml.etree.ElementTree as ET
 from collections import Counter
@@ -67,7 +68,7 @@ DOHMH_URL = "https://data.cityofnewyork.us/resource/43nn-pn8j.json"
 NEWS_URL = "https://news.google.com/rss/search"
 WIKI_URL = (
     "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/"
-    "all-access/user/{article}/monthly/{start}/{end}"
+    "all-access/user/{article}/daily/{start}/{end}"
 )
 PUBLIC_CONTEXT_SOURCES = {
     "nys_taxable_sales",
@@ -143,13 +144,16 @@ def classify(value: float | None, up: float, down: float) -> str | None:
     return "flat"
 
 
+MIN_AGREEING = 2  # a trend needs two independent sources moving the same way
+
+
 def verdict(statuses: list[str | None]) -> dict[str, Any]:
     measured = [status for status in statuses if status is not None]
     ups = measured.count("up")
     downs = measured.count("down")
-    if ups > downs:
+    if ups >= MIN_AGREEING and ups > downs:
         call = "rising"
-    elif downs > ups:
+    elif downs >= MIN_AGREEING and downs > ups:
         call = "cooling"
     else:
         call = "steady"
@@ -306,11 +310,33 @@ def extract_wikipedia(
         time.sleep(1.5)
     if response.status_code == 404:
         return {"article": article, "status": "not_found", "items": []}
-    items = [
-        {"month": f"{item['timestamp'][:4]}-{item['timestamp'][4:6]}", "views": int(item["views"])}
-        for item in response.json().get("items", [])
-    ]
-    return {"article": article, "status": "loaded", "url": url, "items": items}
+    return {
+        "article": article,
+        "status": "loaded",
+        "url": url,
+        "items": monthly_from_daily(response.json().get("items", [])),
+    }
+
+
+def monthly_from_daily(items: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    """Sum daily views per month and record how many days each month covers.
+
+    Daily data is used because the monthly endpoint quietly returns a partial month at the
+    edge of the requested range, which made the latest month look like a collapse.
+    """
+
+    views: Counter[str] = Counter()
+    days: Counter[str] = Counter()
+    for item in items:
+        month = f"{item['timestamp'][:4]}-{item['timestamp'][4:6]}"
+        views[month] += int(item["views"])
+        days[month] += 1
+    return [{"month": m, "views": views[m], "days": days[m]} for m in sorted(views)]
+
+
+def _days_in_month(month: str) -> int:
+    first = date(int(month[:4]), int(month[5:7]), 1)
+    return (add_months(first, 1) - first).days
 
 
 def candidate_topics(
@@ -387,7 +413,9 @@ def extract_board_sources(
         end = month_start(as_of)
         start = add_months(end, -(int(topics["windows"]["series_months"]) + 12))
         wiki = {
-            topic["id"]: extract_wikipedia(http, topic["wikipedia"], start, add_months(end, -1))
+            topic["id"]: extract_wikipedia(
+                http, topic["wikipedia"], start, as_of - timedelta(days=1)
+            )
             for topic in chosen
             if topic.get("wikipedia")
         }
@@ -582,8 +610,17 @@ def interest_signal(
         return None
     settings = topics["thresholds"]["interest"]
     span = int(topics["windows"]["interest_months"])
-    views = {item["month"]: item["views"] for item in payload["items"]}
+    # Only whole months count; "days" is absent in older bundles fetched month by month.
+    views = {
+        item["month"]: item["views"]
+        for item in payload["items"]
+        if item.get("days", _days_in_month(item["month"])) >= _days_in_month(item["month"])
+    }
+    # Wikimedia publishes a day late, so on the 1st last month may still be one day short:
+    # step back to the latest whole month (at most once) instead of dropping the signal.
     end = month_start(as_of)
+    if month_key(add_months(end, -1)) not in views:
+        end = add_months(end, -1)
     recent_months = [month_key(add_months(end, -offset)) for offset in range(1, span + 1)]
     prior_months = [month_key(add_months(end, -offset - 12)) for offset in range(1, span + 1)]
     if not all(month in views for month in recent_months + prior_months):
@@ -615,6 +652,32 @@ def interest_signal(
     }
 
 
+MIN_TOPICS_FOR_BASELINE = 5
+
+
+def relative_to_board(signals: list[dict[str, Any] | None], up: float, down: float) -> float | None:
+    """Re-express each topic's raw ratio against the board median and reclassify it.
+
+    Wikipedia traffic and Google News volume drift for reasons unrelated to food (bot
+    filtering, AI answers, how far back the news index reaches). Those shifts hit every
+    topic alike, so dividing by the median topic's ratio cancels them, the same way the
+    openings signal uses a share of all new restaurants. Returns the baseline used.
+    """
+
+    measured = [s for s in signals if s and s.get("value") is not None]
+    if len(measured) < MIN_TOPICS_FOR_BASELINE:
+        return None
+    baseline = statistics.median(s["value"] for s in measured)
+    if baseline <= 0:
+        return None
+    for signal in measured:
+        signal["raw_value"] = signal["value"]
+        signal["board_baseline"] = round(baseline, 4)
+        signal["value"] = round(signal["value"] / baseline, 4)
+        signal["status"] = classify(signal["value"], up, down)
+    return round(baseline, 4)
+
+
 def build_topics(
     openings: list[dict[str, Any]],
     news: dict[str, Any],
@@ -623,13 +686,24 @@ def build_topics(
     as_of: date,
     topics: dict[str, Any],
 ) -> list[dict[str, Any]]:
+    measured = [
+        (
+            topic,
+            {
+                "supply": supply_signal(openings, topic["rules"], as_of, topics),
+                "news": news_signal(news.get(topic["id"]), topics),
+                "interest": interest_signal(wiki.get(topic["id"]), as_of, topics),
+            },
+        )
+        for topic in topic_defs
+    ]
+    for key in ("news", "interest"):
+        settings = topics["thresholds"][key]
+        relative_to_board(
+            [signals[key] for _, signals in measured], settings["up"], settings["down"]
+        )
     rows = []
-    for topic in topic_defs:
-        signals = {
-            "supply": supply_signal(openings, topic["rules"], as_of, topics),
-            "news": news_signal(news.get(topic["id"]), topics),
-            "interest": interest_signal(wiki.get(topic["id"]), as_of, topics),
-        }
+    for topic, signals in measured:
         statuses = [signal["status"] if signal else None for signal in signals.values()]
         summary = verdict(statuses)
         if summary["signals_measured"] == 0:
@@ -764,18 +838,37 @@ def _term_count(text: str, term: str) -> int:
     return len(re.findall(pattern, text.lower()))
 
 
+def policy_excluded(doc: dict[str, Any], exclude: dict[str, Any] | None) -> bool:
+    """True for keyword hits that are not about NYC restaurants (see ``policy_exclude``)."""
+
+    if not exclude:
+        return False
+    agency = (doc.get("agency") or "").lower()
+    if any(name.lower() in agency for name in exclude.get("agencies", [])):
+        return True
+    title = doc.get("title") or ""
+    return any(
+        re.search(pattern, title, re.IGNORECASE) for pattern in exclude.get("title_patterns", [])
+    )
+
+
 def policy_summary(
     documents: list[dict[str, Any]],
     public_config: dict[str, Any],
     labels: dict[str, str],
     as_of: date,
+    exclude: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
     """Themes, keyword counts and latest documents for restaurant-relevant policy records."""
 
     recent_start = as_of - timedelta(days=365)
     prior_start = as_of - timedelta(days=730)
     relevant = [
-        doc for doc in documents if doc.get("is_restaurant_relevant") and doc.get("published_date")
+        doc
+        for doc in documents
+        if doc.get("is_restaurant_relevant")
+        and doc.get("published_date")
+        and not policy_excluded(doc, exclude)
     ]
     themes = []
     overall: Counter[str] = Counter()
@@ -890,7 +983,13 @@ def build_board(
             public_payloads.get("sla_active_licenses", []), public_config, as_of, topics
         ),
     }
-    policy = policy_summary(documents, public_config, topics.get("policy_theme_labels", {}), as_of)
+    policy = policy_summary(
+        documents,
+        public_config,
+        topics.get("policy_theme_labels", {}),
+        as_of,
+        exclude=topics.get("policy_exclude"),
+    )
 
     public_date = (public_manifest.get("extracted_at_utc") or "")[:10] or None
     psrc = public_manifest.get("sources", {})
@@ -976,6 +1075,18 @@ def build_board(
         "generated_at_utc": datetime.now(UTC).replace(microsecond=0).isoformat(),
         "as_of": as_of.isoformat(),
         "thresholds": topics["thresholds"],
+        "min_agreeing_signals": MIN_AGREEING,
+        "board_baselines": {
+            key: next(
+                (
+                    row["signals"][key]["board_baseline"]
+                    for row in topic_rows
+                    if row["signals"][key] and "board_baseline" in row["signals"][key]
+                ),
+                None,
+            )
+            for key in ("news", "interest")
+        },
         "windows": topics["windows"],
         "pulse": pulse,
         "topics": topic_rows,

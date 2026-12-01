@@ -11,6 +11,7 @@ import {
   signalDetail,
   signedPercent,
   verdictCounts,
+  verdictNote,
   verdictReason,
 } from "./lib/board.mjs";
 
@@ -301,7 +302,9 @@ function renderTopics() {
     name.setAttribute("aria-expanded", String(STATE.open === topic.id));
     name.setAttribute("aria-controls", `detail-${topic.id}`);
     name.append(el("strong", null, topic.label), el("small", null, topic.kind === "cuisine" ? "Cuisine" : "Concept"));
-    name.addEventListener("click", () => {
+    // The button keeps keyboard access; a click anywhere on the row opens it too.
+    row.addEventListener("click", (event) => {
+      if (event.target.closest("a")) return;
       STATE.open = STATE.open === topic.id ? null : topic.id;
       renderTopics();
     });
@@ -312,7 +315,7 @@ function renderTopics() {
     verdictCell.setAttribute("role", "cell");
     verdictCell.append(
       el("span", `verdict-pill is-${topic.verdict}`, VERDICT_LABEL[topic.verdict]),
-      el("small", null, `${topic.signals_up} up · ${topic.signals_down} down`),
+      el("small", null, verdictNote(topic)),
     );
     row.append(
       nameCell,
@@ -461,14 +464,14 @@ function renderMethod(board) {
         ],
         [
           "News coverage",
-          `Google News articles, last ${w.news_days / 7} weeks vs the ${w.news_days / 7} before`,
+          `Google News articles, last ${w.news_days / 7} weeks vs the ${w.news_days / 7} before, against the typical topic`,
           changeLabel(t.news.up),
           changeLabel(t.news.down),
           `${t.news.min_articles} articles`,
         ],
         [
           "Public interest",
-          `Wikipedia views, last ${w.interest_months} months vs a year earlier`,
+          `Wikipedia views, last ${w.interest_months} months vs a year earlier, against the typical topic`,
           changeLabel(t.interest.up),
           changeLabel(t.interest.down),
           `${t.interest.min_prior_views.toLocaleString("en-US")} views`,

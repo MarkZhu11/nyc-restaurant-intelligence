@@ -68,3 +68,18 @@ test("the Market Trends page carries none of the removed review labels", () => {
     assert.ok(!script.includes(banned), `app.js still contains ${banned}`);
   }
 });
+
+test("signalDetail spells out the typical-topic baseline when one is used", () => {
+  assert.equal(
+    board.signalDetail("news", { recent_count: 51, prior_count: 10, capped: false, board_baseline: 1.41 }),
+    "51 articles vs 10 in the 6 weeks before; typical topic +41%",
+  );
+  assert.equal(board.signalDetail("supply", { recent_count: 3, prior_count: 4 }), "3 new places vs 4 a year before");
+  assert.equal(board.signalDetail("interest", null), "Not tracked for this topic");
+});
+
+test("verdictNote shows which way a steady topic leans", () => {
+  assert.equal(board.verdictNote({ verdict: "steady", signals_up: 1, signals_down: 0 }), "1 up · 0 down · leaning up");
+  assert.equal(board.verdictNote({ verdict: "steady", signals_up: 1, signals_down: 1 }), "1 up · 1 down");
+  assert.equal(board.verdictNote({ verdict: "rising", signals_up: 2, signals_down: 0 }), "2 up · 0 down");
+});

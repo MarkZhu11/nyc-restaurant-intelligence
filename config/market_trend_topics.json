@@ -129,6 +129,11 @@
       "wikipedia": "Wine_bar"
     }
   ],
+  "policy_exclude": {
+    "_why": "Federal Register keyword hits that are not about NYC restaurants: tribal liquor codes, WIC and school-meal programs, paperwork notices, federal-contractor wages.",
+    "agencies": ["Indian Affairs Bureau", "Food and Nutrition Service", "Food and Nutrition Administration"],
+    "title_patterns": ["Agency Information Collection Activities", "Federal Contracts", "Paperwork Reduction Act"]
+  },
   "policy_theme_labels": {
     "food_safety_inspection": "Food safety & letter grades",
     "outdoor_dining_sidewalk": "Outdoor dining",
