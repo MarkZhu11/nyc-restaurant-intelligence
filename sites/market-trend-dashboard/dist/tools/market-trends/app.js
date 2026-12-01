@@ -1,12 +1,15 @@
 import {
+  DISCOVERY_LABEL,
   STATUS_ARROW,
   VERDICT_LABEL,
   barGeometry,
   changeLabel,
   compactMoney,
+  discoveryChange,
+  discoveryCounts,
+  filterDiscovery,
   filterTopics,
   readableDate,
-  safeLink,
   shortMonth,
   signalDetail,
   signedPercent,
@@ -14,22 +17,14 @@ import {
   verdictNote,
   verdictReason,
 } from "./lib/board.mjs";
+import { bilingual, el, link, raw } from "./lib/dom.mjs";
 
 const DATA_URL = "./data/market_trend_board.json";
 const SVG = "http://www.w3.org/2000/svg";
-const STATE = { board: null, verdict: "all", kind: "all", open: null };
+const STATE = { board: null, view: "discover", discover: "all", verdict: "all", kind: "all", open: null };
+const VIEWS = ["discover", "watchlist", "policy"];
 
 const SIGNAL_NAMES = { supply: "New openings", news: "News coverage", interest: "Public interest" };
-const SOURCE_NAMES = {
-  dohmh_openings: "DOHMH restaurant inspections",
-  google_news: "Google News RSS",
-  wikipedia_pageviews: "Wikipedia page views",
-  nys_taxable_sales: "NYS taxable sales",
-  sla_active_licenses: "NYS liquor licenses",
-  city_record_rules: "City Record rule notices",
-  federal_register: "Federal Register",
-  nyc_council_legislation: "NYC Council legislation",
-};
 const STAGE_LABEL = {
   proposed: "Proposed",
   adopted: "Adopted",
@@ -40,23 +35,6 @@ const STAGE_LABEL = {
   enacted: "Enacted",
   filed: "Filed",
 };
-
-function el(tag, className, text) {
-  const node = document.createElement(tag);
-  if (className) node.className = className;
-  if (text != null) node.textContent = text;
-  return node;
-}
-
-function link(url, text, className) {
-  const href = safeLink(url);
-  if (!href) return el("span", className, text);
-  const anchor = el("a", className, text);
-  anchor.href = href;
-  anchor.target = "_blank";
-  anchor.rel = "noopener noreferrer";
-  return anchor;
-}
 
 function svgNode(tag, attributes = {}) {
   const node = document.createElementNS(SVG, tag);
@@ -98,7 +76,7 @@ function setAsOf(board) {
   document.querySelector("#as-of").replaceChildren(
     el("span", null, `Data as of ${readableDate(board.as_of)}`),
     el("span", "dot", " · "),
-    el("span", null, "Updated every Monday"),
+    el("span", null, "Updated every morning"),
     el("span", "dot", " · "),
     el("span", "count-rising", `${counts.rising} rising`),
     el("span", "dot", " · "),
@@ -110,77 +88,111 @@ function setAsOf(board) {
 }
 
 // ---------------------------------------------------------------------------
-// 01 Market pulse
+// Market at a glance: three numbers, no charts (the tabs carry the detail)
 // ---------------------------------------------------------------------------
 
-function pulseTile({ title, value, detail, note, chart }) {
-  const article = el("article", "pulse-tile");
-  article.append(el("h3", null, title), el("p", "pulse-value", value));
-  if (detail) article.append(el("p", "pulse-detail", detail));
-  if (chart) article.append(chart);
-  if (note) article.append(el("p", "pulse-note", note));
-  return article;
+function stat(label, value, detail) {
+  const item = el("div", "pulse-stat");
+  item.append(el("span", "pulse-label", label), el("strong", "pulse-value", value));
+  if (detail) item.append(el("span", "pulse-detail", detail));
+  return item;
 }
 
 function renderPulse(pulse) {
-  const grid = document.querySelector("#pulse-grid");
-  const tiles = [];
+  const items = [];
   const sales = pulse.taxable_sales;
   if (sales) {
-    const latest = sales.latest;
-    tiles.push(
-      pulseTile({
-        title: "Restaurant taxable sales, latest quarter",
-        value: compactMoney(latest.taxable_sales),
-        detail: `${signedPercent(latest.yoy_change)} vs the same quarter a year earlier`,
-        chart: barChart(
-          sales.series.map((row) => row.taxable_sales),
-          sales.series.map((row) => shortMonth(row.period_start)),
-          { label: "NYC restaurant taxable sales by quarter", highlightFrom: sales.series.length - 1 },
-        ),
-        note: `${readableDate(latest.period_start)} to ${readableDate(latest.period_end)}${
-          latest.status === "preliminary" ? ", preliminary" : ""
-        }. NYS Department of Taxation and Finance.`,
-      }),
-    );
+    items.push(stat("Restaurant sales, latest quarter", compactMoney(sales.latest.taxable_sales), `${signedPercent(sales.latest.yoy_change)} vs a year earlier`));
   }
-  const openings = pulse.openings;
-  if (openings) {
-    tiles.push(
-      pulseTile({
-        title: "New restaurants, last 12 months",
-        value: openings.last_12m.toLocaleString("en-US"),
-        detail: `${openings.prior_12m.toLocaleString("en-US")} in the 12 months before`,
-        chart: barChart(
-          openings.series.map((row) => row.count),
-          openings.series.map((row) => shortMonth(row.month)),
-          { label: "New restaurants per month", highlightFrom: openings.series.length - 12 },
-        ),
-        note: "First pre-permit inspection by month. Only places still open are counted, so earlier months look lower.",
-      }),
-    );
+  if (pulse.openings) {
+    items.push(stat("New restaurants, last 12 months", pulse.openings.last_12m.toLocaleString("en-US"), `${pulse.openings.prior_12m.toLocaleString("en-US")} in the 12 months before`));
   }
-  const liquor = pulse.liquor_licenses;
-  if (liquor) {
-    tiles.push(
-      pulseTile({
-        title: "New food-service liquor licenses, last 12 months",
-        value: liquor.last_12m.toLocaleString("en-US"),
-        detail: `${liquor.prior_12m.toLocaleString("en-US")} in the 12 months before`,
-        chart: barChart(
-          liquor.series.map((row) => row.count),
-          liquor.series.map((row) => shortMonth(row.month)),
-          { label: "New food-service liquor licenses per month", highlightFrom: liquor.series.length - 12 },
-        ),
-        note: "Original issue date of licenses that are active today. NYS Liquor Authority.",
-      }),
-    );
+  if (pulse.liquor_licenses) {
+    items.push(stat("New liquor licenses, last 12 months", pulse.liquor_licenses.last_12m.toLocaleString("en-US"), `${pulse.liquor_licenses.prior_12m.toLocaleString("en-US")} in the 12 months before`));
   }
-  grid.replaceChildren(...tiles);
+  document.querySelector("#pulse-strip").replaceChildren(...items);
 }
 
 // ---------------------------------------------------------------------------
-// 02 Topic trends
+// Discover
+// ---------------------------------------------------------------------------
+
+function renderSummary(discovery) {
+  const box = document.querySelector("#ai-summary");
+  const summary = discovery.summary;
+  const head = el("header");
+  head.append(el("h2", null, "This week in NYC food"));
+  if (summary.written_by === "ai") head.append(el("span", "ai-tag", "AI summary"));
+  const [from, to] = discovery.windows.recent;
+  const note =
+    summary.written_by === "ai"
+      ? `Written by AI (${summary.model}) from ${discovery.documents.recent} headlines, ${readableDate(from)} to ${readableDate(to)}. The topics below link to the articles.`
+      : `Built from the counts below: ${discovery.documents.recent} headlines, ${readableDate(from)} to ${readableDate(to)}.`;
+  box.replaceChildren(head, bilingual("p", "ai-text", summary.summary_en, summary.summary_zh), el("p", "footnote", note));
+}
+
+function openWatchlist(topicId) {
+  STATE.open = topicId;
+  STATE.verdict = "all";
+  STATE.kind = "all";
+  for (const button of document.querySelectorAll("[data-verdict], [data-kind]")) {
+    const on = button.dataset.verdict === "all" || button.dataset.kind === "all";
+    button.classList.toggle("is-on", on);
+    button.setAttribute("aria-pressed", String(on));
+  }
+  showView("watchlist");
+  renderTopics();
+  document.querySelector(`#detail-${CSS.escape(topicId)}`)?.scrollIntoView({ block: "center" });
+}
+
+function discoverCard(row) {
+  const card = el("article", `discover-card is-${row.status}`);
+  const head = el("header");
+  head.append(raw("h3", null, row.name), el("span", `status-pill is-${row.status}`, DISCOVERY_LABEL[row.status]));
+  if (row.found_by === "ai") head.append(el("span", "ai-tag", "Found by AI"));
+  card.append(head);
+  if (row.why_en) card.append(bilingual("p", "why", row.why_en, row.why_zh));
+  card.append(el("p", "counts", discoveryCounts(row)));
+  const change = discoveryChange(row);
+  if (change) card.append(el("p", "change", change));
+  if (row.new_places) {
+    card.append(el("p", "places", `${row.new_places} new ${row.new_places === 1 ? "place" : "places"} with this in the name, last 8 weeks`));
+  }
+  const watched = row.watchlist_id && STATE.board.topics.find((topic) => topic.id === row.watchlist_id);
+  if (watched) {
+    const button = el("button", "watch-link", `On the watchlist: ${VERDICT_LABEL[watched.verdict]}`);
+    button.type = "button";
+    button.addEventListener("click", () => openWatchlist(watched.id));
+    card.append(button);
+  }
+  const list = el("ul", "plain-list headlines");
+  for (const item of row.headlines.slice(0, 3)) {
+    const li = el("li");
+    const anchor = link(item.url, item.title, "headline");
+    anchor.setAttribute("data-no-i18n", "");
+    const meta = raw("span", "muted", ` · ${item.publisher ?? ""} · `);
+    li.append(anchor, meta, el("span", "muted", readableDate(item.published_at)));
+    list.append(li);
+  }
+  card.append(list);
+  return card;
+}
+
+function renderDiscover() {
+  const discovery = STATE.board.discovery;
+  const grid = document.querySelector("#discover-grid");
+  if (!discovery) {
+    document.querySelector("#ai-summary").replaceChildren(el("p", "muted", "New topics will appear after the next daily refresh."));
+    grid.replaceChildren();
+    return;
+  }
+  renderSummary(discovery);
+  const rows = filterDiscovery(discovery.topics, STATE.discover);
+  grid.replaceChildren(...(rows.length ? rows.map(discoverCard) : [el("p", "empty", "No topic matches this filter.")]));
+}
+
+// ---------------------------------------------------------------------------
+// Watchlist
 // ---------------------------------------------------------------------------
 
 function signalCell(key, signal) {
@@ -246,6 +258,17 @@ function topicDetail(topic) {
     );
   }
   detail.append(charts, el("p", "chart-key", "Darker bars are the recent period that is compared with the earlier one."));
+  const base = STATE.board.board_baselines || {};
+  if (base.news != null || base.interest != null) {
+    const note = el("p", "chart-key");
+    note.append(
+      `News and interest are compared with the typical topic (news ${changeLabel(base.news)}, interest ${changeLabel(base.interest)}). `,
+    );
+    const more = el("a", null, "How we judge trends");
+    more.href = "./method.html";
+    note.append(more);
+    detail.append(note);
+  }
 
   const lists = el("div", "detail-lists");
   const places = el("div");
@@ -253,8 +276,7 @@ function topicDetail(topic) {
   const placeList = el("ul", "plain-list");
   for (const place of supply.examples || []) {
     const item = el("li");
-    const name = el("strong", null, place.name);
-    name.setAttribute("data-no-i18n", "");
+    const name = raw("strong", null, place.name);
     item.append(name, el("span", "muted", ` · ${place.borough ?? ""} · ${readableDate(place.opened)}`));
     placeList.append(item);
   }
@@ -277,7 +299,7 @@ function topicDetail(topic) {
       row.append(anchor, el("span", "muted", ` · ${item.publisher ?? ""} · ${readableDate(item.published_at)}`));
       list.append(row);
     }
-    if (!list.childElementCount) list.append(el("li", "muted", "No article in the last 6 weeks."));
+    if (!list.childElementCount) list.append(el("li", "muted", "No article in the last 2 weeks."));
     headlines.append(list, el("p", "footnote", `Google News search: "${news.query}"`));
     lists.append(headlines);
   }
@@ -332,21 +354,49 @@ function renderTopics() {
 }
 
 function bindFilters() {
-  for (const button of document.querySelectorAll("[data-verdict], [data-kind]")) {
+  for (const button of document.querySelectorAll("[data-verdict], [data-kind], [data-discover]")) {
     button.addEventListener("click", () => {
-      const field = button.dataset.verdict ? "verdict" : "kind";
+      const field = ["verdict", "kind", "discover"].find((key) => button.dataset[key]);
       STATE[field] = button.dataset[field];
       for (const sibling of button.parentElement.querySelectorAll(".seg")) {
         sibling.classList.toggle("is-on", sibling === button);
         sibling.setAttribute("aria-pressed", String(sibling === button));
       }
-      renderTopics();
+      if (field === "discover") renderDiscover();
+      else renderTopics();
     });
   }
 }
 
+function showView(view, { updateHash = true } = {}) {
+  STATE.view = VIEWS.includes(view) ? view : "discover";
+  for (const tab of document.querySelectorAll("[data-view]")) {
+    const on = tab.dataset.view === STATE.view;
+    tab.classList.toggle("is-on", on);
+    tab.setAttribute("aria-selected", String(on));
+    tab.tabIndex = on ? 0 : -1;
+  }
+  for (const name of VIEWS) document.querySelector(`#view-${name}`).hidden = name !== STATE.view;
+  if (updateHash) history.replaceState(null, "", `#${STATE.view}`);
+}
+
+function bindTabs() {
+  const tabs = [...document.querySelectorAll("[data-view]")];
+  for (const tab of tabs) {
+    tab.addEventListener("click", () => showView(tab.dataset.view));
+    tab.addEventListener("keydown", (event) => {
+      const step = { ArrowRight: 1, ArrowLeft: -1 }[event.key];
+      if (!step) return;
+      const next = tabs[(tabs.indexOf(tab) + step + tabs.length) % tabs.length];
+      showView(next.dataset.view);
+      next.focus();
+    });
+  }
+  showView(location.hash.slice(1), { updateHash: false });
+}
+
 // ---------------------------------------------------------------------------
-// 03 Policy keywords
+// Policy keywords
 // ---------------------------------------------------------------------------
 
 function renderPolicy(policy) {
@@ -421,92 +471,17 @@ function renderPolicy(policy) {
   );
 }
 
-// ---------------------------------------------------------------------------
-// 04 Method and sources
-// ---------------------------------------------------------------------------
-
-function table(headers, rows, className) {
-  const wrap = el("div", "table-wrap");
-  const tableNode = el("table", className);
-  const head = el("thead");
-  const headRow = el("tr");
-  for (const header of headers) headRow.append(el("th", null, header));
-  head.append(headRow);
-  const body = el("tbody");
-  for (const cells of rows) {
-    const tr = el("tr");
-    for (const cell of cells) {
-      const td = el("td");
-      if (cell instanceof Node) td.append(cell);
-      else td.textContent = cell ?? "—";
-      tr.append(td);
-    }
-    body.append(tr);
-  }
-  tableNode.append(head, body);
-  wrap.append(tableNode);
-  return wrap;
-}
-
-function renderMethod(board) {
-  const t = board.thresholds;
-  const w = board.windows;
-  document.querySelector("#rules-table").replaceChildren(
-    table(
-      ["Signal", "Compares", "Up at", "Down at", "Minimum"],
-      [
-        [
-          "New openings",
-          `Share of new NYC restaurants, last ${w.openings_months} months vs the ${w.openings_months} before`,
-          changeLabel(t.supply.up),
-          changeLabel(t.supply.down),
-          `${t.supply.min_openings} new places`,
-        ],
-        [
-          "News coverage",
-          `Google News articles, last ${w.news_days / 7} weeks vs the ${w.news_days / 7} before, against the typical topic`,
-          changeLabel(t.news.up),
-          changeLabel(t.news.down),
-          `${t.news.min_articles} articles`,
-        ],
-        [
-          "Public interest",
-          `Wikipedia views, last ${w.interest_months} months vs a year earlier, against the typical topic`,
-          changeLabel(t.interest.up),
-          changeLabel(t.interest.down),
-          `${t.interest.min_prior_views.toLocaleString("en-US")} views`,
-        ],
-      ],
-      "rules",
-    ),
-  );
-  document.querySelector("#sources-table").replaceChildren(
-    el("h3", null, "Sources"),
-    table(
-      ["Source", "Used for", "Records", "As of"],
-      board.sources
-        .filter((source) => source.status === "loaded")
-        .map((source) => [
-          link(source.url, SOURCE_NAMES[source.id] ?? source.title),
-          source.used_for,
-          source.records == null ? "—" : Number(source.records).toLocaleString("en-US"),
-          readableDate(source.as_of),
-        ]),
-      "sources",
-    ),
-  );
-}
-
 function render() {
   const board = STATE.board;
   setAsOf(board);
   renderPulse(board.pulse);
+  renderDiscover();
   renderTopics();
   renderPolicy(board.policy);
-  renderMethod(board);
 }
 
 async function boot() {
+  bindTabs();
   bindFilters();
   const response = await fetch(DATA_URL);
   if (!response.ok) throw new Error(`${DATA_URL} ${response.status}`);

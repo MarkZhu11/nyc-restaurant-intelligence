@@ -24,10 +24,10 @@ import { RAMPS, TONE_COLORS, buildChoroplethScale } from "./lib/geo.mjs";
 import { buildLegend, createMap } from "./map.js";
 
 const ADOPTION_PIN_COLORS = {
-  very_high: "#0f5b45",
-  high: "#3f8a6a",
+  very_high: "#4253c9",
+  high: "#5d6fd6",
   moderate: TONE_COLORS.warning,
-  low: "#939b96",
+  low: "#8a94a6",
 };
 
 function formatPoints(value) {
@@ -313,7 +313,7 @@ export function initOutdoorAnalyzer({ functionUrl, requestJson, createElement, l
     });
     elements.mapLegend.replaceChildren(buildLegend({
       title: "Share of restaurants with a Dining Out license",
-      items: [...scale.legend, { color: "#eeeee8", label: "Under 30 restaurants or none" }],
+      items: [...scale.legend, { color: "#eef1f7", label: "Under 30 restaurants or none" }],
       note: "Quantile classes. Darker means outdoor dining is more common.",
     }));
     fitBorough();

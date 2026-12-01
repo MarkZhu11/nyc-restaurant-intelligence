@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="How the Market Trends page finds new food topics, judges each watchlist topic, and which free public sources it uses."
+    />
+    <title>How we judge trends · Restaurant Intelligence</title>
+    <link rel="stylesheet" href="./styles.css" />
+    <link rel="stylesheet" href="../restaurant/viz.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#workspace">Skip to the method</a>
+    <header class="appbar">
+      <a class="brand" href="../../index.html" aria-label="Restaurant Intelligence home">
+        <span class="brand-mark" aria-hidden="true">RI</span>
+        <span class="brand-name">Restaurant Intelligence <small>NYC</small></span>
+      </a>
+      <nav class="tool-switch" aria-label="Platform navigation">
+        <a class="tool-tab" href="../restaurant/index.html?tool=comparison"><span class="tool-tab-index" aria-hidden="true">01</span> Restaurant comparison</a>
+        <a class="tool-tab" href="../restaurant/index.html?tool=risk"><span class="tool-tab-index" aria-hidden="true">02</span> Inspection risk analyzer</a>
+        <a class="tool-tab" href="../restaurant/index.html?tool=report"><span class="tool-tab-index" aria-hidden="true">03</span> Customer report generator</a>
+        <a class="tool-tab is-active" href="./index.html"><span class="tool-tab-index" aria-hidden="true">04</span> Market trends</a>
+        <a class="tool-tab" href="../restaurant/index.html?tool=outdoor"><span class="tool-tab-index" aria-hidden="true">05</span> Outdoor dining</a>
+        <a class="tool-tab" href="../neighborhood/index.html"><span class="tool-tab-index" aria-hidden="true">06</span> Neighborhood opportunity</a>
+        <a class="tool-tab" href="../changes/index.html"><span class="tool-tab-index" aria-hidden="true">07</span> What changed</a>
+        <a class="tool-tab" href="../assistant/index.html"><span class="tool-tab-index" aria-hidden="true">AI</span> Analytics assistant</a>
+      </nav>
+      <span class="lang-slot" data-lang-switch></span>
+    </header>
+
+    <section class="page-head" aria-labelledby="page-heading">
+      <div class="page-inner">
+        <p class="eyebrow"><a href="./index.html">04 · Market trends</a> · Method</p>
+        <h1 id="page-heading">How we judge trends</h1>
+        <p class="intro">
+          Every number on the Market Trends page comes from a free public source and a fixed rule.
+          This page lists the rules and the sources so you can check any call yourself.
+        </p>
+        <p class="as-of" id="as-of">Loading the latest data…</p>
+      </div>
+    </section>
+
+    <main id="workspace" class="page-inner">
+      <section class="block" aria-labelledby="discover-method">
+        <div class="block-head">
+          <h2 id="discover-method">Discover: how new topics are found</h2>
+        </div>
+        <div class="method-grid">
+          <div class="panel">
+            <h3>Steps</h3>
+            <ol class="plain-list">
+              <li>Collect headlines from NYC food media feeds and broad Google News searches such as "new restaurant NYC" and "NYC food trend".</li>
+              <li>Pick phrases that end in a food or format word (for example "Dubai chocolate", "matcha bar") or that name a known trending ingredient.</li>
+              <li>Keep a phrase only if at least two different publishers used it in the last two weeks.</li>
+              <li>Compare its share of all headlines in the last two weeks with its share in the four weeks before. A share is used because each search returns a capped number of articles.</li>
+              <li>Count new restaurants of the last eight weeks whose name contains the phrase.</li>
+            </ol>
+            <div id="discover-rules"></div>
+          </div>
+          <div class="panel">
+            <h3>About the AI summary</h3>
+            <ul class="plain-list">
+              <li>A free AI model reads the same headlines and the measured phrases, and writes the short summary at the top of Discover.</li>
+              <li>Every trend it names must appear word for word in at least two of the headlines it cites. Anything else is thrown away.</li>
+              <li>The counts next to each trend are calculated by the program, not by the model.</li>
+              <li>If the model is unavailable, a plain summary built from the counts is shown instead, and the page says so.</li>
+            </ul>
+            <p id="ai-model" class="footnote"></p>
+          </div>
+        </div>
+      </section>
+
+      <section class="block" aria-labelledby="watch-method">
+        <div class="block-head">
+          <h2 id="watch-method">Watchlist: how each verdict is calculated</h2>
+        </div>
+        <div class="method-grid">
+          <div class="panel">
+            <h3>Rules for each signal</h3>
+            <div id="rules-table"></div>
+            <p class="footnote">
+              Rising: at least two signals up, and more up than down. Cooling: at least two signals
+              down, and more down than up. Otherwise steady. A dash means the signal had too few
+              records (fewer than the minimum shown) and is left out of the verdict.
+            </p>
+            <p id="baselines" class="footnote"></p>
+          </div>
+          <div class="panel">
+            <h3>Why these signals</h3>
+            <ul class="plain-list">
+              <li>New openings use the share of all new NYC restaurants, so a citywide boom or slowdown does not make every topic look like a trend.</li>
+              <li>The city file keeps only restaurants that are still open. Comparing shares removes that bias because it affects every topic alike.</li>
+              <li>News coverage uses the last two weeks, so the watchlist reacts within days.</li>
+              <li>Public interest uses Wikipedia page views, compared with the same months a year earlier so seasons cancel out. It is worldwide, not NYC only.</li>
+              <li>Wikipedia traffic and Google News volume rise and fall for reasons that have nothing to do with food. Both signals are therefore measured against the typical topic on this board, so a swing that hits every topic alike does not count as a trend.</li>
+              <li>One signal can be noise. A topic is called rising or cooling only when two independent sources agree.</li>
+              <li>No paid data is used. Wikipedia page views stand in for search trends.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="block" aria-labelledby="sources-heading">
+        <div class="block-head">
+          <h2 id="sources-heading">Sources</h2>
+          <p>Refreshed every morning by an automatic job. Policy keywords are counts, not legal advice.</p>
+        </div>
+        <div id="sources-table" class="sources-table"></div>
+      </section>
+    </main>
+
+    <footer>
+      <span>NYC Restaurant Intelligence</span>
+      <span id="footer-meta"></span>
+      <a href="../../about.html">About, method and disclaimer</a>
+    </footer>
+
+    <template id="error-template">
+      <section class="error-card" role="alert">
+        <h2>The method data could not be loaded</h2>
+        <p>The data file did not load. Refresh the page, or try again later.</p>
+      </section>
+    </template>
+    <script type="module" src="./method.js"></script>
+    <script type="module" src="../restaurant/lib/i18n-boot.mjs"></script>
+  </body>
+</html>
