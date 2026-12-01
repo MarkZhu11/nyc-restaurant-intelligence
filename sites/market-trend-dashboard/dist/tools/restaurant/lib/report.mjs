@@ -126,11 +126,11 @@ export function buildHealthSummary(restaurant, riskProfile) {
 
   if (hasNumber(riskProfile?.risk_score) && riskProfile.risk_band === "insufficient_evidence") {
     summary.push(
-      `The triage score is ${number(riskProfile.risk_score)} out of 100, but the inspection history is too thin to assign a band.`,
+      `The triage score is ${number(riskProfile.risk_score)} out of 100, but with fewer than two scored inspections it has no band yet.`,
     );
   } else if (hasNumber(riskProfile?.risk_score)) {
     summary.push(
-      `The back-tested triage score is ${number(riskProfile.risk_score)} out of 100 (${String(riskProfile.risk_band || "unavailable").replace("_", " ")} band) with ${riskProfile.evidence_confidence || "limited"} evidence confidence.`,
+      `The back-tested triage score is ${number(riskProfile.risk_score)} out of 100 (${String(riskProfile.risk_band || "unavailable").replace("_", " ")} band).`,
     );
   } else {
     summary.push("The current-state risk profile is unavailable because the required evidence is incomplete.");
@@ -252,7 +252,7 @@ export function buildOutdoorLines(context, restaurant) {
   if (status === "confirmed") {
     lines.push(`${restaurantName(restaurant)} already has an accepted Dining Out match.`);
   } else if (status === "needs_review") {
-    lines.push(`${restaurantName(restaurant)} has a possible Dining Out match that is still under review.`);
+    lines.push(`${restaurantName(restaurant)} may already have a Dining Out license (possible match, not confirmed).`);
   } else if (Number(context.candidate_count) > 0) {
     lines.push(`${number(context.candidate_count)} restaurants here have no license yet and appear on the outdoor-dining candidate list.`);
   }

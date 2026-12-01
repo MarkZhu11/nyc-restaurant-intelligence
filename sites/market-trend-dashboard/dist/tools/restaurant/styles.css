@@ -3425,3 +3425,34 @@ main {
     text-align: left;
   }
 }
+
+/* Outdoor dining: per-restaurant "before you apply" checklist */
+.outdoor-checklist {
+  display: grid;
+  gap: 3px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 12.5px;
+  white-space: nowrap;
+}
+
+.outdoor-checklist li {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--ink-2);
+}
+
+.outdoor-checklist .check-mark {
+  display: inline-grid;
+  place-items: center;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  font: 700 10.5px var(--sans);
+}
+
+.outdoor-checklist .check-ok .check-mark { color: var(--positive); background: var(--positive-soft); }
+.outdoor-checklist .check-warn .check-mark { color: var(--watch); background: var(--watch-soft); }
+.outdoor-checklist .check-check .check-mark { color: var(--muted); background: var(--surface-3); }

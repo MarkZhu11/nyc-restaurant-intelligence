@@ -1,7 +1,7 @@
 {
  "board_version": 1,
- "run_id": "20261201T203528Z",
- "generated_at_utc": "2026-12-01T20:38:56+00:00",
+ "run_id": "20261201T204039Z",
+ "generated_at_utc": "2026-12-01T20:44:54+00:00",
  "as_of": "2026-12-01",
  "thresholds": {
   "supply": {
@@ -22,7 +22,7 @@
  },
  "min_agreeing_signals": 2,
  "board_baselines": {
-  "news": 1.0,
+  "news": 1.2654,
   "interest": 0.7679
  },
  "windows": {
@@ -370,16 +370,16 @@
    ]
   },
   "documents": {
-   "recent": 300,
-   "baseline": 367,
-   "publishers": 245
+   "recent": 443,
+   "baseline": 539,
+   "publishers": 348
   },
   "summary": {
-   "summary_en": "Most talked-about food topics in the last two weeks: tonic bar (6 articles), hot chocolate (4 articles), christmas bar (2 articles).",
-   "summary_zh": "近两周讨论最多的餐饮话题：tonic bar（6 篇）、hot chocolate（4 篇）、christmas bar（2 篇）。",
+   "summary_en": "Most talked-about food topics in the last two weeks: tonic bar (6 articles), hot chocolate (5 articles), holiday market (5 articles).",
+   "summary_zh": "近两周讨论最多的餐饮话题：tonic bar（6 篇）、hot chocolate（5 篇）、holiday market（5 篇）。",
    "written_by": "template",
    "model": "openai/gpt-4.1-mini",
-   "provider": null,
+   "provider": "GitHub Models",
    "provider_url": null,
    "ai_status": "failed"
   },
@@ -402,40 +402,40 @@
      "Progressive Grocer",
      "stupidDOPE"
     ],
-    "share_2w": 0.02,
+    "share_2w": 0.01354,
     "share_baseline": 0.0,
     "growth": null,
     "headlines": [
      {
-      "id": "h574",
+      "id": "h536",
       "title": "Erewhon Expands to East Coast With NYC Tonic Bar",
       "publisher": "Progressive Grocer",
       "published_at": "2026-11-25T12:55:55+00:00",
       "url": "https://news.google.com/rss/articles/CBMiekFVX3lxTE1wc3p1TlNwN241S00tSnRsQUFVMXlTWXp5RlMydGEwS295OFl5X2RROVRhU05oVFNENnRnZE5TQjNaM2xtbGxNd1ZlUkhLSUxMRVZNRklqUDVzWjhKbXZ6WklicmYtam54UDJ5ODctaUM5WngyX0tUN3BR?oc=5"
      },
      {
-      "id": "h571",
+      "id": "h534",
       "title": "Exclusive | Erewhon opens overpriced NYC Tonic Bar — meet the die-hard fans who waited in line for the first sip",
       "publisher": "New York Post",
       "published_at": "2026-11-20T08:00:00+00:00",
       "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxQelpiaUFaUmJpTW9JUXRIZElLSlhzZUpmZkRfOGdmOVVGRjJEbkdOV0d1NThQZWVmTEk3d0s1SUJ3UnhhZm8zR2hXM3hKeTYySk9GYlJQQWVCN2lTWmhtbzYzVDU1UExCb2FRRTQtUms3ajc3OWdRdkxOeVdrMU5TQS1nWksxUk5FeDJJbDJFYnpoZkFxR2I4bTg5bXg?oc=5"
      },
      {
-      "id": "h573",
+      "id": "h535",
       "title": "Erewhon Brings Its Viral Smoothies to NYC With Newly Opened The Tonic Bar Inside Kith Women",
       "publisher": "Hypebeast",
       "published_at": "2026-11-20T08:00:00+00:00",
       "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxNQW9YcC1QcU56Tm1EWVRVWmFxOHZPRUg5SlEySk1jOEMxREw5alc3MVljN0k2c2hpSHlQOFBQRFZ2NmJ4RGNwcjdBaG0zb2hZc2pZTkVtYTg5VzBSX040c2R6QlREZThRTi10YnNWY25ZRzcyREp6UTJxc1hROXlIdy12STNOc2R2X0hwNkVIUDkzcldyNnp5NkRIRlo0Y1RabG0zWjhEMWtjQmVWR0w0RU8yUTZOZU9pUnY4?oc=5"
      },
      {
-      "id": "h582",
+      "id": "h544",
       "title": "Erewhon The Tonic Bar NYC: Kith Women SoHo Opening, Menu and State of Mind Smoothie",
       "publisher": "stupidDOPE",
       "published_at": "2026-11-20T08:00:00+00:00",
       "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxQZzRZc21kMFd2MS1vdzkxMTdrVXZSMXBWVkNJUTZ1c3ROR2lUamZKWmkzanVVN2NhaGx3ckEzdWFTbC1EeUZieFMtdUFCaUdKRklxZ1BTXzhCdHRGRlVxd0VudzZwZDZZZ252VDFTY1hsWHpDNXlJakFuUnh6dmdGa2FhOU1OVExaVVpNcHJZZTdHVlhtU0d3S1E4OTZwSUNYVl8xZGVoQkFoSmFfRTNVNWN2QWxpLXc1?oc=5"
      },
      {
-      "id": "h592",
+      "id": "h555",
       "title": "Erewhon opens overpriced NYC Tonic Bar — meet the die-hard fans who waited in line for the first sip",
       "publisher": "AOL.co.uk",
       "published_at": "2026-11-20T08:00:00+00:00",
@@ -454,42 +454,50 @@
      "hot chocolate"
     ],
     "found_by": "headlines",
-    "articles_2w": 4,
+    "articles_2w": 5,
     "articles_week": 0,
     "articles_baseline": 0,
     "publishers": [
      "Delish",
      "Rockefeller Center",
      "Sporked",
+     "Streets Of Toronto",
      "Yahoo"
     ],
-    "share_2w": 0.01333,
+    "share_2w": 0.01129,
     "share_baseline": 0.0,
     "growth": null,
     "headlines": [
      {
-      "id": "h516",
+      "id": "h642",
+      "title": "A legendary NYC hot chocolate just landed in Toronto and you can only get it at one spot",
+      "publisher": "Streets Of Toronto",
+      "published_at": "2026-11-23T17:59:33+00:00",
+      "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE5yMEM0NU9TTWRvdWpNV09MdVlHbFN2bFJsTV9KeXBxY3hHRjBPNk8zWmxQOE1QTG5xazM1VjB5NUtvemRhVkc4c3VzakZDb3BiY0twTEdCT0RHOTl1QkxRSmFveTFTOVV0VENwSm9B?oc=5"
+     },
+     {
+      "id": "h509",
       "title": "Best Holiday Treats & Hot Chocolate at Rockefeller Center",
       "publisher": "Rockefeller Center",
       "published_at": "2026-11-23T08:00:00+00:00",
       "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxPYWVNbmhvR1N4UDdaRlJvRi1famo4YVFtMXZmMDh2NDA2aVlvdFNmYWRiaFhCNTM4ZVRLbWtjRFVRQ1YxSVRWVTJpOHkyVlJNZzdndnNFS04tRGJseFo5OERpZWEyMzVBa2RMWjlCOUNFSS0wM0dvamVBNVhadnZRUEsxMnFWYzItcXZqOVRHc2tPUkk?oc=5"
      },
      {
-      "id": "h641",
+      "id": "h605",
       "title": "Is NYC’s Viral S’mores Hot Chocolate Worth the Detour?",
       "publisher": "Yahoo",
       "published_at": "2026-11-20T20:54:07+00:00",
       "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxQUVkxYVBlWXdoSkxLNGxnLXpkY2NUY2VqbURzSWJkdjlMQkF5QWhweHBVcTMyMjc5dUlJdjJGckpSWTgwZEtuSWZvNXZVUXpWUndOaGprVjI4Vk9qQ2diU2tjWGxCNThlVUxPSTQ5QkZRTWNpU1NwUExKQjlhZW9kSWpxSzdaRFpMYW53?oc=5"
      },
      {
-      "id": "h289",
+      "id": "h259",
       "title": "This Viral NYC Hot Chocolate Has Never Been Easier To Re-Create At Home",
       "publisher": "Sporked",
       "published_at": "2026-11-19T22:18:29+00:00",
       "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxOdF9pbnFvRVVGNmhWbFlvaVpRZFBBaEZBS21JaWFuTVN1UnBaQ3pRbEhBUjN1VktpcXp4Rm9kWTZDSXdnenYtRDNJdnJFeDUtVG55WkE4Q1dxQU1OcVF2MmdLcnBLaG5rTDdOQi0zc3N4MFY4ZkpveTNyLTZLWWhoS2wtd1JKV1lPbHVwN3UxUWhDSTVqVmtPbDM0bEQtNFRWT1E?oc=5"
      },
      {
-      "id": "h523",
+      "id": "h517",
       "title": "Skip The Line: You Can Now Make NYC’s Most Viral Hot Chocolate At Home",
       "publisher": "Delish",
       "published_at": "2026-11-17T08:00:00+00:00",
@@ -497,7 +505,67 @@
      }
     ],
     "status": "new",
-    "score": 16.0,
+    "score": 20.0,
+    "new_places": 0,
+    "watchlist_id": null
+   },
+   {
+    "id": "holiday_market",
+    "name": "holiday market",
+    "match_terms": [
+     "holiday market"
+    ],
+    "found_by": "headlines",
+    "articles_2w": 5,
+    "articles_week": 3,
+    "articles_baseline": 4,
+    "publishers": [
+     "Epicenter NYC",
+     "Mommy Poppins",
+     "Secret NYC"
+    ],
+    "share_2w": 0.01129,
+    "share_baseline": 0.00742,
+    "growth": 1.521,
+    "headlines": [
+     {
+      "id": "h602",
+      "title": "Union Square Holiday Market is now open for the 2026 season",
+      "publisher": "Secret NYC",
+      "published_at": "2026-11-28T11:00:00+00:00",
+      "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTE9nZlNCZmNUOWZlZThDTkd5bS14NU40bnozeDVoZ0lrd0tzVGVXLWI4a3FDNXhUa21oVVRoa0pUcjY2VzhEYmdtQkpkREZ3S2lfMzJBWHNyb2MtS3c0VDlYaFl1cGJSMDNSSW54ZHotZUNfU3c?oc=5"
+     },
+     {
+      "id": "h807",
+      "title": "NYC Holiday Markets, At-a-Glance:",
+      "publisher": "Mommy Poppins",
+      "published_at": "2026-11-25T08:00:00+00:00",
+      "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxQZ2duWkFfYVdfbm5rNW5xNlY2NDg1SlI5NmZ3RlV6X25TaTYxaE84S3FLRlBOTG1KMHdtWEExSW81YVBuTXM3aHZwaTNtYWRYYWJSVUtkMTcxMDljWnJzMXZPUHJDNkg4Zk9rLUZRbEtvLU1kZVc4cGozWWhWR0tYYnpsWnYzVFR3a2tzb3J0VHloSU4tM01mTUZrUFA?oc=5"
+     },
+     {
+      "id": "h799",
+      "title": "A free Chinatown holiday market brings over 50 AAPI makers and rotating food pop-ups to the Bowery",
+      "publisher": "Secret NYC",
+      "published_at": "2026-11-24T16:02:04+00:00",
+      "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE1ITXc0c1FycDUtMWhVYUZtbmtUSnB3QUpJT0Y3ZDExRU5NWGNYVlZuU0Y3UVpETmo2Y2pYX1BkOEVOY2ZRRDlJSW5vY3dZYmNIOHdFcE5fS25EWWJqX1ZySWFha2JuUmNOeXZWX093WjJjQ09jSGc?oc=5"
+     },
+     {
+      "id": "h957",
+      "title": "The best things to do in NYC this November: Holiday markets, the 100th annual Macy's Thanksgiving Day Parade, ice skating, and more",
+      "publisher": "Secret NYC",
+      "published_at": "2026-11-19T08:00:00+00:00",
+      "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE1oMmo5cUxMMERXbG9hcG5Ta3F3R0FhZ2tDVGVtZE1NVDFIQm5ITmt1UDJUaHEwZHJ6bUhqYUgxY3NPYjdFdU5LNmNDckRUNTNPMVhzR25aOUtCUS1Xa2o3Yzd4SWl1XzVR?oc=5"
+     },
+     {
+      "id": "h663",
+      "title": "NYC holiday markets and shops 2026: A borough-by-borough guide",
+      "publisher": "Epicenter NYC",
+      "published_at": "2026-11-17T08:00:00+00:00",
+      "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxPWFRZNlNHR3RzTlhLdWdzRUpxdlF4Z3I3c3VwWU5uQmNGaWItUGhBQnlWRmFsY2VsVVhFMFZOWUdzUGo1VG5XZ0Z5M1lMVEhMTmptby1La2NuV0FrbEFrTEZqZ3ZRc2VjMmZVM3hNOS1rOEY4SF9OVG9TNGpJZ20xNGtNbm1NQQ?oc=5"
+     }
+    ],
+    "status": "growing",
+    "score": 10.605,
     "new_places": 0,
     "watchlist_id": null
    },
@@ -515,19 +583,19 @@
      "Secret NYC",
      "Toast"
     ],
-    "share_2w": 0.00667,
+    "share_2w": 0.00451,
     "share_baseline": 0.0,
     "growth": null,
     "headlines": [
      {
-      "id": "h585",
+      "id": "h547",
       "title": "NYC’s most festive Christmas bars for 2026: Where to find over-the-top decor, ornament cocktails, and festive treats",
       "publisher": "Secret NYC",
       "published_at": "2026-11-23T21:35:48+00:00",
       "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE5BZFZpNlVmd0ZVTEQ4d3lXUG1lVGhMWWc2Y2g4X3kzZlR5WWVlVWZEVXhPbHpMSkhGQ0VkY21HazJFd185eW1rRHVwZ215VFJhcDFRX0dWZnY?oc=5"
      },
      {
-      "id": "h90",
+      "id": "h61",
       "title": "The Best Christmas Bars & Restaurants in NYC: A 2026 Round-Up",
       "publisher": "Toast",
       "published_at": "2026-11-19T08:00:00+00:00",
@@ -540,6 +608,165 @@
     "watchlist_id": null
    },
    {
+    "id": "filled_doughnut",
+    "name": "filled doughnut",
+    "match_terms": [
+     "filled doughnut"
+    ],
+    "found_by": "headlines",
+    "articles_2w": 2,
+    "articles_week": 1,
+    "articles_baseline": 0,
+    "publishers": [
+     "SILive.com",
+     "What Now New York"
+    ],
+    "share_2w": 0.00451,
+    "share_baseline": 0.0,
+    "growth": null,
+    "headlines": [
+     {
+      "id": "h14",
+      "title": "A London Bakery Known for Its Filled Doughnuts Is Making Its U.S. Debut",
+      "publisher": "What Now New York",
+      "published_at": "2026-11-27T15:16:52+00:00",
+      "url": "https://whatnow.com/new-york/restaurants/a-london-bakery-known-for-its-filled-doughnuts-is-making-its-u-s-debut/?utm_source=mailchimp&utm_medium=email&utm_content=link_id&adt_ei=*|email|*"
+     },
+     {
+      "id": "h634",
+      "title": "Acclaimed London bakery known for its filled doughnuts is opening in NYC, report says",
+      "publisher": "SILive.com",
+      "published_at": "2026-11-23T15:08:00+00:00",
+      "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxPbVJZUnAwVHBfcnk0ZjlmVG5rTVhPMlAtZjRzWDF2Mk83eFdsbHBCc3hZVUlraFJoeVZuby1Ib3B2cWNEdTZDZUlUXzQyZFRvYmRVMjJPZkFmLUNKQ3JqNFZYWWZxQk16V2ZVUWRQc25LOFBGYUlkVVFTTHp4cjRBcnJwTUNLRHpRcHZ4S0h1WFdXU2wzR2luVURQeGNCTG1ZMVdpNmloWHUzdnQyZklXSkI2eUZIUTVuYVZETDcyN2ZPZw?oc=5"
+     }
+    ],
+    "status": "new",
+    "score": 8.0,
+    "new_places": 0,
+    "watchlist_id": null
+   },
+   {
+    "id": "london_bakery",
+    "name": "london bakery",
+    "match_terms": [
+     "london bakery"
+    ],
+    "found_by": "headlines",
+    "articles_2w": 2,
+    "articles_week": 1,
+    "articles_baseline": 0,
+    "publishers": [
+     "SILive.com",
+     "What Now New York"
+    ],
+    "share_2w": 0.00451,
+    "share_baseline": 0.0,
+    "growth": null,
+    "headlines": [
+     {
+      "id": "h14",
+      "title": "A London Bakery Known for Its Filled Doughnuts Is Making Its U.S. Debut",
+      "publisher": "What Now New York",
+      "published_at": "2026-11-27T15:16:52+00:00",
+      "url": "https://whatnow.com/new-york/restaurants/a-london-bakery-known-for-its-filled-doughnuts-is-making-its-u-s-debut/?utm_source=mailchimp&utm_medium=email&utm_content=link_id&adt_ei=*|email|*"
+     },
+     {
+      "id": "h634",
+      "title": "Acclaimed London bakery known for its filled doughnuts is opening in NYC, report says",
+      "publisher": "SILive.com",
+      "published_at": "2026-11-23T15:08:00+00:00",
+      "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxPbVJZUnAwVHBfcnk0ZjlmVG5rTVhPMlAtZjRzWDF2Mk83eFdsbHBCc3hZVUlraFJoeVZuby1Ib3B2cWNEdTZDZUlUXzQyZFRvYmRVMjJPZkFmLUNKQ3JqNFZYWWZxQk16V2ZVUWRQc25LOFBGYUlkVVFTTHp4cjRBcnJwTUNLRHpRcHZ4S0h1WFdXU2wzR2luVURQeGNCTG1ZMVdpNmloWHUzdnQyZklXSkI2eUZIUTVuYVZETDcyN2ZPZw?oc=5"
+     }
+    ],
+    "status": "new",
+    "score": 8.0,
+    "new_places": 0,
+    "watchlist_id": null
+   },
+   {
+    "id": "christmas_market",
+    "name": "christmas market",
+    "match_terms": [
+     "christmas market"
+    ],
+    "found_by": "headlines",
+    "articles_2w": 3,
+    "articles_week": 1,
+    "articles_baseline": 2,
+    "publishers": [
+     "ForumDaily New York",
+     "Secret NYC"
+    ],
+    "share_2w": 0.00677,
+    "share_baseline": 0.00371,
+    "growth": 1.825,
+    "headlines": [
+     {
+      "id": "h809",
+      "title": "The best holiday & Christmas markets, bazaars, & pop-ups in NYC to shop this winter",
+      "publisher": "Secret NYC",
+      "published_at": "2026-11-24T19:45:49+00:00",
+      "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTFBwQWdfOXFWX1FKb0NUcGt3Wm5aZWk0Um9VVlJac01PamFiT3ROcWpZdzhYLURSaGtScWZaSHRpd1NGNUdqS2duWmhUamg2dElQYjB0bnIyR2hjc3hjNi1LSnNYZDhXZWpaeUlyV0ZudzA5aGR5T1B2NkFvcGlwZw?oc=5"
+     },
+     {
+      "id": "h297",
+      "title": "This charming Swedish Christmas market is hidden inside a 105-year-old church — with cardamom buns, Dala horses, & cozy crafts",
+      "publisher": "Secret NYC",
+      "published_at": "2026-11-22T08:00:00+00:00",
+      "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxNbEF5Y2E5d0JTYXg2VFZfdGRDTFZ4MVFKWnllMmI0WGNZTmhSRGdia1FoSDdKLWNEQzJDZ3JWajZNUjB3enQ3Z3RESW1iSHBieHFNN29Rd1JmVlM0MDM0VHhvNFpPdnE5OUpsZzQzX0pHRU9xdUluN3BMMlY3cFhsdHcwdGpxZw?oc=5"
+     },
+     {
+      "id": "h675",
+      "title": "New York City's Best Christmas Markets: 14 Places for Holiday Shopping",
+      "publisher": "ForumDaily New York",
+      "published_at": "2026-11-18T22:56:19+00:00",
+      "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxOX0JhUzlUd0Z3c2RMS2hkOHFuOVhxVjhrX2JBS2RKZkk5amlfWFo4UHhTaGpDazdabGE0Z2UzZnhsM3JwMmRoM2tzaWZ3VTBjRG5kaVAxTVV3RTZQUy10ZmtNel9WWmFSOG15ZXpabEdITlVKR0lWZk1JUmpUMHRnaEJhWVBGZ1haZmNTVEVTLWlSNlA0NFBYemlWRnk2Yjg?oc=5"
+     }
+    ],
+    "status": "growing",
+    "score": 7.475,
+    "new_places": 0,
+    "watchlist_id": null
+   },
+   {
+    "id": "holiday_menu",
+    "name": "holiday menu",
+    "match_terms": [
+     "holiday menu"
+    ],
+    "found_by": "headlines",
+    "articles_2w": 2,
+    "articles_week": 2,
+    "articles_baseline": 1,
+    "publishers": [
+     "Food & Beverage Magazine",
+     "New York Post"
+    ],
+    "share_2w": 0.00451,
+    "share_baseline": 0.00186,
+    "growth": 2.433,
+    "headlines": [
+     {
+      "id": "h731",
+      "title": "Chick-fil-A unveils holiday menu with fan-favorite drinks, new surprises",
+      "publisher": "New York Post",
+      "published_at": "2026-11-30T15:30:00+00:00",
+      "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxOblgzMmhPalZtbklYanFNdVBQTFVPcE53Q0Q4N1BqWnRoanJSVVBtdUxweWcxUDUwWDI1Y2JLeDB1cGVlREhyRDlQakFxQk9zbFpEYTlnQWhkcVIzUmNncmpPYVUxYmt2QlMyeFdzZkNQQno5V1VTYnBlVkpieUpRMmhpUVpJOWRMZTRaRGdlNGdKMWUxOXNpVndrLWI2eFlp?oc=5"
+     },
+     {
+      "id": "h260",
+      "title": "Tender Crush Holiday Menu: Turkey Tenders Hit Vegas & NYC",
+      "publisher": "Food & Beverage Magazine",
+      "published_at": "2026-11-25T20:07:02+00:00",
+      "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxOOHdZcUtTZE9iNm5KaF9reld2SnBNaFo2TDFzUl9PUGczRXltWGdDMlhSY0pSUUcydnlyc2ZjeXdnblhTMkJKc2trYVVjQzBSWTk1TVpVdHBCSGRfOUJGTEJQcF85Xy1zdVVsY3pqOGpDcnFZRjBkNG1tcnk5aTRDMEhLcWpaQ25nRWh6YXNCYkh1dkprUEwyZnlCY1FlODQz?oc=5"
+     }
+    ],
+    "status": "growing",
+    "score": 6.866,
+    "new_places": 0,
+    "watchlist_id": null
+   },
+   {
     "id": "cocktail_bar",
     "name": "cocktail bar",
     "match_terms": [
@@ -548,32 +775,32 @@
     "found_by": "headlines",
     "articles_2w": 3,
     "articles_week": 1,
-    "articles_baseline": 3,
+    "articles_baseline": 4,
     "publishers": [
      "Eater New York",
      "NEWS10 ABC",
      "Newsday"
     ],
-    "share_2w": 0.01,
-    "share_baseline": 0.00817,
-    "growth": 1.223,
+    "share_2w": 0.00677,
+    "share_baseline": 0.00742,
+    "growth": 0.913,
     "headlines": [
      {
-      "id": "h598",
+      "id": "h560",
       "title": "Tona Latin cocktail bar opens in Franklin Square",
       "publisher": "Newsday",
       "published_at": "2026-11-27T10:01:14+00:00",
       "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxPeDFPTXhpVllmeTloZENiSVM4RmZ1QW1jY2tuVnB4bWZZYVl0bHM5MzgxQXJDZHlwMG0xMGk4Zl9rRXBKMzNZbldnMGxqUUtDT0FuZlJjY09nckhIZUhuOUlOdTBna01hcmI0dUgxMFdWUUV6VDRCNXhZbkdjR05pNTh3ZEpyUU45ckxOU21DdVhIQl93elMtTjRqMGVvTlZGV0NTVHd3?oc=5"
      },
      {
-      "id": "h579",
+      "id": "h541",
       "title": "New cocktail bar opens on Lark Street in Albany",
       "publisher": "NEWS10 ABC",
       "published_at": "2026-11-23T15:05:22+00:00",
       "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxPSjVESld3NzVYSnp4WDJFUEYyQ3FrZnRqdFE4NndYUllZcUs5YUFUc0JfV0sxOXljRmZuTlNzUGUzSmY5a2xHcEtDN0tObm5CaWp1a003eTJnVnlOMU1KXzl0WmZ0M0JKSUNkRC1tYksxai1Jenh6S1FiZWNSNzhsSHZqZ1Rlb0hBaG5NUi1GQVl2dEpZblNyX1B0NFh6cVowR3fSAacBQVVfeXFMT245VGN2Q0VaTm9rN2VvUmZwU3JkWnFfVU01QXdJcm0tQjZ2QjlpYVc1S2t4RDJ4b1BSSlVvc1FzU0p3UUJFejdGTFlSdGRDWWJrdThJNEd0a21VcWVHdFdYc1BoLXpXejdsZTY1OXB4VGhsbDdRSi11Q2duMFZyNzRjRDloVGhZYi1OU1ZZSllZV0ZqelNHbk9GVEZqQWJxaTU4NmIzRTg?oc=5"
      },
      {
-      "id": "h171",
+      "id": "h142",
       "title": "Katana Kitten Partner Brings an Endless-Winter Cocktail Bar to NYC",
       "publisher": "Eater New York",
       "published_at": "2026-11-17T08:00:00+00:00",
@@ -599,19 +826,19 @@
      "East Side Feed",
      "Secret NYC"
     ],
-    "share_2w": 0.00667,
-    "share_baseline": 0.00817,
-    "growth": 0.816,
+    "share_2w": 0.00451,
+    "share_baseline": 0.00557,
+    "growth": 0.811,
     "headlines": [
      {
-      "id": "h591",
+      "id": "h554",
       "title": "Kaia Wine Bar Is Closing Less Than a Year After Its Big Move",
       "publisher": "East Side Feed",
       "published_at": "2026-11-23T16:02:43+00:00",
       "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxQRmdfV0loRUxkUHQ3WUM5MDZWZU0tTmpySy1KX01xQTA3bW9fOXlpZS1NNHM0R0lORnQzZFVrSG9SVzVpa2JkOGZzTlNjRUdFdnZ3MDMxa3JtUElaZXFTdUxLRkZDWFpLVDltczlNdE56a28yLU9FRUlnZHNPTmlObjA4ZEhsVzZ1SHRBdU1Vd0psSUhMcF9LRlM4RGlLdDBXSXhN?oc=5"
      },
      {
-      "id": "h57",
+      "id": "h27",
       "title": "The best new restaurants & bars opening in NYC this November—a Spanish & Portuguese-inspired wine bar, Art Deco supper club, & more",
       "publisher": "Secret NYC",
       "published_at": "2026-11-19T08:00:00+00:00",
@@ -812,7 +1039,7 @@
      ]
     },
     "news": {
-     "value": 3.5455,
+     "value": 2.8019,
      "status": "up",
      "recent_count": 38,
      "prior_count": 10,
@@ -879,7 +1106,7 @@
       }
      ],
      "raw_value": 3.5455,
-     "board_baseline": 1.0
+     "board_baseline": 1.2654
     },
     "interest": {
      "value": 1.1645,
@@ -1165,7 +1392,7 @@
      ]
     },
     "news": {
-     "value": 1.7143,
+     "value": 1.3547,
      "status": "up",
      "recent_count": 11,
      "prior_count": 6,
@@ -1232,7 +1459,7 @@
       }
      ],
      "raw_value": 1.7143,
-     "board_baseline": 1.0
+     "board_baseline": 1.2654
     },
     "interest": {
      "value": 0.8043,
@@ -1355,14 +1582,14 @@
    }
   },
   {
-   "id": "cuisine_mexican",
-   "label": "Mexican",
+   "id": "cuisine_coffee_tea",
+   "label": "Coffee & tea shops",
    "kind": "cuisine",
-   "dohmh_cuisine": "Mexican",
+   "dohmh_cuisine": "Coffee/Tea",
    "match_rules": [
     {
      "cuisines": [
-      "Mexican"
+      "Coffee/Tea"
      ]
     }
    ],
@@ -1372,12 +1599,12 @@
    "signals_measured": 3,
    "signals": {
     "supply": {
-     "value": 1.0854,
+     "value": 0.9811,
      "status": "flat",
-     "recent_count": 163,
-     "prior_count": 106,
-     "recent_share": 0.04308,
-     "prior_share": 0.03969,
+     "recent_count": 360,
+     "prior_count": 259,
+     "recent_share": 0.09514,
+     "prior_share": 0.09697,
      "recent_window": [
       "2025-12-01",
       "2026-12-01"
@@ -1389,143 +1616,143 @@
      "series": [
       {
        "month": "2024-12",
-       "count": 5
+       "count": 18
       },
       {
        "month": "2025-01",
-       "count": 6
+       "count": 8
       },
       {
        "month": "2025-02",
-       "count": 12
+       "count": 35
       },
       {
        "month": "2025-03",
-       "count": 9
+       "count": 21
       },
       {
        "month": "2025-04",
-       "count": 25
+       "count": 50
       },
       {
        "month": "2025-05",
-       "count": 13
+       "count": 17
       },
       {
        "month": "2025-06",
-       "count": 4
+       "count": 8
       },
       {
        "month": "2025-07",
-       "count": 5
+       "count": 35
       },
       {
        "month": "2025-08",
-       "count": 3
-      },
-      {
-       "month": "2025-09",
-       "count": 11
-      },
-      {
-       "month": "2025-10",
-       "count": 8
-      },
-      {
-       "month": "2025-11",
-       "count": 5
-      },
-      {
-       "month": "2025-12",
-       "count": 37
-      },
-      {
-       "month": "2026-01",
        "count": 19
       },
       {
-       "month": "2026-02",
-       "count": 10
+       "month": "2025-09",
+       "count": 15
       },
       {
-       "month": "2026-03",
-       "count": 7
+       "month": "2025-10",
+       "count": 22
       },
       {
-       "month": "2026-04",
-       "count": 9
-      },
-      {
-       "month": "2026-05",
-       "count": 14
-      },
-      {
-       "month": "2026-06",
-       "count": 16
-      },
-      {
-       "month": "2026-07",
-       "count": 7
-      },
-      {
-       "month": "2026-08",
-       "count": 12
-      },
-      {
-       "month": "2026-09",
-       "count": 13
-      },
-      {
-       "month": "2026-10",
+       "month": "2025-11",
        "count": 11
       },
       {
+       "month": "2025-12",
+       "count": 63
+      },
+      {
+       "month": "2026-01",
+       "count": 38
+      },
+      {
+       "month": "2026-02",
+       "count": 27
+      },
+      {
+       "month": "2026-03",
+       "count": 20
+      },
+      {
+       "month": "2026-04",
+       "count": 54
+      },
+      {
+       "month": "2026-05",
+       "count": 21
+      },
+      {
+       "month": "2026-06",
+       "count": 20
+      },
+      {
+       "month": "2026-07",
+       "count": 19
+      },
+      {
+       "month": "2026-08",
+       "count": 24
+      },
+      {
+       "month": "2026-09",
+       "count": 32
+      },
+      {
+       "month": "2026-10",
+       "count": 25
+      },
+      {
        "month": "2026-11",
-       "count": 8
+       "count": 17
       }
      ],
      "examples": [
       {
-       "name": "EL GALLO NEGRO",
+       "name": "MUTED ENTITY",
        "borough": "Queens",
-       "opened": "2026-11-21",
-       "camis": "50176442"
+       "opened": "2026-11-27",
+       "camis": "50191778"
       },
       {
-       "name": "CONSUELO",
+       "name": "BOOK CLUB BAR",
+       "borough": "Brooklyn",
+       "opened": "2026-11-25",
+       "camis": "50182895"
+      },
+      {
+       "name": "COFFEE PROJECT NY",
        "borough": "Manhattan",
-       "opened": "2026-11-19",
-       "camis": "50186482"
+       "opened": "2026-11-24",
+       "camis": "50181564"
       },
       {
-       "name": "SOCCERIA",
+       "name": "THE GRIND COFFE BAR",
+       "borough": "Staten Island",
+       "opened": "2026-11-23",
+       "camis": "50189315"
+      },
+      {
+       "name": "OLD MILL CAFE",
        "borough": "Brooklyn",
        "opened": "2026-11-18",
-       "camis": "50186925"
-      },
-      {
-       "name": "DORADO TACOS & QUESADILLAS",
-       "borough": "Manhattan",
-       "opened": "2026-11-18",
-       "camis": "50187551"
-      },
-      {
-       "name": "SUPER BURRITO",
-       "borough": "Manhattan",
-       "opened": "2026-11-18",
-       "camis": "50187731"
+       "camis": "50179575"
       }
      ]
     },
     "news": {
-     "value": 3.3,
+     "value": 2.302,
      "status": "up",
-     "recent_count": 32,
-     "prior_count": 9,
-     "week_count": 7,
+     "recent_count": 66,
+     "prior_count": 22,
+     "week_count": 24,
      "window_days": 14,
      "capped": false,
-     "query": "Mexican restaurant NYC",
+     "query": "coffee shop NYC opening",
      "recent_window": [
       "2026-11-17",
       "2026-12-01"
@@ -1537,61 +1764,61 @@
      "series": [
       {
        "week_start": "2026-11-03",
-       "count": 6
+       "count": 14
       },
       {
        "week_start": "2026-11-10",
-       "count": 3
+       "count": 8
       },
       {
        "week_start": "2026-11-17",
-       "count": 25
+       "count": 42
       },
       {
        "week_start": "2026-11-24",
-       "count": 7
+       "count": 24
       }
      ],
      "headlines": [
       {
-       "title": "40 restaurants from across Queens are coming together for one night only - Time Out Worldwide",
-       "publisher": "Time Out Worldwide",
-       "published_at": "2026-11-30T23:30:00+00:00",
-       "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxOVXgzdjNLZDlOaW9MU2dGOXM1NTd0bF81aU1tQ1Z3eGEybGk2amdOUGppZFZNVVc4ZDVoM2EyYlhwTUJmYTM0V0pQeGlOT2g5TEg5UjIwT2hiaEJrV1NicVAzbTZjU09WaTVjMXJ4Q3NOUzQyaFVzN21kT1N6VWVDU1BUNC1vSHVZWHljWlhOcmhLbEV5TE1fdnBLY05CQzlwdGJza0dJMkdvUHREb0Y1Ty1aU285aGs?oc=5"
+       "title": "All the New Restaurant Openings to Know in Austin in December - Eater Austin",
+       "publisher": "Eater Austin",
+       "published_at": "2026-11-30T19:57:27+00:00",
+       "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE54b0FMT1ZkSEtQSFBWakxYN2QyaVVfMkt2Ym5MVXljWHFHd21taTBzQ2tLSEZSanB2NThvb2NSdkFCa0ltQXF6bXQ1bWxBU0RaR0hUaEhEM3N5THU1dHJ5TG0yRmtSV3RjZUlxbA?oc=5"
       },
       {
-       "title": "Our Favorite NYC Restaurant Openings This Year - Food & Wine",
-       "publisher": "Food & Wine",
-       "published_at": "2026-11-29T12:35:16+00:00",
-       "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTE8wZ3ZKVmVGQWlJR0Q3Z3l4cFpNaDVzTFNvVWNoSE5VTUJYRXZwemJMems5LUsxbDhic2tIc1V5aEo4TFZraXY4a3Q5QWlnVmRlQkdSMm5heHd6aXFrRk11UjI2RWhRTTJLdkZrTnZqTlRQcGg5?oc=5"
+       "title": "Whole Foods opening new NYC store just in time for the holidays - SILive.com",
+       "publisher": "SILive.com",
+       "published_at": "2026-11-30T18:32:00+00:00",
+       "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxNXzNpVXFkT1JQX0RtZzVVQTE3Z3c0MGQ1eWJxWmRHWVlZSGM1Tl92bjlSUkZOa2NfYUVrMUFFOGFaRXp2NUoxUHFYbERLTl9RWEc3RmY1R29wLVFJYVBvcUdmUUhlSDdGZUVXWDdJeHBQV2dXbWhWNHBHeEJOMVlHeDZJOFdPZVpfZnFwWWF4MmhtOVRNN29oSWcwNzJXWnJtZFNJaTNB?oc=5"
       },
       {
-       "title": "The Fast-Rising NYC Burger Chain With High-Quality Beef That's Always Fresh - Tasting Table",
-       "publisher": "Tasting Table",
-       "published_at": "2026-11-28T17:10:00+00:00",
-       "url": "https://news.google.com/rss/articles/CBMifEFVX3lxTE5PbGxzMDdkMDdmUUc4TDdfM0JJd2QxaVZUU2xTSU5NQzRzMEFaSDBZamt6eDhKRTVpQ195Sl9XQlVsbE11VFhsZ3RGSXJmckczYkpCMVdrX0pURkFJZ0phTDlTYldPZG1jOURBMmZocl9VVUdWRFBNYUFtQjU?oc=5"
+       "title": "Korean Roasters Drive the Coffee Program at Park at Kims in Manhattan - Daily Coffee News by Roast Magazine",
+       "publisher": "Daily Coffee News by Roast Magazine",
+       "published_at": "2026-11-30T16:40:24+00:00",
+       "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxQQlBROVpmUDZ6Z0p4QTVoTURTU0g4YUNZMkhnYV9VRVBYdTcxeGtiX0hZLWRDQnhDZlc5eEN4SElRdGl4NGhER1Y1QXhtSkxMeE01YmdsU0UwODduWmc3RlNuMG5fLXNVYUtHbUtiWW1VYjBTc2ZKa2JoM2NZNWZvbF84LUg2OFhFQTluYU5iOUp1NkRBLWRHYWNrU3BZbmNMeHpWeEFoeWt4VGh0SGc?oc=5"
       },
       {
-       "title": "Norte Mexican Steakhouse Opens in Flatiron, NYC - Hoodline",
-       "publisher": "Hoodline",
-       "published_at": "2026-11-26T17:14:34+00:00",
-       "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxNRllEb1NTeDUxTmFIZGI4UjJEU1lkZnhGLWVtV3hnUW1JZU9uM2RBNl9iV1NFaV83SUZTbXE4a20tR3Y3bHlKNy03bTZ2Q1VQVFRWYzFmTzdNLUZWQkpWRTJxQ194aXVnd1pNVU51RE5JRUQtTk1kTUtkOGJuQkZETVJNdFJSR2tMdndQZjFlXzd4Z3dLelZoTmRubXdfNE0?oc=5"
+       "title": "Luxury Retail Real Estate Shifts To Bigger Flagships - Bisnow",
+       "publisher": "Bisnow",
+       "published_at": "2026-11-30T16:00:00+00:00",
+       "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTFBESVBMcXIwaEVDaXpWakx4cnA3ZGluNGQyUzlzNUNheU9vLXFFU1JBSFBWTFV0eTBVQzRFNGxwYjlpRGxDeTNleEJ1Nm1uVlpNNkZLVUllT2JiVS1xeTJiQUJ3c3dKVXlqR0FQZlJtTEg4ZDZxOGtLZG50TkJPQ0E?oc=5"
       },
       {
-       "title": "11 Restaurants in New York City That Are Open on Christmas Day - Condé Nast Traveler",
-       "publisher": "Condé Nast Traveler",
-       "published_at": "2026-11-26T10:00:00+00:00",
-       "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxObnpJbmRmclhfNDVtYkFDTFZUSmQ3Qk9MOHl6MFhLQ2drT3RvdmhVZ3ozd2t3QnNqdUJWOEwyX2owb3RUN3dyUUpRMHZMMmdYZlJMZmRiZWpEazVmQkNDSGdqSENoNnBiMDk0ckJlTEplNWFreWk1U3NfcDZBOWZNUmxYaUU2YllSWk4wSU91UVJQTGNRLVE?oc=5"
+       "title": "KC entrepreneur to open Asian artistic event space, ‘let’s help people here’ - Kansas City Star",
+       "publisher": "Kansas City Star",
+       "published_at": "2026-11-30T11:01:00+00:00",
+       "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE5FcFZpem1hVlNvVU4wNmVvaGxvSFZMbnJMUV9FbjJFVVhNQkpQb3JWVGh5ckplV3JfLWV1RWF4ZUdvb0RvX2RmR1BNSnFXVW5fMllqVzVrZGZoMEZFR1J3RTJVVllpZGo4TFJj0gFrQVVfeXFMTnI0NmRrOEVpU2hVeVBXX01BbkdRemJERzdKcTBCRU5rSVdFTUpSdVN0b2hFZkk3eE9laE1Sdm00RUF1QmUycERMbFJlbU0yLUNsNHpfN2lsZUpzaF9KUklMOGZ1Q3RyMnN6UmM?oc=5"
       }
      ],
-     "raw_value": 3.3,
-     "board_baseline": 1.0
+     "raw_value": 2.913,
+     "board_baseline": 1.2654
     },
     "interest": {
-     "value": 1.0531,
+     "value": 1.012,
      "status": "flat",
-     "recent_views": 43915,
-     "prior_views": 54306,
+     "recent_views": 25518,
+     "prior_views": 32837,
      "recent_months": [
       "2026-09",
       "2026-10",
@@ -1602,120 +1829,120 @@
       "2025-10",
       "2025-11"
      ],
-     "article": "Mexican_cuisine",
-     "article_url": "https://en.wikipedia.org/wiki/Mexican_cuisine",
+     "article": "Coffeehouse",
+     "article_url": "https://en.wikipedia.org/wiki/Coffeehouse",
      "series": [
       {
        "month": "2024-12",
-       "views": 20367
+       "views": 11223
       },
       {
        "month": "2025-01",
-       "views": 25713
+       "views": 12160
       },
       {
        "month": "2025-02",
-       "views": 24178
+       "views": 12448
       },
       {
        "month": "2025-03",
-       "views": 28632
+       "views": 14040
       },
       {
        "month": "2025-04",
-       "views": 23350
+       "views": 10472
       },
       {
        "month": "2025-05",
-       "views": 24678
+       "views": 10622
       },
       {
        "month": "2025-06",
-       "views": 17711
+       "views": 9382
       },
       {
        "month": "2025-07",
-       "views": 15925
+       "views": 9730
       },
       {
        "month": "2025-08",
-       "views": 16502
+       "views": 11685
       },
       {
        "month": "2025-09",
-       "views": 18256
+       "views": 10504
       },
       {
        "month": "2025-10",
-       "views": 19410
+       "views": 11319
       },
       {
        "month": "2025-11",
-       "views": 16640
+       "views": 11014
       },
       {
        "month": "2025-12",
-       "views": 16006
+       "views": 9839
       },
       {
        "month": "2026-01",
-       "views": 16104
+       "views": 11189
       },
       {
        "month": "2026-02",
-       "views": 17497
+       "views": 8701
       },
       {
        "month": "2026-03",
-       "views": 19621
+       "views": 9490
       },
       {
        "month": "2026-04",
-       "views": 17818
+       "views": 9467
       },
       {
        "month": "2026-05",
-       "views": 19483
+       "views": 9654
       },
       {
        "month": "2026-06",
-       "views": 14759
+       "views": 7860
       },
       {
        "month": "2026-07",
-       "views": 14453
+       "views": 8697
       },
       {
        "month": "2026-08",
-       "views": 13135
+       "views": 11152
       },
       {
        "month": "2026-09",
-       "views": 14205
+       "views": 8569
       },
       {
        "month": "2026-10",
-       "views": 15285
+       "views": 8738
       },
       {
        "month": "2026-11",
-       "views": 14425
+       "views": 8211
       }
      ],
-     "raw_value": 0.8087,
+     "raw_value": 0.7771,
      "board_baseline": 0.7679
     }
    }
   },
   {
-   "id": "cuisine_latin_american",
-   "label": "Latin American",
+   "id": "cuisine_chinese",
+   "label": "Chinese",
    "kind": "cuisine",
-   "dohmh_cuisine": "Latin American",
+   "dohmh_cuisine": "Chinese",
    "match_rules": [
     {
      "cuisines": [
-      "Latin American"
+      "Chinese"
      ]
     }
    ],
@@ -1725,12 +1952,12 @@
    "signals_measured": 3,
    "signals": {
     "supply": {
-     "value": 1.0756,
+     "value": 1.0154,
      "status": "flat",
-     "recent_count": 160,
-     "prior_count": 105,
-     "recent_share": 0.04228,
-     "prior_share": 0.03931,
+     "recent_count": 351,
+     "prior_count": 244,
+     "recent_share": 0.09276,
+     "prior_share": 0.09135,
      "recent_window": [
       "2025-12-01",
       "2026-12-01"
@@ -1742,143 +1969,143 @@
      "series": [
       {
        "month": "2024-12",
-       "count": 3
+       "count": 18
       },
       {
        "month": "2025-01",
-       "count": 6
+       "count": 16
       },
       {
        "month": "2025-02",
-       "count": 16
+       "count": 24
       },
       {
        "month": "2025-03",
-       "count": 16
+       "count": 29
       },
       {
        "month": "2025-04",
-       "count": 25
+       "count": 48
       },
       {
        "month": "2025-05",
-       "count": 5
-      },
-      {
-       "month": "2025-06",
-       "count": 3
-      },
-      {
-       "month": "2025-07",
-       "count": 5
-      },
-      {
-       "month": "2025-08",
-       "count": 1
-      },
-      {
-       "month": "2025-09",
-       "count": 8
-      },
-      {
-       "month": "2025-10",
-       "count": 9
-      },
-      {
-       "month": "2025-11",
-       "count": 8
-      },
-      {
-       "month": "2025-12",
-       "count": 47
-      },
-      {
-       "month": "2026-01",
-       "count": 15
-      },
-      {
-       "month": "2026-02",
-       "count": 8
-      },
-      {
-       "month": "2026-03",
-       "count": 3
-      },
-      {
-       "month": "2026-04",
-       "count": 12
-      },
-      {
-       "month": "2026-05",
-       "count": 17
-      },
-      {
-       "month": "2026-06",
        "count": 14
       },
       {
-       "month": "2026-07",
-       "count": 7
+       "month": "2025-06",
+       "count": 13
       },
       {
-       "month": "2026-08",
-       "count": 9
-      },
-      {
-       "month": "2026-09",
+       "month": "2025-07",
        "count": 16
       },
       {
+       "month": "2025-08",
+       "count": 12
+      },
+      {
+       "month": "2025-09",
+       "count": 13
+      },
+      {
+       "month": "2025-10",
+       "count": 22
+      },
+      {
+       "month": "2025-11",
+       "count": 19
+      },
+      {
+       "month": "2025-12",
+       "count": 79
+      },
+      {
+       "month": "2026-01",
+       "count": 40
+      },
+      {
+       "month": "2026-02",
+       "count": 21
+      },
+      {
+       "month": "2026-03",
+       "count": 27
+      },
+      {
+       "month": "2026-04",
+       "count": 41
+      },
+      {
+       "month": "2026-05",
+       "count": 38
+      },
+      {
+       "month": "2026-06",
+       "count": 17
+      },
+      {
+       "month": "2026-07",
+       "count": 20
+      },
+      {
+       "month": "2026-08",
+       "count": 15
+      },
+      {
+       "month": "2026-09",
+       "count": 19
+      },
+      {
        "month": "2026-10",
-       "count": 5
+       "count": 25
       },
       {
        "month": "2026-11",
-       "count": 7
+       "count": 9
       }
      ],
      "examples": [
       {
-       "name": "GEOVY'S DELI & GROCERY",
+       "name": "China Fu Zhou Snack Bar",
        "borough": "Queens",
        "opened": "2026-11-24",
-       "camis": "50184835"
+       "camis": "50183080"
       },
       {
-       "name": "HK HALL",
+       "name": "STEAK HOAGIES",
        "borough": "Manhattan",
-       "opened": "2026-11-22",
-       "camis": "50115781"
+       "opened": "2026-11-19",
+       "camis": "50192091"
       },
       {
-       "name": "COCINA DEL SUR",
-       "borough": "Brooklyn",
-       "opened": "2026-11-16",
-       "camis": "50180911"
-      },
-      {
-       "name": "LANOS KITCHEN GRILL",
-       "borough": "Brooklyn",
-       "opened": "2026-11-10",
-       "camis": "50194230"
-      },
-      {
-       "name": "TIENDA GUATEMALTECA SABOR CHAPIN",
+       "name": "JI YOU BRAISED FOODS",
        "borough": "Queens",
-       "opened": "2026-11-05",
-       "camis": "50189301"
+       "opened": "2026-11-18",
+       "camis": "50183284"
+      },
+      {
+       "name": "CHOP STIX",
+       "borough": "Queens",
+       "opened": "2026-11-17",
+       "camis": "50181170"
+      },
+      {
+       "name": "China King",
+       "borough": "Manhattan",
+       "opened": "2026-11-16",
+       "camis": "50193127"
       }
      ]
     },
     "news": {
-     "value": 2.0,
+     "value": 3.0623,
      "status": "up",
-     "recent_count": 19,
-     "prior_count": 9,
-     "week_count": 5,
+     "recent_count": 30,
+     "prior_count": 7,
+     "week_count": 14,
      "window_days": 14,
      "capped": false,
-     "query": "Latin American restaurant NYC",
+     "query": "Chinese restaurant NYC",
      "recent_window": [
       "2026-11-17",
       "2026-12-01"
@@ -1890,61 +2117,61 @@
      "series": [
       {
        "week_start": "2026-11-03",
-       "count": 4
+       "count": 5
       },
       {
        "week_start": "2026-11-10",
-       "count": 5
+       "count": 2
       },
       {
        "week_start": "2026-11-17",
-       "count": 14
+       "count": 16
       },
       {
        "week_start": "2026-11-24",
-       "count": 5
+       "count": 14
       }
      ],
      "headlines": [
       {
-       "title": "Our Favorite NYC Restaurant Openings This Year - Food & Wine",
-       "publisher": "Food & Wine",
-       "published_at": "2026-11-29T12:35:16+00:00",
-       "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTE8wZ3ZKVmVGQWlJR0Q3Z3l4cFpNaDVzTFNvVWNoSE5VTUJYRXZwemJMems5LUsxbDhic2tIc1V5aEo4TFZraXY4a3Q5QWlnVmRlQkdSMm5heHd6aXFrRk11UjI2RWhRTTJLdkZrTnZqTlRQcGg5?oc=5"
+       "title": "Cousin recounts Brooklyn subway attack that left chef paralyzed - ABC7 New York",
+       "publisher": "ABC7 New York",
+       "published_at": "2026-11-30T22:42:32+00:00",
+       "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxPQm8xdDlQbnRsSXRMWWhmUGhXTHA3ZDBLeDdzTnRtdmhkWGtTOUg3dlhkR2p0N3QybkZJekhYenpNSmV1YnNoNDQxQU9qMlp0Wm1mM3Y5ZW0zeFIzVGRob25aUmZHT2NWQ1g2NHFPZzk5MFpVSVFRd0Z1TXJWNDViSVVjVE5Md284ME01SXA4YkFtNzFwc1Vnb3Rn?oc=5"
       },
       {
-       "title": "A London Bakery Known for Its Filled Doughnuts Is Making Its U.S. Debut - WhatNow",
-       "publisher": "WhatNow",
-       "published_at": "2026-11-27T15:16:52+00:00",
-       "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQV19Xam9RQ3V4OTB1M2lUZUVVb2hydGJ5WEE4UUtyUGFPd1hOYTNZQno1OEFYOVdaRmxOV3BkaFRFaUhZdU1oQWwya2Z5Y0RmUXp4WEwxZ0Y4WDRtaUQ2SUFwQjJEOGFnZnlGbWFKQU9qd25MdUVKZzN3Y3BzcF9ZWjJjeGs3Nm12MzFNS3hjUS1nLURBT0JmWWR1T0JYbUZxakZWZVhXWHVJejNwYzRTVzJ3?oc=5"
+       "title": "10 Must-Try Restaurants in Houston’s Energy Corridor - NewsBreak: Local News & Alerts",
+       "publisher": "NewsBreak: Local News & Alerts",
+       "published_at": "2026-11-30T17:28:23+00:00",
+       "url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxOYmpMb1liYkRkSjlpZ1p4cm5Zc3FTS0Y5OHlubnlqbmpiTi1rUjNWRHFfLVRrRzU2NkFsMThKdmNVaXhfeDFnSzlPRmR1c2RpaU9VeDBxQnYtQjNvcjNOaV9pOF82c0hiQ2JhVUVDVGM0M3RpT29WVDBYTHVXSUJYVmFKZjVaSFlRbXBrZFFTVzdtVGljczBhcTJOMm1XVXB6VlQ1bEhqWnR3dTBpZ0JydmJ5WF90ZXU5OFJ6SVROWG1RR1NXN2thZ0RTclhnY2ZO?oc=5"
       },
       {
-       "title": "Norte Mexican Steakhouse Opens in Flatiron, NYC - Hoodline",
-       "publisher": "Hoodline",
-       "published_at": "2026-11-26T17:14:34+00:00",
-       "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxNRllEb1NTeDUxTmFIZGI4UjJEU1lkZnhGLWVtV3hnUW1JZU9uM2RBNl9iV1NFaV83SUZTbXE4a20tR3Y3bHlKNy03bTZ2Q1VQVFRWYzFmTzdNLUZWQkpWRTJxQ194aXVnd1pNVU51RE5JRUQtTk1kTUtkOGJuQkZETVJNdFJSR2tMdndQZjFlXzd4Z3dLelZoTmRubXdfNE0?oc=5"
+       "title": "Drinking Around the World in NYC: Staycation to Mexico and China - DiningOut",
+       "publisher": "DiningOut",
+       "published_at": "2026-11-30T15:00:00+00:00",
+       "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxQNVhhSzRiZS1kT1c5VUdsRjhUZVBveS05aUdPTU1NWU8waXlxYzYwTEl5Q0MyejRtbFlELVpTajZ4RVgtaEZGclhBdHB1MjVNU2IyRXhueHI1VTE3M2ZmblhkMHV3ZmVEcGlzbnlCY0xSMGFGSGZqQnhUTHR0WmJpMGJpcmUwM0d6?oc=5"
       },
       {
-       "title": "A New Latin American-Inspired Café Is Opening in Brooklyn’s Fort Greene - WhatNow",
-       "publisher": "WhatNow",
-       "published_at": "2026-11-26T17:07:54+00:00",
-       "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxPZzZlSE40bGlEcktMWVU4VF9Nd3p5U0JsaE5OdUxSOEVReDZDSUFwejE3Z3pYM0luNnFmTlAwMmxLV29TUkhEVWVNNV9ERkgwNVFFUGVrR1FXcWtlR0d2MXRDc3NkRW1hQWFKakd4enlZZjl1Y08ydGM5OU92bWotb0JlS2xkRWo0eE9fb241LUNfdXFHdU9qUEhJVTI4bXVXV0h0U2oyaDRTYUl3YzVkREJB?oc=5"
+       "title": "Exclusive | NYC straphanger’s relatives ‘wanted to cry’ over horrific assault by 12-year-old that left him clinging to life - New York Post",
+       "publisher": "New York Post",
+       "published_at": "2026-11-29T19:33:00+00:00",
+       "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxOVXZzSGVLWkcxemRXUUhMWjB1c1p3d24yNzdQc2VhTC01MXF2Smt0aENtR0tVNE5WUWRlckc3RFAyZmhXaWxmV2tDMURFbjEyWmhBbnItSWdoWnUyRUNmeHFNQU9UN0VxUDNsNVZDUHlhWEVDNHY1QUNtVVRHWDE4UDZpbWFGN3pkRk9XMHp5NTRhZDUtaDhJNVpRQWpMdUZmVERFS2l0SFpTRURR?oc=5"
       },
       {
-       "title": "A New Bakery With Ecuadorian Croissants and Flan Opens in Brooklyn - Eater New York",
-       "publisher": "Eater New York",
-       "published_at": "2026-11-25T20:10:23+00:00",
-       "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxPMzR2dUhHaklxb1JOdFJqeDhxMDFxX3FFZTNiVkNuYmtaMnJDRmRuQk00NjNnaWRkdzF2aWtFclhzWUpNMTltNXBWTjdyZ2NaZFZUTVYyZnJkajFBWk5ySE9sV3RmcDhZeGIyeVhTV0N4TjFrSF9xOHJUSWFwWUdUcHFxOHNrdnRCVnBtSk04Wk5LcVlHSGRQVDd2TVVvYTNGZi14ekVzSzJ1M1gwbEEzekdB?oc=5"
+       "title": "Noodle House Brings Proper Hand-Pulled Noodles to the City - RVA Mag",
+       "publisher": "RVA Mag",
+       "published_at": "2026-11-29T17:41:47+00:00",
+       "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE50dXE4cHJPYzdCUTFJZlhSYlR1WkJQckJTY3p4UHJjV25UbDBwazZnWVlVS2pWZXdMOXVMZHFZUk1wNmMtTDNFU2ZQVDQzU1JlMzFQNEJMRVB2N0ZDRVlHVmJOVmVUZ3c4aG4yYjVFbjZTdlNURDV1clBpNzkwdHM?oc=5"
       }
      ],
-     "raw_value": 2.0,
-     "board_baseline": 1.0
+     "raw_value": 3.875,
+     "board_baseline": 1.2654
     },
     "interest": {
-     "value": 0.9417,
+     "value": 1.0,
      "status": "flat",
-     "recent_views": 5808,
-     "prior_views": 8032,
+     "recent_views": 43768,
+     "prior_views": 56998,
      "recent_months": [
       "2026-09",
       "2026-10",
@@ -1955,107 +2182,460 @@
       "2025-10",
       "2025-11"
      ],
-     "article": "Latin_American_cuisine",
-     "article_url": "https://en.wikipedia.org/wiki/Latin_American_cuisine",
+     "article": "Chinese_cuisine",
+     "article_url": "https://en.wikipedia.org/wiki/Chinese_cuisine",
      "series": [
       {
        "month": "2024-12",
-       "views": 3204
+       "views": 22000
       },
       {
        "month": "2025-01",
-       "views": 3650
+       "views": 26082
       },
       {
        "month": "2025-02",
-       "views": 3049
+       "views": 21296
       },
       {
        "month": "2025-03",
-       "views": 3273
+       "views": 24553
       },
       {
        "month": "2025-04",
-       "views": 3085
+       "views": 19267
       },
       {
        "month": "2025-05",
-       "views": 3026
+       "views": 19724
       },
       {
        "month": "2025-06",
-       "views": 2527
+       "views": 16807
       },
       {
        "month": "2025-07",
-       "views": 2354
+       "views": 16813
       },
       {
        "month": "2025-08",
-       "views": 2997
+       "views": 18166
       },
       {
        "month": "2025-09",
-       "views": 2780
+       "views": 19295
       },
       {
        "month": "2025-10",
-       "views": 2878
+       "views": 19585
       },
       {
        "month": "2025-11",
-       "views": 2374
+       "views": 18118
       },
       {
        "month": "2025-12",
-       "views": 2327
+       "views": 17670
       },
       {
        "month": "2026-01",
-       "views": 2397
+       "views": 18385
       },
       {
        "month": "2026-02",
-       "views": 2266
+       "views": 16176
       },
       {
        "month": "2026-03",
-       "views": 2448
+       "views": 16450
       },
       {
        "month": "2026-04",
-       "views": 2290
+       "views": 16043
       },
       {
        "month": "2026-05",
-       "views": 2443
+       "views": 17079
       },
       {
        "month": "2026-06",
-       "views": 1982
+       "views": 14739
       },
       {
        "month": "2026-07",
-       "views": 1745
+       "views": 14360
       },
       {
        "month": "2026-08",
-       "views": 2087
+       "views": 15236
       },
       {
        "month": "2026-09",
-       "views": 1868
+       "views": 15063
       },
       {
        "month": "2026-10",
-       "views": 2204
+       "views": 14488
       },
       {
        "month": "2026-11",
-       "views": 1736
+       "views": 14217
       }
      ],
-     "raw_value": 0.7231,
+     "raw_value": 0.7679,
+     "board_baseline": 0.7679
+    }
+   }
+  },
+  {
+   "id": "cuisine_pizza",
+   "label": "Pizza",
+   "kind": "cuisine",
+   "dohmh_cuisine": "Pizza",
+   "match_rules": [
+    {
+     "cuisines": [
+      "Pizza"
+     ]
+    }
+   ],
+   "verdict": "steady",
+   "signals_up": 1,
+   "signals_down": 0,
+   "signals_measured": 3,
+   "signals": {
+    "supply": {
+     "value": 0.9693,
+     "status": "flat",
+     "recent_count": 195,
+     "prior_count": 142,
+     "recent_share": 0.05153,
+     "prior_share": 0.05316,
+     "recent_window": [
+      "2025-12-01",
+      "2026-12-01"
+     ],
+     "prior_window": [
+      "2024-12-01",
+      "2025-12-01"
+     ],
+     "series": [
+      {
+       "month": "2024-12",
+       "count": 9
+      },
+      {
+       "month": "2025-01",
+       "count": 11
+      },
+      {
+       "month": "2025-02",
+       "count": 14
+      },
+      {
+       "month": "2025-03",
+       "count": 13
+      },
+      {
+       "month": "2025-04",
+       "count": 27
+      },
+      {
+       "month": "2025-05",
+       "count": 15
+      },
+      {
+       "month": "2025-06",
+       "count": 5
+      },
+      {
+       "month": "2025-07",
+       "count": 14
+      },
+      {
+       "month": "2025-08",
+       "count": 5
+      },
+      {
+       "month": "2025-09",
+       "count": 11
+      },
+      {
+       "month": "2025-10",
+       "count": 14
+      },
+      {
+       "month": "2025-11",
+       "count": 4
+      },
+      {
+       "month": "2025-12",
+       "count": 49
+      },
+      {
+       "month": "2026-01",
+       "count": 22
+      },
+      {
+       "month": "2026-02",
+       "count": 19
+      },
+      {
+       "month": "2026-03",
+       "count": 8
+      },
+      {
+       "month": "2026-04",
+       "count": 14
+      },
+      {
+       "month": "2026-05",
+       "count": 23
+      },
+      {
+       "month": "2026-06",
+       "count": 10
+      },
+      {
+       "month": "2026-07",
+       "count": 5
+      },
+      {
+       "month": "2026-08",
+       "count": 13
+      },
+      {
+       "month": "2026-09",
+       "count": 15
+      },
+      {
+       "month": "2026-10",
+       "count": 10
+      },
+      {
+       "month": "2026-11",
+       "count": 7
+      }
+     ],
+     "examples": [
+      {
+       "name": "PICCIOTTO",
+       "borough": "Queens",
+       "opened": "2026-11-28",
+       "camis": "50121480"
+      },
+      {
+       "name": "MR. pPIZZA",
+       "borough": "Brooklyn",
+       "opened": "2026-11-24",
+       "camis": "50185440"
+      },
+      {
+       "name": "BACKYARD PIZZA CAFE",
+       "borough": "Brooklyn",
+       "opened": "2026-11-24",
+       "camis": "50192000"
+      },
+      {
+       "name": "DESI PIZZA BITES",
+       "borough": "Queens",
+       "opened": "2026-11-23",
+       "camis": "50191834"
+      },
+      {
+       "name": "LA BIANCA PIZZERIA",
+       "borough": "Manhattan",
+       "opened": "2026-11-10",
+       "camis": "50181629"
+      }
+     ]
+    },
+    "news": {
+     "value": 3.2401,
+     "status": "up",
+     "recent_count": 40,
+     "prior_count": 9,
+     "week_count": 16,
+     "window_days": 14,
+     "capped": false,
+     "query": "pizza NYC opening",
+     "recent_window": [
+      "2026-11-17",
+      "2026-12-01"
+     ],
+     "prior_window": [
+      "2026-11-03",
+      "2026-11-17"
+     ],
+     "series": [
+      {
+       "week_start": "2026-11-03",
+       "count": 6
+      },
+      {
+       "week_start": "2026-11-10",
+       "count": 3
+      },
+      {
+       "week_start": "2026-11-17",
+       "count": 24
+      },
+      {
+       "week_start": "2026-11-24",
+       "count": 16
+      }
+     ],
+     "headlines": [
+      {
+       "title": "All the New Restaurant Openings to Know in Austin in December - Eater Austin",
+       "publisher": "Eater Austin",
+       "published_at": "2026-11-30T19:57:27+00:00",
+       "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE54b0FMT1ZkSEtQSFBWakxYN2QyaVVfMkt2Ym5MVXljWHFHd21taTBzQ2tLSEZSanB2NThvb2NSdkFCa0ltQXF6bXQ1bWxBU0RaR0hUaEhEM3N5THU1dHJ5TG0yRmtSV3RjZUlxbA?oc=5"
+      },
+      {
+       "title": "Whole Foods opening new NYC store just in time for the holidays - SILive.com",
+       "publisher": "SILive.com",
+       "published_at": "2026-11-30T18:32:00+00:00",
+       "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxNXzNpVXFkT1JQX0RtZzVVQTE3Z3c0MGQ1eWJxWmRHWVlZSGM1Tl92bjlSUkZOa2NfYUVrMUFFOGFaRXp2NUoxUHFYbERLTl9RWEc3RmY1R29wLVFJYVBvcUdmUUhlSDdGZUVXWDdJeHBQV2dXbWhWNHBHeEJOMVlHeDZJOFdPZVpfZnFwWWF4MmhtOVRNN29oSWcwNzJXWnJtZFNJaTNB?oc=5"
+      },
+      {
+       "title": "For Art at Kennedy Airport, the Sky Is the Limit - The New York Times",
+       "publisher": "The New York Times",
+       "published_at": "2026-11-30T10:02:39+00:00",
+       "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTE5WN2JoODkxUElGck9nVHE5V29Lbmw4aERRLW9VcHNwZ2YzLUd0eXF0SENsMTRpMk0xaXBEMTM3Y1FxeklNRGZHd3c0VHFIX2lmU25FQ2NFTlMwc3Y0TXNRa3ptRkRDVXFtelpuNDZYNG54V0R0alBkeTlHcw?oc=5"
+      },
+      {
+       "title": "Famous Famiglia Closes Upper West Side Broadway Location - Wisevoter",
+       "publisher": "Wisevoter",
+       "published_at": "2026-11-29T00:04:31+00:00",
+       "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxPNzBVS3pnY0tZdnJ3eUNQZ1YwVTZEVVFBcDlfX1Z0QXE0ejQydFNBeXBfOVJDSTV1YVl4bzcxN0p1WUJ5RzFsX2Z3eTlzRkhhQVRpRDJLLTBMWk5UdE1qczMyc3d6RlhENWxOVXZUUlZQMVpZUkxRR19kQ2phTmw4NmozcXJycHl3dllmZVJxOTdTSlpGaktibTR6T1NlSFFUNDdQUGhVMlFmdw?oc=5"
+      },
+      {
+       "title": "UWS Famous Famiglia Pizzeria Announces Closure After 37 Years - West Side Rag",
+       "publisher": "West Side Rag",
+       "published_at": "2026-11-28T13:36:07+00:00",
+       "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxPU2puR282aWcwLTRGb1RUMUJtOVMzMG51RkozSkxhZHNNMElTc1BBdFByWS1QUDYyNHFoSWFOcDVvS2YwQnQtOEt5RjhtdG90VndJSGcwZ2xObUh3clBrVmY4V1J5dXJ5dW9XV0RhQThjRWlNNGxNX0N6bHRBOEI2NVd5NmtZQmw1VkpOY1FEWDgyWEpGWDhVSXVCQlVMR0ZQVllscUhxRzBoYU9PRlE?oc=5"
+      }
+     ],
+     "raw_value": 4.1,
+     "board_baseline": 1.2654
+    },
+    "interest": {
+     "value": 1.0991,
+     "status": "flat",
+     "recent_views": 141182,
+     "prior_views": 167279,
+     "recent_months": [
+      "2026-09",
+      "2026-10",
+      "2026-11"
+     ],
+     "prior_months": [
+      "2025-09",
+      "2025-10",
+      "2025-11"
+     ],
+     "article": "Pizza",
+     "article_url": "https://en.wikipedia.org/wiki/Pizza",
+     "series": [
+      {
+       "month": "2024-12",
+       "views": 64434
+      },
+      {
+       "month": "2025-01",
+       "views": 67798
+      },
+      {
+       "month": "2025-02",
+       "views": 61381
+      },
+      {
+       "month": "2025-03",
+       "views": 64503
+      },
+      {
+       "month": "2025-04",
+       "views": 59617
+      },
+      {
+       "month": "2025-05",
+       "views": 61801
+      },
+      {
+       "month": "2025-06",
+       "views": 51822
+      },
+      {
+       "month": "2025-07",
+       "views": 52690
+      },
+      {
+       "month": "2025-08",
+       "views": 53564
+      },
+      {
+       "month": "2025-09",
+       "views": 54538
+      },
+      {
+       "month": "2025-10",
+       "views": 55348
+      },
+      {
+       "month": "2025-11",
+       "views": 57393
+      },
+      {
+       "month": "2025-12",
+       "views": 50617
+      },
+      {
+       "month": "2026-01",
+       "views": 51668
+      },
+      {
+       "month": "2026-02",
+       "views": 49196
+      },
+      {
+       "month": "2026-03",
+       "views": 52072
+      },
+      {
+       "month": "2026-04",
+       "views": 50976
+      },
+      {
+       "month": "2026-05",
+       "views": 52847
+      },
+      {
+       "month": "2026-06",
+       "views": 43428
+      },
+      {
+       "month": "2026-07",
+       "views": 41086
+      },
+      {
+       "month": "2026-08",
+       "views": 44958
+      },
+      {
+       "month": "2026-09",
+       "views": 46670
+      },
+      {
+       "month": "2026-10",
+       "views": 48060
+      },
+      {
+       "month": "2026-11",
+       "views": 46452
+      }
+     ],
+     "raw_value": 0.844,
      "board_baseline": 0.7679
     }
    }
@@ -2224,10 +2804,10 @@
      ]
     },
     "news": {
-     "value": 5.4,
+     "value": 4.7416,
      "status": "up",
      "recent_count": 53,
-     "prior_count": 9,
+     "prior_count": 8,
      "week_count": 22,
      "window_days": 14,
      "capped": false,
@@ -2243,7 +2823,7 @@
      "series": [
       {
        "week_start": "2026-11-03",
-       "count": 5
+       "count": 4
       },
       {
        "week_start": "2026-11-10",
@@ -2290,8 +2870,8 @@
        "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxOZi1KRHl1YnpLVGFxcE1YdDJGX0hIbWNBdmM0djdXRjhjdGUxdmU5M2lsVDlHcWttc0dUWEdQYjZXbEtNUXNBVHFXSVNnVWZNajhoWFFod0RTazZEck80NkRaRjRNT2dlVEh2NVZ4Q2t1NEZSak1ISGNXMDdkSUZtM1R2R3lfSm0xWG82QVpqSlNpanNxTmItNg?oc=5"
       }
      ],
-     "raw_value": 5.4,
-     "board_baseline": 1.0
+     "raw_value": 6.0,
+     "board_baseline": 1.2654
     },
     "interest": {
      "value": 0.9335,
@@ -2409,1771 +2989,6 @@
       }
      ],
      "raw_value": 0.7168,
-     "board_baseline": 0.7679
-    }
-   }
-  },
-  {
-   "id": "cuisine_caribbean",
-   "label": "Caribbean",
-   "kind": "cuisine",
-   "dohmh_cuisine": "Caribbean",
-   "match_rules": [
-    {
-     "cuisines": [
-      "Caribbean"
-     ]
-    }
-   ],
-   "verdict": "steady",
-   "signals_up": 1,
-   "signals_down": 0,
-   "signals_measured": 3,
-   "signals": {
-    "supply": {
-     "value": 0.9691,
-     "status": "flat",
-     "recent_count": 81,
-     "prior_count": 59,
-     "recent_share": 0.02141,
-     "prior_share": 0.02209,
-     "recent_window": [
-      "2025-12-01",
-      "2026-12-01"
-     ],
-     "prior_window": [
-      "2024-12-01",
-      "2025-12-01"
-     ],
-     "series": [
-      {
-       "month": "2024-12",
-       "count": 0
-      },
-      {
-       "month": "2025-01",
-       "count": 6
-      },
-      {
-       "month": "2025-02",
-       "count": 8
-      },
-      {
-       "month": "2025-03",
-       "count": 3
-      },
-      {
-       "month": "2025-04",
-       "count": 13
-      },
-      {
-       "month": "2025-05",
-       "count": 4
-      },
-      {
-       "month": "2025-06",
-       "count": 3
-      },
-      {
-       "month": "2025-07",
-       "count": 8
-      },
-      {
-       "month": "2025-08",
-       "count": 1
-      },
-      {
-       "month": "2025-09",
-       "count": 3
-      },
-      {
-       "month": "2025-10",
-       "count": 5
-      },
-      {
-       "month": "2025-11",
-       "count": 5
-      },
-      {
-       "month": "2025-12",
-       "count": 19
-      },
-      {
-       "month": "2026-01",
-       "count": 4
-      },
-      {
-       "month": "2026-02",
-       "count": 6
-      },
-      {
-       "month": "2026-03",
-       "count": 5
-      },
-      {
-       "month": "2026-04",
-       "count": 7
-      },
-      {
-       "month": "2026-05",
-       "count": 3
-      },
-      {
-       "month": "2026-06",
-       "count": 5
-      },
-      {
-       "month": "2026-07",
-       "count": 3
-      },
-      {
-       "month": "2026-08",
-       "count": 9
-      },
-      {
-       "month": "2026-09",
-       "count": 4
-      },
-      {
-       "month": "2026-10",
-       "count": 5
-      },
-      {
-       "month": "2026-11",
-       "count": 11
-      }
-     ],
-     "examples": [
-      {
-       "name": "JUICY PATTY",
-       "borough": "Queens",
-       "opened": "2026-11-27",
-       "camis": "50187787"
-      },
-      {
-       "name": "#ONE ISLAND FLAVOR",
-       "borough": "Queens",
-       "opened": "2026-11-19",
-       "camis": "50190654"
-      },
-      {
-       "name": "CHEF C'S",
-       "borough": "Brooklyn",
-       "opened": "2026-11-18",
-       "camis": "50178006"
-      },
-      {
-       "name": "D APPETIZ",
-       "borough": "Brooklyn",
-       "opened": "2026-11-16",
-       "camis": "50178380"
-      },
-      {
-       "name": "SANTIAGO'S GARDEN",
-       "borough": "Manhattan",
-       "opened": "2026-11-14",
-       "camis": "50183079"
-      }
-     ]
-    },
-    "news": {
-     "value": 2.8,
-     "status": "up",
-     "recent_count": 27,
-     "prior_count": 9,
-     "week_count": 14,
-     "window_days": 14,
-     "capped": false,
-     "query": "Caribbean restaurant NYC",
-     "recent_window": [
-      "2026-11-17",
-      "2026-12-01"
-     ],
-     "prior_window": [
-      "2026-11-03",
-      "2026-11-17"
-     ],
-     "series": [
-      {
-       "week_start": "2026-11-03",
-       "count": 7
-      },
-      {
-       "week_start": "2026-11-10",
-       "count": 2
-      },
-      {
-       "week_start": "2026-11-17",
-       "count": 13
-      },
-      {
-       "week_start": "2026-11-24",
-       "count": 14
-      }
-     ],
-     "headlines": [
-      {
-       "title": "The Best Dishes In NYC In November 2026 - New York - The Infatuation",
-       "publisher": "The Infatuation",
-       "published_at": "2026-11-30T21:19:30+00:00",
-       "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxONlhmX24zTUR3c2hTT3hvWXBuSzVpaWRqa2pNUUNuVi0tcURIeURwNlFyODRrNkVTSTItX1R5NDVvd3J4UDBOZ0dYRFpPTzVGallkSmR6UXNKRVBpeHFRb0tKV0xDa0FLQkl4b0dSLURlWFBER2E0MTIwQlNmUmc3UVV3?oc=5"
-      },
-      {
-       "title": "IDILIQ unveils its Caribbean debut with a Wyndham Grand in Cap Cana - Markets of Tomorrow",
-       "publisher": "Markets of Tomorrow",
-       "published_at": "2026-11-30T00:52:08+00:00",
-       "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxQc2lTLWJVRlVrUVA1YjZQeW1pNmp1WEltN0xSSER5VzR3VjhnWkRJOU5UMk9iNFhfZzdQeU5yZW5fS3BCQlhwNjZtTldya2lQU0RrN1otaTlCTUk2X0YtVkZsVUdtMXlQQnZONjI3MjNCUGV1cEhGWVhGVHdZNEptTFg2bVk2OEhFb280OW5nYVNRSGJyZmJKeloxckRXMkFZTlhnXw?oc=5"
-      },
-      {
-       "title": "Booking my first cruise was harder than I expected. 7 things surprised me before I even set foot on the ship. - Business Insider",
-       "publisher": "Business Insider",
-       "published_at": "2026-11-27T15:28:00+00:00",
-       "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxNOTVGRmFnWGJjeFVqSWZBejFIa3R3M2x1SkJ6WHZHNWVUWWJvc0NYRGYzb25MNXljY19yNmNwWjBzZTM1ZXZjVFo3QnpSblUxa01wOUhaaldxT3NSUHctWVBFX3VPWnM5Z0dGUXpHREtFY3VITmp4Z1JmQmxxcC1zYTJfTms?oc=5"
-      },
-      {
-       "title": "Buju Banton – The Case And The Comeback: The Full Story - NY Carib News",
-       "publisher": "NY Carib News",
-       "published_at": "2026-11-26T20:58:48+00:00",
-       "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxQUjFfTy1aa3B6c1FTcUViRVlpTTQ5WDMyNHVmT3ZhcnRUMWxRQ2ZsYlUybE1JbFdDcm5LX1lmOWVsVC01VGlubmJZUlUyUmw0dUhfbG1mbEtuRFZxVUtyNVlfdlZNejVTWUgtLW50eGpVZmxzU0FOQnJJOEdYcDdGaG10Yw?oc=5"
-      },
-      {
-       "title": "Big Apple retail blues: More than 16,000 NYC storefronts sit empty as businesses struggle - New York Post",
-       "publisher": "New York Post",
-       "published_at": "2026-11-26T14:43:00+00:00",
-       "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxPNzJJZHdOb1FuMEI3WVJuZ0oxTjNQOF8xTHhfWmJYU0RvZ194OUoyWDBUYlYxUXhnYk4zZXBhVUQ4M1N0N3U4VU1HSXAwRWtfdzVJUTVLVVJSMGVXTlkzQ0M2ZHZDRjY5ZXNSYkdjN2RlNkZ4X01ocjMycnRFTW1IRGxHOE4wNXpSanl6SHJrTXQ5TEdkMUduQVA2UldjTHRIRWd1MHZzclpyM1UwY0ZQR2pZQkNwRzdNSDJmTmpDWnJXTnVsdVE?oc=5"
-      }
-     ],
-     "raw_value": 2.8,
-     "board_baseline": 1.0
-    },
-    "interest": {
-     "value": 0.956,
-     "status": "flat",
-     "recent_views": 6018,
-     "prior_views": 8198,
-     "recent_months": [
-      "2026-09",
-      "2026-10",
-      "2026-11"
-     ],
-     "prior_months": [
-      "2025-09",
-      "2025-10",
-      "2025-11"
-     ],
-     "article": "Caribbean_cuisine",
-     "article_url": "https://en.wikipedia.org/wiki/Caribbean_cuisine",
-     "series": [
-      {
-       "month": "2024-12",
-       "views": 3061
-      },
-      {
-       "month": "2025-01",
-       "views": 3426
-      },
-      {
-       "month": "2025-02",
-       "views": 3184
-      },
-      {
-       "month": "2025-03",
-       "views": 3272
-      },
-      {
-       "month": "2025-04",
-       "views": 2903
-      },
-      {
-       "month": "2025-05",
-       "views": 3007
-      },
-      {
-       "month": "2025-06",
-       "views": 2840
-      },
-      {
-       "month": "2025-07",
-       "views": 2699
-      },
-      {
-       "month": "2025-08",
-       "views": 2828
-      },
-      {
-       "month": "2025-09",
-       "views": 2645
-      },
-      {
-       "month": "2025-10",
-       "views": 2901
-      },
-      {
-       "month": "2025-11",
-       "views": 2652
-      },
-      {
-       "month": "2025-12",
-       "views": 2304
-      },
-      {
-       "month": "2026-01",
-       "views": 2496
-      },
-      {
-       "month": "2026-02",
-       "views": 2340
-      },
-      {
-       "month": "2026-03",
-       "views": 2416
-      },
-      {
-       "month": "2026-04",
-       "views": 2828
-      },
-      {
-       "month": "2026-05",
-       "views": 2677
-      },
-      {
-       "month": "2026-06",
-       "views": 2408
-      },
-      {
-       "month": "2026-07",
-       "views": 2210
-      },
-      {
-       "month": "2026-08",
-       "views": 2121
-      },
-      {
-       "month": "2026-09",
-       "views": 1899
-      },
-      {
-       "month": "2026-10",
-       "views": 2024
-      },
-      {
-       "month": "2026-11",
-       "views": 2095
-      }
-     ],
-     "raw_value": 0.7341,
-     "board_baseline": 0.7679
-    }
-   }
-  },
-  {
-   "id": "natural_wine_bar",
-   "label": "Wine bars",
-   "kind": "concept",
-   "dohmh_cuisine": null,
-   "match_rules": [
-    {
-     "name_any": [
-      "wine bar",
-      "vino",
-      "enoteca"
-     ]
-    }
-   ],
-   "verdict": "steady",
-   "signals_up": 1,
-   "signals_down": 0,
-   "signals_measured": 2,
-   "signals": {
-    "supply": {
-     "value": 1.4117,
-     "status": "up",
-     "recent_count": 14,
-     "prior_count": 7,
-     "recent_share": 0.0037,
-     "prior_share": 0.00262,
-     "recent_window": [
-      "2025-12-01",
-      "2026-12-01"
-     ],
-     "prior_window": [
-      "2024-12-01",
-      "2025-12-01"
-     ],
-     "series": [
-      {
-       "month": "2024-12",
-       "count": 0
-      },
-      {
-       "month": "2025-01",
-       "count": 0
-      },
-      {
-       "month": "2025-02",
-       "count": 2
-      },
-      {
-       "month": "2025-03",
-       "count": 1
-      },
-      {
-       "month": "2025-04",
-       "count": 2
-      },
-      {
-       "month": "2025-05",
-       "count": 0
-      },
-      {
-       "month": "2025-06",
-       "count": 0
-      },
-      {
-       "month": "2025-07",
-       "count": 2
-      },
-      {
-       "month": "2025-08",
-       "count": 0
-      },
-      {
-       "month": "2025-09",
-       "count": 0
-      },
-      {
-       "month": "2025-10",
-       "count": 0
-      },
-      {
-       "month": "2025-11",
-       "count": 0
-      },
-      {
-       "month": "2025-12",
-       "count": 4
-      },
-      {
-       "month": "2026-01",
-       "count": 1
-      },
-      {
-       "month": "2026-02",
-       "count": 1
-      },
-      {
-       "month": "2026-03",
-       "count": 0
-      },
-      {
-       "month": "2026-04",
-       "count": 1
-      },
-      {
-       "month": "2026-05",
-       "count": 1
-      },
-      {
-       "month": "2026-06",
-       "count": 1
-      },
-      {
-       "month": "2026-07",
-       "count": 1
-      },
-      {
-       "month": "2026-08",
-       "count": 2
-      },
-      {
-       "month": "2026-09",
-       "count": 1
-      },
-      {
-       "month": "2026-10",
-       "count": 1
-      },
-      {
-       "month": "2026-11",
-       "count": 0
-      }
-     ],
-     "examples": [
-      {
-       "name": "BUCHETTE DEL VINO (Pedestrian Plaza, across from GAP)",
-       "borough": "Manhattan",
-       "opened": "2026-10-07",
-       "camis": "50171132"
-      },
-      {
-       "name": "EATALY WINE BAR T8 (Gate 45)",
-       "borough": "Queens",
-       "opened": "2026-09-23",
-       "camis": "50176956"
-      },
-      {
-       "name": "TARALLUCCI E VINO",
-       "borough": "Manhattan",
-       "opened": "2026-08-25",
-       "camis": "50182670"
-      },
-      {
-       "name": "EATALY WINE BAR GATE 519",
-       "borough": "Queens",
-       "opened": "2026-08-05",
-       "camis": "50182862"
-      },
-      {
-       "name": "POUR BX WINE BAR",
-       "borough": "Bronx",
-       "opened": "2026-07-08",
-       "camis": "50185596"
-      }
-     ]
-    },
-    "news": {
-     "value": 1.0,
-     "status": "flat",
-     "recent_count": 47,
-     "prior_count": 47,
-     "week_count": 18,
-     "window_days": 14,
-     "capped": false,
-     "query": "wine bar NYC opening",
-     "recent_window": [
-      "2026-11-17",
-      "2026-12-01"
-     ],
-     "prior_window": [
-      "2026-11-03",
-      "2026-11-17"
-     ],
-     "series": [
-      {
-       "week_start": "2026-11-03",
-       "count": 26
-      },
-      {
-       "week_start": "2026-11-10",
-       "count": 21
-      },
-      {
-       "week_start": "2026-11-17",
-       "count": 29
-      },
-      {
-       "week_start": "2026-11-24",
-       "count": 18
-      }
-     ],
-     "headlines": [
-      {
-       "title": "All the New Restaurant Openings to Know in Austin in December - Eater Austin",
-       "publisher": "Eater Austin",
-       "published_at": "2026-11-30T19:57:27+00:00",
-       "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE54b0FMT1ZkSEtQSFBWakxYN2QyaVVfMkt2Ym5MVXljWHFHd21taTBzQ2tLSEZSanB2NThvb2NSdkFCa0ltQXF6bXQ1bWxBU0RaR0hUaEhEM3N5THU1dHJ5TG0yRmtSV3RjZUlxbA?oc=5"
-      },
-      {
-       "title": "Where to Eat in December - Grub Street",
-       "publisher": "Grub Street",
-       "published_at": "2026-11-30T12:00:51+00:00",
-       "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxPOGo4aGNYNEsyOHRUVkpDVTZldVZ6aVloalpRM2lvNVRCQTU4LTBFMk1iYUtqOUI4WE45VTJQNGlqVGVJT19RMmNOLXRFbU94dG5JeVdhSzBCdHRfaXJjSU9mejQzRGw2SEhLOWlObHZETUx1WUlZMHViTjFORENfUWZTYmM?oc=5"
-      },
-      {
-       "title": "Where was The Drama filmed? - The Worldwide Guide To Movie Locations",
-       "publisher": "The Worldwide Guide To Movie Locations",
-       "published_at": "2026-11-30T01:25:15+00:00",
-       "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE16WGdmbVJwZDI3R0xUcUE4RVBPX0hUY25jckpvenUxOV9QVmx2WjJpb0t1VUZ1bmljTnVTdzlIUzhjY25FLTN4VGlxY3BOVkNGeFhKMlRSRnRyeHdONXRn?oc=5"
-      },
-      {
-       "title": "Brasserie Boom: How New York Fell for French All Over Again - DiningOut",
-       "publisher": "DiningOut",
-       "published_at": "2026-11-29T20:00:00+00:00",
-       "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE8yRUxtZ2w5SWtmSXlJOWZMX0VGalNDbG9DdFJoSTRRd24yWVRvYk1SVjBYUjJXQkdhWG1SZHVkRVlrM0RLYXJlNU1YNHUxRU1sMGMzMER0ZEI0NXc?oc=5"
-      },
-      {
-       "title": "Our Favorite NYC Restaurant Openings This Year - Food & Wine",
-       "publisher": "Food & Wine",
-       "published_at": "2026-11-29T12:35:16+00:00",
-       "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTE8wZ3ZKVmVGQWlJR0Q3Z3l4cFpNaDVzTFNvVWNoSE5VTUJYRXZwemJMems5LUsxbDhic2tIc1V5aEo4TFZraXY4a3Q5QWlnVmRlQkdSMm5heHd6aXFrRk11UjI2RWhRTTJLdkZrTnZqTlRQcGg5?oc=5"
-      }
-     ],
-     "raw_value": 1.0,
-     "board_baseline": 1.0
-    },
-    "interest": {
-     "value": null,
-     "status": null,
-     "recent_views": 1202,
-     "prior_views": 1671,
-     "recent_months": [
-      "2026-09",
-      "2026-10",
-      "2026-11"
-     ],
-     "prior_months": [
-      "2025-09",
-      "2025-10",
-      "2025-11"
-     ],
-     "article": "Wine_bar",
-     "article_url": "https://en.wikipedia.org/wiki/Wine_bar",
-     "series": [
-      {
-       "month": "2024-12",
-       "views": 672
-      },
-      {
-       "month": "2025-01",
-       "views": 706
-      },
-      {
-       "month": "2025-02",
-       "views": 634
-      },
-      {
-       "month": "2025-03",
-       "views": 813
-      },
-      {
-       "month": "2025-04",
-       "views": 583
-      },
-      {
-       "month": "2025-05",
-       "views": 614
-      },
-      {
-       "month": "2025-06",
-       "views": 584
-      },
-      {
-       "month": "2025-07",
-       "views": 507
-      },
-      {
-       "month": "2025-08",
-       "views": 710
-      },
-      {
-       "month": "2025-09",
-       "views": 536
-      },
-      {
-       "month": "2025-10",
-       "views": 574
-      },
-      {
-       "month": "2025-11",
-       "views": 561
-      },
-      {
-       "month": "2025-12",
-       "views": 569
-      },
-      {
-       "month": "2026-01",
-       "views": 542
-      },
-      {
-       "month": "2026-02",
-       "views": 651
-      },
-      {
-       "month": "2026-03",
-       "views": 495
-      },
-      {
-       "month": "2026-04",
-       "views": 428
-      },
-      {
-       "month": "2026-05",
-       "views": 455
-      },
-      {
-       "month": "2026-06",
-       "views": 429
-      },
-      {
-       "month": "2026-07",
-       "views": 403
-      },
-      {
-       "month": "2026-08",
-       "views": 419
-      },
-      {
-       "month": "2026-09",
-       "views": 404
-      },
-      {
-       "month": "2026-10",
-       "views": 379
-      },
-      {
-       "month": "2026-11",
-       "views": 419
-      }
-     ]
-    }
-   }
-  },
-  {
-   "id": "cuisine_coffee_tea",
-   "label": "Coffee & tea shops",
-   "kind": "cuisine",
-   "dohmh_cuisine": "Coffee/Tea",
-   "match_rules": [
-    {
-     "cuisines": [
-      "Coffee/Tea"
-     ]
-    }
-   ],
-   "verdict": "steady",
-   "signals_up": 0,
-   "signals_down": 0,
-   "signals_measured": 3,
-   "signals": {
-    "supply": {
-     "value": 0.9811,
-     "status": "flat",
-     "recent_count": 360,
-     "prior_count": 259,
-     "recent_share": 0.09514,
-     "prior_share": 0.09697,
-     "recent_window": [
-      "2025-12-01",
-      "2026-12-01"
-     ],
-     "prior_window": [
-      "2024-12-01",
-      "2025-12-01"
-     ],
-     "series": [
-      {
-       "month": "2024-12",
-       "count": 18
-      },
-      {
-       "month": "2025-01",
-       "count": 8
-      },
-      {
-       "month": "2025-02",
-       "count": 35
-      },
-      {
-       "month": "2025-03",
-       "count": 21
-      },
-      {
-       "month": "2025-04",
-       "count": 50
-      },
-      {
-       "month": "2025-05",
-       "count": 17
-      },
-      {
-       "month": "2025-06",
-       "count": 8
-      },
-      {
-       "month": "2025-07",
-       "count": 35
-      },
-      {
-       "month": "2025-08",
-       "count": 19
-      },
-      {
-       "month": "2025-09",
-       "count": 15
-      },
-      {
-       "month": "2025-10",
-       "count": 22
-      },
-      {
-       "month": "2025-11",
-       "count": 11
-      },
-      {
-       "month": "2025-12",
-       "count": 63
-      },
-      {
-       "month": "2026-01",
-       "count": 38
-      },
-      {
-       "month": "2026-02",
-       "count": 27
-      },
-      {
-       "month": "2026-03",
-       "count": 20
-      },
-      {
-       "month": "2026-04",
-       "count": 54
-      },
-      {
-       "month": "2026-05",
-       "count": 21
-      },
-      {
-       "month": "2026-06",
-       "count": 20
-      },
-      {
-       "month": "2026-07",
-       "count": 19
-      },
-      {
-       "month": "2026-08",
-       "count": 24
-      },
-      {
-       "month": "2026-09",
-       "count": 32
-      },
-      {
-       "month": "2026-10",
-       "count": 25
-      },
-      {
-       "month": "2026-11",
-       "count": 17
-      }
-     ],
-     "examples": [
-      {
-       "name": "MUTED ENTITY",
-       "borough": "Queens",
-       "opened": "2026-11-27",
-       "camis": "50191778"
-      },
-      {
-       "name": "BOOK CLUB BAR",
-       "borough": "Brooklyn",
-       "opened": "2026-11-25",
-       "camis": "50182895"
-      },
-      {
-       "name": "COFFEE PROJECT NY",
-       "borough": "Manhattan",
-       "opened": "2026-11-24",
-       "camis": "50181564"
-      },
-      {
-       "name": "THE GRIND COFFE BAR",
-       "borough": "Staten Island",
-       "opened": "2026-11-23",
-       "camis": "50189315"
-      },
-      {
-       "name": "OLD MILL CAFE",
-       "borough": "Brooklyn",
-       "opened": "2026-11-18",
-       "camis": "50179575"
-      }
-     ]
-    },
-    "news": {
-     "value": 1.1964,
-     "status": "flat",
-     "recent_count": 66,
-     "prior_count": 55,
-     "week_count": 24,
-     "window_days": 14,
-     "capped": false,
-     "query": "coffee shop NYC opening",
-     "recent_window": [
-      "2026-11-17",
-      "2026-12-01"
-     ],
-     "prior_window": [
-      "2026-11-03",
-      "2026-11-17"
-     ],
-     "series": [
-      {
-       "week_start": "2026-11-03",
-       "count": 33
-      },
-      {
-       "week_start": "2026-11-10",
-       "count": 22
-      },
-      {
-       "week_start": "2026-11-17",
-       "count": 42
-      },
-      {
-       "week_start": "2026-11-24",
-       "count": 24
-      }
-     ],
-     "headlines": [
-      {
-       "title": "All the New Restaurant Openings to Know in Austin in December - Eater Austin",
-       "publisher": "Eater Austin",
-       "published_at": "2026-11-30T19:57:27+00:00",
-       "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE54b0FMT1ZkSEtQSFBWakxYN2QyaVVfMkt2Ym5MVXljWHFHd21taTBzQ2tLSEZSanB2NThvb2NSdkFCa0ltQXF6bXQ1bWxBU0RaR0hUaEhEM3N5THU1dHJ5TG0yRmtSV3RjZUlxbA?oc=5"
-      },
-      {
-       "title": "Whole Foods opening new NYC store just in time for the holidays - SILive.com",
-       "publisher": "SILive.com",
-       "published_at": "2026-11-30T18:32:00+00:00",
-       "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxNXzNpVXFkT1JQX0RtZzVVQTE3Z3c0MGQ1eWJxWmRHWVlZSGM1Tl92bjlSUkZOa2NfYUVrMUFFOGFaRXp2NUoxUHFYbERLTl9RWEc3RmY1R29wLVFJYVBvcUdmUUhlSDdGZUVXWDdJeHBQV2dXbWhWNHBHeEJOMVlHeDZJOFdPZVpfZnFwWWF4MmhtOVRNN29oSWcwNzJXWnJtZFNJaTNB?oc=5"
-      },
-      {
-       "title": "Korean Roasters Drive the Coffee Program at Park at Kims in Manhattan - Daily Coffee News by Roast Magazine",
-       "publisher": "Daily Coffee News by Roast Magazine",
-       "published_at": "2026-11-30T16:40:24+00:00",
-       "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxQQlBROVpmUDZ6Z0p4QTVoTURTU0g4YUNZMkhnYV9VRVBYdTcxeGtiX0hZLWRDQnhDZlc5eEN4SElRdGl4NGhER1Y1QXhtSkxMeE01YmdsU0UwODduWmc3RlNuMG5fLXNVYUtHbUtiWW1VYjBTc2ZKa2JoM2NZNWZvbF84LUg2OFhFQTluYU5iOUp1NkRBLWRHYWNrU3BZbmNMeHpWeEFoeWt4VGh0SGc?oc=5"
-      },
-      {
-       "title": "Luxury Retail Real Estate Shifts To Bigger Flagships - Bisnow",
-       "publisher": "Bisnow",
-       "published_at": "2026-11-30T16:00:00+00:00",
-       "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTFBESVBMcXIwaEVDaXpWakx4cnA3ZGluNGQyUzlzNUNheU9vLXFFU1JBSFBWTFV0eTBVQzRFNGxwYjlpRGxDeTNleEJ1Nm1uVlpNNkZLVUllT2JiVS1xeTJiQUJ3c3dKVXlqR0FQZlJtTEg4ZDZxOGtLZG50TkJPQ0E?oc=5"
-      },
-      {
-       "title": "KC entrepreneur to open Asian artistic event space, ‘let’s help people here’ - Kansas City Star",
-       "publisher": "Kansas City Star",
-       "published_at": "2026-11-30T11:01:00+00:00",
-       "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE5FcFZpem1hVlNvVU4wNmVvaGxvSFZMbnJMUV9FbjJFVVhNQkpQb3JWVGh5ckplV3JfLWV1RWF4ZUdvb0RvX2RmR1BNSnFXVW5fMllqVzVrZGZoMEZFR1J3RTJVVllpZGo4TFJj0gFrQVVfeXFMTnI0NmRrOEVpU2hVeVBXX01BbkdRemJERzdKcTBCRU5rSVdFTUpSdVN0b2hFZkk3eE9laE1Sdm00RUF1QmUycERMbFJlbU0yLUNsNHpfN2lsZUpzaF9KUklMOGZ1Q3RyMnN6UmM?oc=5"
-      }
-     ],
-     "raw_value": 1.1964,
-     "board_baseline": 1.0
-    },
-    "interest": {
-     "value": 1.012,
-     "status": "flat",
-     "recent_views": 25518,
-     "prior_views": 32837,
-     "recent_months": [
-      "2026-09",
-      "2026-10",
-      "2026-11"
-     ],
-     "prior_months": [
-      "2025-09",
-      "2025-10",
-      "2025-11"
-     ],
-     "article": "Coffeehouse",
-     "article_url": "https://en.wikipedia.org/wiki/Coffeehouse",
-     "series": [
-      {
-       "month": "2024-12",
-       "views": 11223
-      },
-      {
-       "month": "2025-01",
-       "views": 12160
-      },
-      {
-       "month": "2025-02",
-       "views": 12448
-      },
-      {
-       "month": "2025-03",
-       "views": 14040
-      },
-      {
-       "month": "2025-04",
-       "views": 10472
-      },
-      {
-       "month": "2025-05",
-       "views": 10622
-      },
-      {
-       "month": "2025-06",
-       "views": 9382
-      },
-      {
-       "month": "2025-07",
-       "views": 9730
-      },
-      {
-       "month": "2025-08",
-       "views": 11685
-      },
-      {
-       "month": "2025-09",
-       "views": 10504
-      },
-      {
-       "month": "2025-10",
-       "views": 11319
-      },
-      {
-       "month": "2025-11",
-       "views": 11014
-      },
-      {
-       "month": "2025-12",
-       "views": 9839
-      },
-      {
-       "month": "2026-01",
-       "views": 11189
-      },
-      {
-       "month": "2026-02",
-       "views": 8701
-      },
-      {
-       "month": "2026-03",
-       "views": 9490
-      },
-      {
-       "month": "2026-04",
-       "views": 9467
-      },
-      {
-       "month": "2026-05",
-       "views": 9654
-      },
-      {
-       "month": "2026-06",
-       "views": 7860
-      },
-      {
-       "month": "2026-07",
-       "views": 8697
-      },
-      {
-       "month": "2026-08",
-       "views": 11152
-      },
-      {
-       "month": "2026-09",
-       "views": 8569
-      },
-      {
-       "month": "2026-10",
-       "views": 8738
-      },
-      {
-       "month": "2026-11",
-       "views": 8211
-      }
-     ],
-     "raw_value": 0.7771,
-     "board_baseline": 0.7679
-    }
-   }
-  },
-  {
-   "id": "cuisine_chinese",
-   "label": "Chinese",
-   "kind": "cuisine",
-   "dohmh_cuisine": "Chinese",
-   "match_rules": [
-    {
-     "cuisines": [
-      "Chinese"
-     ]
-    }
-   ],
-   "verdict": "steady",
-   "signals_up": 0,
-   "signals_down": 0,
-   "signals_measured": 3,
-   "signals": {
-    "supply": {
-     "value": 1.0154,
-     "status": "flat",
-     "recent_count": 351,
-     "prior_count": 244,
-     "recent_share": 0.09276,
-     "prior_share": 0.09135,
-     "recent_window": [
-      "2025-12-01",
-      "2026-12-01"
-     ],
-     "prior_window": [
-      "2024-12-01",
-      "2025-12-01"
-     ],
-     "series": [
-      {
-       "month": "2024-12",
-       "count": 18
-      },
-      {
-       "month": "2025-01",
-       "count": 16
-      },
-      {
-       "month": "2025-02",
-       "count": 24
-      },
-      {
-       "month": "2025-03",
-       "count": 29
-      },
-      {
-       "month": "2025-04",
-       "count": 48
-      },
-      {
-       "month": "2025-05",
-       "count": 14
-      },
-      {
-       "month": "2025-06",
-       "count": 13
-      },
-      {
-       "month": "2025-07",
-       "count": 16
-      },
-      {
-       "month": "2025-08",
-       "count": 12
-      },
-      {
-       "month": "2025-09",
-       "count": 13
-      },
-      {
-       "month": "2025-10",
-       "count": 22
-      },
-      {
-       "month": "2025-11",
-       "count": 19
-      },
-      {
-       "month": "2025-12",
-       "count": 79
-      },
-      {
-       "month": "2026-01",
-       "count": 40
-      },
-      {
-       "month": "2026-02",
-       "count": 21
-      },
-      {
-       "month": "2026-03",
-       "count": 27
-      },
-      {
-       "month": "2026-04",
-       "count": 41
-      },
-      {
-       "month": "2026-05",
-       "count": 38
-      },
-      {
-       "month": "2026-06",
-       "count": 17
-      },
-      {
-       "month": "2026-07",
-       "count": 20
-      },
-      {
-       "month": "2026-08",
-       "count": 15
-      },
-      {
-       "month": "2026-09",
-       "count": 19
-      },
-      {
-       "month": "2026-10",
-       "count": 25
-      },
-      {
-       "month": "2026-11",
-       "count": 9
-      }
-     ],
-     "examples": [
-      {
-       "name": "China Fu Zhou Snack Bar",
-       "borough": "Queens",
-       "opened": "2026-11-24",
-       "camis": "50183080"
-      },
-      {
-       "name": "STEAK HOAGIES",
-       "borough": "Manhattan",
-       "opened": "2026-11-19",
-       "camis": "50192091"
-      },
-      {
-       "name": "JI YOU BRAISED FOODS",
-       "borough": "Queens",
-       "opened": "2026-11-18",
-       "camis": "50183284"
-      },
-      {
-       "name": "CHOP STIX",
-       "borough": "Queens",
-       "opened": "2026-11-17",
-       "camis": "50181170"
-      },
-      {
-       "name": "China King",
-       "borough": "Manhattan",
-       "opened": "2026-11-16",
-       "camis": "50193127"
-      }
-     ]
-    },
-    "news": {
-     "value": 0.8077,
-     "status": "flat",
-     "recent_count": 20,
-     "prior_count": 25,
-     "week_count": 8,
-     "window_days": 14,
-     "capped": false,
-     "query": "Chinese restaurant NYC",
-     "recent_window": [
-      "2026-11-17",
-      "2026-12-01"
-     ],
-     "prior_window": [
-      "2026-11-03",
-      "2026-11-17"
-     ],
-     "series": [
-      {
-       "week_start": "2026-11-03",
-       "count": 14
-      },
-      {
-       "week_start": "2026-11-10",
-       "count": 11
-      },
-      {
-       "week_start": "2026-11-17",
-       "count": 12
-      },
-      {
-       "week_start": "2026-11-24",
-       "count": 8
-      }
-     ],
-     "headlines": [
-      {
-       "title": "Cousin recounts Brooklyn subway attack that left chef paralyzed - ABC7 New York",
-       "publisher": "ABC7 New York",
-       "published_at": "2026-11-30T22:42:32+00:00",
-       "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxPQm8xdDlQbnRsSXRMWWhmUGhXTHA3ZDBLeDdzTnRtdmhkWGtTOUg3dlhkR2p0N3QybkZJekhYenpNSmV1YnNoNDQxQU9qMlp0Wm1mM3Y5ZW0zeFIzVGRob25aUmZHT2NWQ1g2NHFPZzk5MFpVSVFRd0Z1TXJWNDViSVVjVE5Md284ME01SXA4YkFtNzFwc1Vnb3Rn?oc=5"
-      },
-      {
-       "title": "Drinking Around the World in NYC: Staycation to Mexico and China - DiningOut",
-       "publisher": "DiningOut",
-       "published_at": "2026-11-30T15:00:00+00:00",
-       "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxQNVhhSzRiZS1kT1c5VUdsRjhUZVBveS05aUdPTU1NWU8waXlxYzYwTEl5Q0MyejRtbFlELVpTajZ4RVgtaEZGclhBdHB1MjVNU2IyRXhueHI1VTE3M2ZmblhkMHV3ZmVEcGlzbnlCY0xSMGFGSGZqQnhUTHR0WmJpMGJpcmUwM0d6?oc=5"
-      },
-      {
-       "title": "Exclusive | NYC straphanger’s relatives ‘wanted to cry’ over horrific assault by 12-year-old that left him clinging to life - New York Post",
-       "publisher": "New York Post",
-       "published_at": "2026-11-29T19:33:00+00:00",
-       "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxOVXZzSGVLWkcxemRXUUhMWjB1c1p3d24yNzdQc2VhTC01MXF2Smt0aENtR0tVNE5WUWRlckc3RFAyZmhXaWxmV2tDMURFbjEyWmhBbnItSWdoWnUyRUNmeHFNQU9UN0VxUDNsNVZDUHlhWEVDNHY1QUNtVVRHWDE4UDZpbWFGN3pkRk9XMHp5NTRhZDUtaDhJNVpRQWpMdUZmVERFS2l0SFpTRURR?oc=5"
-      },
-      {
-       "title": "2 NYC Restaurants Ordered Closed Nov. 19-27 - Patch",
-       "publisher": "Patch",
-       "published_at": "2026-11-27T16:53:26+00:00",
-       "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxPM1M2cVg3ZENCZ1ctRWVmaFpKVU9XV0NpMHlXYkUzZEFhT0QxQWYwaWJTbmpVS05TWEd6WFBXMzFSbm92akpBaFNWODFTUEZqTWIzd1pRUTk4anBrbkRmLVJjNlJnWDZGMnZWdTl1cGJOakdwX1BrSUROcGhDTlA5Y0phbk8ycDd3OElZ0gGcAUFVX3lxTE1VVHFPLWh2dkVKUl8zM0RXWFJ0bkZodGZzN2Y2ZEYwc3gwQ25fTE9xSTFCSWJvRDhrR1BtNnlBLTQ2bGFWeDB2cFB5T0xCa0JicVBqc3hiN2U5Znh5Z0hoSlZ6UDFlekJaaU9WalRFZFExcEN1YXVNOGxhc3hmbm1vR0ZNQTFLMy1STU1fUWxTY1hvdzJpTFJ6WTE5SA?oc=5"
-      },
-      {
-       "title": "NYC Anniversary Stories: 30 Years of Ping’s in Chinatown - DiningOut",
-       "publisher": "DiningOut",
-       "published_at": "2026-11-26T15:00:00+00:00",
-       "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE9GcmNCSVIydlR0YVNhTXNfeWhJUFNwSXBCOE5fLVNqam5uR24wMDRXVzVqMUdrUmlDSEJUQ1p5N0JHSlZXQTFIV0Y2ajlDdmpPMEkxOGh6b3lPN0x4SUd5ZnVrLUpoNTBoX3RMWlA5VQ?oc=5"
-      }
-     ],
-     "raw_value": 0.8077,
-     "board_baseline": 1.0
-    },
-    "interest": {
-     "value": 1.0,
-     "status": "flat",
-     "recent_views": 43768,
-     "prior_views": 56998,
-     "recent_months": [
-      "2026-09",
-      "2026-10",
-      "2026-11"
-     ],
-     "prior_months": [
-      "2025-09",
-      "2025-10",
-      "2025-11"
-     ],
-     "article": "Chinese_cuisine",
-     "article_url": "https://en.wikipedia.org/wiki/Chinese_cuisine",
-     "series": [
-      {
-       "month": "2024-12",
-       "views": 22000
-      },
-      {
-       "month": "2025-01",
-       "views": 26082
-      },
-      {
-       "month": "2025-02",
-       "views": 21296
-      },
-      {
-       "month": "2025-03",
-       "views": 24553
-      },
-      {
-       "month": "2025-04",
-       "views": 19267
-      },
-      {
-       "month": "2025-05",
-       "views": 19724
-      },
-      {
-       "month": "2025-06",
-       "views": 16807
-      },
-      {
-       "month": "2025-07",
-       "views": 16813
-      },
-      {
-       "month": "2025-08",
-       "views": 18166
-      },
-      {
-       "month": "2025-09",
-       "views": 19295
-      },
-      {
-       "month": "2025-10",
-       "views": 19585
-      },
-      {
-       "month": "2025-11",
-       "views": 18118
-      },
-      {
-       "month": "2025-12",
-       "views": 17670
-      },
-      {
-       "month": "2026-01",
-       "views": 18385
-      },
-      {
-       "month": "2026-02",
-       "views": 16176
-      },
-      {
-       "month": "2026-03",
-       "views": 16450
-      },
-      {
-       "month": "2026-04",
-       "views": 16043
-      },
-      {
-       "month": "2026-05",
-       "views": 17079
-      },
-      {
-       "month": "2026-06",
-       "views": 14739
-      },
-      {
-       "month": "2026-07",
-       "views": 14360
-      },
-      {
-       "month": "2026-08",
-       "views": 15236
-      },
-      {
-       "month": "2026-09",
-       "views": 15063
-      },
-      {
-       "month": "2026-10",
-       "views": 14488
-      },
-      {
-       "month": "2026-11",
-       "views": 14217
-      }
-     ],
-     "raw_value": 0.7679,
-     "board_baseline": 0.7679
-    }
-   }
-  },
-  {
-   "id": "cuisine_pizza",
-   "label": "Pizza",
-   "kind": "cuisine",
-   "dohmh_cuisine": "Pizza",
-   "match_rules": [
-    {
-     "cuisines": [
-      "Pizza"
-     ]
-    }
-   ],
-   "verdict": "steady",
-   "signals_up": 0,
-   "signals_down": 0,
-   "signals_measured": 3,
-   "signals": {
-    "supply": {
-     "value": 0.9693,
-     "status": "flat",
-     "recent_count": 195,
-     "prior_count": 142,
-     "recent_share": 0.05153,
-     "prior_share": 0.05316,
-     "recent_window": [
-      "2025-12-01",
-      "2026-12-01"
-     ],
-     "prior_window": [
-      "2024-12-01",
-      "2025-12-01"
-     ],
-     "series": [
-      {
-       "month": "2024-12",
-       "count": 9
-      },
-      {
-       "month": "2025-01",
-       "count": 11
-      },
-      {
-       "month": "2025-02",
-       "count": 14
-      },
-      {
-       "month": "2025-03",
-       "count": 13
-      },
-      {
-       "month": "2025-04",
-       "count": 27
-      },
-      {
-       "month": "2025-05",
-       "count": 15
-      },
-      {
-       "month": "2025-06",
-       "count": 5
-      },
-      {
-       "month": "2025-07",
-       "count": 14
-      },
-      {
-       "month": "2025-08",
-       "count": 5
-      },
-      {
-       "month": "2025-09",
-       "count": 11
-      },
-      {
-       "month": "2025-10",
-       "count": 14
-      },
-      {
-       "month": "2025-11",
-       "count": 4
-      },
-      {
-       "month": "2025-12",
-       "count": 49
-      },
-      {
-       "month": "2026-01",
-       "count": 22
-      },
-      {
-       "month": "2026-02",
-       "count": 19
-      },
-      {
-       "month": "2026-03",
-       "count": 8
-      },
-      {
-       "month": "2026-04",
-       "count": 14
-      },
-      {
-       "month": "2026-05",
-       "count": 23
-      },
-      {
-       "month": "2026-06",
-       "count": 10
-      },
-      {
-       "month": "2026-07",
-       "count": 5
-      },
-      {
-       "month": "2026-08",
-       "count": 13
-      },
-      {
-       "month": "2026-09",
-       "count": 15
-      },
-      {
-       "month": "2026-10",
-       "count": 10
-      },
-      {
-       "month": "2026-11",
-       "count": 7
-      }
-     ],
-     "examples": [
-      {
-       "name": "PICCIOTTO",
-       "borough": "Queens",
-       "opened": "2026-11-28",
-       "camis": "50121480"
-      },
-      {
-       "name": "MR. pPIZZA",
-       "borough": "Brooklyn",
-       "opened": "2026-11-24",
-       "camis": "50185440"
-      },
-      {
-       "name": "BACKYARD PIZZA CAFE",
-       "borough": "Brooklyn",
-       "opened": "2026-11-24",
-       "camis": "50192000"
-      },
-      {
-       "name": "DESI PIZZA BITES",
-       "borough": "Queens",
-       "opened": "2026-11-23",
-       "camis": "50191834"
-      },
-      {
-       "name": "LA BIANCA PIZZERIA",
-       "borough": "Manhattan",
-       "opened": "2026-11-10",
-       "camis": "50181629"
-      }
-     ]
-    },
-    "news": {
-     "value": 0.9744,
-     "status": "flat",
-     "recent_count": 37,
-     "prior_count": 38,
-     "week_count": 15,
-     "window_days": 14,
-     "capped": false,
-     "query": "pizza NYC opening",
-     "recent_window": [
-      "2026-11-17",
-      "2026-12-01"
-     ],
-     "prior_window": [
-      "2026-11-03",
-      "2026-11-17"
-     ],
-     "series": [
-      {
-       "week_start": "2026-11-03",
-       "count": 18
-      },
-      {
-       "week_start": "2026-11-10",
-       "count": 20
-      },
-      {
-       "week_start": "2026-11-17",
-       "count": 22
-      },
-      {
-       "week_start": "2026-11-24",
-       "count": 15
-      }
-     ],
-     "headlines": [
-      {
-       "title": "All the New Restaurant Openings to Know in Austin in December - Eater Austin",
-       "publisher": "Eater Austin",
-       "published_at": "2026-11-30T19:57:27+00:00",
-       "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE54b0FMT1ZkSEtQSFBWakxYN2QyaVVfMkt2Ym5MVXljWHFHd21taTBzQ2tLSEZSanB2NThvb2NSdkFCa0ltQXF6bXQ1bWxBU0RaR0hUaEhEM3N5THU1dHJ5TG0yRmtSV3RjZUlxbA?oc=5"
-      },
-      {
-       "title": "Whole Foods opening new NYC store just in time for the holidays - SILive.com",
-       "publisher": "SILive.com",
-       "published_at": "2026-11-30T18:32:00+00:00",
-       "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxNXzNpVXFkT1JQX0RtZzVVQTE3Z3c0MGQ1eWJxWmRHWVlZSGM1Tl92bjlSUkZOa2NfYUVrMUFFOGFaRXp2NUoxUHFYbERLTl9RWEc3RmY1R29wLVFJYVBvcUdmUUhlSDdGZUVXWDdJeHBQV2dXbWhWNHBHeEJOMVlHeDZJOFdPZVpfZnFwWWF4MmhtOVRNN29oSWcwNzJXWnJtZFNJaTNB?oc=5"
-      },
-      {
-       "title": "For Art at Kennedy Airport, the Sky Is the Limit - The New York Times",
-       "publisher": "The New York Times",
-       "published_at": "2026-11-30T10:02:39+00:00",
-       "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTE5WN2JoODkxUElGck9nVHE5V29Lbmw4aERRLW9VcHNwZ2YzLUd0eXF0SENsMTRpMk0xaXBEMTM3Y1FxeklNRGZHd3c0VHFIX2lmU25FQ2NFTlMwc3Y0TXNRa3ptRkRDVXFtelpuNDZYNG54V0R0alBkeTlHcw?oc=5"
-      },
-      {
-       "title": "Famous Famiglia Closes Upper West Side Broadway Location - Wisevoter",
-       "publisher": "Wisevoter",
-       "published_at": "2026-11-29T00:04:31+00:00",
-       "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxPNzBVS3pnY0tZdnJ3eUNQZ1YwVTZEVVFBcDlfX1Z0QXE0ejQydFNBeXBfOVJDSTV1YVl4bzcxN0p1WUJ5RzFsX2Z3eTlzRkhhQVRpRDJLLTBMWk5UdE1qczMyc3d6RlhENWxOVXZUUlZQMVpZUkxRR19kQ2phTmw4NmozcXJycHl3dllmZVJxOTdTSlpGaktibTR6T1NlSFFUNDdQUGhVMlFmdw?oc=5"
-      },
-      {
-       "title": "UWS Famous Famiglia Pizzeria Announces Closure After 37 Years - West Side Rag",
-       "publisher": "West Side Rag",
-       "published_at": "2026-11-28T13:36:07+00:00",
-       "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxPU2puR282aWcwLTRGb1RUMUJtOVMzMG51RkozSkxhZHNNMElTc1BBdFByWS1QUDYyNHFoSWFOcDVvS2YwQnQtOEt5RjhtdG90VndJSGcwZ2xObUh3clBrVmY4V1J5dXJ5dW9XV0RhQThjRWlNNGxNX0N6bHRBOEI2NVd5NmtZQmw1VkpOY1FEWDgyWEpGWDhVSXVCQlVMR0ZQVllscUhxRzBoYU9PRlE?oc=5"
-      }
-     ],
-     "raw_value": 0.9744,
-     "board_baseline": 1.0
-    },
-    "interest": {
-     "value": 1.0991,
-     "status": "flat",
-     "recent_views": 141182,
-     "prior_views": 167279,
-     "recent_months": [
-      "2026-09",
-      "2026-10",
-      "2026-11"
-     ],
-     "prior_months": [
-      "2025-09",
-      "2025-10",
-      "2025-11"
-     ],
-     "article": "Pizza",
-     "article_url": "https://en.wikipedia.org/wiki/Pizza",
-     "series": [
-      {
-       "month": "2024-12",
-       "views": 64434
-      },
-      {
-       "month": "2025-01",
-       "views": 67798
-      },
-      {
-       "month": "2025-02",
-       "views": 61381
-      },
-      {
-       "month": "2025-03",
-       "views": 64503
-      },
-      {
-       "month": "2025-04",
-       "views": 59617
-      },
-      {
-       "month": "2025-05",
-       "views": 61801
-      },
-      {
-       "month": "2025-06",
-       "views": 51822
-      },
-      {
-       "month": "2025-07",
-       "views": 52690
-      },
-      {
-       "month": "2025-08",
-       "views": 53564
-      },
-      {
-       "month": "2025-09",
-       "views": 54538
-      },
-      {
-       "month": "2025-10",
-       "views": 55348
-      },
-      {
-       "month": "2025-11",
-       "views": 57393
-      },
-      {
-       "month": "2025-12",
-       "views": 50617
-      },
-      {
-       "month": "2026-01",
-       "views": 51668
-      },
-      {
-       "month": "2026-02",
-       "views": 49196
-      },
-      {
-       "month": "2026-03",
-       "views": 52072
-      },
-      {
-       "month": "2026-04",
-       "views": 50976
-      },
-      {
-       "month": "2026-05",
-       "views": 52847
-      },
-      {
-       "month": "2026-06",
-       "views": 43428
-      },
-      {
-       "month": "2026-07",
-       "views": 41086
-      },
-      {
-       "month": "2026-08",
-       "views": 44958
-      },
-      {
-       "month": "2026-09",
-       "views": 46670
-      },
-      {
-       "month": "2026-10",
-       "views": 48060
-      },
-      {
-       "month": "2026-11",
-       "views": 46452
-      }
-     ],
-     "raw_value": 0.844,
      "board_baseline": 0.7679
     }
    }
@@ -4342,7 +3157,7 @@
      ]
     },
     "news": {
-     "value": 5.75,
+     "value": 4.544,
      "status": "up",
      "recent_count": 45,
      "prior_count": 7,
@@ -4409,7 +3224,7 @@
       }
      ],
      "raw_value": 5.75,
-     "board_baseline": 1.0
+     "board_baseline": 1.2654
     },
     "interest": {
      "value": 1.0503,
@@ -4527,6 +3342,359 @@
       }
      ],
      "raw_value": 0.8065,
+     "board_baseline": 0.7679
+    }
+   }
+  },
+  {
+   "id": "cuisine_caribbean",
+   "label": "Caribbean",
+   "kind": "cuisine",
+   "dohmh_cuisine": "Caribbean",
+   "match_rules": [
+    {
+     "cuisines": [
+      "Caribbean"
+     ]
+    }
+   ],
+   "verdict": "steady",
+   "signals_up": 0,
+   "signals_down": 0,
+   "signals_measured": 3,
+   "signals": {
+    "supply": {
+     "value": 0.9691,
+     "status": "flat",
+     "recent_count": 81,
+     "prior_count": 59,
+     "recent_share": 0.02141,
+     "prior_share": 0.02209,
+     "recent_window": [
+      "2025-12-01",
+      "2026-12-01"
+     ],
+     "prior_window": [
+      "2024-12-01",
+      "2025-12-01"
+     ],
+     "series": [
+      {
+       "month": "2024-12",
+       "count": 0
+      },
+      {
+       "month": "2025-01",
+       "count": 6
+      },
+      {
+       "month": "2025-02",
+       "count": 8
+      },
+      {
+       "month": "2025-03",
+       "count": 3
+      },
+      {
+       "month": "2025-04",
+       "count": 13
+      },
+      {
+       "month": "2025-05",
+       "count": 4
+      },
+      {
+       "month": "2025-06",
+       "count": 3
+      },
+      {
+       "month": "2025-07",
+       "count": 8
+      },
+      {
+       "month": "2025-08",
+       "count": 1
+      },
+      {
+       "month": "2025-09",
+       "count": 3
+      },
+      {
+       "month": "2025-10",
+       "count": 5
+      },
+      {
+       "month": "2025-11",
+       "count": 5
+      },
+      {
+       "month": "2025-12",
+       "count": 19
+      },
+      {
+       "month": "2026-01",
+       "count": 4
+      },
+      {
+       "month": "2026-02",
+       "count": 6
+      },
+      {
+       "month": "2026-03",
+       "count": 5
+      },
+      {
+       "month": "2026-04",
+       "count": 7
+      },
+      {
+       "month": "2026-05",
+       "count": 3
+      },
+      {
+       "month": "2026-06",
+       "count": 5
+      },
+      {
+       "month": "2026-07",
+       "count": 3
+      },
+      {
+       "month": "2026-08",
+       "count": 9
+      },
+      {
+       "month": "2026-09",
+       "count": 4
+      },
+      {
+       "month": "2026-10",
+       "count": 5
+      },
+      {
+       "month": "2026-11",
+       "count": 11
+      }
+     ],
+     "examples": [
+      {
+       "name": "JUICY PATTY",
+       "borough": "Queens",
+       "opened": "2026-11-27",
+       "camis": "50187787"
+      },
+      {
+       "name": "#ONE ISLAND FLAVOR",
+       "borough": "Queens",
+       "opened": "2026-11-19",
+       "camis": "50190654"
+      },
+      {
+       "name": "CHEF C'S",
+       "borough": "Brooklyn",
+       "opened": "2026-11-18",
+       "camis": "50178006"
+      },
+      {
+       "name": "D APPETIZ",
+       "borough": "Brooklyn",
+       "opened": "2026-11-16",
+       "camis": "50178380"
+      },
+      {
+       "name": "SANTIAGO'S GARDEN",
+       "borough": "Manhattan",
+       "opened": "2026-11-14",
+       "camis": "50183079"
+      }
+     ]
+    },
+    "news": {
+     "value": 1.1646,
+     "status": "flat",
+     "recent_count": 27,
+     "prior_count": 18,
+     "week_count": 14,
+     "window_days": 14,
+     "capped": false,
+     "query": "Caribbean restaurant NYC",
+     "recent_window": [
+      "2026-11-17",
+      "2026-12-01"
+     ],
+     "prior_window": [
+      "2026-11-03",
+      "2026-11-17"
+     ],
+     "series": [
+      {
+       "week_start": "2026-11-03",
+       "count": 11
+      },
+      {
+       "week_start": "2026-11-10",
+       "count": 7
+      },
+      {
+       "week_start": "2026-11-17",
+       "count": 13
+      },
+      {
+       "week_start": "2026-11-24",
+       "count": 14
+      }
+     ],
+     "headlines": [
+      {
+       "title": "The Best Dishes In NYC In November 2026 - New York - The Infatuation",
+       "publisher": "The Infatuation",
+       "published_at": "2026-11-30T21:19:30+00:00",
+       "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxONlhmX24zTUR3c2hTT3hvWXBuSzVpaWRqa2pNUUNuVi0tcURIeURwNlFyODRrNkVTSTItX1R5NDVvd3J4UDBOZ0dYRFpPTzVGallkSmR6UXNKRVBpeHFRb0tKV0xDa0FLQkl4b0dSLURlWFBER2E0MTIwQlNmUmc3UVV3?oc=5"
+      },
+      {
+       "title": "IDILIQ unveils its Caribbean debut with a Wyndham Grand in Cap Cana - Markets of Tomorrow",
+       "publisher": "Markets of Tomorrow",
+       "published_at": "2026-11-30T00:52:08+00:00",
+       "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxQc2lTLWJVRlVrUVA1YjZQeW1pNmp1WEltN0xSSER5VzR3VjhnWkRJOU5UMk9iNFhfZzdQeU5yZW5fS3BCQlhwNjZtTldya2lQU0RrN1otaTlCTUk2X0YtVkZsVUdtMXlQQnZONjI3MjNCUGV1cEhGWVhGVHdZNEptTFg2bVk2OEhFb280OW5nYVNRSGJyZmJKeloxckRXMkFZTlhnXw?oc=5"
+      },
+      {
+       "title": "Booking my first cruise was harder than I expected. 7 things surprised me before I even set foot on the ship. - Business Insider",
+       "publisher": "Business Insider",
+       "published_at": "2026-11-27T15:28:00+00:00",
+       "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxNOTVGRmFnWGJjeFVqSWZBejFIa3R3M2x1SkJ6WHZHNWVUWWJvc0NYRGYzb25MNXljY19yNmNwWjBzZTM1ZXZjVFo3QnpSblUxa01wOUhaaldxT3NSUHctWVBFX3VPWnM5Z0dGUXpHREtFY3VITmp4Z1JmQmxxcC1zYTJfTms?oc=5"
+      },
+      {
+       "title": "Buju Banton – The Case And The Comeback: The Full Story - NY Carib News",
+       "publisher": "NY Carib News",
+       "published_at": "2026-11-26T20:58:48+00:00",
+       "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxQUjFfTy1aa3B6c1FTcUViRVlpTTQ5WDMyNHVmT3ZhcnRUMWxRQ2ZsYlUybE1JbFdDcm5LX1lmOWVsVC01VGlubmJZUlUyUmw0dUhfbG1mbEtuRFZxVUtyNVlfdlZNejVTWUgtLW50eGpVZmxzU0FOQnJJOEdYcDdGaG10Yw?oc=5"
+      },
+      {
+       "title": "Big Apple retail blues: More than 16,000 NYC storefronts sit empty as businesses struggle - New York Post",
+       "publisher": "New York Post",
+       "published_at": "2026-11-26T14:43:00+00:00",
+       "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxPNzJJZHdOb1FuMEI3WVJuZ0oxTjNQOF8xTHhfWmJYU0RvZ194OUoyWDBUYlYxUXhnYk4zZXBhVUQ4M1N0N3U4VU1HSXAwRWtfdzVJUTVLVVJSMGVXTlkzQ0M2ZHZDRjY5ZXNSYkdjN2RlNkZ4X01ocjMycnRFTW1IRGxHOE4wNXpSanl6SHJrTXQ5TEdkMUduQVA2UldjTHRIRWd1MHZzclpyM1UwY0ZQR2pZQkNwRzdNSDJmTmpDWnJXTnVsdVE?oc=5"
+      }
+     ],
+     "raw_value": 1.4737,
+     "board_baseline": 1.2654
+    },
+    "interest": {
+     "value": 0.956,
+     "status": "flat",
+     "recent_views": 6018,
+     "prior_views": 8198,
+     "recent_months": [
+      "2026-09",
+      "2026-10",
+      "2026-11"
+     ],
+     "prior_months": [
+      "2025-09",
+      "2025-10",
+      "2025-11"
+     ],
+     "article": "Caribbean_cuisine",
+     "article_url": "https://en.wikipedia.org/wiki/Caribbean_cuisine",
+     "series": [
+      {
+       "month": "2024-12",
+       "views": 3061
+      },
+      {
+       "month": "2025-01",
+       "views": 3426
+      },
+      {
+       "month": "2025-02",
+       "views": 3184
+      },
+      {
+       "month": "2025-03",
+       "views": 3272
+      },
+      {
+       "month": "2025-04",
+       "views": 2903
+      },
+      {
+       "month": "2025-05",
+       "views": 3007
+      },
+      {
+       "month": "2025-06",
+       "views": 2840
+      },
+      {
+       "month": "2025-07",
+       "views": 2699
+      },
+      {
+       "month": "2025-08",
+       "views": 2828
+      },
+      {
+       "month": "2025-09",
+       "views": 2645
+      },
+      {
+       "month": "2025-10",
+       "views": 2901
+      },
+      {
+       "month": "2025-11",
+       "views": 2652
+      },
+      {
+       "month": "2025-12",
+       "views": 2304
+      },
+      {
+       "month": "2026-01",
+       "views": 2496
+      },
+      {
+       "month": "2026-02",
+       "views": 2340
+      },
+      {
+       "month": "2026-03",
+       "views": 2416
+      },
+      {
+       "month": "2026-04",
+       "views": 2828
+      },
+      {
+       "month": "2026-05",
+       "views": 2677
+      },
+      {
+       "month": "2026-06",
+       "views": 2408
+      },
+      {
+       "month": "2026-07",
+       "views": 2210
+      },
+      {
+       "month": "2026-08",
+       "views": 2121
+      },
+      {
+       "month": "2026-09",
+       "views": 1899
+      },
+      {
+       "month": "2026-10",
+       "views": 2024
+      },
+      {
+       "month": "2026-11",
+       "views": 2095
+      }
+     ],
+     "raw_value": 0.7341,
      "board_baseline": 0.7679
     }
    }
@@ -4696,10 +3864,10 @@
      ]
     },
     "news": {
-     "value": 0.6154,
+     "value": 0.7903,
      "status": "down",
      "recent_count": 7,
-     "prior_count": 12,
+     "prior_count": 7,
      "week_count": 4,
      "window_days": 14,
      "capped": false,
@@ -4715,11 +3883,11 @@
      "series": [
       {
        "week_start": "2026-11-03",
-       "count": 7
+       "count": 5
       },
       {
        "week_start": "2026-11-10",
-       "count": 5
+       "count": 2
       },
       {
        "week_start": "2026-11-17",
@@ -4762,8 +3930,8 @@
        "url": "https://news.google.com/rss/articles/CBMigwJBVV95cUxPd2ZDSWl3Z01Vd01uQ0dROXhvTlFCUzhmLWVFRlk3bzMyQjhFbUxBUTA4SVpTV2tIZU9YeVhDa0tXc1l4RWg4TXBJZG0wT2NHR3RNczIxZ3A5Mi1YTmlMNDcwMTAtRi0tcjhIVnZUUWsyRFlPTHhTY0tEVWZtb1g1MTdhN2wwMThrMW94aGRuNWJxMXdrb1pidDhmWWtvNXRDdHhWZzNBQlg3bHJEUGpRaFdoYUdabENQdFZjQXRzemlENGVicmEwT29JRjRMZ2pkNklLZW9TRE9TcEk0Z05QVUt1bEc0eWdfalJHVE5aNy1wTmJ1dEVLUU5Mcksyd0JKNk1J?oc=5"
       }
      ],
-     "raw_value": 0.6154,
-     "board_baseline": 1.0
+     "raw_value": 1.0,
+     "board_baseline": 1.2654
     },
     "interest": {
      "value": 1.1783,
@@ -5049,11 +4217,11 @@
      ]
     },
     "news": {
-     "value": 1.0,
+     "value": 1.0273,
      "status": "flat",
-     "recent_count": 16,
-     "prior_count": 16,
-     "week_count": 6,
+     "recent_count": 12,
+     "prior_count": 9,
+     "week_count": 5,
      "window_days": 14,
      "capped": false,
      "query": "Spanish restaurant NYC",
@@ -5068,19 +4236,19 @@
      "series": [
       {
        "week_start": "2026-11-03",
-       "count": 9
+       "count": 6
       },
       {
        "week_start": "2026-11-10",
-       "count": 7
+       "count": 3
       },
       {
        "week_start": "2026-11-17",
-       "count": 10
+       "count": 7
       },
       {
        "week_start": "2026-11-24",
-       "count": 6
+       "count": 5
       }
      ],
      "headlines": [
@@ -5089,12 +4257,6 @@
        "publisher": "Esquire",
        "published_at": "2026-11-30T12:03:08+00:00",
        "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxPM3FuRzM1UmotYldrVkUxNTN4cWxKcmdRZnFCMXVCZVhmRjdSWGZoM19udkV4NUFIS3RkVlBCQTVLcU9zYmNGRGlvckJxR1dicHNRZFN4bDVoX3ItUlZPbmlrT2NGeTNLMS1US2t3eTFsTkpTZEdIUzdILXFUM1RmME02MWZDaUwyUzJ3Nl9IemNPaFdIQ3c?oc=5"
-      },
-      {
-       "title": "NYC Chefs Rave About This ‘Superior’ Olive Oil That’s Fresh and ‘Buttery’ — We Love It, Too - Food & Wine",
-       "publisher": "Food & Wine",
-       "published_at": "2026-11-27T23:03:41+00:00",
-       "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxQS3pFQ2FLV0NBVVRKOE5WNHdic2VwUV9iQm5OZUZ4MllVbFJIQ2FOakwxdU1CaHR0clhnNjhadENLWmpaRzRJRnl3SWM5VmxSRmZteWVOU204X3lSTXdybWRRX1pNNkljNnpDOUVGMWpsSVFjSUdxQ1FjVWQ0ZEdTNXVraHNqQXBhZFE?oc=5"
       },
       {
        "title": "A New Bakery With Ecuadorian Croissants and Flan Opens in Brooklyn - Eater New York",
@@ -5113,10 +4275,16 @@
        "publisher": "Eater New York",
        "published_at": "2026-11-25T18:17:27+00:00",
        "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE9Ea3RBZEV0NHUyZ0dRS08wY2JUUXFuOGtxY0RYM19zbFJFaGdFaVdxUnlFLUJDeExKOXVPcE1UNzI5QktPcjEwTERhcHNqNkMya0t4d3lFQ2h2WFJkTXFTUXNqbGNkUEx5N1E?oc=5"
+      },
+      {
+       "title": "Know Your Rights: Federal Immigration Enforcement (ICE) - MOIA - NYC.gov",
+       "publisher": "NYC.gov",
+       "published_at": "2026-11-24T08:00:00+00:00",
+       "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTE5HZG1nbEJsVGsxSjFIRWYzaGtMQVhqelBfVjVaQUdVUXRfcmNhSDRfRHlkNzE3VlNkbjdpMEh5MVpqSC1CbG1rNmN2MllTUzZVd3V6TWJoVlhvT1ZPN1AzcllmYWFFM0gwZEhkTE5sVE1HVDYzOXV3blYyRXNwdw?oc=5"
       }
      ],
-     "raw_value": 1.0,
-     "board_baseline": 1.0
+     "raw_value": 1.3,
+     "board_baseline": 1.2654
     },
     "interest": {
      "value": 1.0533,
@@ -5402,7 +4570,7 @@
      ]
     },
     "news": {
-     "value": 2.4286,
+     "value": 1.9192,
      "status": "up",
      "recent_count": 16,
      "prior_count": 6,
@@ -5469,7 +4637,7 @@
       }
      ],
      "raw_value": 2.4286,
-     "board_baseline": 1.0
+     "board_baseline": 1.2654
     },
     "interest": {
      "value": 0.9302,
@@ -5757,7 +4925,7 @@
      ]
     },
     "news": {
-     "value": 0.6667,
+     "value": 0.5269,
      "status": "down",
      "recent_count": 3,
      "prior_count": 5,
@@ -5812,7 +4980,7 @@
       }
      ],
      "raw_value": 0.6667,
-     "board_baseline": 1.0
+     "board_baseline": 1.2654
     },
     "interest": {
      "value": 1.1533,
@@ -5931,6 +5099,359 @@
      ],
      "raw_value": 0.8856,
      "board_baseline": 0.7679
+    }
+   }
+  },
+  {
+   "id": "natural_wine_bar",
+   "label": "Wine bars",
+   "kind": "concept",
+   "dohmh_cuisine": null,
+   "match_rules": [
+    {
+     "name_any": [
+      "wine bar",
+      "vino",
+      "enoteca"
+     ]
+    }
+   ],
+   "verdict": "steady",
+   "signals_up": 1,
+   "signals_down": 1,
+   "signals_measured": 2,
+   "signals": {
+    "supply": {
+     "value": 1.4117,
+     "status": "up",
+     "recent_count": 14,
+     "prior_count": 7,
+     "recent_share": 0.0037,
+     "prior_share": 0.00262,
+     "recent_window": [
+      "2025-12-01",
+      "2026-12-01"
+     ],
+     "prior_window": [
+      "2024-12-01",
+      "2025-12-01"
+     ],
+     "series": [
+      {
+       "month": "2024-12",
+       "count": 0
+      },
+      {
+       "month": "2025-01",
+       "count": 0
+      },
+      {
+       "month": "2025-02",
+       "count": 2
+      },
+      {
+       "month": "2025-03",
+       "count": 1
+      },
+      {
+       "month": "2025-04",
+       "count": 2
+      },
+      {
+       "month": "2025-05",
+       "count": 0
+      },
+      {
+       "month": "2025-06",
+       "count": 0
+      },
+      {
+       "month": "2025-07",
+       "count": 2
+      },
+      {
+       "month": "2025-08",
+       "count": 0
+      },
+      {
+       "month": "2025-09",
+       "count": 0
+      },
+      {
+       "month": "2025-10",
+       "count": 0
+      },
+      {
+       "month": "2025-11",
+       "count": 0
+      },
+      {
+       "month": "2025-12",
+       "count": 4
+      },
+      {
+       "month": "2026-01",
+       "count": 1
+      },
+      {
+       "month": "2026-02",
+       "count": 1
+      },
+      {
+       "month": "2026-03",
+       "count": 0
+      },
+      {
+       "month": "2026-04",
+       "count": 1
+      },
+      {
+       "month": "2026-05",
+       "count": 1
+      },
+      {
+       "month": "2026-06",
+       "count": 1
+      },
+      {
+       "month": "2026-07",
+       "count": 1
+      },
+      {
+       "month": "2026-08",
+       "count": 2
+      },
+      {
+       "month": "2026-09",
+       "count": 1
+      },
+      {
+       "month": "2026-10",
+       "count": 1
+      },
+      {
+       "month": "2026-11",
+       "count": 0
+      }
+     ],
+     "examples": [
+      {
+       "name": "BUCHETTE DEL VINO (Pedestrian Plaza, across from GAP)",
+       "borough": "Manhattan",
+       "opened": "2026-10-07",
+       "camis": "50171132"
+      },
+      {
+       "name": "EATALY WINE BAR T8 (Gate 45)",
+       "borough": "Queens",
+       "opened": "2026-09-23",
+       "camis": "50176956"
+      },
+      {
+       "name": "TARALLUCCI E VINO",
+       "borough": "Manhattan",
+       "opened": "2026-08-25",
+       "camis": "50182670"
+      },
+      {
+       "name": "EATALY WINE BAR GATE 519",
+       "borough": "Queens",
+       "opened": "2026-08-05",
+       "camis": "50182862"
+      },
+      {
+       "name": "POUR BX WINE BAR",
+       "borough": "Bronx",
+       "opened": "2026-07-08",
+       "camis": "50185596"
+      }
+     ]
+    },
+    "news": {
+     "value": 0.2634,
+     "status": "down",
+     "recent_count": 15,
+     "prior_count": 47,
+     "week_count": 3,
+     "window_days": 14,
+     "capped": false,
+     "query": "wine bar NYC opening",
+     "recent_window": [
+      "2026-11-17",
+      "2026-12-01"
+     ],
+     "prior_window": [
+      "2026-11-03",
+      "2026-11-17"
+     ],
+     "series": [
+      {
+       "week_start": "2026-11-03",
+       "count": 26
+      },
+      {
+       "week_start": "2026-11-10",
+       "count": 21
+      },
+      {
+       "week_start": "2026-11-17",
+       "count": 12
+      },
+      {
+       "week_start": "2026-11-24",
+       "count": 3
+      }
+     ],
+     "headlines": [
+      {
+       "title": "Our Favorite NYC Restaurant Openings This Year - Food & Wine",
+       "publisher": "Food & Wine",
+       "published_at": "2026-11-29T12:35:16+00:00",
+       "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTE8wZ3ZKVmVGQWlJR0Q3Z3l4cFpNaDVzTFNvVWNoSE5VTUJYRXZwemJMems5LUsxbDhic2tIc1V5aEo4TFZraXY4a3Q5QWlnVmRlQkdSMm5heHd6aXFrRk11UjI2RWhRTTJLdkZrTnZqTlRQcGg5?oc=5"
+      },
+      {
+       "title": "All the New Restaurant Openings to Know in New York City - Eater New York",
+       "publisher": "Eater New York",
+       "published_at": "2026-11-25T18:17:27+00:00",
+       "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE9Ea3RBZEV0NHUyZ0dRS08wY2JUUXFuOGtxY0RYM19zbFJFaGdFaVdxUnlFLUJDeExKOXVPcE1UNzI5QktPcjEwTERhcHNqNkMya0t4d3lFQ2h2WFJkTXFTUXNqbGNkUEx5N1E?oc=5"
+      },
+      {
+       "title": "London’s New Restaurant Openings - The Infatuation",
+       "publisher": "The Infatuation",
+       "published_at": "2026-11-25T08:00:00+00:00",
+       "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxPREJsM0dHaVhWWS1rdENoSGhmdGRZb3RmMFVvdDVIcWp2dlpmNlhsWnh0d3I4cjRTaGhSM3MwNWxmWHhtY2NvUDBIbmJDZld3cVU5Rk0zbGEtdDN4YjdnbjJSUHdyQlF4RzJSSjNVRTk5SzE3b1otWW5GckFtYnFGQmVn?oc=5"
+      },
+      {
+       "title": "From a Shipping Fortune Comes a Fancy Tribeca Restaurant With a 3,000-Bottle Wine Room - Eater New York",
+       "publisher": "Eater New York",
+       "published_at": "2026-11-23T08:00:00+00:00",
+       "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE5UWFhfOWtGX2RKVElxT04xc1l0bGUxbFBObGRFXzNnb0dYOFpPRjhWWFVxRktYZUswQ2ZQOWhteWRmMy1hejk3bG84NXpRQW5lZnRaS3hJQ1BzMDlvb0ozS1liSjdrMlZJZjdfNkExQ1U?oc=5"
+      },
+      {
+       "title": "Erewhon Brings Its Viral Smoothies to NYC With Newly Opened The Tonic Bar Inside Kith Women - Hypebeast",
+       "publisher": "Hypebeast",
+       "published_at": "2026-11-20T08:00:00+00:00",
+       "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxNQW9YcC1QcU56Tm1EWVRVWmFxOHZPRUg5SlEySk1jOEMxREw5alc3MVljN0k2c2hpSHlQOFBQRFZ2NmJ4RGNwcjdBaG0zb2hZc2pZTkVtYTg5VzBSX040c2R6QlREZThRTi10YnNWY25ZRzcyREp6UTJxc1hROXlIdy12STNOc2R2X0hwNkVIUDkzcldyNnp5NkRIRlo0Y1RabG0zWjhEMWtjQmVWR0w0RU8yUTZOZU9pUnY4?oc=5"
+      }
+     ],
+     "raw_value": 0.3333,
+     "board_baseline": 1.2654
+    },
+    "interest": {
+     "value": null,
+     "status": null,
+     "recent_views": 1202,
+     "prior_views": 1671,
+     "recent_months": [
+      "2026-09",
+      "2026-10",
+      "2026-11"
+     ],
+     "prior_months": [
+      "2025-09",
+      "2025-10",
+      "2025-11"
+     ],
+     "article": "Wine_bar",
+     "article_url": "https://en.wikipedia.org/wiki/Wine_bar",
+     "series": [
+      {
+       "month": "2024-12",
+       "views": 672
+      },
+      {
+       "month": "2025-01",
+       "views": 706
+      },
+      {
+       "month": "2025-02",
+       "views": 634
+      },
+      {
+       "month": "2025-03",
+       "views": 813
+      },
+      {
+       "month": "2025-04",
+       "views": 583
+      },
+      {
+       "month": "2025-05",
+       "views": 614
+      },
+      {
+       "month": "2025-06",
+       "views": 584
+      },
+      {
+       "month": "2025-07",
+       "views": 507
+      },
+      {
+       "month": "2025-08",
+       "views": 710
+      },
+      {
+       "month": "2025-09",
+       "views": 536
+      },
+      {
+       "month": "2025-10",
+       "views": 574
+      },
+      {
+       "month": "2025-11",
+       "views": 561
+      },
+      {
+       "month": "2025-12",
+       "views": 569
+      },
+      {
+       "month": "2026-01",
+       "views": 542
+      },
+      {
+       "month": "2026-02",
+       "views": 651
+      },
+      {
+       "month": "2026-03",
+       "views": 495
+      },
+      {
+       "month": "2026-04",
+       "views": 428
+      },
+      {
+       "month": "2026-05",
+       "views": 455
+      },
+      {
+       "month": "2026-06",
+       "views": 429
+      },
+      {
+       "month": "2026-07",
+       "views": 403
+      },
+      {
+       "month": "2026-08",
+       "views": 419
+      },
+      {
+       "month": "2026-09",
+       "views": 404
+      },
+      {
+       "month": "2026-10",
+       "views": 379
+      },
+      {
+       "month": "2026-11",
+       "views": 419
+      }
+     ]
     }
    }
   },
@@ -6101,10 +5622,10 @@
      ]
     },
     "news": {
-     "value": 1.9,
+     "value": 1.6683,
      "status": "up",
      "recent_count": 18,
-     "prior_count": 9,
+     "prior_count": 8,
      "week_count": 10,
      "window_days": 14,
      "capped": false,
@@ -6120,7 +5641,7 @@
      "series": [
       {
        "week_start": "2026-11-03",
-       "count": 5
+       "count": 4
       },
       {
        "week_start": "2026-11-10",
@@ -6167,8 +5688,8 @@
        "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE03NTRMSEZ5ZTNTXzhsek1keVViMzV6VGZjYTZxUEFsLTJ5elVOcG1XaVRWdmUwRUY4TUZwcGd1bE00VlczUGRYbEZ5alA5SGZuaEF3b2dhdEd2cUtmNEdNQ2tPbVB6T0U?oc=5"
       }
      ],
-     "raw_value": 1.9,
-     "board_baseline": 1.0
+     "raw_value": 2.1111,
+     "board_baseline": 1.2654
     },
     "interest": {
      "value": 1.0353,
@@ -6444,7 +5965,7 @@
      ]
     },
     "news": {
-     "value": 1.2308,
+     "value": 0.9727,
      "status": "flat",
      "recent_count": 15,
      "prior_count": 12,
@@ -6511,7 +6032,7 @@
       }
      ],
      "raw_value": 1.2308,
-     "board_baseline": 1.0
+     "board_baseline": 1.2654
     },
     "interest": {
      "value": 0.9372,
@@ -6629,6 +6150,359 @@
       }
      ],
      "raw_value": 0.7197,
+     "board_baseline": 0.7679
+    }
+   }
+  },
+  {
+   "id": "cuisine_mexican",
+   "label": "Mexican",
+   "kind": "cuisine",
+   "dohmh_cuisine": "Mexican",
+   "match_rules": [
+    {
+     "cuisines": [
+      "Mexican"
+     ]
+    }
+   ],
+   "verdict": "steady",
+   "signals_up": 0,
+   "signals_down": 1,
+   "signals_measured": 3,
+   "signals": {
+    "supply": {
+     "value": 1.0854,
+     "status": "flat",
+     "recent_count": 163,
+     "prior_count": 106,
+     "recent_share": 0.04308,
+     "prior_share": 0.03969,
+     "recent_window": [
+      "2025-12-01",
+      "2026-12-01"
+     ],
+     "prior_window": [
+      "2024-12-01",
+      "2025-12-01"
+     ],
+     "series": [
+      {
+       "month": "2024-12",
+       "count": 5
+      },
+      {
+       "month": "2025-01",
+       "count": 6
+      },
+      {
+       "month": "2025-02",
+       "count": 12
+      },
+      {
+       "month": "2025-03",
+       "count": 9
+      },
+      {
+       "month": "2025-04",
+       "count": 25
+      },
+      {
+       "month": "2025-05",
+       "count": 13
+      },
+      {
+       "month": "2025-06",
+       "count": 4
+      },
+      {
+       "month": "2025-07",
+       "count": 5
+      },
+      {
+       "month": "2025-08",
+       "count": 3
+      },
+      {
+       "month": "2025-09",
+       "count": 11
+      },
+      {
+       "month": "2025-10",
+       "count": 8
+      },
+      {
+       "month": "2025-11",
+       "count": 5
+      },
+      {
+       "month": "2025-12",
+       "count": 37
+      },
+      {
+       "month": "2026-01",
+       "count": 19
+      },
+      {
+       "month": "2026-02",
+       "count": 10
+      },
+      {
+       "month": "2026-03",
+       "count": 7
+      },
+      {
+       "month": "2026-04",
+       "count": 9
+      },
+      {
+       "month": "2026-05",
+       "count": 14
+      },
+      {
+       "month": "2026-06",
+       "count": 16
+      },
+      {
+       "month": "2026-07",
+       "count": 7
+      },
+      {
+       "month": "2026-08",
+       "count": 12
+      },
+      {
+       "month": "2026-09",
+       "count": 13
+      },
+      {
+       "month": "2026-10",
+       "count": 11
+      },
+      {
+       "month": "2026-11",
+       "count": 8
+      }
+     ],
+     "examples": [
+      {
+       "name": "EL GALLO NEGRO",
+       "borough": "Queens",
+       "opened": "2026-11-21",
+       "camis": "50176442"
+      },
+      {
+       "name": "CONSUELO",
+       "borough": "Manhattan",
+       "opened": "2026-11-19",
+       "camis": "50186482"
+      },
+      {
+       "name": "SOCCERIA",
+       "borough": "Brooklyn",
+       "opened": "2026-11-18",
+       "camis": "50186925"
+      },
+      {
+       "name": "DORADO TACOS & QUESADILLAS",
+       "borough": "Manhattan",
+       "opened": "2026-11-18",
+       "camis": "50187551"
+      },
+      {
+       "name": "SUPER BURRITO",
+       "borough": "Manhattan",
+       "opened": "2026-11-18",
+       "camis": "50187731"
+      }
+     ]
+    },
+    "news": {
+     "value": 0.6064,
+     "status": "down",
+     "recent_count": 32,
+     "prior_count": 42,
+     "week_count": 8,
+     "window_days": 14,
+     "capped": false,
+     "query": "Mexican restaurant NYC",
+     "recent_window": [
+      "2026-11-17",
+      "2026-12-01"
+     ],
+     "prior_window": [
+      "2026-11-03",
+      "2026-11-17"
+     ],
+     "series": [
+      {
+       "week_start": "2026-11-03",
+       "count": 19
+      },
+      {
+       "week_start": "2026-11-10",
+       "count": 23
+      },
+      {
+       "week_start": "2026-11-17",
+       "count": 24
+      },
+      {
+       "week_start": "2026-11-24",
+       "count": 8
+      }
+     ],
+     "headlines": [
+      {
+       "title": "Drinking Around the World in NYC: Staycation to Mexico and China - DiningOut",
+       "publisher": "DiningOut",
+       "published_at": "2026-11-30T15:00:00+00:00",
+       "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxQNVhhSzRiZS1kT1c5VUdsRjhUZVBveS05aUdPTU1NWU8waXlxYzYwTEl5Q0MyejRtbFlELVpTajZ4RVgtaEZGclhBdHB1MjVNU2IyRXhueHI1VTE3M2ZmblhkMHV3ZmVEcGlzbnlCY0xSMGFGSGZqQnhUTHR0WmJpMGJpcmUwM0d6?oc=5"
+      },
+      {
+       "title": "Our Favorite NYC Restaurant Openings This Year - Food & Wine",
+       "publisher": "Food & Wine",
+       "published_at": "2026-11-29T12:35:16+00:00",
+       "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTE8wZ3ZKVmVGQWlJR0Q3Z3l4cFpNaDVzTFNvVWNoSE5VTUJYRXZwemJMems5LUsxbDhic2tIc1V5aEo4TFZraXY4a3Q5QWlnVmRlQkdSMm5heHd6aXFrRk11UjI2RWhRTTJLdkZrTnZqTlRQcGg5?oc=5"
+      },
+      {
+       "title": "The Fast-Rising NYC Burger Chain With High-Quality Beef That's Always Fresh - Tasting Table",
+       "publisher": "Tasting Table",
+       "published_at": "2026-11-28T17:10:00+00:00",
+       "url": "https://news.google.com/rss/articles/CBMifEFVX3lxTE5PbGxzMDdkMDdmUUc4TDdfM0JJd2QxaVZUU2xTSU5NQzRzMEFaSDBZamt6eDhKRTVpQ195Sl9XQlVsbE11VFhsZ3RGSXJmckczYkpCMVdrX0pURkFJZ0phTDlTYldPZG1jOURBMmZocl9VVUdWRFBNYUFtQjU?oc=5"
+      },
+      {
+       "title": "Norte Mexican Steakhouse Opens in Flatiron, NYC - Hoodline",
+       "publisher": "Hoodline",
+       "published_at": "2026-11-26T17:14:34+00:00",
+       "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxNRllEb1NTeDUxTmFIZGI4UjJEU1lkZnhGLWVtV3hnUW1JZU9uM2RBNl9iV1NFaV83SUZTbXE4a20tR3Y3bHlKNy03bTZ2Q1VQVFRWYzFmTzdNLUZWQkpWRTJxQ194aXVnd1pNVU51RE5JRUQtTk1kTUtkOGJuQkZETVJNdFJSR2tMdndQZjFlXzd4Z3dLelZoTmRubXdfNE0?oc=5"
+      },
+      {
+       "title": "11 Restaurants in New York City That Are Open on Christmas Day - Condé Nast Traveler",
+       "publisher": "Condé Nast Traveler",
+       "published_at": "2026-11-26T10:00:00+00:00",
+       "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxObnpJbmRmclhfNDVtYkFDTFZUSmQ3Qk9MOHl6MFhLQ2drT3RvdmhVZ3ozd2t3QnNqdUJWOEwyX2owb3RUN3dyUUpRMHZMMmdYZlJMZmRiZWpEazVmQkNDSGdqSENoNnBiMDk0ckJlTEplNWFreWk1U3NfcDZBOWZNUmxYaUU2YllSWk4wSU91UVJQTGNRLVE?oc=5"
+      }
+     ],
+     "raw_value": 0.7674,
+     "board_baseline": 1.2654
+    },
+    "interest": {
+     "value": 1.0531,
+     "status": "flat",
+     "recent_views": 43915,
+     "prior_views": 54306,
+     "recent_months": [
+      "2026-09",
+      "2026-10",
+      "2026-11"
+     ],
+     "prior_months": [
+      "2025-09",
+      "2025-10",
+      "2025-11"
+     ],
+     "article": "Mexican_cuisine",
+     "article_url": "https://en.wikipedia.org/wiki/Mexican_cuisine",
+     "series": [
+      {
+       "month": "2024-12",
+       "views": 20367
+      },
+      {
+       "month": "2025-01",
+       "views": 25713
+      },
+      {
+       "month": "2025-02",
+       "views": 24178
+      },
+      {
+       "month": "2025-03",
+       "views": 28632
+      },
+      {
+       "month": "2025-04",
+       "views": 23350
+      },
+      {
+       "month": "2025-05",
+       "views": 24678
+      },
+      {
+       "month": "2025-06",
+       "views": 17711
+      },
+      {
+       "month": "2025-07",
+       "views": 15925
+      },
+      {
+       "month": "2025-08",
+       "views": 16502
+      },
+      {
+       "month": "2025-09",
+       "views": 18256
+      },
+      {
+       "month": "2025-10",
+       "views": 19410
+      },
+      {
+       "month": "2025-11",
+       "views": 16640
+      },
+      {
+       "month": "2025-12",
+       "views": 16006
+      },
+      {
+       "month": "2026-01",
+       "views": 16104
+      },
+      {
+       "month": "2026-02",
+       "views": 17497
+      },
+      {
+       "month": "2026-03",
+       "views": 19621
+      },
+      {
+       "month": "2026-04",
+       "views": 17818
+      },
+      {
+       "month": "2026-05",
+       "views": 19483
+      },
+      {
+       "month": "2026-06",
+       "views": 14759
+      },
+      {
+       "month": "2026-07",
+       "views": 14453
+      },
+      {
+       "month": "2026-08",
+       "views": 13135
+      },
+      {
+       "month": "2026-09",
+       "views": 14205
+      },
+      {
+       "month": "2026-10",
+       "views": 15285
+      },
+      {
+       "month": "2026-11",
+       "views": 14425
+      }
+     ],
+     "raw_value": 0.8087,
      "board_baseline": 0.7679
     }
    }
@@ -6797,7 +6671,7 @@
      ]
     },
     "news": {
-     "value": 0.6923,
+     "value": 0.5471,
      "status": "down",
      "recent_count": 26,
      "prior_count": 38,
@@ -6864,7 +6738,7 @@
       }
      ],
      "raw_value": 0.6923,
-     "board_baseline": 1.0
+     "board_baseline": 1.2654
     },
     "interest": {
      "value": 0.9626,
@@ -6982,6 +6856,359 @@
       }
      ],
      "raw_value": 0.7392,
+     "board_baseline": 0.7679
+    }
+   }
+  },
+  {
+   "id": "cuisine_latin_american",
+   "label": "Latin American",
+   "kind": "cuisine",
+   "dohmh_cuisine": "Latin American",
+   "match_rules": [
+    {
+     "cuisines": [
+      "Latin American"
+     ]
+    }
+   ],
+   "verdict": "steady",
+   "signals_up": 0,
+   "signals_down": 1,
+   "signals_measured": 3,
+   "signals": {
+    "supply": {
+     "value": 1.0756,
+     "status": "flat",
+     "recent_count": 160,
+     "prior_count": 105,
+     "recent_share": 0.04228,
+     "prior_share": 0.03931,
+     "recent_window": [
+      "2025-12-01",
+      "2026-12-01"
+     ],
+     "prior_window": [
+      "2024-12-01",
+      "2025-12-01"
+     ],
+     "series": [
+      {
+       "month": "2024-12",
+       "count": 3
+      },
+      {
+       "month": "2025-01",
+       "count": 6
+      },
+      {
+       "month": "2025-02",
+       "count": 16
+      },
+      {
+       "month": "2025-03",
+       "count": 16
+      },
+      {
+       "month": "2025-04",
+       "count": 25
+      },
+      {
+       "month": "2025-05",
+       "count": 5
+      },
+      {
+       "month": "2025-06",
+       "count": 3
+      },
+      {
+       "month": "2025-07",
+       "count": 5
+      },
+      {
+       "month": "2025-08",
+       "count": 1
+      },
+      {
+       "month": "2025-09",
+       "count": 8
+      },
+      {
+       "month": "2025-10",
+       "count": 9
+      },
+      {
+       "month": "2025-11",
+       "count": 8
+      },
+      {
+       "month": "2025-12",
+       "count": 47
+      },
+      {
+       "month": "2026-01",
+       "count": 15
+      },
+      {
+       "month": "2026-02",
+       "count": 8
+      },
+      {
+       "month": "2026-03",
+       "count": 3
+      },
+      {
+       "month": "2026-04",
+       "count": 12
+      },
+      {
+       "month": "2026-05",
+       "count": 17
+      },
+      {
+       "month": "2026-06",
+       "count": 14
+      },
+      {
+       "month": "2026-07",
+       "count": 7
+      },
+      {
+       "month": "2026-08",
+       "count": 9
+      },
+      {
+       "month": "2026-09",
+       "count": 16
+      },
+      {
+       "month": "2026-10",
+       "count": 5
+      },
+      {
+       "month": "2026-11",
+       "count": 7
+      }
+     ],
+     "examples": [
+      {
+       "name": "GEOVY'S DELI & GROCERY",
+       "borough": "Queens",
+       "opened": "2026-11-24",
+       "camis": "50184835"
+      },
+      {
+       "name": "HK HALL",
+       "borough": "Manhattan",
+       "opened": "2026-11-22",
+       "camis": "50115781"
+      },
+      {
+       "name": "COCINA DEL SUR",
+       "borough": "Brooklyn",
+       "opened": "2026-11-16",
+       "camis": "50180911"
+      },
+      {
+       "name": "LANOS KITCHEN GRILL",
+       "borough": "Brooklyn",
+       "opened": "2026-11-10",
+       "camis": "50194230"
+      },
+      {
+       "name": "TIENDA GUATEMALTECA SABOR CHAPIN",
+       "borough": "Queens",
+       "opened": "2026-11-05",
+       "camis": "50189301"
+      }
+     ]
+    },
+    "news": {
+     "value": 0.4271,
+     "status": "down",
+     "recent_count": 19,
+     "prior_count": 36,
+     "week_count": 5,
+     "window_days": 14,
+     "capped": false,
+     "query": "Latin American restaurant NYC",
+     "recent_window": [
+      "2026-11-17",
+      "2026-12-01"
+     ],
+     "prior_window": [
+      "2026-11-03",
+      "2026-11-17"
+     ],
+     "series": [
+      {
+       "week_start": "2026-11-03",
+       "count": 18
+      },
+      {
+       "week_start": "2026-11-10",
+       "count": 18
+      },
+      {
+       "week_start": "2026-11-17",
+       "count": 14
+      },
+      {
+       "week_start": "2026-11-24",
+       "count": 5
+      }
+     ],
+     "headlines": [
+      {
+       "title": "Our Favorite NYC Restaurant Openings This Year - Food & Wine",
+       "publisher": "Food & Wine",
+       "published_at": "2026-11-29T12:35:16+00:00",
+       "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTE8wZ3ZKVmVGQWlJR0Q3Z3l4cFpNaDVzTFNvVWNoSE5VTUJYRXZwemJMems5LUsxbDhic2tIc1V5aEo4TFZraXY4a3Q5QWlnVmRlQkdSMm5heHd6aXFrRk11UjI2RWhRTTJLdkZrTnZqTlRQcGg5?oc=5"
+      },
+      {
+       "title": "A London Bakery Known for Its Filled Doughnuts Is Making Its U.S. Debut - WhatNow",
+       "publisher": "WhatNow",
+       "published_at": "2026-11-27T15:16:52+00:00",
+       "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQV19Xam9RQ3V4OTB1M2lUZUVVb2hydGJ5WEE4UUtyUGFPd1hOYTNZQno1OEFYOVdaRmxOV3BkaFRFaUhZdU1oQWwya2Z5Y0RmUXp4WEwxZ0Y4WDRtaUQ2SUFwQjJEOGFnZnlGbWFKQU9qd25MdUVKZzN3Y3BzcF9ZWjJjeGs3Nm12MzFNS3hjUS1nLURBT0JmWWR1T0JYbUZxakZWZVhXWHVJejNwYzRTVzJ3?oc=5"
+      },
+      {
+       "title": "Norte Mexican Steakhouse Opens in Flatiron, NYC - Hoodline",
+       "publisher": "Hoodline",
+       "published_at": "2026-11-26T17:14:34+00:00",
+       "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxNRllEb1NTeDUxTmFIZGI4UjJEU1lkZnhGLWVtV3hnUW1JZU9uM2RBNl9iV1NFaV83SUZTbXE4a20tR3Y3bHlKNy03bTZ2Q1VQVFRWYzFmTzdNLUZWQkpWRTJxQ194aXVnd1pNVU51RE5JRUQtTk1kTUtkOGJuQkZETVJNdFJSR2tMdndQZjFlXzd4Z3dLelZoTmRubXdfNE0?oc=5"
+      },
+      {
+       "title": "A New Latin American-Inspired Café Is Opening in Brooklyn’s Fort Greene - WhatNow",
+       "publisher": "WhatNow",
+       "published_at": "2026-11-26T17:07:54+00:00",
+       "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxPZzZlSE40bGlEcktMWVU4VF9Nd3p5U0JsaE5OdUxSOEVReDZDSUFwejE3Z3pYM0luNnFmTlAwMmxLV29TUkhEVWVNNV9ERkgwNVFFUGVrR1FXcWtlR0d2MXRDc3NkRW1hQWFKakd4enlZZjl1Y08ydGM5OU92bWotb0JlS2xkRWo0eE9fb241LUNfdXFHdU9qUEhJVTI4bXVXV0h0U2oyaDRTYUl3YzVkREJB?oc=5"
+      },
+      {
+       "title": "A New Bakery With Ecuadorian Croissants and Flan Opens in Brooklyn - Eater New York",
+       "publisher": "Eater New York",
+       "published_at": "2026-11-25T20:10:23+00:00",
+       "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxPMzR2dUhHaklxb1JOdFJqeDhxMDFxX3FFZTNiVkNuYmtaMnJDRmRuQk00NjNnaWRkdzF2aWtFclhzWUpNMTltNXBWTjdyZ2NaZFZUTVYyZnJkajFBWk5ySE9sV3RmcDhZeGIyeVhTV0N4TjFrSF9xOHJUSWFwWUdUcHFxOHNrdnRCVnBtSk04Wk5LcVlHSGRQVDd2TVVvYTNGZi14ekVzSzJ1M1gwbEEzekdB?oc=5"
+      }
+     ],
+     "raw_value": 0.5405,
+     "board_baseline": 1.2654
+    },
+    "interest": {
+     "value": 0.9417,
+     "status": "flat",
+     "recent_views": 5808,
+     "prior_views": 8032,
+     "recent_months": [
+      "2026-09",
+      "2026-10",
+      "2026-11"
+     ],
+     "prior_months": [
+      "2025-09",
+      "2025-10",
+      "2025-11"
+     ],
+     "article": "Latin_American_cuisine",
+     "article_url": "https://en.wikipedia.org/wiki/Latin_American_cuisine",
+     "series": [
+      {
+       "month": "2024-12",
+       "views": 3204
+      },
+      {
+       "month": "2025-01",
+       "views": 3650
+      },
+      {
+       "month": "2025-02",
+       "views": 3049
+      },
+      {
+       "month": "2025-03",
+       "views": 3273
+      },
+      {
+       "month": "2025-04",
+       "views": 3085
+      },
+      {
+       "month": "2025-05",
+       "views": 3026
+      },
+      {
+       "month": "2025-06",
+       "views": 2527
+      },
+      {
+       "month": "2025-07",
+       "views": 2354
+      },
+      {
+       "month": "2025-08",
+       "views": 2997
+      },
+      {
+       "month": "2025-09",
+       "views": 2780
+      },
+      {
+       "month": "2025-10",
+       "views": 2878
+      },
+      {
+       "month": "2025-11",
+       "views": 2374
+      },
+      {
+       "month": "2025-12",
+       "views": 2327
+      },
+      {
+       "month": "2026-01",
+       "views": 2397
+      },
+      {
+       "month": "2026-02",
+       "views": 2266
+      },
+      {
+       "month": "2026-03",
+       "views": 2448
+      },
+      {
+       "month": "2026-04",
+       "views": 2290
+      },
+      {
+       "month": "2026-05",
+       "views": 2443
+      },
+      {
+       "month": "2026-06",
+       "views": 1982
+      },
+      {
+       "month": "2026-07",
+       "views": 1745
+      },
+      {
+       "month": "2026-08",
+       "views": 2087
+      },
+      {
+       "month": "2026-09",
+       "views": 1868
+      },
+      {
+       "month": "2026-10",
+       "views": 2204
+      },
+      {
+       "month": "2026-11",
+       "views": 1736
+      }
+     ],
+     "raw_value": 0.7231,
      "board_baseline": 0.7679
     }
    }
@@ -7157,9 +7384,9 @@
      ]
     },
     "news": {
-     "value": 0.5714,
+     "value": 0.5645,
      "status": "down",
-     "recent_count": 3,
+     "recent_count": 4,
      "prior_count": 6,
      "week_count": 1,
      "window_days": 14,
@@ -7184,7 +7411,7 @@
       },
       {
        "week_start": "2026-11-17",
-       "count": 2
+       "count": 3
       },
       {
        "week_start": "2026-11-24",
@@ -7209,10 +7436,16 @@
        "publisher": "Axios",
        "published_at": "2026-11-19T20:30:12+00:00",
        "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE9BMHpFSTRaSkw4eFBWTFV5LUdYeHJxYldvV0MzTUV6RktoX25KNWM4eDNPX0JMX2p2amFNMGJsQW5GbkRHaTJWSEhRdW1lbUVHZTc4bWNxTU4zTXBqRzhSbVNOMGZuLW8xbURmcUdOaDlEODFwT0otN1RDSGVJNjA?oc=5"
+      },
+      {
+       "title": "NYT Mini Crossword Answers, Hints for Tuesday, November 17, 2026 - Parade Magazine",
+       "publisher": "Parade Magazine",
+       "published_at": "2026-11-17T08:00:00+00:00",
+       "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxNUzZvcHdNRU1SOThRY2hXcVl5cjlZbEoyMkxvTC1ZTktPT2xPSk5BZjVkemJoQk1mbENrQXpiLTV4NTJ3U0ZBelRwZzROZGhDaWVQTlo4SG9QZVBJR0pGaGxnbmp2Sm1TUW4wRmVtcC1uRmlNZ21VWHowT1J4LTkwVUhURXh2YjN6OVE3NWNrR0Q?oc=5"
       }
      ],
-     "raw_value": 0.5714,
-     "board_baseline": 1.0
+     "raw_value": 0.7143,
+     "board_baseline": 1.2654
     },
     "interest": {
      "value": 1.0103,
@@ -7498,11 +7731,11 @@
      ]
     },
     "news": {
-     "value": 0.9,
+     "value": 1.0942,
      "status": "flat",
-     "recent_count": 8,
-     "prior_count": 9,
-     "week_count": 3,
+     "recent_count": 17,
+     "prior_count": 12,
+     "week_count": 6,
      "window_days": 14,
      "capped": false,
      "query": "ramen NYC opening",
@@ -7517,22 +7750,28 @@
      "series": [
       {
        "week_start": "2026-11-03",
-       "count": 5
+       "count": 7
       },
       {
        "week_start": "2026-11-10",
-       "count": 4
-      },
-      {
-       "week_start": "2026-11-17",
        "count": 5
       },
       {
+       "week_start": "2026-11-17",
+       "count": 11
+      },
+      {
        "week_start": "2026-11-24",
-       "count": 3
+       "count": 6
       }
      ],
      "headlines": [
+      {
+       "title": "Local Favorite Bosso Ramen Tavern to Open All-Day Cafe in Newtonville | What Now Boston - WhatNow",
+       "publisher": "WhatNow",
+       "published_at": "2026-11-27T23:42:56+00:00",
+       "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxNR1hnV21mZXJHdkI0SERzZTNLem9idmQ5NlRtRW9rNTU4R1p5VHhIcElXcll0ampob1Y1RVEyVU1YSm9FQ3drbmNueVhtMlo3Z1RrVDBxWTZVbmI5aGRyRkZtWUFZRmNWSjZ6eThNa2JaaG5ROEJfa2p1ZDZJcXdadkVpcVpRLWhMcnBaTXRfa3FWTGpESGMtR3cyX1c0dUhrdGlKN3NBOVBEUHNUWGc?oc=5"
+      },
       {
        "title": "All the New Restaurant Openings to Know in New York City - Eater New York",
        "publisher": "Eater New York",
@@ -7546,26 +7785,20 @@
        "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTE5qYnpxRjVsa3IzYUd2VVhnS0R5amEtblBzdDZwWjZIVXYtQXk0UlFOTHFuVnI0S2pPeVExSmJHWmd1TWMtUnNDRTdMRjZUX3J2R0dldzNLQ1VQN0JKVHE5M2hzTkJndmZtNWtWa1R1c2RyQXdj?oc=5"
       },
       {
-       "title": "A Cooking Show Wunderkind Grows Up and Slings Ramen - The New York Times",
-       "publisher": "The New York Times",
-       "published_at": "2026-11-24T18:19:03+00:00",
-       "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTE04XzRsbDVhb09xN1c1cE5sNnZZSGlEUzBSUnVmYnVVT1ZQRl90YkJYMW1lcDB3ejhOWk50ZklWTDhPVVh4d3dKQVFrc0Z1WDdYQnNxb0ZpbkdqaEhWT05jNEE1aUw5bnBySlh1RjZ2X3hZN2ta?oc=5"
-      },
-      {
-       "title": "Where To Get A Christmas Dinner (Or Lunch) In NYC - The Infatuation",
+       "title": "Seattle’s New Restaurant Openings - The Infatuation",
        "publisher": "The Infatuation",
-       "published_at": "2026-11-20T08:00:00+00:00",
-       "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE85bEh1ZWlPWk5xOXJPRkNIR0ttd0tmZ24zZ2RHYWJMZXpMRk9TWE11a1pEbXNOUVhvOHl1aGRDeUx5c252aHZvWXlXeThvMEpURUZGa3NyUlR2V2hnMk9SWDdjQUZaa0wzWk5RVTVSbHJWLTZiS2c?oc=5"
+       "published_at": "2026-11-25T08:00:00+00:00",
+       "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxOVmpqdXRIQ0d2akI1YWZMRlMzX2VmNUtUdUxSSWpsTGRqVlAweEhXVWpCdUhjMWRsMHBSUkl6YTBQZ0trclBVMHA0NnRlYlNlOUU0Y2ZWZW5kak5nMzZFck1RWnpkNzk2SFdaSGtieFlRMWNZcEpvY0MyVVR4Vnh0T09CTXE?oc=5"
       },
       {
-       "title": "Where to Eat at LaGuardia Airport in New York City - Eater New York",
+       "title": "A Top-Rated Tokyo Udon Shop Opens in NYC - Eater New York",
        "publisher": "Eater New York",
-       "published_at": "2026-11-20T08:00:00+00:00",
-       "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxPZW5BR29WbzhwMGtHNFVJRVpPaU1zYUl3ZG9XQnlVdk5zdkFVcWNqRUpuSVNxcHRZd1dNMDJqRlJDSjU5b2YxVDdmVlRPRkZYVzlCbC1Gd1ZXWkhFeEF4NHNfLVRpZUtNOG9lZEZ5VGRKYnpvLWxKcGk0cVdRM0ZDMElzWmtod0t5X09TM2VNX1hGTTdtUUZrU2hjSQ?oc=5"
+       "published_at": "2026-11-24T19:46:57+00:00",
+       "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxNY3g0bEJwZXYybFBmSmxqcDBhc1ljdGwzeDE3SG9mcHNhbEphOWdTR1ZkNnpkby1wTVdUa2E5bEFoLW5NMHg5dXoyVGwzMHpqQ09TTTIwV2J4eUlKTnBSUFlYV0NrSHlMUTk3dUlqTFNIbHlPMlRBeG1LSlB3SkMtZUJ5R2lpWFRiSTlIeGVn?oc=5"
       }
      ],
-     "raw_value": 0.9,
-     "board_baseline": 1.0
+     "raw_value": 1.3846,
+     "board_baseline": 1.2654
     },
     "interest": {
      "value": 0.9932,
@@ -7701,9 +7934,9 @@
      ]
     }
    ],
-   "verdict": "steady",
+   "verdict": "cooling",
    "signals_up": 0,
-   "signals_down": 1,
+   "signals_down": 2,
    "signals_measured": 3,
    "signals": {
     "supply": {
@@ -7853,10 +8086,10 @@
      ]
     },
     "news": {
-     "value": 0.8182,
-     "status": "flat",
+     "value": 0.5471,
+     "status": "down",
      "recent_count": 8,
-     "prior_count": 10,
+     "prior_count": 12,
      "week_count": 1,
      "window_days": 14,
      "capped": false,
@@ -7876,7 +8109,7 @@
       },
       {
        "week_start": "2026-11-10",
-       "count": 8
+       "count": 10
       },
       {
        "week_start": "2026-11-17",
@@ -7919,8 +8152,8 @@
        "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE9lNlpiQkFTUjM4bFhhc0VTQUstdVJYR1FiV1dQb1lJWmlRRWF5allmX21hbHlfNU9JVDkyTFhjSEp6T1o2YnFQempibHNfRGYyUUpkSnNWcl9YYjhsbENEbVFjME4xQQ?oc=5"
       }
      ],
-     "raw_value": 0.8182,
-     "board_baseline": 1.0
+     "raw_value": 0.6923,
+     "board_baseline": 1.2654
     },
     "interest": {
      "value": 1.1261,
@@ -8054,9 +8287,9 @@
      ]
     }
    ],
-   "verdict": "steady",
+   "verdict": "cooling",
    "signals_up": 0,
-   "signals_down": 1,
+   "signals_down": 2,
    "signals_measured": 2,
    "signals": {
     "supply": {
@@ -8206,8 +8439,8 @@
      ]
     },
     "news": {
-     "value": 1.0,
-     "status": "flat",
+     "value": 0.7903,
+     "status": "down",
      "recent_count": 8,
      "prior_count": 8,
      "week_count": 2,
@@ -8273,7 +8506,7 @@
       }
      ],
      "raw_value": 1.0,
-     "board_baseline": 1.0
+     "board_baseline": 1.2654
     },
     "interest": {
      "value": 0.8639,
@@ -8396,6 +8629,335 @@
    }
   },
   {
+   "id": "matcha_cafe",
+   "label": "Matcha cafés",
+   "kind": "concept",
+   "dohmh_cuisine": null,
+   "match_rules": [
+    {
+     "name_any": [
+      "matcha"
+     ]
+    }
+   ],
+   "verdict": "cooling",
+   "signals_up": 0,
+   "signals_down": 2,
+   "signals_measured": 2,
+   "signals": {
+    "supply": {
+     "value": null,
+     "status": null,
+     "recent_count": 1,
+     "prior_count": 3,
+     "recent_share": 0.00026,
+     "prior_share": 0.00112,
+     "recent_window": [
+      "2025-12-01",
+      "2026-12-01"
+     ],
+     "prior_window": [
+      "2024-12-01",
+      "2025-12-01"
+     ],
+     "series": [
+      {
+       "month": "2024-12",
+       "count": 0
+      },
+      {
+       "month": "2025-01",
+       "count": 0
+      },
+      {
+       "month": "2025-02",
+       "count": 0
+      },
+      {
+       "month": "2025-03",
+       "count": 1
+      },
+      {
+       "month": "2025-04",
+       "count": 1
+      },
+      {
+       "month": "2025-05",
+       "count": 0
+      },
+      {
+       "month": "2025-06",
+       "count": 0
+      },
+      {
+       "month": "2025-07",
+       "count": 0
+      },
+      {
+       "month": "2025-08",
+       "count": 1
+      },
+      {
+       "month": "2025-09",
+       "count": 0
+      },
+      {
+       "month": "2025-10",
+       "count": 0
+      },
+      {
+       "month": "2025-11",
+       "count": 0
+      },
+      {
+       "month": "2025-12",
+       "count": 0
+      },
+      {
+       "month": "2026-01",
+       "count": 1
+      },
+      {
+       "month": "2026-02",
+       "count": 0
+      },
+      {
+       "month": "2026-03",
+       "count": 0
+      },
+      {
+       "month": "2026-04",
+       "count": 0
+      },
+      {
+       "month": "2026-05",
+       "count": 0
+      },
+      {
+       "month": "2026-06",
+       "count": 0
+      },
+      {
+       "month": "2026-07",
+       "count": 0
+      },
+      {
+       "month": "2026-08",
+       "count": 0
+      },
+      {
+       "month": "2026-09",
+       "count": 0
+      },
+      {
+       "month": "2026-10",
+       "count": 0
+      },
+      {
+       "month": "2026-11",
+       "count": 0
+      }
+     ],
+     "examples": [
+      {
+       "name": "12 MATCHA",
+       "borough": "Manhattan",
+       "opened": "2026-01-08",
+       "camis": "50169165"
+      }
+     ]
+    },
+    "news": {
+     "value": 0.7903,
+     "status": "down",
+     "recent_count": 8,
+     "prior_count": 8,
+     "week_count": 5,
+     "window_days": 14,
+     "capped": false,
+     "query": "matcha cafe NYC",
+     "recent_window": [
+      "2026-11-17",
+      "2026-12-01"
+     ],
+     "prior_window": [
+      "2026-11-03",
+      "2026-11-17"
+     ],
+     "series": [
+      {
+       "week_start": "2026-11-03",
+       "count": 3
+      },
+      {
+       "week_start": "2026-11-10",
+       "count": 5
+      },
+      {
+       "week_start": "2026-11-17",
+       "count": 3
+      },
+      {
+       "week_start": "2026-11-24",
+       "count": 5
+      }
+     ],
+     "headlines": [
+      {
+       "title": "A Wellness-Focused Cafe Is Preparing to Open in New York’s West Village - WhatNow",
+       "publisher": "WhatNow",
+       "published_at": "2026-11-30T13:09:01+00:00",
+       "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxPOThLQ2NmQlhuSlJWZ3NjeHdmM3lfNG84RE1YYWk4T3NHQm1KVjBHQWxEQTdDUWdiSXRJczdGd29BSVhGQlJaNkdkVzNSeldfZjFTdDl6WFZiRzlFaUd6M1pnYmp0SC1wRXdFdE01SlNZV2RkM1YwT2lWdllVemNqTG1NdXhuSmw3TU12OXd3THh3LWVSQUVleWlqZHYwSWVaMzFCbDN4b05taUVXRFp4bUJB?oc=5"
+      },
+      {
+       "title": "A New Matcha-Only Store Has Opened on New York’s Lower East Side - WhatNow",
+       "publisher": "WhatNow",
+       "published_at": "2026-11-30T11:08:48+00:00",
+       "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxQSUxGUU9SRFZPQW9LNzdrUVUwMzFuMjg0LXJMRFJVRDZaWEJtSWVBOVpRYlVuczhKMUhmckFDdWZZa1hRbEhzMXNkR1pqeG1mWnkxX3lkNjZHX2JyYTJOMWdpYTNYZFlZVlI2dWptdjhVeXlnbWV6bE5oa1ZQWGJLUU81eWwxaE1EZWJvQ2tRNWhQcXVEdEFFZlBhWG1CaWxsQWkxZ1VhZXo?oc=5"
+      },
+      {
+       "title": "Heytea launches new Matcha Lab in New York City - Nation’s Restaurant News",
+       "publisher": "Nation’s Restaurant News",
+       "published_at": "2026-11-25T20:03:47+00:00",
+       "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxOanV1WkdHZU85TlFMVnZQblE0ZnBIb1lYeHlKVmVQNV9taC1kLWNrWlJZdFd4eWxINlk5ZHFBZjM3M2hLcTQ3S2FpTWhwRDFjLWxvbU1RY015akhKR2k1ejE1dkY5Skw0bHAtZFJyVmtQSDhobUZSRFY0OTJSeU5uaDBBLW04NE9HMTlR?oc=5"
+      },
+      {
+       "title": "All the New Restaurant Openings to Know in New York City - Eater New York",
+       "publisher": "Eater New York",
+       "published_at": "2026-11-25T18:17:27+00:00",
+       "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE9Ea3RBZEV0NHUyZ0dRS08wY2JUUXFuOGtxY0RYM19zbFJFaGdFaVdxUnlFLUJDeExKOXVPcE1UNzI5QktPcjEwTERhcHNqNkMya0t4d3lFQ2h2WFJkTXFTUXNqbGNkUEx5N1E?oc=5"
+      },
+      {
+       "title": "Erewhon Expands to East Coast With NYC Tonic Bar - Progressive Grocer",
+       "publisher": "Progressive Grocer",
+       "published_at": "2026-11-25T12:55:55+00:00",
+       "url": "https://news.google.com/rss/articles/CBMiekFVX3lxTE1wc3p1TlNwN241S00tSnRsQUFVMXlTWXp5RlMydGEwS295OFl5X2RROVRhU05oVFNENnRnZE5TQjNaM2xtbGxNd1ZlUkhLSUxMRVZNRklqUDVzWjhKbXZ6WklicmYtam54UDJ5ODctaUM5WngyX0tUN3BR?oc=5"
+      }
+     ],
+     "raw_value": 1.0,
+     "board_baseline": 1.2654
+    },
+    "interest": {
+     "value": 0.5578,
+     "status": "down",
+     "recent_views": 167095,
+     "prior_views": 390100,
+     "recent_months": [
+      "2026-09",
+      "2026-10",
+      "2026-11"
+     ],
+     "prior_months": [
+      "2025-09",
+      "2025-10",
+      "2025-11"
+     ],
+     "article": "Matcha",
+     "article_url": "https://en.wikipedia.org/wiki/Matcha",
+     "series": [
+      {
+       "month": "2024-12",
+       "views": 94100
+      },
+      {
+       "month": "2025-01",
+       "views": 130932
+      },
+      {
+       "month": "2025-02",
+       "views": 139198
+      },
+      {
+       "month": "2025-03",
+       "views": 161141
+      },
+      {
+       "month": "2025-04",
+       "views": 153980
+      },
+      {
+       "month": "2025-05",
+       "views": 160129
+      },
+      {
+       "month": "2025-06",
+       "views": 161364
+      },
+      {
+       "month": "2025-07",
+       "views": 180360
+      },
+      {
+       "month": "2025-08",
+       "views": 165719
+      },
+      {
+       "month": "2025-09",
+       "views": 141729
+      },
+      {
+       "month": "2025-10",
+       "views": 133050
+      },
+      {
+       "month": "2025-11",
+       "views": 115321
+      },
+      {
+       "month": "2025-12",
+       "views": 78258
+      },
+      {
+       "month": "2026-01",
+       "views": 75676
+      },
+      {
+       "month": "2026-02",
+       "views": 67925
+      },
+      {
+       "month": "2026-03",
+       "views": 113949
+      },
+      {
+       "month": "2026-04",
+       "views": 78989
+      },
+      {
+       "month": "2026-05",
+       "views": 70089
+      },
+      {
+       "month": "2026-06",
+       "views": 63568
+      },
+      {
+       "month": "2026-07",
+       "views": 72806
+      },
+      {
+       "month": "2026-08",
+       "views": 65780
+      },
+      {
+       "month": "2026-09",
+       "views": 64318
+      },
+      {
+       "month": "2026-10",
+       "views": 56606
+      },
+      {
+       "month": "2026-11",
+       "views": 46171
+      }
+     ],
+     "raw_value": 0.4283,
+     "board_baseline": 0.7679
+    }
+   }
+  },
+  {
    "id": "cuisine_asian_asian_fusion",
    "label": "Asian fusion",
    "kind": "cuisine",
@@ -8409,7 +8971,7 @@
    ],
    "verdict": "cooling",
    "signals_up": 0,
-   "signals_down": 2,
+   "signals_down": 3,
    "signals_measured": 3,
    "signals": {
     "supply": {
@@ -8559,10 +9121,10 @@
      ]
     },
     "news": {
-     "value": 0.9,
-     "status": "flat",
+     "value": 0.7903,
+     "status": "down",
      "recent_count": 8,
-     "prior_count": 9,
+     "prior_count": 8,
      "week_count": 4,
      "window_days": 14,
      "capped": false,
@@ -8582,7 +9144,7 @@
       },
       {
        "week_start": "2026-11-10",
-       "count": 5
+       "count": 4
       },
       {
        "week_start": "2026-11-17",
@@ -8625,8 +9187,8 @@
        "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxNX0h5UGlscVhiR2U3RDZrNjk2M0x2Wmc2RUs2VDZOcHBkcllyTlN5ZElsMlpaRk5MQVJfZ29EU1VxckJXT0lJM1o1Ti1WYUlCS3RGVWRUTm9WN0JDZ0JFeUZienFNQVo1eWNCMnFQODdKaXVBV05kb25zd3prSHBNMGNaMA?oc=5"
       }
      ],
-     "raw_value": 0.9,
-     "board_baseline": 1.0
+     "raw_value": 1.0,
+     "board_baseline": 1.2654
     },
     "interest": {
      "value": 0.8668,
@@ -8744,335 +9306,6 @@
       }
      ],
      "raw_value": 0.6656,
-     "board_baseline": 0.7679
-    }
-   }
-  },
-  {
-   "id": "matcha_cafe",
-   "label": "Matcha cafés",
-   "kind": "concept",
-   "dohmh_cuisine": null,
-   "match_rules": [
-    {
-     "name_any": [
-      "matcha"
-     ]
-    }
-   ],
-   "verdict": "cooling",
-   "signals_up": 0,
-   "signals_down": 2,
-   "signals_measured": 2,
-   "signals": {
-    "supply": {
-     "value": null,
-     "status": null,
-     "recent_count": 1,
-     "prior_count": 3,
-     "recent_share": 0.00026,
-     "prior_share": 0.00112,
-     "recent_window": [
-      "2025-12-01",
-      "2026-12-01"
-     ],
-     "prior_window": [
-      "2024-12-01",
-      "2025-12-01"
-     ],
-     "series": [
-      {
-       "month": "2024-12",
-       "count": 0
-      },
-      {
-       "month": "2025-01",
-       "count": 0
-      },
-      {
-       "month": "2025-02",
-       "count": 0
-      },
-      {
-       "month": "2025-03",
-       "count": 1
-      },
-      {
-       "month": "2025-04",
-       "count": 1
-      },
-      {
-       "month": "2025-05",
-       "count": 0
-      },
-      {
-       "month": "2025-06",
-       "count": 0
-      },
-      {
-       "month": "2025-07",
-       "count": 0
-      },
-      {
-       "month": "2025-08",
-       "count": 1
-      },
-      {
-       "month": "2025-09",
-       "count": 0
-      },
-      {
-       "month": "2025-10",
-       "count": 0
-      },
-      {
-       "month": "2025-11",
-       "count": 0
-      },
-      {
-       "month": "2025-12",
-       "count": 0
-      },
-      {
-       "month": "2026-01",
-       "count": 1
-      },
-      {
-       "month": "2026-02",
-       "count": 0
-      },
-      {
-       "month": "2026-03",
-       "count": 0
-      },
-      {
-       "month": "2026-04",
-       "count": 0
-      },
-      {
-       "month": "2026-05",
-       "count": 0
-      },
-      {
-       "month": "2026-06",
-       "count": 0
-      },
-      {
-       "month": "2026-07",
-       "count": 0
-      },
-      {
-       "month": "2026-08",
-       "count": 0
-      },
-      {
-       "month": "2026-09",
-       "count": 0
-      },
-      {
-       "month": "2026-10",
-       "count": 0
-      },
-      {
-       "month": "2026-11",
-       "count": 0
-      }
-     ],
-     "examples": [
-      {
-       "name": "12 MATCHA",
-       "borough": "Manhattan",
-       "opened": "2026-01-08",
-       "camis": "50169165"
-      }
-     ]
-    },
-    "news": {
-     "value": 0.75,
-     "status": "down",
-     "recent_count": 8,
-     "prior_count": 11,
-     "week_count": 5,
-     "window_days": 14,
-     "capped": false,
-     "query": "matcha cafe NYC",
-     "recent_window": [
-      "2026-11-17",
-      "2026-12-01"
-     ],
-     "prior_window": [
-      "2026-11-03",
-      "2026-11-17"
-     ],
-     "series": [
-      {
-       "week_start": "2026-11-03",
-       "count": 4
-      },
-      {
-       "week_start": "2026-11-10",
-       "count": 7
-      },
-      {
-       "week_start": "2026-11-17",
-       "count": 3
-      },
-      {
-       "week_start": "2026-11-24",
-       "count": 5
-      }
-     ],
-     "headlines": [
-      {
-       "title": "A Wellness-Focused Cafe Is Preparing to Open in New York’s West Village - WhatNow",
-       "publisher": "WhatNow",
-       "published_at": "2026-11-30T13:09:01+00:00",
-       "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxPOThLQ2NmQlhuSlJWZ3NjeHdmM3lfNG84RE1YYWk4T3NHQm1KVjBHQWxEQTdDUWdiSXRJczdGd29BSVhGQlJaNkdkVzNSeldfZjFTdDl6WFZiRzlFaUd6M1pnYmp0SC1wRXdFdE01SlNZV2RkM1YwT2lWdllVemNqTG1NdXhuSmw3TU12OXd3THh3LWVSQUVleWlqZHYwSWVaMzFCbDN4b05taUVXRFp4bUJB?oc=5"
-      },
-      {
-       "title": "A New Matcha-Only Store Has Opened on New York’s Lower East Side - WhatNow",
-       "publisher": "WhatNow",
-       "published_at": "2026-11-30T11:08:48+00:00",
-       "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxQSUxGUU9SRFZPQW9LNzdrUVUwMzFuMjg0LXJMRFJVRDZaWEJtSWVBOVpRYlVuczhKMUhmckFDdWZZa1hRbEhzMXNkR1pqeG1mWnkxX3lkNjZHX2JyYTJOMWdpYTNYZFlZVlI2dWptdjhVeXlnbWV6bE5oa1ZQWGJLUU81eWwxaE1EZWJvQ2tRNWhQcXVEdEFFZlBhWG1CaWxsQWkxZ1VhZXo?oc=5"
-      },
-      {
-       "title": "Heytea launches new Matcha Lab in New York City - Nation’s Restaurant News",
-       "publisher": "Nation’s Restaurant News",
-       "published_at": "2026-11-25T20:03:47+00:00",
-       "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxOanV1WkdHZU85TlFMVnZQblE0ZnBIb1lYeHlKVmVQNV9taC1kLWNrWlJZdFd4eWxINlk5ZHFBZjM3M2hLcTQ3S2FpTWhwRDFjLWxvbU1RY015akhKR2k1ejE1dkY5Skw0bHAtZFJyVmtQSDhobUZSRFY0OTJSeU5uaDBBLW04NE9HMTlR?oc=5"
-      },
-      {
-       "title": "All the New Restaurant Openings to Know in New York City - Eater New York",
-       "publisher": "Eater New York",
-       "published_at": "2026-11-25T18:17:27+00:00",
-       "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE9Ea3RBZEV0NHUyZ0dRS08wY2JUUXFuOGtxY0RYM19zbFJFaGdFaVdxUnlFLUJDeExKOXVPcE1UNzI5QktPcjEwTERhcHNqNkMya0t4d3lFQ2h2WFJkTXFTUXNqbGNkUEx5N1E?oc=5"
-      },
-      {
-       "title": "Erewhon Expands to East Coast With NYC Tonic Bar - Progressive Grocer",
-       "publisher": "Progressive Grocer",
-       "published_at": "2026-11-25T12:55:55+00:00",
-       "url": "https://news.google.com/rss/articles/CBMiekFVX3lxTE1wc3p1TlNwN241S00tSnRsQUFVMXlTWXp5RlMydGEwS295OFl5X2RROVRhU05oVFNENnRnZE5TQjNaM2xtbGxNd1ZlUkhLSUxMRVZNRklqUDVzWjhKbXZ6WklicmYtam54UDJ5ODctaUM5WngyX0tUN3BR?oc=5"
-      }
-     ],
-     "raw_value": 0.75,
-     "board_baseline": 1.0
-    },
-    "interest": {
-     "value": 0.5578,
-     "status": "down",
-     "recent_views": 167095,
-     "prior_views": 390100,
-     "recent_months": [
-      "2026-09",
-      "2026-10",
-      "2026-11"
-     ],
-     "prior_months": [
-      "2025-09",
-      "2025-10",
-      "2025-11"
-     ],
-     "article": "Matcha",
-     "article_url": "https://en.wikipedia.org/wiki/Matcha",
-     "series": [
-      {
-       "month": "2024-12",
-       "views": 94100
-      },
-      {
-       "month": "2025-01",
-       "views": 130932
-      },
-      {
-       "month": "2025-02",
-       "views": 139198
-      },
-      {
-       "month": "2025-03",
-       "views": 161141
-      },
-      {
-       "month": "2025-04",
-       "views": 153980
-      },
-      {
-       "month": "2025-05",
-       "views": 160129
-      },
-      {
-       "month": "2025-06",
-       "views": 161364
-      },
-      {
-       "month": "2025-07",
-       "views": 180360
-      },
-      {
-       "month": "2025-08",
-       "views": 165719
-      },
-      {
-       "month": "2025-09",
-       "views": 141729
-      },
-      {
-       "month": "2025-10",
-       "views": 133050
-      },
-      {
-       "month": "2025-11",
-       "views": 115321
-      },
-      {
-       "month": "2025-12",
-       "views": 78258
-      },
-      {
-       "month": "2026-01",
-       "views": 75676
-      },
-      {
-       "month": "2026-02",
-       "views": 67925
-      },
-      {
-       "month": "2026-03",
-       "views": 113949
-      },
-      {
-       "month": "2026-04",
-       "views": 78989
-      },
-      {
-       "month": "2026-05",
-       "views": 70089
-      },
-      {
-       "month": "2026-06",
-       "views": 63568
-      },
-      {
-       "month": "2026-07",
-       "views": 72806
-      },
-      {
-       "month": "2026-08",
-       "views": 65780
-      },
-      {
-       "month": "2026-09",
-       "views": 64318
-      },
-      {
-       "month": "2026-10",
-       "views": 56606
-      },
-      {
-       "month": "2026-11",
-       "views": 46171
-      }
-     ],
-     "raw_value": 0.4283,
      "board_baseline": 0.7679
     }
    }
@@ -9432,7 +9665,7 @@
    "publisher": "Google News",
    "url": "https://news.google.com/",
    "as_of": "2026-12-01",
-   "records": 967,
+   "records": 922,
    "status": "loaded",
    "used_for": "Watchlist news coverage, last 2 weeks vs the 2 weeks before; Discover headlines from broad searches"
   },
@@ -9452,7 +9685,7 @@
    "publisher": "Eater NY, Gothamist, What Now New York, Secret NYC",
    "url": "https://ny.eater.com/",
    "as_of": "2026-12-01",
-   "records": 667,
+   "records": 982,
    "status": "loaded",
    "used_for": "Discover: headlines from the last 6 weeks"
   },

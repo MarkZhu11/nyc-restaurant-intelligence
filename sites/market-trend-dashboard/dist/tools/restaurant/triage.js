@@ -1,4 +1,4 @@
-import { formatEvidenceConfidence, formatRiskBand, riskTone } from "./lib/risk.mjs";
+import { formatRiskBand, riskTone } from "./lib/risk.mjs";
 import {
   complaintCountLabel,
   describeTriageLift,
@@ -242,7 +242,6 @@ export function initNeighborhoodTriage({
         const band = createElement("td");
         band.append(
           createElement("span", `risk-band ${riskTone(restaurant.risk_band)}`, formatRiskBand(restaurant.risk_band)),
-          createElement("small", "triage-evidence", `${formatEvidenceConfidence(restaurant.evidence_confidence)} evidence`),
         );
         const complaints = createElement(
           "td",
