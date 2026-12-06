@@ -22,8 +22,8 @@ jobs:
       OPEN_SOURCE_LLM_BASE_URL: ${{ secrets.OPEN_SOURCE_LLM_BASE_URL }}
       OPEN_SOURCE_LLM_MODEL: ${{ vars.OPEN_SOURCE_LLM_MODEL }}
     steps:
-      - uses: actions/checkout@v6
-      - uses: actions/setup-python@v6
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
           cache: pip
@@ -41,7 +41,7 @@ jobs:
       - name: Publish discovery review queue
         run: python -m src.publish_trend_discovery
       - name: Retain credential-free run artifacts
-        uses: actions/upload-artifact@v6
+        uses: actions/upload-artifact@v7
         with:
           name: weekly-market-trend-${{ github.run_id }}
           path: |
