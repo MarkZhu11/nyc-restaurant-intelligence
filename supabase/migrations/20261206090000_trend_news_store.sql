@@ -3,8 +3,8 @@
 --
 -- * One row per article (deduplicated by normalized title, the same key the Discover tab uses).
 -- * Written only by the daily Market trend board workflow through ingest_trend_news()
---   with the service_role key. The RPC merges topic tags and prunes rows older than the
---   retention window, so the table stays a few MB on the 0.5 GB free plan.
+--   with the service_role key. The RPC merges topic tags and deletes rows older than the
+--   retention window (default 90 days, a rolling 3 months), so the table stays a few MB.
 -- * Readable only by the `authenticated` role (Supabase Auth users). anon gets nothing.
 -- * Stores title, publisher, link and date only: no article text.
 
@@ -53,7 +53,7 @@ create policy "Signed-in users read trend news"
 create or replace function public.ingest_trend_news(
     p_run_id text,
     p_rows jsonb,
-    p_keep_days integer default 365
+    p_keep_days integer default 90
 )
 returns jsonb
 language plpgsql

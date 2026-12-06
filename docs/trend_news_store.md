@@ -17,7 +17,9 @@ exactly as the Discover tab does) plus the Watchlist news searches.
 | `watch_topics` | Watchlist topic ids whose news search returned it (union over runs) |
 | `first_seen_run`, `last_seen_run`, `first_seen_at`, `last_seen_at` | board runs that saw it |
 
-Rows older than 365 days are deleted on every run, so the table stays at roughly 5–15 MB.
+News is kept for a rolling 3 months (owner decision, 2026-12-06): every daily run deletes rows
+published more than 90 days ago, so the table stays at a few MB. Change it with `--keep-days`
+(minimum 14) or the `NEWS_KEEP_DAYS` repository variable.
 
 ## Who can do what
 
@@ -40,7 +42,7 @@ Locally: `python -m src.trend_news_store --dry-run` (latest raw bundle under
 ## Download
 
 The Discover tab has a "Download the news behind these trends" panel. Signed-out visitors see a
-Sign in link; signed-in users pick a period (2 weeks to 12 months), a topic and CSV or JSON. The
+Sign in link; signed-in users pick a period (2 weeks to 3 months), a topic and CSV or JSON. The
 browser reads PostgREST with the user's access token, 1,000 rows per page, up to 20,000 rows.
 CSV cells that start with `=`, `+`, `-` or `@` are prefixed with `'` (shared `lib/csv.mjs`).
 

@@ -43,7 +43,7 @@ from src.market_trend_board import (
 )
 
 RPC_NAME = "ingest_trend_news"
-DEFAULT_KEEP_DAYS = 365
+DEFAULT_KEEP_DAYS = 90  # owner decision 2026-12-06: keep a rolling 3 months
 BATCH_SIZE = 500
 
 

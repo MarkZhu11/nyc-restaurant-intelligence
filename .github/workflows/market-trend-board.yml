@@ -70,7 +70,8 @@ jobs:
         env:
           SUPABASE_URL: ${{ vars.SUPABASE_URL || 'https://imxisobtuataudxfpuyf.supabase.co' }}
           SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
-        run: python -m src.trend_news_store
+          NEWS_KEEP_DAYS: ${{ vars.NEWS_KEEP_DAYS || '90' }}
+        run: python -m src.trend_news_store --keep-days "$NEWS_KEEP_DAYS"
       - name: Keep the raw source bundle
         uses: actions/upload-artifact@v6
         with:

@@ -91,7 +91,7 @@ def test_ingest_inserts_merges_tags_and_prunes(database: str) -> None:
             ],
         )
         assert first["inserted"] == 3
-        assert first["pruned"] == 1  # older than 365 days
+        assert first["pruned"] == 1  # older than the retention window
         second = _ingest(
             cursor,
             "run2",
@@ -154,3 +154,31 @@ def test_violations_have_one_covering_candidate_key(database: str) -> None:
     assert "UNIQUE" in definition
     assert "(snapshot_id, inspection_id, violation_code)" in definition
     assert "INCLUDE (critical_flag, violation_description)" in definition
+
+
+def test_default_retention_is_a_rolling_three_months(database: str) -> None:
+    from datetime import UTC, datetime, timedelta
+
+    def day(days_ago: int) -> str:
+        return (datetime.now(UTC) - timedelta(days=days_ago)).isoformat()
+
+    with psycopg.connect(database) as connection, connection.cursor() as cursor:
+        cursor.execute("set local role service_role")
+        cursor.execute(
+            "select public.ingest_trend_news(%s, %s::jsonb)",
+            (
+                "run-retention",
+                json.dumps(
+                    [
+                        _row("1" * 64, published_at=day(80)),
+                        _row("2" * 64, published_at=day(100)),
+                    ]
+                ),
+            ),
+        )
+        assert cursor.fetchone()[0]["inserted"] == 2
+        cursor.execute(
+            "select article_id from public.trend_news_articles where article_id in (%s, %s)",
+            ("1" * 64, "2" * 64),
+        )
+        assert [row[0] for row in cursor.fetchall()] == ["1" * 64]

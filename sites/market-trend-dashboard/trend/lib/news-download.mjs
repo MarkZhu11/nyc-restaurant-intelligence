@@ -9,7 +9,6 @@ export const NEWS_PERIODS = [
   { days: 14, label: "Last 2 weeks" },
   { days: 30, label: "Last 30 days" },
   { days: 90, label: "Last 3 months" },
-  { days: 365, label: "Last 12 months" },
 ];
 export const NEWS_COLUMNS = [
   { key: "published_at", header: "published_at" },

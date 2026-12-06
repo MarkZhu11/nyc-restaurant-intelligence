@@ -692,7 +692,6 @@ export const MESSAGES = {
   "Download news": { zh: "下载新闻" },
   "Last 2 weeks": { zh: "近 2 周" },
   "Last 3 months": { zh: "近 3 个月" },
-  "Last 12 months": { zh: "近 12 个月" },
   "to download the news list.": { zh: "后即可下载新闻列表。" },
   "News download opens once sign-in is available on this site.": { zh: "本站开放登录后即可下载新闻。" },
   "Preparing the download…": { zh: "正在准备下载…" },
