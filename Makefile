@@ -1,4 +1,4 @@
-.PHONY: bootstrap tool-versions verify validate pipeline
+.PHONY: setup bootstrap doctor deployment-check configure tool-versions verify validate pipeline
 .PHONY: enrichment enrichment-geography market-trends outdoor-dining attention-signals two-sided-trends weekly-market-trends trend-discovery discovery-history trend-discovery-benchmark audit-trend-discovery
 .PHONY: test-web test-e2e build-web verify-web serve-web nta-boundaries
 .PHONY: neighborhood-opportunity publish-neighborhood-opportunity risk-model publish-risk-model
@@ -13,8 +13,23 @@ PYTHON ?= .venv/bin/python
 GH ?= $(CURDIR)/.tools/bin/gh
 SUPABASE ?= $(CURDIR)/node_modules/.bin/supabase
 
-bootstrap:
+# One command for a fresh checkout (macOS or Linux). WITH_BROWSERS=1 also installs Chromium.
+setup:
 	./scripts/bootstrap_dev_tools.sh
+
+bootstrap: setup
+
+# Tools, config/deployment.json, .env and (with GITHUB=1) GitHub Actions secrets.
+doctor:
+	$(PYTHON) -m src.doctor $(if $(GITHUB),--github)
+
+deployment-check:
+	$(PYTHON) -m src.deployment_config check
+
+# Move the project to other accounts, e.g.
+#   make configure ARGS="--supabase-url https://<ref>.supabase.co --site-url https://<name>.<acct>.workers.dev --worker-name <name> --publishable-key sb_publishable_..."
+configure:
+	$(PYTHON) -m src.deployment_config apply $(ARGS)
 
 tool-versions:
 	$(GH) --version
@@ -23,6 +38,7 @@ tool-versions:
 
 verify:
 	$(PYTHON) -m pip check
+	$(PYTHON) -m src.deployment_config check
 	$(PYTHON) -m src.smoke_test
 	$(PYTHON) -m pytest
 	$(PYTHON) -m ruff check .

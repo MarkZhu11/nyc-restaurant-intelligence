@@ -1,7 +1,7 @@
 import { chromium } from "@playwright/test";
 import { resolve } from "node:path";
 
-const productionUrl = "https://nyc-restaurant-comparison.exoticskink4.chatgpt.site";
+const productionUrl = process.env.SITE_URL ?? "https://nyc-restaurant-intelligence.yz11501.workers.dev";
 const root = resolve(import.meta.dirname, "..");
 const desktopScreenshot = resolve(root, "artifacts/browser/sprint4-report-desktop.jpg");
 const mobileScreenshot = resolve(root, "artifacts/browser/sprint4-report-mobile.jpg");

@@ -1,6 +1,6 @@
 import { chromium } from "@playwright/test";
 
-const productionUrl = "https://nyc-restaurant-comparison.exoticskink4.chatgpt.site";
+const productionUrl = process.env.SITE_URL ?? "https://nyc-restaurant-intelligence.yz11501.workers.dev";
 const browser = await chromium.launch({ headless: true });
 
 async function verify(viewport) {

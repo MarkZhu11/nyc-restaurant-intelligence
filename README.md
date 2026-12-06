@@ -2,7 +2,11 @@
 
 本项目把两类证据合并为一个 NYC 餐饮决策平台：公开数据库 pipeline 提供可重复、可验证的餐厅与社区事实；non-dataset market intelligence pipeline 负责趋势发现、证据门槛与跨周监测。统一的 **Restaurant Intelligence** GUI 将 Restaurant Comparison、Inspection Risk Analyzer、Customer Report Generator 和 Market Trend Explorer 组织为独立子页面。
 
-统一站点：<https://nyc-restaurant-market-context.exoticskink4.chatgpt.site>
+统一站点：<https://nyc-restaurant-intelligence.yz11501.workers.dev>
+
+**交接 / Handoff：** 把项目转给新的组织或公司，请看 [docs/HANDOFF.md](docs/HANDOFF.md)。
+新电脑一条命令完成环境：`make setup`；检查工具、配置与 secrets：`make doctor`；
+所有与账号相关的地址集中在 `config/deployment.json`，用 `make configure ARGS="..."` 一次改全。
 
 完整项目框架与技术说明见 [Weekly Progress Report（LaTeX）](reports/weekly_progress_2026-11-18/main.tex)。
 
@@ -178,15 +182,15 @@ Stage 11 集成说明见 [docs/pipeline.md](docs/pipeline.md)，最终验收与�
 
 ## 本地设置
 
-在当前 macOS ARM64 开发机上可使用固定版本的引导脚本：
+macOS 或 Linux 上一条命令（需要 Node 22+ 与 Python 3.12+）：
 
 ```bash
-make bootstrap
-make tool-versions
+make setup          # npm ci、.venv、.env、pre-commit，最后运行 make doctor
+make doctor         # 随时检查工具、config/deployment.json 与 .env（不打印密钥）
 ```
 
-该命令在被 Git 忽略的 `.tools/` 中安装 GitHub CLI，通过
-`package-lock.json` 安装 Supabase CLI，并创建/更新 Python 虚拟环境。首次使用时再完成
+macOS ARM64 上还会在被 Git 忽略的 `.tools/` 中安装固定版本的 GitHub CLI；其他系统使用已安装的 `gh`（可选）。
+`WITH_BROWSERS=1 make setup` 会额外安装 E2E 测试用的 Chromium。首次使用时再完成
 一次性账户与项目关联：
 
 ```bash
@@ -397,7 +401,7 @@ make publish-market-trends    # 幂等发布到 Supabase
 
 远程原始 Market Trend 表保持 backend-only；浏览器角色只能 SELECT
 `public.market_trend_cards_api` 中已审核发布的卡片。当前统一 Restaurant Intelligence 站点为
-<https://nyc-restaurant-market-context.exoticskink4.chatgpt.site>。产品口径与发布验证见
+<https://nyc-restaurant-intelligence.yz11501.workers.dev>。产品口径与发布验证见
 [双侧 Trend Card 文档](docs/two_sided_trend_card.md) 和
 [产品化报告](reports/market_trend_productization_report.md)。
 

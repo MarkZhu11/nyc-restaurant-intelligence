@@ -14,7 +14,7 @@ Cloudflare Pages 直接读取这个目录，不需要在 Cloudflare 上安装 Py
 
 1. 登录 <https://dash.cloudflare.com>，左侧选 **Workers & Pages**，点 **Create**，选 **Pages**，再选
    **Connect to Git**。
-2. 授权 GitHub，选择仓库 `MarkZhu11/nyc-restaurant-intelligence`。
+2. 授权 GitHub，选择本仓库（交接后是新组织下的同名仓库）。
 3. 构建设置：
    - Project name：例如 `nyc-restaurant-intelligence`（决定网址 `https://<name>.pages.dev`）
    - Production branch：`main`
@@ -28,7 +28,8 @@ Cloudflare Pages 直接读取这个目录，不需要在 Cloudflare 上安装 Py
 Cloudflare 现在默认把 "Import a repository" 建成 Worker，而不是 Pages。这也可以，仓库根目录的
 `wrangler.jsonc` 已经指定发布 `sites/market-trend-dashboard/dist`：
 
-- Worker 名称要和 `wrangler.jsonc` 里的 `name` 一致：`nyc-restaurant-intelligence`。
+- Worker 名称要和 `wrangler.jsonc` 里的 `name` 一致（即 `config/deployment.json` 的 `worker_name`）。
+  换名称或网址用 `make configure`，见 [HANDOFF.md](HANDOFF.md)。
 - **Settings → Build**：Build command 留空（或删掉 `npm run build:web` 之类），
   Deploy command 用默认的 `npx wrangler deploy`。
 - 没有 `wrangler.jsonc` 时，Cloudflare 会自己猜目录，结果只发布了旧的单工具页面，

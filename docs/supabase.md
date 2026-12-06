@@ -23,7 +23,8 @@ confidence fields, and unknown-demand opportunity gating.
 
 ## Connected project
 
-- Project: `MarkZhu11's Project`
+- Project: set in `config/deployment.json` (`supabase_url`); change it with
+  `make configure` (see [HANDOFF.md](HANDOFF.md))
 - Region: `us-east-1`
 - API URL: `https://imxisobtuataudxfpuyf.supabase.co`
 
