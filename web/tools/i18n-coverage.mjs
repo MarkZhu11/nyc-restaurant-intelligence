@@ -9,6 +9,7 @@ import { extractFragments } from "../lib/i18n-extract.mjs";
 const PAGES = [
   "web/index.html",
   "sites/market-trend-dashboard/portal/index.html",
+  "sites/market-trend-dashboard/portal/login.html",
   "sites/market-trend-dashboard/neighborhood/index.html",
   "sites/market-trend-dashboard/trend/index.html",
 ];
