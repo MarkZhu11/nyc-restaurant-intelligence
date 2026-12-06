@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#111a2e">
+    <meta name="robots" content="noindex">
+    <meta name="description" content="Sign in to NYC Restaurant Intelligence.">
+    <title>Sign in · Restaurant Intelligence</title>
+    <link rel="icon" href="./tools/restaurant/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="./portal.css">
+  </head>
+  <body data-auth-page>
+    <header class="appbar">
+      <a class="brand" href="./" aria-label="Restaurant Intelligence home">
+        <span class="brand-mark" aria-hidden="true">RI</span>
+        <span class="brand-name">Restaurant Intelligence <small>NYC</small></span>
+      </a>
+      <span class="appbar-spacer"></span>
+      <span class="lang-slot" data-lang-switch></span>
+      <a class="appbar-link" href="./">All tools</a>
+    </header>
+
+    <main class="auth-page">
+      <section class="auth-card" aria-labelledby="auth-title">
+        <p class="kicker" id="auth-kicker">Account</p>
+        <h1 id="auth-title">Sign in</h1>
+        <p class="auth-lede" id="auth-lede">
+          All tools stay free to use without an account. Sign in to download extra data, such as
+          the trending food news behind Market trends.
+        </p>
+
+        <div class="auth-tabs" role="tablist" aria-label="Sign in or create an account" id="auth-tabs">
+          <button type="button" role="tab" id="tab-signin" data-mode="signin" aria-selected="true">Sign in</button>
+          <button type="button" role="tab" id="tab-signup" data-mode="signup" aria-selected="false">Create account</button>
+        </div>
+
+        <p class="auth-message" id="auth-message" role="status" aria-live="polite" hidden></p>
+
+        <form class="auth-form" id="auth-form" novalidate>
+          <label class="auth-field" id="field-email">
+            <span>Email</span>
+            <input type="email" name="email" id="auth-email" autocomplete="email" required data-no-i18n>
+          </label>
+          <label class="auth-field" id="field-password">
+            <span id="password-label">Password</span>
+            <input type="password" name="password" id="auth-password" autocomplete="current-password" minlength="8" required data-no-i18n>
+            <small class="auth-hint" id="password-hint" hidden>At least 8 characters.</small>
+          </label>
+          <button class="auth-submit" type="submit" id="auth-submit">Sign in</button>
+        </form>
+
+        <p class="auth-links">
+          <a href="?mode=reset" id="link-reset">Forgot your password?</a>
+          <a href="?mode=signin" id="link-signin" hidden>Back to sign in</a>
+        </p>
+
+        <div class="auth-done" id="auth-done" hidden>
+          <p>Signed in as <strong id="done-email" data-no-i18n></strong></p>
+          <p class="auth-done-actions">
+            <a class="auth-submit" id="done-continue" href="./">Continue</a>
+            <button type="button" class="auth-secondary" id="done-signout">Sign out</button>
+          </p>
+        </div>
+
+        <p class="auth-fineprint">
+          We only store your email address and a hashed password, with Supabase Auth.
+          <a href="./about.html#privacy">How we handle your data</a>
+        </p>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p>NYC Restaurant Intelligence · Free public data</p>
+      <p><a href="./">All tools</a> · <a href="./about.html">About, method and disclaimer</a></p>
+    </footer>
+    <script type="module" src="./tools/restaurant/lib/i18n-boot.mjs"></script>
+    <script type="module" src="./tools/restaurant/lib/auth-boot.mjs"></script>
+    <script type="module" src="./login.js"></script>
+  </body>
+</html>

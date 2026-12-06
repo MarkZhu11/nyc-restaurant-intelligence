@@ -175,7 +175,9 @@
           <h2 id="privacy-title">What happens to what you type</h2>
         </div>
         <p class="about-note">
-          There are no accounts, cookies for tracking or analytics scripts. Restaurant searches are
+          Accounts are optional: every tool works without one. If you create an account, Supabase
+          Auth stores your email address and a hashed password, and your browser keeps a sign-in
+          token in local storage; we do not use cookies for tracking or analytics scripts. Restaurant searches are
           sent to our data API so it can look up public records. The client name and analyst notes
           you type into the report generator stay in your browser and are not sent anywhere.
           Downloads and printed reports are created on your device. Map backgrounds are loaded from CARTO, a third-party map tile service, which receives the usual request details such as your IP address.
@@ -188,5 +190,6 @@
       <p><a href="./">All tools</a> · <a href="#sources">Data sources</a></p>
     </footer>
     <script type="module" src="./tools/restaurant/lib/i18n-boot.mjs"></script>
+    <script type="module" src="./tools/restaurant/lib/auth-boot.mjs"></script>
   </body>
 </html>
