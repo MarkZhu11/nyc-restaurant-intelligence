@@ -11,12 +11,14 @@ from pathlib import Path
 from typing import Any
 from urllib.parse import urlsplit
 
+from src.deployment_config import load as load_deployment
 from src.publish_trend_discovery import validate_discovery_report
 
 DEFAULT_CARD_PATH = Path("reports/two_sided_trend_card.json")
 DEFAULT_WEEKLY_PATH = Path("reports/weekly_market_trends.json")
 DEFAULT_DISCOVERY_PATH = Path("reports/trend_discovery.json")
 DEFAULT_STATIC_DIR = Path("sites/market-trend-dashboard/dist")
+SUPABASE_ORIGIN = load_deployment().supabase_url
 
 
 def _read_card(path: Path) -> dict[str, Any]:
@@ -166,7 +168,7 @@ def make_handler(
             self.send_header(
                 "Content-Security-Policy",
                 "default-src 'self'; connect-src 'self' "
-                "https://imxisobtuataudxfpuyf.supabase.co; img-src 'self' data:; "
+                f"{SUPABASE_ORIGIN}; img-src 'self' data:; "
                 "style-src 'self'; script-src 'self'; frame-ancestors 'none'",
             )
             self.end_headers()

@@ -76,7 +76,7 @@ Missing data remains `null` through the API and is shown as an em dash in the UI
 ## Local frontend
 
 The tool is served from the unified Restaurant Intelligence portal at
-<https://nyc-restaurant-market-context.exoticskink4.chatgpt.site> (`tools/restaurant/?tool=comparison`).
+<https://nyc-restaurant-intelligence.yz11501.workers.dev> (`tools/restaurant/?tool=comparison`).
 The earlier standalone Sprint 2 site (`nyc-restaurant-comparison…`) is superseded.
 
 Run the dependency-free static frontend:

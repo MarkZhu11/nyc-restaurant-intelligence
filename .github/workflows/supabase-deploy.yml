@@ -1,0 +1,82 @@
+name: Supabase deploy (schema + Edge Functions)
+
+# Manual only. Builds or updates the Supabase project named in config/deployment.json from this
+# repository: SQL migrations in supabase/migrations and the Edge Functions in supabase/functions.
+# "preview" (default) only prints what would change. "apply" changes the live project.
+# Needs repository secrets SUPABASE_ACCESS_TOKEN (Account -> Access Tokens) and
+# SUPABASE_DB_PASSWORD (Project Settings -> Database). See docs/HANDOFF.md.
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: preview = dry run only; apply = push migrations and deploy functions
+        type: choice
+        options: [preview, apply]
+        default: preview
+      functions:
+        description: Also deploy Edge Functions when mode is apply
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: supabase-deploy
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+      SUPABASE_DB_PASSWORD: ${{ secrets.SUPABASE_DB_PASSWORD }}
+    steps:
+      - uses: actions/checkout@v6
+
+      - uses: actions/setup-node@v6
+        with:
+          node-version: "22"
+          cache: npm
+
+      - run: npm ci
+
+      - name: Read the project ref from config/deployment.json
+        id: project
+        run: |
+          ref=$(jq -r '.supabase_url' config/deployment.json | sed -E 's#^https://([a-z]{20})\.supabase\.co/?$#\1#')
+          if ! [[ "$ref" =~ ^[a-z]{20}$ ]]; then
+            echo "::error::config/deployment.json supabase_url is not https://<ref>.supabase.co"
+            exit 1
+          fi
+          echo "ref=$ref" >> "$GITHUB_OUTPUT"
+          echo "Supabase project: $ref"
+
+      - name: Check secrets
+        run: |
+          missing=0
+          for name in SUPABASE_ACCESS_TOKEN SUPABASE_DB_PASSWORD; do
+            if [ -z "${!name}" ]; then
+              echo "::error::Add the $name repository secret (docs/HANDOFF.md)."
+              missing=1
+            fi
+          done
+          exit $missing
+
+      - name: Migrations that would be applied
+        run: >-
+          npx supabase db push --dry-run
+          --remote="${{ steps.project.outputs.ref }}" --password "$SUPABASE_DB_PASSWORD"
+
+      - name: Push migrations
+        if: inputs.mode == 'apply'
+        run: >-
+          npx supabase db push --yes
+          --remote="${{ steps.project.outputs.ref }}" --password "$SUPABASE_DB_PASSWORD"
+
+      - name: Deploy Edge Functions
+        if: inputs.mode == 'apply' && inputs.functions
+        run: >-
+          npx supabase functions deploy restaurant-comparison analytics-assistant
+          --use-api --yes --remote="${{ steps.project.outputs.ref }}"
