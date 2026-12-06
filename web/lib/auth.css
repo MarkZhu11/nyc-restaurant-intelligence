@@ -1,0 +1,31 @@
+/* App-bar account control and data-auth visibility (web/lib/auth-boot.mjs). A file, not an
+   inline <style>, so pages with a strict style-src 'self' CSP can load it. */
+html:not([data-auth-state="signed-in"]) [data-auth="signed-in"],
+html[data-auth-state="signed-in"] [data-auth="signed-out"] { display: none !important; }
+.lang-slot:has(.ri-auth) { gap: 14px; }
+.ri-auth-end { display: inline-flex; align-items: center; gap: 14px; }
+.ri-auth { display: inline-flex; align-items: center; gap: 10px; white-space: nowrap; font-size: 13px; }
+.ri-auth-signin {
+  padding: 5px 11px; border: 1px solid rgba(169, 180, 255, 0.55); border-radius: 6px;
+  color: #fff; text-decoration: none; font-weight: 600;
+}
+.ri-auth-signin:hover, .ri-auth-signin:focus-visible { background: rgba(169, 180, 255, 0.18); }
+.ri-auth-user { max-width: 18ch; overflow: hidden; text-overflow: ellipsis; color: rgba(255, 255, 255, 0.78); }
+.ri-auth-signout {
+  padding: 0; border: 0; background: none; color: rgba(255, 255, 255, 0.68);
+  font: inherit; text-decoration: underline; cursor: pointer;
+}
+.ri-auth-signout:hover, .ri-auth-signout:focus-visible { color: #fff; }
+.ri-auth-badge {
+  display: none; place-items: center; width: 28px; height: 28px; border-radius: 50%;
+  background: #a9b4ff; color: #111a2e; font-weight: 700; font-size: 13px; text-decoration: none;
+}
+@media (max-width: 720px) {
+  .ri-auth-user, .ri-auth-signout { display: none; }
+  .ri-auth-badge { display: inline-grid; }
+  .ri-auth-signin { padding: 4px 8px; font-size: 12.5px; }
+  .lang-slot:has(.ri-auth) { gap: 8px; }
+  /* Let the brand shrink instead of running under the account control. */
+  .appbar .brand { min-width: 0; overflow: hidden; }
+  .appbar .brand-name { overflow: hidden; text-overflow: ellipsis; }
+}
