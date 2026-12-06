@@ -53,7 +53,9 @@ test("no page on the site shows the removed review and evidence labels", async (
 const FAKE_AUTH = (session) => `
 const session = ${JSON.stringify(session)};
 export const auth = {
+  configured: true,
   getSession: () => session,
+  signOut: async () => {},
   onAuthChange: () => () => {},
   authHeaders: async () => (session ? { apikey: "pk", Authorization: "Bearer " + session.access_token } : {}),
   signInUrl: (next) => "/login.html?next=" + encodeURIComponent(next),
@@ -64,7 +66,7 @@ async function fakeAuth(page, session) {
     route.fulfill({ contentType: "text/javascript", body: FAKE_AUTH(session) }),
   );
   await page.route("**/tools/restaurant/lib/auth-config.mjs", (route) =>
-    route.fulfill({ contentType: "text/javascript", body: 'export const SUPABASE_URL = "https://news.test";' }),
+    route.fulfill({ contentType: "text/javascript", body: 'export const SUPABASE_URL = "https://news.test";\nexport const SUPABASE_PUBLISHABLE_KEY = "pk";' }),
   );
 }
 
@@ -96,4 +98,11 @@ test("signed-in users download the news list as CSV with their token", async ({ 
   expect(request.url()).toContain("/rest/v1/trend_news_articles?");
   await expect(page.locator("#news-download-status")).toHaveText("Downloaded 1 headlines.");
   await noSideScroll(page);
+});
+
+test("news download says it is unavailable while sign-in has no key", async ({ page }) => {
+  await page.goto(`${SITE}/tools/market-trends/index.html`);
+  await expect(page.locator("html")).toHaveAttribute("data-auth-state", "disabled");
+  await expect(page.locator("#news-download-gate")).toHaveText("News download opens once sign-in is available on this site.");
+  await expect(page.locator("#news-download-form")).toBeHidden();
 });

@@ -604,7 +604,7 @@ async function mountNewsDownload(board) {
   }
   const update = (session) =>
     showNewsGate(
-      document.documentElement.dataset.authState === "disabled"
+      auth.configured === false || document.documentElement.dataset.authState === "disabled"
         ? "unavailable"
         : session
           ? "signed-in"

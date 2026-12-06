@@ -63,7 +63,8 @@ test("sign in from a tool page, come back to it, then sign out", async ({ page, 
   const seen = await mockAuth(page);
   await page.goto(`${SITE}/tools/market-trends/index.html`);
   await expect(page.locator("html")).toHaveAttribute("data-auth-state", "signed-out");
-  const signIn = page.getByRole("link", { name: "Sign in" });
+  // The app-bar link; the Discover tab also has a "Sign in" link in its news download panel.
+  const signIn = page.locator(".ri-auth-signin").first();
   await expect(signIn).toHaveAttribute("href", "/login.html?next=%2Ftools%2Fmarket-trends%2Findex.html");
   await signIn.click();
 
