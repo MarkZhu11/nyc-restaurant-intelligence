@@ -58,7 +58,7 @@ test("without a key the site hides sign-in and the page says so", async ({ page 
   await expect(page.locator("#auth-form")).toBeHidden();
 });
 
-test("sign in from a tool page, come back to it, then sign out", async ({ page }) => {
+test("sign in from a tool page, come back to it, then sign out", async ({ page, isMobile }) => {
   await withKey(page);
   const seen = await mockAuth(page);
   await page.goto(`${SITE}/tools/market-trends/index.html`);
@@ -84,6 +84,11 @@ test("sign in from a tool page, come back to it, then sign out", async ({ page }
   const token = await page.evaluate(() => window.RIAuth.getAccessToken());
   expect(token).toBe("e2e-access");
 
+  if (isMobile) {
+    // Phones show a letter badge that opens the account page, which has the sign-out button.
+    await page.locator(".ri-auth-badge").first().click();
+    await expect(page.locator("#done-email")).toHaveText(EMAIL);
+  }
   await page.getByRole("button", { name: "Sign out" }).first().click();
   await expect(page.locator("html")).toHaveAttribute("data-auth-state", "signed-out");
   await expect.poll(() => seen).toContain("POST /auth/v1/logout");
