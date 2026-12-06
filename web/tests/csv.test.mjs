@@ -53,3 +53,12 @@ test("the Neighborhood Opportunity copy of csv.mjs is identical", () => {
   );
   assert.equal(neighborhood, web);
 });
+
+test("the Market Trends copy of csv.mjs is identical", () => {
+  const web = readFileSync(new URL("../lib/csv.mjs", import.meta.url), "utf8");
+  const trend = readFileSync(
+    new URL("../../sites/market-trend-dashboard/trend/lib/csv.mjs", import.meta.url),
+    "utf8",
+  );
+  assert.equal(trend, web);
+});

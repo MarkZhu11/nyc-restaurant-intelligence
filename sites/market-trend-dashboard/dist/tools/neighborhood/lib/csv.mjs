@@ -1,5 +1,5 @@
 // CSV export shared by the restaurant tools and Neighborhood Opportunity.
-// sites/market-trend-dashboard/neighborhood/lib/csv.mjs must stay byte-identical
+// sites/market-trend-dashboard/{neighborhood,trend}/lib/csv.mjs must stay byte-identical
 // (web/tests/csv.test.mjs checks it).
 
 export function csvCell(value) {

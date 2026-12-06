@@ -18,6 +18,8 @@ import {
   verdictReason,
 } from "./lib/board.mjs";
 import { bilingual, el, link, raw } from "./lib/dom.mjs";
+import { downloadCsv, toCsv } from "./lib/csv.mjs";
+import { NEWS_COLUMNS, NEWS_PERIODS, fetchAllNews, newsFilename, topicOptions } from "./lib/news-download.mjs";
 
 const DATA_URL = "./data/market_trend_board.json";
 const SVG = "http://www.w3.org/2000/svg";
@@ -480,6 +482,144 @@ function render() {
   renderPolicy(board.policy);
 }
 
+// ── Signed-in news download ────────────────────────────────────────────
+// Sign-in lives in the restaurant tools (lib/auth.mjs, deployed side by side in dist).
+// Without it, or before Supabase Auth is configured, the panel says so and offers nothing.
+const AUTH_MODULE = "../restaurant/lib/auth.mjs";
+const AUTH_CONFIG_MODULE = "../restaurant/lib/auth-config.mjs";
+
+function fillNewsForm(board) {
+  const days = document.querySelector("#news-days");
+  days.replaceChildren(
+    ...NEWS_PERIODS.map(({ days: value, label }) => {
+      const option = el("option", null, label);
+      option.value = String(value);
+      return option;
+    }),
+  );
+  const topic = document.querySelector("#news-topic");
+  const { discover, watch } = topicOptions(board);
+  for (const [label, options] of [["Discover", discover], ["Watchlist", watch]]) {
+    if (!options.length) continue;
+    const group = el("optgroup");
+    group.label = label;
+    group.append(
+      ...options.map(({ value, label: text }) => {
+        const option = raw("option", null, text);
+        option.value = value;
+        return option;
+      }),
+    );
+    topic.append(group);
+  }
+}
+
+function showNewsGate(state, auth) {
+  const gate = document.querySelector("#news-download-gate");
+  const form = document.querySelector("#news-download-form");
+  form.hidden = state !== "signed-in";
+  gate.hidden = state === "signed-in";
+  if (state === "signed-out") {
+    const signIn = el("a", null, "Sign in");
+    signIn.href = auth.signInUrl(location.pathname + location.search + location.hash);
+    gate.replaceChildren(signIn, document.createTextNode(" to download the news list."));
+  } else if (state === "unavailable") {
+    gate.textContent = "News download opens once sign-in is available on this site.";
+  }
+}
+
+async function downloadNews(auth, supabaseUrl, form) {
+  const status = document.querySelector("#news-download-status");
+  const button = form.querySelector("button");
+  const data = new FormData(form);
+  const days = Number(data.get("days")) || 14;
+  const topic = String(data.get("topic") || "");
+  const format = data.get("format") === "json" ? "json" : "csv";
+  button.disabled = true;
+  status.textContent = "Preparing the download…";
+  try {
+    const headers = await auth.authHeaders();
+    if (!headers?.Authorization) {
+      showNewsGate("signed-out", auth);
+      status.textContent = "Your session ended. Sign in again to download.";
+      return;
+    }
+    const fetchPage = async (url) => {
+      const response = await fetch(url, { headers });
+      if (response.status === 401 || response.status === 403) throw new Error("auth");
+      if (!response.ok) throw new Error(String(response.status));
+      return response.json();
+    };
+    const { rows, truncated } = await fetchAllNews(fetchPage, supabaseUrl, { days, topic });
+    const name = newsFilename(days, topic, format);
+    if (format === "json") {
+      const payload = {
+        source: "NYC Restaurant Intelligence · Market trends",
+        period_days: days,
+        topic: topic || null,
+        downloaded_at: new Date().toISOString(),
+        truncated,
+        articles: rows,
+      };
+      const blob = new Blob([JSON.stringify(payload, null, 1)], { type: "application/json" });
+      const anchor = el("a");
+      anchor.href = URL.createObjectURL(blob);
+      anchor.download = name;
+      document.body.append(anchor);
+      anchor.click();
+      anchor.remove();
+      setTimeout(() => URL.revokeObjectURL(anchor.href), 0);
+    } else {
+      downloadCsv(name, toCsv(rows, NEWS_COLUMNS));
+    }
+    status.textContent = rows.length
+      ? `Downloaded ${rows.length} headlines${truncated ? " (first 20,000 only)" : ""}.`
+      : "No headlines match this period and topic yet.";
+  } catch (error) {
+    status.textContent =
+      error?.message === "auth"
+        ? "Your session ended. Sign in again to download."
+        : "The news list could not be downloaded. Try again later.";
+  } finally {
+    button.disabled = false;
+  }
+}
+
+async function mountNewsDownload(board) {
+  fillNewsForm(board);
+  let auth;
+  let supabaseUrl;
+  try {
+    [{ auth }, { SUPABASE_URL: supabaseUrl }] = await Promise.all([
+      import(AUTH_MODULE),
+      import(AUTH_CONFIG_MODULE),
+    ]);
+  } catch {
+    showNewsGate("unavailable");
+    return;
+  }
+  if (!auth || !supabaseUrl) {
+    showNewsGate("unavailable");
+    return;
+  }
+  const update = (session) =>
+    showNewsGate(
+      auth.configured === false || document.documentElement.dataset.authState === "disabled"
+        ? "unavailable"
+        : session
+          ? "signed-in"
+          : "signed-out",
+      auth,
+    );
+  update(auth.getSession());
+  auth.onAuthChange(update);
+  document.addEventListener("ri:auth", () => update(auth.getSession()));
+  document.querySelector("#news-download-form").addEventListener("submit", (event) => {
+    event.preventDefault();
+    downloadNews(auth, supabaseUrl, event.currentTarget);
+  });
+}
+
 async function boot() {
   bindTabs();
   bindFilters();
@@ -487,6 +627,7 @@ async function boot() {
   if (!response.ok) throw new Error(`${DATA_URL} ${response.status}`);
   STATE.board = await response.json();
   render();
+  mountNewsDownload(STATE.board).catch(() => showNewsGate("unavailable"));
 }
 
 boot().catch(() => {

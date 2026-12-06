@@ -33,6 +33,7 @@
 | 21 · Public Context & Policy | Pipeline + 测试 | SLA 酒牌、NYS 餐饮应税销售、City Record 规则公告、Federal Register、NYC Council Legistar（需 token） |
 | 22 · Market Trends on free data | 完成 | Discover（近 2 周新闻发现新话题 + AI 本周总结）、Watchlist（新开店 / 新闻 / Wikipedia 三信号判断升温或降温）、政策关键词；每天由 GitHub Actions 刷新，不写 Supabase，见 [docs/market_trends_free_sources.md](docs/market_trends_free_sources.md) |
 | 23 · UI cleanup + hosting | 完成 | 去掉“证据不足 / 待审核”类标签、户外餐饮申请前检查清单、Hudson Dusk 配色、Cloudflare Pages 部署说明见 [docs/deploy_cloudflare_pages.md](docs/deploy_cloudflare_pages.md) |
+| 24 · Trend news store | 完成 | Market Trends 新闻存入 Supabase（`trend_news_articles`，仅登录用户可读），Discover 页登录后可下载 CSV/JSON；释放旧 enrichment、旧趋势表和重复索引的空间，见 [docs/trend_news_store.md](docs/trend_news_store.md) |
 
 前三阶段检查结果见 [reports/stages_01_03_completion_report.md](reports/stages_01_03_completion_report.md)。
 阶段 04 检查结果见 [reports/stage04_completion_report.md](reports/stage04_completion_report.md)。
