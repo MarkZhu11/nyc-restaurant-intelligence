@@ -3,8 +3,9 @@ name: Market trend board
 # Refreshes the Market Trends page from free public sources only (DOHMH, Google News RSS,
 # Wikipedia page views, NYC food media RSS, NYS taxable sales and liquor licenses, City Record,
 # Federal Register). The Discover tab's weekly summary is written by a free GitHub Models model
-# through this workflow's own token (models: read); no other secret is needed. The result is a
-# static JSON file committed with the site.
+# through this workflow's own token (models: read). The result is a static JSON file committed
+# with the site. Optional: with the SUPABASE_SERVICE_ROLE_KEY secret, the run's headlines are also
+# stored in Supabase for signed-in download (docs/trend_news_store.md).
 on:
   workflow_dispatch:
   schedule:
@@ -16,6 +17,7 @@ on:
       - ".github/workflows/market-trend-board.yml"
       - "src/market_trend_board.py"
       - "src/market_discovery.py"
+      - "src/trend_news_store.py"
       - "config/market_trend_topics.json"
 
 concurrency:
@@ -61,6 +63,14 @@ jobs:
           fi
           git commit -m "Refresh market trend board ($(date -u +%F))"
           git push origin "HEAD:${GITHUB_REF_NAME}"
+      - name: Store this run's headlines in Supabase (signed-in download)
+        # Skipped with a note until the SUPABASE_SERVICE_ROLE_KEY secret is added; never
+        # blocks the board. See docs/trend_news_store.md.
+        continue-on-error: true
+        env:
+          SUPABASE_URL: ${{ vars.SUPABASE_URL || 'https://imxisobtuataudxfpuyf.supabase.co' }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+        run: python -m src.trend_news_store
       - name: Keep the raw source bundle
         uses: actions/upload-artifact@v6
         with:

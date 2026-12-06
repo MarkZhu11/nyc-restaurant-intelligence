@@ -119,7 +119,7 @@ old view aggregated all current-snapshot violations before applying the selected
 After migration `20261116024759_optimize_comparison_history_scope.sql`:
 
 - the selected two-restaurant SQL plan uses `restaurants_pkey`,
-  `inspections_restaurant_history_idx`, and `violations_inspection_cover_idx`;
+  `inspections_restaurant_history_idx`, and the covering `violations_candidate_key` (which replaced `violations_inspection_cover_idx` on 2026-12-06);
 - the alternative plan executes in milliseconds instead of scanning the full history population;
 - five live API requests measured 1.70 seconds on the first request and 0.14–0.50 seconds on the
   following requests.

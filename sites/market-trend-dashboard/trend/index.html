@@ -66,6 +66,29 @@
           </div>
         </div>
         <div id="discover-grid" class="discover-grid"></div>
+        <section id="news-download" class="news-download panel" aria-labelledby="news-download-heading">
+          <h2 id="news-download-heading">Download the news behind these trends</h2>
+          <p class="muted">Every NYC food headline we tracked: title, outlet, link, date and the topics it counted for. Article text is not included.</p>
+          <p id="news-download-gate" class="news-download-gate">Checking sign-in…</p>
+          <form id="news-download-form" class="news-download-form" hidden>
+            <label>Period
+              <select name="days" id="news-days"></select>
+            </label>
+            <label>Topic
+              <select name="topic" id="news-topic">
+                <option value="">All topics</option>
+              </select>
+            </label>
+            <label>Format
+              <select name="format">
+                <option value="csv">CSV (Excel)</option>
+                <option value="json">JSON</option>
+              </select>
+            </label>
+            <button type="submit" class="news-download-button">Download news</button>
+          </form>
+          <p id="news-download-status" class="footnote" role="status" aria-live="polite"></p>
+        </section>
       </section>
 
       <section id="view-watchlist" class="view" role="tabpanel" aria-labelledby="tab-watchlist" hidden>

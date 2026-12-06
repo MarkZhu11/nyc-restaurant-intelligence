@@ -117,6 +117,18 @@ main { padding: 8px 0 48px; }
 html[lang^="zh"] .lang-en, html:not([lang^="zh"]) .lang-zh { display: none; }
 .ai-summary + .topic-toolbar { margin-top: 18px; }
 .discover-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 14px; }
+.news-download { margin-top: 22px; }
+.news-download [hidden] { display: none; }
+.news-download h2 { font-size: 17px; }
+.news-download > .muted { max-width: 72ch; margin: 6px 0 0; font-size: 14px; }
+.news-download-gate { margin: 12px 0 0; font-size: 14px; }
+.news-download-form { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 12px; margin-top: 14px; }
+.news-download-form label { display: grid; gap: 4px; color: var(--muted); font-size: 12.5px; font-weight: 600; }
+.news-download-form select { min-width: 150px; max-width: 260px; padding: 6px 8px; border: 1px solid var(--line-strong); border-radius: var(--radius); color: var(--ink); background: var(--surface); font: 500 13.5px var(--sans); }
+.news-download-button { padding: 8px 16px; border: 0; border-radius: var(--radius); color: #fff; background: var(--accent); font: 600 13.5px var(--sans); cursor: pointer; }
+.news-download-button:hover { background: var(--accent-ink); }
+.news-download-button:disabled { opacity: 0.6; cursor: progress; }
+.news-download-form select:focus-visible, .news-download-button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .discover-card { display: grid; align-content: start; gap: 8px; min-width: 0; padding: 16px; border: 1px solid var(--line); border-radius: var(--radius-lg); background: var(--surface); box-shadow: var(--shadow); }
 .discover-card header { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
 .discover-card h3 { margin-right: auto; font-size: 17px; text-transform: capitalize; }
@@ -240,10 +252,12 @@ footer a { color: var(--muted); }
   .pulse-stat { grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; }
   .pulse-detail { grid-column: 1 / -1; }
   .discover-grid { grid-template-columns: minmax(0, 1fr); }
+  .news-download-form label, .news-download-form select { width: 100%; max-width: none; }
+  .news-download-button { width: 100%; }
   .view-bar { align-items: flex-end; }
 }
 
 @media print {
-  .appbar, .view-bar, .topic-toolbar { display: none; }
+  .appbar, .view-bar, .topic-toolbar, .news-download { display: none; }
   .view[hidden] { display: block; }
 }

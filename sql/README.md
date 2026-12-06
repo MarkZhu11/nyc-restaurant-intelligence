@@ -33,6 +33,8 @@
 - `061_outdoor_dining_candidates_mart.sql`：预计算的 outdoor candidate mart（修复 MN0502 超时）。
 - `062_neighborhood_opportunity.sql`：Neighborhood Opportunity v1 的发布表、RLS 与三个只读 API view（见 `docs/neighborhood_opportunity.md`）。
 - `063_risk_model_xgb.sql`：Inspection Risk Model（XGBoost）v1 的发布表、RLS 与仅 service_role 可读的 `api_restaurant_risk_model`（见 `docs/risk_model_xgb.md`）。
+- `064_merge_violation_key_indexes.sql`：把 violations 的 candidate key 与覆盖索引合并为一个带 INCLUDE 的唯一约束（省约 31 MB）。
+- `065_trend_news_store.sql`：Market Trends 新闻库 `trend_news_articles`（只有登录用户可读）与仅 service_role 可调用的 `ingest_trend_news()`（见 `docs/trend_news_store.md`）。
 
 `052` 之后的文件都只是 `\ir` 指向 `supabase/migrations/` 中的正式 migration；以后者为准。
 311 社区排序 migration（`20261124220000`）只存在于 `supabase/migrations/`。
