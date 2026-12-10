@@ -76,6 +76,7 @@ SETTINGS: tuple[Setting, ...] = (
     Setting("ASSISTANT_PER_IP_PER_MINUTE", "supabase-function-secret", "assistant rate limit (4)"),
     Setting("ASSISTANT_PER_IP_PER_DAY", "supabase-function-secret", "assistant rate limit (40)"),
     Setting("ASSISTANT_GLOBAL_PER_DAY", "supabase-function-secret", "assistant daily cap (400)"),
+    Setting("MEMBERS_ONLY", "supabase-function-secret", "false opens sign-in-only features to all"),
 )
 
 

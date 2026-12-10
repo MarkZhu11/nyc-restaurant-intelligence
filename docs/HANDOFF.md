@@ -92,7 +92,9 @@ permissions** at "Read and write" so the daily refresh can commit to `main`.
 analytics assistant also reads `LLM_API_KEY`, `LLM_BASE_URL`, `LLM_MODEL`, `LLM_FALLBACK_MODEL`,
 `LLM_REASONING_EFFORT` and `LLM_MAX_TOKENS`; without `LLM_API_KEY` it answers from its built-in
 catalog only. Its abuse limits are `ASSISTANT_PER_IP_PER_MINUTE` (default 4),
-`ASSISTANT_PER_IP_PER_DAY` (40) and `ASSISTANT_GLOBAL_PER_DAY` (400).
+`ASSISTANT_PER_IP_PER_DAY` (40) and `ASSISTANT_GLOBAL_PER_DAY` (400); for signed-in users they count
+per account. `MEMBERS_ONLY` (default on) makes the assistant and the XGBoost risk model answer only
+signed-in users; set it to `false` only for a copy of the site that has no Supabase Auth.
 
 ### Cloudflare
 

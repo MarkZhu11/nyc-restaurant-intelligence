@@ -27,6 +27,24 @@ const elements = {
 
 const state = { history: [], busy: false, turns: 0 };
 
+// The assistant is for signed-in users: the page shows a sign-in card instead of the form, and
+// the Edge Function answers only requests that carry a signed-in user's token.
+const authReady = import("../restaurant/lib/auth.mjs").catch(() => null);
+
+async function authHeaders() {
+  const gate = await authReady;
+  if (!gate || !gate.auth.configured) return {};
+  return (await gate.auth.authHeaders()) ?? null;
+}
+
+async function signInLink() {
+  const gate = await authReady;
+  const link = document.createElement("a");
+  link.textContent = "Sign in again";
+  link.href = gate ? gate.auth.signInUrl() : "../../login.html";
+  return link;
+}
+
 function setMessage(text, isError = false) {
   elements.message.textContent = text;
   elements.message.classList.toggle("is-error", isError);
@@ -162,7 +180,7 @@ function fillTurn({ turn, prefix }, question, payload) {
   actions.hidden = false;
 }
 
-function failTurn({ turn }, text) {
+function failTurn({ turn }, text, { signIn = null } = {}) {
   const answer = turn.querySelector(".aa-answer");
   answer.classList.remove("is-loading");
   answer.classList.add("is-error");
@@ -170,6 +188,11 @@ function failTurn({ turn }, text) {
   body.textContent = text;
   const next = document.createElement("p");
   next.className = "next-step";
+  if (signIn) {
+    next.append(signIn, document.createTextNode(". Your question stays in the box."));
+    body.after(next);
+    return;
+  }
   const risk = document.createElement("a");
   risk.href = "../restaurant/index.html?tool=risk";
   risk.textContent = "Inspection risk analyzer";
@@ -202,9 +225,15 @@ async function ask(question) {
   setMessage("Thinking. This usually takes 5–15 seconds.");
   const turn = addTurn(text);
   try {
+    const signedIn = await authHeaders();
+    if (signedIn === null) {
+      failTurn(turn, "Your session ended. Sign in again to ask the assistant.", { signIn: await signInLink() });
+      setMessage("");
+      return;
+    }
     const response = await fetch(endpoint, {
       method: "POST",
-      headers: { "Content-Type": "application/json" },
+      headers: { "Content-Type": "application/json", ...signedIn },
       body: JSON.stringify({
         question: text,
         history: state.history.slice(-4),
@@ -212,6 +241,11 @@ async function ask(question) {
       }),
     });
     const payload = await response.json().catch(() => ({}));
+    if (response.status === 401) {
+      failTurn(turn, payload.error || "Sign in to ask the assistant.", { signIn: await signInLink() });
+      setMessage("");
+      return;
+    }
     if (!response.ok) throw new Error(payload.error || `The assistant returned ${response.status}.`);
     fillTurn(turn, text, payload);
     state.history.push({ role: "user", content: text }, { role: "assistant", content: payload.answer ?? "" });

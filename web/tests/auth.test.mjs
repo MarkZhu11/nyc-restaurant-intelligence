@@ -7,9 +7,11 @@ import {
   createAuthClient,
   friendlyMessage,
   loginPagePath,
+  membersUnlocked,
   parseRedirectHash,
   safeNext,
   toSession,
+  whenUnlocked,
 } from "../lib/auth.mjs";
 
 const URL_ = "https://project.supabase.co";
@@ -204,4 +206,41 @@ test("toSession fills expires_at from expires_in", () => {
   const session = toSession({ access_token: "a", refresh_token: "r", expires_in: 60 }, NOW);
   assert.equal(session.expires_at, NOW / 1000 + 60);
   assert.equal(toSession({ user: {} }, NOW), null);
+});
+
+test("members-only features open when signed in, or when the site has no sign-in", async () => {
+  const off = createAuthClient({ url: URL_, key: "", storage: memoryStorage(), fetchImpl: fakeFetch({}) });
+  assert.equal(membersUnlocked(off), true);
+
+  const now = Date.now();
+  const fetchImpl = fakeFetch({
+    "POST /auth/v1/token?password": {
+      body: { access_token: "a1", refresh_token: "r1", expires_in: 3600, user: { email: "o@example.com" } },
+    },
+    "POST /auth/v1/logout": { status: 204 },
+  });
+  const client = createAuthClient({ url: URL_, key: KEY, storage: memoryStorage(), fetchImpl, now: () => now });
+  assert.equal(membersUnlocked(client), false);
+
+  const unlocked = [];
+  whenUnlocked(client, (session) => unlocked.push(session?.access_token));
+  assert.deepEqual(unlocked, []);
+  await client.signIn("o@example.com", "correct-horse");
+  assert.equal(membersUnlocked(client), true);
+  assert.deepEqual(unlocked, ["a1"]);
+  // Runs once only, even after signing out and in again.
+  await client.signOut();
+  await client.signIn("o@example.com", "correct-horse");
+  assert.deepEqual(unlocked, ["a1"]);
+
+  // Already unlocked: runs right away; a cancelled wait never runs.
+  const now2 = [];
+  whenUnlocked(client, () => now2.push("now"));
+  assert.deepEqual(now2, ["now"]);
+  await client.signOut();
+  const cancelled = [];
+  const cancel = whenUnlocked(client, () => cancelled.push("late"));
+  cancel();
+  await client.signIn("o@example.com", "correct-horse");
+  assert.deepEqual(cancelled, []);
 });

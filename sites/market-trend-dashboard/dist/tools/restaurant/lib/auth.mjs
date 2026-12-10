@@ -362,6 +362,33 @@ export function loginPagePath(pathname = "/") {
   return `${root || "/"}login.html`;
 }
 
+// Members-only features (neighborhood opportunity, the AI assistant, PDF export, the XGBoost
+// risk model) are open to signed-in users, and also when sign-in is not set up on the site at
+// all (no publishable key), so a copy of the site without Supabase Auth loses nothing.
+export function membersUnlocked(client) {
+  return !client.configured || client.isSignedIn();
+}
+
+// Run `callback` once, as soon as members-only features are unlocked (now, or after sign-in).
+// Returns a function that cancels the wait.
+export function whenUnlocked(client, callback) {
+  if (membersUnlocked(client)) {
+    callback(client.getSession());
+    return () => {};
+  }
+  let done = false;
+  const stop = client.onAuthChange((session) => {
+    if (done || !membersUnlocked(client)) return;
+    done = true;
+    stop();
+    callback(session);
+  });
+  return () => {
+    done = true;
+    stop();
+  };
+}
+
 export const auth = createAuthClient();
 
 if (typeof window !== "undefined") {

@@ -1,3 +1,5 @@
+import { membersOnly, SIGN_IN_REQUIRED, signedInUser } from "../_shared/signed-in-user.ts";
+
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
   "Access-Control-Allow-Headers": "authorization, apikey, content-type, x-client-info",
@@ -295,18 +297,11 @@ async function analyzeRisk(
     limit: "1",
   });
 
-  const modelParams = new URLSearchParams({
-    select: "camis,model_version,as_of_date,probability,percentile,prior_scored_inspections,drivers,base_rate,test_auc,v2_test_auc",
-    camis: `eq.${camis[0]}`,
-    limit: "1",
-  });
-
-  const [profiles, violationPatterns, versions, complaints, models] = await Promise.all([
+  const [profiles, violationPatterns, versions, complaints] = await Promise.all([
     fetchView("api_restaurant_risk_profile", profileParams, environment),
     fetchView("api_restaurant_violation_patterns", patternParams, environment),
     fetchView("api_data_version", versionParams, environment),
     fetchOptionalView("api_restaurant_311_summary", complaintParams, environment),
-    fetchOptionalView("api_restaurant_risk_model", modelParams, environment),
   ]);
 
   const profile = profiles[0];
@@ -322,10 +317,41 @@ async function analyzeRisk(
     // null when the 311 layer is not deployed; summary is null when the layer is loaded
     // but no complaint is matched to this restaurant.
     complaints311: complaints === null ? null : { available: true, summary: complaints[0] ?? null },
-    // Same optional contract: null when the model layer is not deployed; score is null when
-    // the model has no score for this restaurant (no earlier scored inspection).
-    riskModel: models === null ? null : { available: true, score: models[0] ?? null },
+    // The XGBoost model is members-only: the page asks action=risk_model with the user's token.
   });
+}
+
+// XGBoost second opinion for one restaurant, for signed-in users only (MEMBERS_ONLY=false opens
+// it to everyone). Same optional contract as before: riskModel is null when the model layer is
+// not deployed; score is null when the model has no score for this restaurant (no earlier
+// scored inspection). Never cached, because the answer depends on who asks.
+async function riskModel(
+  request: Request,
+  requestUrl: URL,
+  environment: { projectUrl: string; serviceRoleKey: string },
+): Promise<Response> {
+  const camis = parseCamis(requestUrl.searchParams.get("camis"));
+  if (camis.length !== 1 || !/^\d{8}$/.test(camis[0])) {
+    throw new ApiError(400, "The risk model requires one eight-digit CAMIS.");
+  }
+  if (membersOnly(Deno.env.get("MEMBERS_ONLY"))) {
+    const user = await signedInUser(request, {
+      projectUrl: environment.projectUrl,
+      apiKey: environment.serviceRoleKey,
+    });
+    if (!user) throw new ApiError(401, SIGN_IN_REQUIRED);
+  }
+  const modelParams = new URLSearchParams({
+    select: "camis,model_version,as_of_date,probability,percentile,prior_scored_inspections,drivers,base_rate,test_auc,v2_test_auc",
+    camis: `eq.${camis[0]}`,
+    limit: "1",
+  });
+  const models = await fetchOptionalView("api_restaurant_risk_model", modelParams, environment);
+  return jsonResponse(
+    { riskModel: models === null ? null : { available: true, score: models[0] ?? null } },
+    200,
+    false,
+  );
 }
 
 // The 311 layer is optional context: if its views are not deployed or fail, the risk
@@ -717,6 +743,9 @@ Deno.serve(async (request: Request): Promise<Response> => {
     }
     if (action === "risk") {
       return finish(await analyzeRisk(requestUrl, environment));
+    }
+    if (action === "risk_model") {
+      return finish(await riskModel(request, requestUrl, environment));
     }
     if (action === "profile") {
       return finish(await getRestaurantProfile(requestUrl, environment));

@@ -16,6 +16,7 @@ import {
 } from "./llm.ts";
 import { type Corpus, createDocIndex } from "./retrieval.ts";
 import corpus from "./corpus.json" with { type: "json" };
+import { membersOnly, SIGN_IN_REQUIRED, signedInUser } from "../_shared/signed-in-user.ts";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -142,6 +143,9 @@ function configuration() {
     projectUrl,
     serviceRoleKey,
     configured: Boolean((apiKey || keyOptional) && projectUrl && serviceRoleKey),
+    // Members-only by default. MEMBERS_ONLY=false opens it to everyone (for a copy of the site
+    // without Supabase Auth); the per-IP limits then apply.
+    requireSignIn: membersOnly(Deno.env.get("MEMBERS_ONLY")),
   };
 }
 
@@ -219,6 +223,7 @@ Deno.serve(async (request) => {
     if (request.method === "GET") {
       return jsonResponse({
         configured: config.configured,
+        signInRequired: config.requireSignIn,
         model: config.model,
         fallbackModel: config.fallbackModel ?? null,
         provider: new URL(config.baseUrl).hostname,
@@ -231,11 +236,17 @@ Deno.serve(async (request) => {
       throw new ApiError(503, "The assistant is not configured yet (missing model key).");
     }
 
+    const user = config.requireSignIn
+      ? await signedInUser(request, { projectUrl: config.projectUrl, apiKey: config.serviceRoleKey })
+      : null;
+    if (config.requireSignIn && !user) throw new ApiError(401, SIGN_IN_REQUIRED);
+
     const { question, history, lang } = parseBody(await request.json().catch(() => ({})));
     const key = cacheKey(question, lang, history);
     const cached = cachedAnswer(key);
     if (cached) return jsonResponse(cached);
-    checkRateLimit(clientIp(request));
+    // Limits count per account when signed in, so people behind one office IP do not share them.
+    checkRateLimit(user ? `user:${user.id}` : clientIp(request));
 
     const started = Date.now();
     const versionPromise = dataVersion(config.projectUrl, config.serviceRoleKey);

@@ -266,6 +266,27 @@ const riskModelResponse = {
   },
 };
 
+// Members-only features need a signed-in session. Tests swap in a test key and put a session
+// in localStorage, so no test calls the real Supabase Auth.
+const MEMBER_TOKEN = "e2e.member.token";
+
+async function signInAsMember(page) {
+  await page.route("**/lib/auth-config.mjs", (route) =>
+    route.fulfill({
+      contentType: "text/javascript",
+      body: 'export const SUPABASE_URL = "https://imxisobtuataudxfpuyf.supabase.co";\nexport const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_e2e";\n',
+    }),
+  );
+  await page.addInitScript((token) => {
+    localStorage.setItem("ri-auth-session", JSON.stringify({
+      access_token: token,
+      refresh_token: "e2e-refresh",
+      expires_at: Math.floor(Date.now() / 1000) + 3600,
+      user: { id: "u1", email: "owner@example.com" },
+    }));
+  }, MEMBER_TOKEN);
+}
+
 async function installApiMock(page, { failFirstComparison = false } = {}) {
   let comparisonCalls = 0;
   await page.route("**/functions/v1/restaurant-comparison**", async (route) => {
@@ -276,7 +297,15 @@ async function installApiMock(page, { failFirstComparison = false } = {}) {
     }
 
     if (url.searchParams.get("action") === "risk") {
-      await route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({ ...riskResponse, riskModel: riskModelResponse }) });
+      await route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify(riskResponse) });
+      return;
+    }
+
+    if (url.searchParams.get("action") === "risk_model") {
+      const signedIn = route.request().headers().authorization === `Bearer ${MEMBER_TOKEN}`;
+      await route.fulfill(signedIn
+        ? { status: 200, contentType: "application/json", body: JSON.stringify({ riskModel: riskModelResponse }) }
+        : { status: 401, contentType: "application/json", body: JSON.stringify({ error: "Sign in to use this feature. An account is free." }) });
       return;
     }
 
@@ -371,6 +400,7 @@ test("surfaces a comparison error and succeeds on retry", async ({ page }) => {
 });
 
 test("completes the explainable inspection risk workflow", async ({ page }) => {
+  await signInAsMember(page);
   await installApiMock(page);
   await page.goto("/");
   await page.getByRole("button", { name: "Inspection risk", exact: true }).click();
@@ -410,6 +440,7 @@ test("completes the explainable inspection risk workflow", async ({ page }) => {
   await expect(page.locator("#risk-model-raises")).toContainText("Pest violation on record");
   await expect(page.locator("#risk-model-lowers")).toContainText("3.2 years");
   await expect(page.locator("#risk-model-validation")).toContainText("AUC 0.70, against 0.68");
+  await expect(page.locator("#risk-model-lock")).toBeHidden();
 
   const widths = await page.evaluate(() => ({
     client: document.documentElement.clientWidth,
@@ -429,7 +460,39 @@ async function selectReportRestaurant(report, name) {
   await report.getByRole("option", { name }).click();
 }
 
+test("signed-out visitors get the rules score and a sign-in card instead of the second model", async ({ page }) => {
+  await installApiMock(page);
+  const asked = [];
+  page.on("request", (request) => {
+    const action = new URL(request.url()).searchParams.get("action");
+    if (action) asked.push(action);
+  });
+  await page.goto("/?tool=risk&camis=50043922");
+  await expect(page.locator("#risk-score-value")).toHaveText("48");
+  const lock = page.locator("#risk-model-lock");
+  await expect(lock).toBeVisible();
+  await expect(lock).toContainText("Sign in to compare with the XGBoost model");
+  await expect(lock.getByRole("link", { name: "Sign in or create an account" })).toHaveAttribute("href", /login\.html\?next=/);
+  await expect(page.locator("#risk-model-section")).toBeHidden();
+  expect(asked).not.toContain("risk_model");
+});
+
+test("printing a report is for signed-in users", async ({ page }) => {
+  await installApiMock(page);
+  await page.goto("/");
+  const report = await openReportGenerator(page);
+  await selectReportRestaurant(report, /JOE & JOHN'S PIZZERIA/i);
+  await report.getByRole("button", { name: "Generate customer report" }).click();
+  await expect(report.locator("#generated-report-title")).toHaveText("JOE & JOHN'S PIZZERIA");
+  await expect(report.getByRole("button", { name: "Print / Save as PDF" })).toBeHidden();
+  await expect(report.getByRole("link", { name: "Sign in to print or save as PDF" })).toHaveAttribute("href", /login\.html\?next=/);
+  await page.emulateMedia({ media: "print" });
+  await expect(page.locator("#report-document")).toBeHidden();
+  await expect(page.locator(".members-print-note")).toBeVisible();
+});
+
 test("generates a restaurant health and risk profile", async ({ page }) => {
+  await signInAsMember(page);
   await installApiMock(page);
   await page.goto("/");
   const report = await openReportGenerator(page);
@@ -451,6 +514,7 @@ test("generates a restaurant health and risk profile", async ({ page }) => {
 });
 
 test("customizes the client report and omits disabled sections", async ({ page }) => {
+  await signInAsMember(page);
   await installApiMock(page);
   await page.goto("/");
   const report = await openReportGenerator(page);

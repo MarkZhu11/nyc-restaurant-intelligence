@@ -12,6 +12,16 @@ async function stubDataService(page) {
   return actions;
 }
 
+// A signed-in session without calling Supabase Auth: a test key and a stored session.
+async function signInAsMember(page) {
+  await page.route("**/lib/auth-config.mjs", (route) =>
+    route.fulfill({ contentType: "text/javascript", body: 'export const SUPABASE_URL = "https://imxisobtuataudxfpuyf.supabase.co";\nexport const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_e2e";\n' }),
+  );
+  await page.addInitScript(() => localStorage.setItem("ri-auth-session", JSON.stringify({
+    access_token: "e2e.member.token", refresh_token: "r", expires_at: Math.floor(Date.now() / 1000) + 3600, user: { email: "owner@example.com" },
+  })));
+}
+
 test("home leads with three decisions and dates every data source", async ({ page }) => {
   await stubDataService(page);
   await page.goto(`${SITE}/index.html?lang=en`);
@@ -28,7 +38,8 @@ test("home leads with three decisions and dates every data source", async ({ pag
   await expect(stamp).toContainText("Inspections");
   await expect(stamp).toContainText("Oct 30, 2026");
   await expect(stamp).toContainText("News");
-  await expect(page.locator("#account")).toContainText("Every tool and every score is open without an account.");
+  await expect(page.locator("#account")).toContainText("open without an account");
+  await expect(page.locator("#account .signin-list li")).toHaveCount(5);
 });
 
 test("every page carries the data-as-of line and the language menu", async ({ page }) => {
@@ -59,6 +70,7 @@ test("Chinese reaches the pages that used to stay in English", async ({ page }) 
 
 test("phones get ranked lists as cards", async ({ page, isMobile }) => {
   test.skip(!isMobile, "card layout is for phones");
+  await signInAsMember(page); // Neighborhood opportunity is members-only.
   await page.goto(`${SITE}/tools/neighborhood/index.html?lang=en`);
   const firstRow = page.locator("#ranking-body tr").first();
   await expect(firstRow).toBeVisible();
@@ -89,6 +101,7 @@ test("every tool page shares the five-line navigation and marks where you are", 
 });
 
 test("borough badges appear next to borough names in the data", async ({ page }) => {
+  await signInAsMember(page); // Neighborhood opportunity is members-only.
   await page.goto(`${SITE}/tools/neighborhood/index.html?lang=en`);
   const first = page.locator("#ranking-body tr").first();
   await expect(first.locator(".borough-badge")).toHaveCount(1);

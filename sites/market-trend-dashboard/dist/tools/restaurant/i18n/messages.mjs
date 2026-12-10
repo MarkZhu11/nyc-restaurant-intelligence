@@ -2453,3 +2453,43 @@ export const PATTERNS = [
   { re: /^([\d,]+) views$/, zh: (n) => `${n} 次浏览` },
   ...DYNAMIC_PATTERNS,
 ];
+
+// ── Members-only features (Dec 2026): sign-in cards, home account note ──────────────
+Object.assign(MESSAGES, {
+  // Home "Do I need to sign in?"
+  "Not for the basics.": { zh: "基础功能不需要。" },
+  "Restaurant comparison, the inspection risk score, market trends, outdoor dining and What changed are open without an account.": { zh: "餐厅比较、检查风险分数、市场趋势、户外餐饮和“最近变化”不登录也能用。" },
+  "A free account (email and password) unlocks:": { zh: "注册一个免费账号（邮箱加密码）后还可以使用：" },
+  ": rank neighborhoods and find missing cuisines": { zh: "：给社区排名，找出缺少的菜系" },
+  ": ask the data questions in plain words (AI)": { zh: "：用日常语言向数据提问（AI）" },
+  "Customer reports: print or save as PDF": { zh: "客户报告：打印或保存为 PDF" },
+  "Inspection risk: a second risk model (XGBoost machine learning) next to the rules-based score": { zh: "检查风险：在规则分数旁边再看第二个风险模型（XGBoost 机器学习）" },
+  "Market trends: download the news headlines behind the trends (CSV or JSON, last 90 days)": { zh: "市场趋势：下载趋势背后的新闻标题（CSV 或 JSON，最近 90 天）" },
+  "You are signed in, so all of the above is open to you.": { zh: "你已登录，以上功能都可以使用。" },
+  // About + sign-in page
+  "Free sign-up for the extras; no tracking scripts": { zh: "额外功能需免费注册；没有跟踪脚本" },
+  "Accounts are optional: comparison, risk scores, market trends and outdoor dining work without one; a free account adds Neighborhood opportunity, the analytics assistant, PDF reports, the second risk model and the news download. If you create an account, Supabase Auth stores your email address and a hashed password, and your browser keeps a sign-in token in local storage; we do not use cookies for tracking or analytics scripts. Restaurant searches are sent to our data API so it can look up public records. The client name and analyst notes you type into the report generator stay in your browser and are not sent anywhere. Downloads and printed reports are created on your device. Map backgrounds are loaded from OpenStreetMap, a third-party map tile service, which receives the usual request details such as your IP address.": { zh: "账号是可选的：餐厅比较、风险分数、市场趋势和户外餐饮不登录也能用；免费账号还可以使用社区机会、分析助手、PDF 报告、第二个风险模型和新闻下载。如果你注册账号，Supabase Auth 会保存你的邮箱地址和经过哈希处理的密码，你的浏览器会在本地存储里保存登录令牌；我们不使用跟踪用的 cookie 或分析脚本。餐厅搜索会发送到我们的数据接口，用来查询公开记录。你在报告生成器里输入的客户名称和分析师备注只留在你的浏览器里，不会发送到任何地方。下载和打印的报告都在你的设备上生成。地图底图从第三方地图服务 OpenStreetMap 加载，它会收到通常的请求信息，比如你的 IP 地址。" },
+  "The main tools are free to use without an account. A free account adds Neighborhood opportunity, the analytics assistant, PDF reports, a second risk model and the news download.": { zh: "主要工具不登录也能免费使用。免费账号还可以使用社区机会、分析助手、PDF 报告、第二个风险模型和新闻下载。" },
+  // Sign-in cards
+  "Free account": { zh: "免费账号" },
+  "Sign in to use Neighborhood opportunity": { zh: "登录后使用社区机会" },
+  "The neighborhood ranking, the cuisine-gap finder and the map are for signed-in users. An account is free: an email and a password are all it takes.": { zh: "社区排名、菜系缺口查找和地图需要登录后使用。账号免费，只需要一个邮箱和密码。" },
+  "Rank 197 neighborhoods with your own weights": { zh: "按你自己的权重给 197 个社区排名" },
+  "Pick a cuisine and see where similar neighborhoods have more of it": { zh: "选一个菜系，看看哪些社区比相似社区少这类餐厅" },
+  "Download the ranking as CSV": { zh: "把排名下载为 CSV" },
+  "Comparison, inspection risk, market trends and outdoor dining stay open without an account.": { zh: "餐厅比较、检查风险、市场趋势和户外餐饮不登录也能用。" },
+  "Sign in to load": { zh: "登录后加载" },
+  "Sign in to ask the assistant": { zh: "登录后向助手提问" },
+  "The analytics assistant is for signed-in users. An account is free: an email and a password are all it takes. Signing in also keeps the free AI quota for people using the site.": { zh: "分析助手需要登录后使用。账号免费，只需要一个邮箱和密码。登录也能把免费的 AI 额度留给真正使用网站的人。" },
+  "The same data is open in the inspection risk analyzer and the other tools.": { zh: "同样的数据在检查风险分析和其他工具里不登录也能看。" },
+  "Your session ended. Sign in again to ask the assistant.": { zh: "登录已过期。请重新登录后再向助手提问。" },
+  "Sign in to ask the assistant.": { zh: "请登录后向助手提问。" },
+  "Sign in to use this feature. An account is free.": { zh: "请登录后使用此功能。账号免费。" },
+  "Sign in again": { zh: "重新登录" },
+  ". Your question stays in the box.": { zh: "。你的问题会保留在输入框里。" },
+  "Second risk model · free account": { zh: "第二个风险模型 · 免费账号" },
+  "Sign in to compare with the XGBoost model": { zh: "登录后对照 XGBoost 模型" },
+  "Signed-in users can check this restaurant with a second risk model: a machine-learning model trained on past inspections that estimates the chance of 3+ critical violations at the next inspection and shows what pushes the estimate up or down. The rules-based score above stays open to everyone.": { zh: "登录用户可以用第二个风险模型检查这家餐厅：这是一个用历史检查训练的机器学习模型，估计下次检查出现 3 条及以上严重违规的概率，并说明哪些因素推高或拉低这个估计。上面的规则分数对所有人开放。" },
+  "Sign in to print or save as PDF": { zh: "登录后打印或保存为 PDF" },
+  "Printing and saving as PDF are for signed-in users. Sign in at Restaurant Intelligence (free account), then print this report again.": { zh: "打印和保存为 PDF 需要登录。请在 Restaurant Intelligence 登录（免费账号），然后重新打印这份报告。" },
+});
