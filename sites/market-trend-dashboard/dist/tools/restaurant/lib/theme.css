@@ -3,9 +3,9 @@
    restyles: no layout of a tool depends on it. The design system page (/design.html)
    shows every piece below.
 
-   1. Tokens        paper, ink, one accent per subway line, hard shadows
+   1. Tokens        blue-gray paper, slate ink, one accent per subway line, hard shadows
    2. Type          bold sans headings, mono labels
-   3. App bar       black station-sign bar, subway-line navigation
+   3. App bar       slate station-sign bar, subway-line navigation
    4. Badges        borough bullets (M B Q X S) and line badges (R I T N A)
    5. Components    cards, buttons, inputs, data panels, notes
    6. Data          tables, charts and maps stay calm: thin rules, no shadows inside
@@ -14,21 +14,24 @@
 
 /* ── 1. Tokens ──────────────────────────────────────────────── */
 :root {
-  /* Paper and ink */
-  --paper: #f5f0e6;
-  --paper-2: #ede6d8;
-  --card: #fffdf8;
-  --edge: #121212;
-  --ink-strong: #121212;
+  /* Paper and ink: cool blue-gray paper, slate ink (no pure black) */
+  --paper: #eef1f5;
+  --paper-2: #e1e6ed;
+  --card: #fbfcfd;
+  --edge: #2a3645;
+  --ink-strong: #1f2935;
 
-  /* Accents: used for meaning (a line, a borough, a state), never as large fills */
-  --subway-blue: #1d4fb8;
-  --subway-blue-ink: #163d8f;
-  --taxi: #f6c90e;
-  --brick: #b23a2a;
-  --park: #3f7a4f;
-  --orange: #d9702a;
-  --steel: #6b6b6b;
+  /* Accents: blue-gray family; used for meaning (a line, a borough, a state), never as large fills */
+  --subway-blue: #2f5d8a;
+  --subway-blue-ink: #244a6f;
+  --mist: #c3d1e2;
+  --mist-strong: #a9bdd4;
+  --slate-teal: #4f8190;
+  --slate-violet: #6c6391;
+  --brick: #a5483c;
+  --park: #4d7a62;
+  --orange: #b9773f;
+  --steel: #7a8796;
 
   --shadow-hard: 4px 4px 0 var(--edge);
   --shadow-hard-sm: 2px 2px 0 var(--edge);
@@ -38,21 +41,21 @@
   /* Existing page tokens, remapped onto the palette */
   --bg: var(--paper);
   --surface: var(--card);
-  --surface-2: #faf6ee;
+  --surface-2: #f5f7fa;
   --surface-3: var(--paper-2);
-  --ink: #141414;
-  --ink-2: #33302b;
-  --muted: #5e5850;
-  --faint: #8c857a;
-  --line: #e2dacb;
-  --line-strong: #c4b9a6;
-  --appbar: #121212;
+  --ink: #1d2733;
+  --ink-2: #364352;
+  --muted: #5a6676;
+  --faint: #8794a3;
+  --line: #d6dde6;
+  --line-strong: #b3bfcc;
+  --appbar: #2f3e50;
   --accent: var(--subway-blue);
   --accent-ink: var(--subway-blue-ink);
-  --accent-soft: #e4ebf8;
-  --accent-bright: var(--taxi);
+  --accent-soft: #e1e9f3;
+  --accent-bright: var(--mist);
   --highlight: var(--orange);
-  --highlight-soft: #f8e6d6;
+  --highlight-soft: #f3e7dc;
   --radius: 6px;
   --radius-lg: 8px;
   --shadow: var(--shadow-hard-sm);
@@ -63,7 +66,7 @@ body {
 }
 
 ::selection {
-  background: var(--taxi);
+  background: var(--mist);
   color: var(--edge);
 }
 
@@ -93,7 +96,7 @@ h3 {
   text-transform: uppercase;
 }
 
-/* ── 3. App bar: black station-sign bar with subway-line navigation ── */
+/* ── 3. App bar: slate station-sign bar with subway-line navigation ── */
 .appbar {
   background: var(--appbar);
   border-top: 3px solid var(--appbar);
@@ -101,9 +104,9 @@ h3 {
 }
 
 .brand-mark {
-  border: 2px solid var(--taxi);
+  border: 2px solid var(--mist);
   border-radius: 4px;
-  background: var(--taxi);
+  background: var(--mist);
   color: var(--edge);
   font: 800 11px/1 var(--sans);
 }
@@ -149,7 +152,7 @@ h3 {
 
 .nav-line[data-line="explore"] { --line-color: var(--subway-blue); --line-text: #fff; }
 .nav-line[data-line="safety"] { --line-color: var(--brick); --line-text: #fff; }
-.nav-line[data-line="trends"] { --line-color: var(--taxi); --line-text: var(--edge); }
+.nav-line[data-line="trends"] { --line-color: var(--slate-teal); --line-text: #fff; }
 .nav-line[data-line="hoods"] { --line-color: var(--park); --line-text: #fff; }
 .nav-line[data-line="about"] { --line-color: #9a9a9a; --line-text: var(--edge); }
 
@@ -243,8 +246,8 @@ h3 {
 .borough-badge[data-borough="M"] { --borough-color: var(--subway-blue); }
 .borough-badge[data-borough="B"] { --borough-color: var(--brick); }
 .borough-badge[data-borough="Q"] { --borough-color: var(--park); }
-.borough-badge[data-borough="X"] { --borough-color: var(--taxi); --borough-text: var(--edge); }
-.borough-badge[data-borough="S"] { --borough-color: var(--orange); --borough-text: var(--edge); }
+.borough-badge[data-borough="X"] { --borough-color: var(--slate-violet); }
+.borough-badge[data-borough="S"] { --borough-color: var(--orange); }
 
 /* Line badges: square, so they never read as a borough. */
 .line-badge {
@@ -266,7 +269,7 @@ h3 {
 
 [data-line="explore"] { --line-color: var(--subway-blue); --line-text: #fff; }
 [data-line="safety"] { --line-color: var(--brick); --line-text: #fff; }
-[data-line="trends"] { --line-color: var(--taxi); --line-text: var(--edge); }
+[data-line="trends"] { --line-color: var(--slate-teal); --line-text: #fff; }
 [data-line="hoods"] { --line-color: var(--park); --line-text: #fff; }
 [data-line="about"] { --line-color: #9a9a9a; --line-text: var(--edge); }
 
@@ -278,7 +281,7 @@ h3 {
 }
 
 /* ── 5. Components ──────────────────────────────────────────── */
-/* Cards and panels: bold black edge, small radius, hard shadow. */
+/* Cards and panels: bold slate edge, small radius, hard shadow. */
 .start-card,
 .tool-card,
 .picker-panel,
@@ -318,7 +321,7 @@ h3 {
 }
 
 .ai-summary {
-  border-left: 8px solid var(--taxi);
+  border-left: 8px solid var(--mist);
 }
 
 /* Clickable cards lift a little; nothing else moves. */
@@ -338,7 +341,7 @@ h3 {
   box-shadow: var(--shadow-hard-lg);
 }
 
-/* Buttons: primary = subway blue on a black edge; secondary = paper on a black edge. */
+/* Buttons: primary = subway blue on a slate edge; secondary = paper on a slate edge. */
 .primary-button,
 .news-download-button,
 .auth-submit,
@@ -400,7 +403,7 @@ h3 {
   box-shadow: 3px 3px 0 var(--edge);
 }
 
-/* Segmented controls and chips: black edge, taxi yellow for the chosen one */
+/* Segmented controls and chips: slate edge, filled slate for the chosen one */
 .segmented,
 .seg-group {
   border: var(--border-bold);
@@ -452,7 +455,7 @@ h3 {
   border: var(--border-bold);
   border-left: 8px solid var(--subway-blue);
   border-radius: var(--radius);
-  background: #eef2fa;
+  background: #e9eff6;
   box-shadow: var(--shadow-hard-sm);
 }
 
@@ -475,18 +478,18 @@ h3 {
   border: var(--border-bold);
   border-left: 8px solid var(--brick);
   border-radius: var(--radius);
-  background: #faeae6;
+  background: #f6e9e7;
   box-shadow: var(--shadow-hard-sm);
 }
 
-/* Warnings and caveats: yellow edge, paper background, never the error red */
+/* Warnings and caveats: muted orange edge, paper background, never the error red */
 .stale-banner,
 .no-warning,
 .aa-warning {
   border: var(--border-bold);
-  border-left: 8px solid var(--taxi);
+  border-left: 8px solid var(--orange);
   border-radius: var(--radius);
-  background: #fdf6dc;
+  background: #f6eee6;
   color: var(--ink);
   box-shadow: var(--shadow-hard-sm);
 }
@@ -586,7 +589,7 @@ h3 {
   letter-spacing: -0.03em;
 }
 
-/* Slogan as a station sign: black panel, white bold type, thin white rule on top */
+/* Slogan as a station sign: slate panel, white bold type, thin white rule on top */
 .cover-sign {
   display: inline-block;
   margin: 18px 0 0;
@@ -663,12 +666,12 @@ h3 {
 
 .cover-button.primary {
   border-color: var(--edge);
-  background: var(--taxi);
-  color: var(--edge);
+  background: var(--subway-blue);
+  color: #fff;
 }
 
 .cover-button.primary:hover {
-  background: #ffd83a;
+  background: var(--subway-blue-ink);
 }
 
 .cover-button:not(.primary) {
@@ -708,7 +711,7 @@ h3 {
 }
 
 .start-tag {
-  background: var(--taxi);
+  background: var(--mist);
   color: var(--edge);
 }
 
