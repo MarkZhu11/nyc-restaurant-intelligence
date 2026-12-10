@@ -58,5 +58,5 @@ Space made for the news store:
 - Migration `20261206080000_merge_violation_key_indexes.sql`: one covering unique key instead of
   two indexes with the same columns (about 31 MB).
 
-Loading the next restaurant snapshot adds about 370 MB, so the loader must replace the current
-snapshot rather than add a second one; that is not automated yet.
+Loading the next restaurant snapshot would add about 400 MB next to the current one, so new
+snapshots replace the old one instead: see [replace_snapshot.md](replace_snapshot.md).
