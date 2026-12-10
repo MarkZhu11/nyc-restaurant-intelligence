@@ -524,4 +524,18 @@ async function main() {
   }
 }
 
-main();
+// Members-only: the ranking loads once the visitor is signed in (or when the site has no
+// sign-in at all). Signed-out visitors see the sign-in card from index.html instead.
+async function start() {
+  let gate;
+  try {
+    gate = await import("../restaurant/lib/auth.mjs");
+  } catch {
+    main(); // without the sign-in module there is nothing to sign in to
+    return;
+  }
+  if (!gate.membersUnlocked(gate.auth)) $("#data-source").textContent = "Sign in to load";
+  gate.whenUnlocked(gate.auth, () => main());
+}
+
+start();

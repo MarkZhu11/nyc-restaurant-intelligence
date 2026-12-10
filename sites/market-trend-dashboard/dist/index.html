@@ -112,7 +112,7 @@
           <li class="start-card">
             <img class="pixel-icon" src="./pixel/opportunity.svg" width="32" height="32" alt="">
             <span class="start-tag">Opportunity</span>
-            <h3><a href="./tools/neighborhood/index.html">Which neighborhood has room for a new restaurant?</a></h3>
+            <h3><a href="./tools/neighborhood/index.html">Which neighborhood has room for a new restaurant?</a><span class="signin-badge">Sign in</span></h3>
             <p>Rank 197 neighborhoods on residents, workers, subway riders and existing supply, and see which cuisines are missing.</p>
             <span class="start-go" aria-hidden="true">Find a neighborhood →</span>
             <a class="start-example" href="./tools/neighborhood/index.html?cuisine=Thai&amp;borough=Queens">Example: Thai food in Queens</a>
@@ -131,7 +131,7 @@
             <ol class="route-stops">
               <li class="route-stop"><a href="./tools/restaurant/index.html?tool=comparison">Restaurant comparison</a><p>Inspection scores, grades and repeat violations, side by side.</p></li>
               <li class="route-stop"><a href="./tools/restaurant/index.html?tool=report">Customer report generator</a><p>Turn a comparison into a client-ready report you can print or save as PDF.</p></li>
-              <li class="route-stop"><a href="./tools/assistant/index.html">Analytics assistant</a><p>Ask the data a question in plain words. Every answer cites its source.</p></li>
+              <li class="route-stop"><a href="./tools/assistant/index.html">Analytics assistant</a><span class="signin-badge">Sign in</span><p>Ask the data a question in plain words. Every answer cites its source.</p></li>
             </ol>
           </li>
           <li class="route-line" data-line="safety">
@@ -150,7 +150,7 @@
           <li class="route-line" data-line="hoods">
             <div class="route-head"><span class="line-badge" aria-hidden="true">N</span><h3>Neighborhood analysis</h3><p>Where there is room for one more restaurant.</p></div>
             <ol class="route-stops">
-              <li class="route-stop"><a href="./tools/neighborhood/index.html">Neighborhood opportunity</a><p>Rank 197 neighborhoods on residents, workers, subway riders and existing supply.</p></li>
+              <li class="route-stop"><a href="./tools/neighborhood/index.html">Neighborhood opportunity</a><span class="signin-badge">Sign in</span><p>Rank 197 neighborhoods on residents, workers, subway riders and existing supply.</p></li>
               <li class="route-stop"><a href="./tools/restaurant/index.html?tool=outdoor">Outdoor dining</a><p>Which restaurants have not applied for outdoor seating yet, with a checklist before you apply.</p></li>
             </ol>
           </li>
@@ -170,10 +170,17 @@
           <h2 id="account-title">Do I need to sign in?</h2>
         </div>
         <div class="signin-note">
-          <p><strong>No. Every tool and every score is open without an account.</strong></p>
-          <p>Signing in adds one thing today: downloading the full list of news headlines behind Market Trends (CSV or JSON, last 90 days).</p>
-          <p data-auth="signed-out">You are not signed in, so you see everything above; the download button asks you to sign in first. <a href="./login.html">Sign in</a></p>
-          <p data-auth="signed-in">You are signed in. The headline download is on the <a href="./tools/market-trends/index.html">Market trends</a> page.</p>
+          <p><strong>Not for the basics.</strong> Restaurant comparison, the inspection risk score, market trends, outdoor dining and What changed are open without an account.</p>
+          <p>A free account (email and password) unlocks:</p>
+          <ul class="signin-list">
+            <li><a href="./tools/neighborhood/index.html">Neighborhood opportunity</a>: rank neighborhoods and find missing cuisines</li>
+            <li><a href="./tools/assistant/index.html">Analytics assistant</a>: ask the data questions in plain words (AI)</li>
+            <li>Customer reports: print or save as PDF</li>
+            <li>Inspection risk: a second risk model (XGBoost machine learning) next to the rules-based score</li>
+            <li>Market trends: download the news headlines behind the trends (CSV or JSON, last 90 days)</li>
+          </ul>
+          <p data-auth="signed-out"><a href="./login.html">Sign in or create an account</a></p>
+          <p data-auth="signed-in">You are signed in, so all of the above is open to you.</p>
         </div>
       </section>
     </main>

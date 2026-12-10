@@ -3,6 +3,9 @@
 // language menu in .lang-slot) and keeps <html data-auth-state> up to date:
 //   signed-in | signed-out | disabled (no publishable key configured)
 // Mark content with data-auth="signed-in" or data-auth="signed-out" to show it only then.
+// Members-only features use data-members="content" (shown when signed in, or when sign-in is
+// switched off) and data-members="lock" (the "sign in to use this" card, shown when signed out).
+// Links marked data-sign-in-link get a sign-in URL that comes back to this page.
 // A "ri:auth" event fires on document with {detail: {session}} on every change.
 import { auth } from "./auth.mjs";
 
@@ -67,6 +70,9 @@ function update(session) {
   const state = auth.configured ? (session ? "signed-in" : "signed-out") : "disabled";
   document.documentElement.dataset.authState = state;
   if (auth.configured) for (const slot of containers) render(slot, session);
+  for (const link of document.querySelectorAll("a[data-sign-in-link]")) {
+    link.href = auth.signInUrl(`${location.pathname}${location.search}${link.dataset.signInLink || ""}`);
+  }
   document.dispatchEvent(new CustomEvent("ri:auth", { detail: { session, state } }));
 }
 

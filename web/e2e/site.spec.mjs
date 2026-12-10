@@ -28,7 +28,8 @@ test("home leads with three decisions and dates every data source", async ({ pag
   await expect(stamp).toContainText("Inspections");
   await expect(stamp).toContainText("Oct 30, 2026");
   await expect(stamp).toContainText("News");
-  await expect(page.locator("#account")).toContainText("Every tool and every score is open without an account.");
+  await expect(page.locator("#account")).toContainText("open without an account");
+  await expect(page.locator("#account .signin-list li")).toHaveCount(5);
 });
 
 test("every page carries the data-as-of line and the language menu", async ({ page }) => {
@@ -59,6 +60,13 @@ test("Chinese reaches the pages that used to stay in English", async ({ page }) 
 
 test("phones get ranked lists as cards", async ({ page, isMobile }) => {
   test.skip(!isMobile, "card layout is for phones");
+  // Neighborhood opportunity is members-only.
+  await page.route("**/lib/auth-config.mjs", (route) =>
+    route.fulfill({ contentType: "text/javascript", body: 'export const SUPABASE_URL = "https://imxisobtuataudxfpuyf.supabase.co";\nexport const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_e2e";\n' }),
+  );
+  await page.addInitScript(() => localStorage.setItem("ri-auth-session", JSON.stringify({
+    access_token: "e2e.member.token", refresh_token: "r", expires_at: Math.floor(Date.now() / 1000) + 3600, user: { email: "owner@example.com" },
+  })));
   await page.goto(`${SITE}/tools/neighborhood/index.html?lang=en`);
   const firstRow = page.locator("#ranking-body tr").first();
   await expect(firstRow).toBeVisible();

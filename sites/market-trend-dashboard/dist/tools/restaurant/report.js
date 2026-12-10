@@ -1,4 +1,5 @@
 import { formatSnapshotDate } from "./lib/freshness.mjs";
+import { auth, membersUnlocked } from "./lib/auth.mjs";
 import {
   formatDate,
   formatDays,
@@ -752,6 +753,12 @@ export function initReportGenerator({ functionUrl, requestJson, createElement })
   });
   elements.printButton.addEventListener("click", () => {
     if (!state.lastBody) return;
+    // Print / Save as PDF is members-only; the button is hidden while signed out, and this
+    // catches a sign-out in another tab.
+    if (!membersUnlocked(auth)) {
+      window.location.assign(auth.signInUrl());
+      return;
+    }
     state.previousTitle = document.title;
     const restaurants = state.type === "competitor"
       ? state.lastBody.restaurants ?? []

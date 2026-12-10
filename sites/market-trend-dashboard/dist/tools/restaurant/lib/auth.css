@@ -29,3 +29,46 @@ html[data-auth-state="signed-in"] [data-auth="signed-out"] { display: none !impo
   .appbar .brand { min-width: 0; overflow: hidden; }
   .appbar .brand-name { overflow: hidden; text-overflow: ellipsis; }
 }
+
+/* Members-only features. Both halves stay hidden until auth-boot sets data-auth-state, so a
+   signed-out visitor never sees the feature flash, and a member never sees the lock flash. */
+html:not([data-auth-state="signed-in"]):not([data-auth-state="disabled"]) [data-members="content"],
+html:not([data-auth-state="signed-out"]) [data-members="lock"] { display: none !important; }
+.members-lock {
+  max-width: 720px; margin: 24px auto; padding: 22px 24px;
+  border: 1px solid #d9def0; border-left: 4px solid #4253c9; border-radius: 8px;
+  background: #f6f7fd; color: #344055; font-size: 14.5px; line-height: 1.55;
+}
+.members-lock.is-inline { max-width: none; margin: 16px 0 0; padding: 14px 16px; font-size: 13.5px; }
+.members-lock-kicker {
+  margin: 0 0 4px; color: #4253c9; font-size: 12px; font-weight: 700;
+  letter-spacing: 0.06em; text-transform: uppercase;
+}
+.members-lock h2, .members-lock h3 { margin: 0 0 6px; color: #141b2d; font-size: 18px; line-height: 1.3; }
+.members-lock.is-inline h3 { font-size: 15px; }
+.members-lock p { margin: 0 0 8px; }
+.members-lock ul { margin: 0 0 10px; padding-left: 20px; }
+.members-lock-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; margin-top: 12px; }
+.members-lock-button {
+  display: inline-block; padding: 8px 16px; border-radius: 6px; background: #4253c9;
+  color: #fff; font-weight: 650; text-decoration: none;
+}
+.members-lock-button:hover, .members-lock-button:focus-visible { background: #3442a8; color: #fff; }
+.members-lock-note { color: #5b6679; font-size: 13px; }
+.signin-badge {
+  display: inline-block; margin-left: 6px; padding: 1px 7px; border: 1px solid #c9d0f5;
+  border-radius: 999px; background: #e8ebfb; color: #3442a8; font-size: 11.5px; font-weight: 650;
+  letter-spacing: 0.01em; vertical-align: middle; white-space: nowrap;
+}
+html[data-auth-state="signed-in"] .signin-badge, html[data-auth-state="disabled"] .signin-badge { display: none; }
+@media print { [data-members="lock"] { display: none !important; } }
+@media (max-width: 720px) { .members-lock { margin: 16px; padding: 16px; } }
+/* Report printing is members-only too: a signed-out visitor who prints the page gets a note
+   instead of the report. */
+.members-print-note { display: none; }
+@media print {
+  html[data-auth-state="signed-out"] #report-document { display: none !important; }
+  html[data-auth-state="signed-out"] .members-print-note { display: block !important; margin: 1in 0; font-size: 14pt; }
+}
+.signin-list { margin: 4px 0 10px; padding-left: 20px; }
+.signin-list li + li { margin-top: 3px; }

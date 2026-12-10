@@ -26,6 +26,7 @@ import {
 import { enhanceTerms } from "./lib/glossary.mjs";
 import { FRESHNESS_HINT, freshnessSummary } from "./lib/freshness.mjs";
 import { rememberInspectionVersion } from "./lib/data-stamp.mjs";
+import { auth, membersUnlocked } from "./lib/auth.mjs";
 import {
   driverWidth,
   formatModelValue,
@@ -123,6 +124,7 @@ const elements = {
   comparisonCharts: document.querySelector("#comparison-charts"),
   riskMap: document.querySelector("#risk-map"),
   riskModelSection: document.querySelector("#risk-model-section"),
+  riskModelLock: document.querySelector("#risk-model-lock"),
   riskModelProbability: document.querySelector("#risk-model-probability"),
   riskModelHeadline: document.querySelector("#risk-model-headline"),
   riskModelEvidence: document.querySelector("#risk-model-evidence"),
@@ -1139,6 +1141,37 @@ function renderRiskPatterns(patterns) {
   elements.riskPatterns.append(list);
 }
 
+// The XGBoost model is the members-only second risk model. Signed-out visitors get the sign-in
+// card; signed-in users (or everyone, when the site has no sign-in) get the model, asked
+// separately with the user's token so the public risk answer stays cacheable.
+async function loadRiskModel(camis, legacyModel) {
+  const lock = elements.riskModelLock;
+  if (!membersUnlocked(auth)) {
+    if (lock) lock.hidden = false;
+    return;
+  }
+  if (lock) lock.hidden = true;
+  const headers = auth.configured ? await auth.authHeaders() : {};
+  if (!headers) {
+    // The session ended while the page was open.
+    if (lock) lock.hidden = false;
+    return;
+  }
+  let model = null;
+  try {
+    const url = new URL(functionUrl);
+    url.searchParams.set("action", "risk_model");
+    url.searchParams.set("camis", camis);
+    const body = await requestJson(url, { headers: { Accept: "application/json", ...headers } });
+    model = body?.riskModel ?? null;
+  } catch (error) {
+    // A data service from before the split still sends the model with the risk answer.
+    model = /unknown action/i.test(error?.message ?? "") ? legacyModel : null;
+  }
+  if (String(riskState.lastAnalyzedId) !== String(camis)) return;
+  renderRiskModel(model);
+}
+
 // The model layer is optional: hidden when it is not deployed, explained when the model has
 // no score for this restaurant.
 function renderRiskModel(model) {
@@ -1250,7 +1283,8 @@ function renderRiskProfile(body) {
   renderRiskContext(profile);
   renderRiskPatterns(body.violationPatterns ?? []);
   neighborhoodTriage?.renderComplaints(body.complaints311 ?? null);
-  renderRiskModel(body.riskModel ?? null);
+  renderRiskModel(null);
+  loadRiskModel(profile.camis ?? riskState.lastAnalyzedId, body.riskModel ?? null);
   elements.riskErrorPanel.hidden = true;
   elements.riskResults.hidden = false;
   elements.riskAnnouncement.textContent = `Risk profile loaded for ${profile.dba || profile.camis}: score ${hasScore ? score : "unavailable"}.`;

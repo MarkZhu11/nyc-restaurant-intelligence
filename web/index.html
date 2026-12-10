@@ -573,7 +573,16 @@
                 <div id="risk-components" class="risk-components"></div>
               </section>
 
-              <section id="risk-model-section" class="result-section risk-model-section" aria-labelledby="risk-model-title" hidden>
+              <section id="risk-model-lock" class="members-lock is-inline" data-members="lock" aria-labelledby="risk-model-lock-title" hidden>
+                <p class="members-lock-kicker">Second risk model · free account</p>
+                <h3 id="risk-model-lock-title">Sign in to compare with the XGBoost model</h3>
+                <p>Signed-in users can check this restaurant with a second risk model: a machine-learning model trained on past inspections that estimates the chance of 3+ critical violations at the next inspection and shows what pushes the estimate up or down. The rules-based score above stays open to everyone.</p>
+                <div class="members-lock-actions">
+                  <a class="members-lock-button" href="../../login.html" data-sign-in-link="#risk-model-lock">Sign in or create an account</a>
+                </div>
+              </section>
+
+              <section id="risk-model-section" class="result-section risk-model-section" data-members="content" aria-labelledby="risk-model-title" hidden>
                 <div class="subsection-heading">
                   <h3 id="risk-model-title">Model second opinion</h3>
                   <p>An XGBoost model trained on past inspections, explained with SHAP values. It sits beside the triage score above and does not change it.</p>
@@ -796,8 +805,10 @@
               <div class="report-toolbar" data-no-print>
                 <p class="report-toolbar-label">Preview · Letter size</p>
                 <button id="report-change-inputs" class="secondary-button" type="button">Change report inputs</button>
-                <button id="report-print-button" class="primary-button" type="button">Print / Save as PDF</button>
+                <button id="report-print-button" class="primary-button" type="button" data-members="content">Print / Save as PDF</button>
+                <a id="report-print-lock" class="primary-button" href="../../login.html" data-members="lock" data-sign-in-link>Sign in to print or save as PDF</a>
               </div>
+              <p class="members-print-note">Printing and saving as PDF are for signed-in users. Sign in at Restaurant Intelligence (free account), then print this report again.</p>
 
               <article id="report-document" class="report-document">
                 <header class="report-document-header">
