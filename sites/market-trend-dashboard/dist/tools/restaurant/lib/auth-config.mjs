@@ -6,4 +6,4 @@
 // anon key. While the key is empty the sign-in button reads "Sign-in unavailable" and every
 // helper in auth.mjs reports "signed out".
 export const SUPABASE_URL = "https://imxisobtuataudxfpuyf.supabase.co";
-export const SUPABASE_PUBLISHABLE_KEY = "";
+export const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_Uun2dvzHKz2ncPO3PeubRg_Jn7J5Nh7";
