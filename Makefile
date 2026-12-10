@@ -5,7 +5,7 @@
 .PHONY: snapshot-changes
 .PHONY: assistant-corpus
 .PHONY: architecture-diagram final-summary
-.PHONY: complaints-311 risk-backtest-311 neighborhood-triage publish-complaints-311
+.PHONY: complaints-311 risk-backtest-311 neighborhood-triage publish-complaints-311 replace-snapshot
 .PHONY: public-context public-context-replay
 .PHONY: trend-dashboard trend-api check-supabase publish-supabase publish-enrichment publish-market-trends publish-weekly-market-trends publish-trend-discovery
 
@@ -169,6 +169,11 @@ neighborhood-triage:
 
 publish-complaints-311:
 	$(PYTHON) -m src.publish_complaints_311 --build $${COMPLAINTS:?set COMPLAINTS}
+
+# Swap the published restaurant snapshot (docs/replace_snapshot.md). Pass the arguments in ARGS:
+#   make replace-snapshot ARGS="--transform-dir data/staging/<new> --enrichment-dir <dir> --dry-run"
+replace-snapshot:
+	$(PYTHON) -m src.replace_snapshot $(ARGS)
 
 # Master architecture diagram (Draw.io, SVG, PNG) and the final mentor summary PDF.
 # PNG export needs cairosvg; the PDF needs the markdown package and Chrome or Chromium.
