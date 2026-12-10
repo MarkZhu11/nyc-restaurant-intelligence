@@ -12,6 +12,7 @@
     <link rel="stylesheet" href="./styles.css" />
     <link rel="stylesheet" href="../restaurant/viz.css" />
     <link rel="stylesheet" href="../restaurant/lib/site.css" />
+    <link rel="stylesheet" href="../restaurant/lib/theme.css" />
   </head>
   <body>
     <a class="skip-link" href="#ranking">Skip to the ranking</a>
@@ -20,15 +21,31 @@
         <span class="brand-mark" aria-hidden="true">RI</span>
         <span class="brand-name">Restaurant Intelligence <small>NYC</small></span>
       </a>
-      <nav class="tool-switch" aria-label="Platform navigation">
-        <a class="tool-tab" href="../restaurant/index.html?tool=comparison"><span class="tool-tab-index" aria-hidden="true">01</span> Restaurant comparison</a>
-        <a class="tool-tab" href="../restaurant/index.html?tool=risk"><span class="tool-tab-index" aria-hidden="true">02</span> Inspection risk analyzer</a>
-        <a class="tool-tab" href="../restaurant/index.html?tool=report"><span class="tool-tab-index" aria-hidden="true">03</span> Customer report generator</a>
-        <a class="tool-tab" href="../market-trends/index.html"><span class="tool-tab-index" aria-hidden="true">04</span> Market trends</a>
-        <a class="tool-tab" href="../restaurant/index.html?tool=outdoor"><span class="tool-tab-index" aria-hidden="true">05</span> Outdoor dining</a>
-        <a class="tool-tab is-active" href="./index.html" aria-current="page"><span class="tool-tab-index" aria-hidden="true">06</span> Neighborhood opportunity</a>
-        <a class="tool-tab" href="../changes/index.html"><span class="tool-tab-index" aria-hidden="true">07</span> What changed</a>
-        <a class="tool-tab" href="../assistant/index.html"><span class="tool-tab-index" aria-hidden="true">AI</span> Analytics assistant</a>
+      <nav class="tool-switch subway-nav" aria-label="Main navigation">
+        <span class="nav-line" data-line="explore" role="group" aria-label="Explore restaurants">
+          <span class="line-badge" aria-hidden="true" title="Explore restaurants">R</span>
+          <a class="tool-tab" href="../restaurant/index.html?tool=comparison"><span class="tool-tab-index" aria-hidden="true"></span> Compare restaurants</a>
+          <a class="tool-tab" href="../restaurant/index.html?tool=report"><span class="tool-tab-index" aria-hidden="true"></span> Client report</a>
+          <a class="tool-tab" href="../assistant/index.html"><span class="tool-tab-index" aria-hidden="true"></span> AI assistant</a>
+        </span>
+        <span class="nav-line" data-line="safety" role="group" aria-label="Food safety and inspections">
+          <span class="line-badge" aria-hidden="true" title="Food safety and inspections">I</span>
+          <a class="tool-tab" href="../restaurant/index.html?tool=risk"><span class="tool-tab-index" aria-hidden="true"></span> Inspection risk</a>
+          <a class="tool-tab" href="../changes/index.html"><span class="tool-tab-index" aria-hidden="true"></span> What changed</a>
+        </span>
+        <span class="nav-line" data-line="trends" role="group" aria-label="Market trends">
+          <span class="line-badge" aria-hidden="true" title="Market trends">T</span>
+          <a class="tool-tab" href="../market-trends/index.html"><span class="tool-tab-index" aria-hidden="true"></span> Market trends</a>
+        </span>
+        <span class="nav-line" data-line="hoods" role="group" aria-label="Neighborhood analysis">
+          <span class="line-badge" aria-hidden="true" title="Neighborhood analysis">N</span>
+          <a class="tool-tab is-active" href="./index.html" aria-current="page"><span class="tool-tab-index" aria-hidden="true"></span> Neighborhoods</a>
+          <a class="tool-tab" href="../restaurant/index.html?tool=outdoor"><span class="tool-tab-index" aria-hidden="true"></span> Outdoor dining</a>
+        </span>
+        <span class="nav-line" data-line="about" role="group" aria-label="About and method">
+          <span class="line-badge" aria-hidden="true" title="About and method">A</span>
+          <a class="tool-tab" href="../../about.html"><span class="tool-tab-index" aria-hidden="true"></span> About</a>
+        </span>
       </nav>
       <span class="lang-slot" data-lang-switch></span>
       <span class="appbar-link" id="data-source">Loading…</span>

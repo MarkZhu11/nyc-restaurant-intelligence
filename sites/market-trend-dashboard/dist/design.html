@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#121212">
+    <meta name="description" content="The NYC Restaurant Intelligence design system: colours, borough badges, subway-line navigation, components and pixel art rules.">
+    <title>Design system · Restaurant Intelligence</title>
+    <link rel="icon" href="./tools/restaurant/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="./portal.css">
+    <link rel="stylesheet" href="./tools/restaurant/lib/site.css">
+    <link rel="stylesheet" href="./tools/restaurant/lib/theme.css">
+  </head>
+  <body>
+    <a class="skip-link" href="#palette">Skip to the design system</a>
+
+    <header class="appbar">
+      <a class="brand" href="./" aria-label="Restaurant Intelligence home">
+        <span class="brand-mark" aria-hidden="true">RI</span>
+        <span class="brand-name">Restaurant Intelligence <small>NYC</small></span>
+      </a>
+      <nav class="tool-switch subway-nav" aria-label="Main navigation">
+        <span class="nav-line" data-line="explore" role="group" aria-label="Explore restaurants">
+          <span class="line-badge" aria-hidden="true" title="Explore restaurants">R</span>
+          <a class="tool-tab" href="./tools/restaurant/index.html?tool=comparison"><span class="tool-tab-index" aria-hidden="true"></span> Compare restaurants</a>
+          <a class="tool-tab" href="./tools/restaurant/index.html?tool=report"><span class="tool-tab-index" aria-hidden="true"></span> Client report</a>
+          <a class="tool-tab" href="./tools/assistant/index.html"><span class="tool-tab-index" aria-hidden="true"></span> AI assistant</a>
+        </span>
+        <span class="nav-line" data-line="safety" role="group" aria-label="Food safety and inspections">
+          <span class="line-badge" aria-hidden="true" title="Food safety and inspections">I</span>
+          <a class="tool-tab" href="./tools/restaurant/index.html?tool=risk"><span class="tool-tab-index" aria-hidden="true"></span> Inspection risk</a>
+          <a class="tool-tab" href="./tools/changes/index.html"><span class="tool-tab-index" aria-hidden="true"></span> What changed</a>
+        </span>
+        <span class="nav-line" data-line="trends" role="group" aria-label="Market trends">
+          <span class="line-badge" aria-hidden="true" title="Market trends">T</span>
+          <a class="tool-tab" href="./tools/market-trends/index.html"><span class="tool-tab-index" aria-hidden="true"></span> Market trends</a>
+        </span>
+        <span class="nav-line" data-line="hoods" role="group" aria-label="Neighborhood analysis">
+          <span class="line-badge" aria-hidden="true" title="Neighborhood analysis">N</span>
+          <a class="tool-tab" href="./tools/neighborhood/index.html"><span class="tool-tab-index" aria-hidden="true"></span> Neighborhoods</a>
+          <a class="tool-tab" href="./tools/restaurant/index.html?tool=outdoor"><span class="tool-tab-index" aria-hidden="true"></span> Outdoor dining</a>
+        </span>
+        <span class="nav-line" data-line="about" role="group" aria-label="About and method">
+          <span class="line-badge" aria-hidden="true" title="About and method">A</span>
+          <a class="tool-tab" href="./about.html"><span class="tool-tab-index" aria-hidden="true"></span> About</a>
+        </span>
+      </nav>
+      <span class="lang-slot" data-lang-switch></span>
+      <a class="appbar-link" href="./">All tools</a>
+    </header>
+
+    <main class="design">
+      <section class="intro" aria-labelledby="design-title">
+        <div class="intro-copy">
+          <p class="kicker">Design system</p>
+          <h1 id="design-title">How the site looks, and why.</h1>
+          <p class="about-note">
+            Bold edges and plain cards keep each answer easy to find. Subway signage helps you find your
+            way between tools. Pixel art is a small welcome on the home page only. The data always comes first.
+          </p>
+        </div>
+      </section>
+
+      <section id="palette" aria-labelledby="palette-title">
+        <div class="section-head">
+          <p class="kicker">1 · Colour</p>
+          <h2 id="palette-title">Paper, ink and four city colours</h2>
+        </div>
+        <ul class="ds-swatches">
+          <li><span class="ds-swatch" data-swatch="paper"></span><strong>Paper</strong><code>#f5f0e6</code><span>Page background</span></li>
+          <li><span class="ds-swatch" data-swatch="card"></span><strong>Card</strong><code>#fffdf8</code><span>Cards, tables, panels</span></li>
+          <li><span class="ds-swatch" data-swatch="ink"></span><strong>Ink</strong><code>#121212</code><span>Text, edges, shadows, the top bar</span></li>
+          <li><span class="ds-swatch" data-swatch="blue"></span><strong>Subway blue</strong><code>#1d4fb8</code><span>Links and the main button</span></li>
+          <li><span class="ds-swatch" data-swatch="taxi"></span><strong>Taxi yellow</strong><code>#f6c90e</code><span>The one next step on a screen</span></li>
+          <li><span class="ds-swatch" data-swatch="brick"></span><strong>Brick red</strong><code>#b23a2a</code><span>Errors and the inspections line</span></li>
+          <li><span class="ds-swatch" data-swatch="park"></span><strong>Park green</strong><code>#3f7a4f</code><span>The neighborhood line</span></li>
+          <li><span class="ds-swatch" data-swatch="orange"></span><strong>Orange</strong><code>#d9702a</code><span>Highlights, used sparingly</span></li>
+        </ul>
+        <p class="about-note">Accents mark meaning: a line, a borough or a state. They are never large fills, and charts keep their own series colours.</p>
+      </section>
+
+      <section id="boroughs" aria-labelledby="boroughs-title">
+        <div class="section-head">
+          <p class="kicker">2 · Borough badges</p>
+          <h2 id="boroughs-title">One round badge per borough</h2>
+        </div>
+        <ul class="ds-boroughs">
+          <li><span class="borough-badge is-lg" data-borough="M" aria-hidden="true">M</span> Manhattan</li>
+          <li><span class="borough-badge is-lg" data-borough="B" aria-hidden="true">B</span> Brooklyn</li>
+          <li><span class="borough-badge is-lg" data-borough="Q" aria-hidden="true">Q</span> Queens</li>
+          <li><span class="borough-badge is-lg" data-borough="X" aria-hidden="true">X</span> Bronx</li>
+          <li><span class="borough-badge is-lg" data-borough="S" aria-hidden="true">S</span> Staten Island</li>
+        </ul>
+        <ul class="ds-rules">
+          <li>Round with a bold letter, like a subway bullet, so it reads at a glance.</li>
+          <li>The colours are the site's own and avoid the train that uses the same letter, so Q reads as Queens, not the Q train.</li>
+          <li>X is the Bronx, from its short form Bx, because B is Brooklyn. Every badge also shows the full name on hover.</li>
+          <li>Next to a written borough name the badge is decoration; standing alone it carries the name for screen readers.</li>
+        </ul>
+      </section>
+
+      <section id="navigation" aria-labelledby="navigation-title">
+        <div class="section-head">
+          <p class="kicker">3 · Navigation</p>
+          <h2 id="navigation-title">Tools are stops on five lines</h2>
+        </div>
+        <ol class="ds-lines">
+          <li data-line="explore"><span class="line-badge" aria-hidden="true">R</span> Explore restaurants</li>
+          <li data-line="safety"><span class="line-badge" aria-hidden="true">I</span> Food safety and inspections</li>
+          <li data-line="trends"><span class="line-badge" aria-hidden="true">T</span> Market trends</li>
+          <li data-line="hoods"><span class="line-badge" aria-hidden="true">N</span> Neighborhood analysis</li>
+          <li data-line="about"><span class="line-badge" aria-hidden="true">A</span> About and method</li>
+        </ol>
+        <ul class="ds-rules">
+          <li>The top bar groups every tool under its line; the home page draws the same lines as a route map.</li>
+          <li>Line badges are square, so they never read as a borough.</li>
+          <li>A hollow ring is a stop; the filled ring is the page you are on.</li>
+          <li>Line colour shows only as a thin stripe under the stops.</li>
+        </ul>
+      </section>
+
+      <section id="components" aria-labelledby="components-title">
+        <div class="section-head">
+          <p class="kicker">4 · Components</p>
+          <h2 id="components-title">Cards, buttons and data panels</h2>
+        </div>
+        <div class="ds-components">
+          <div class="design-card ds-sample">
+            <span class="start-tag">Compare</span>
+            <h3>Card</h3>
+            <p>Black 2px edge, 6px corners and a hard shadow. A card you can open lifts a little on hover.</p>
+          </div>
+          <div class="design-card ds-sample">
+            <h3>Buttons</h3>
+            <p class="ds-buttons">
+              <span class="cover-button primary">Next step</span>
+              <span class="primary-button">Compare</span>
+              <span class="secondary-button">Reset</span>
+            </p>
+            <p>Yellow marks the one next step on a screen. Blue is the main action in a tool. A pressed button sinks into its shadow.</p>
+          </div>
+          <aside class="why-box ds-sample">
+            <p class="why-title">Why this score, in short</p>
+            <ul>
+              <li><span>Routine inspection scores</span> <span class="why-points">18 of 45 points</span></li>
+              <li><span>Latest scored inspection</span> <span class="why-points">10 of 25 points</span></li>
+            </ul>
+          </aside>
+          <div class="error-panel ds-sample">
+            <strong>We could not load this list.</strong>
+            <p class="next-step">Try again in a minute, or start from the home page.</p>
+          </div>
+          <div class="table-scroll ds-sample ds-table">
+            <table>
+              <thead><tr><th scope="col">Borough</th><th scope="col">New inspections</th></tr></thead>
+              <tbody>
+                <tr><th scope="row"><span class="borough-badge is-sm" data-borough="Q" aria-hidden="true">Q</span> Queens</th><td>412</td></tr>
+                <tr><th scope="row"><span class="borough-badge is-sm" data-borough="X" aria-hidden="true">X</span> Bronx</th><td>198</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <ul class="ds-rules">
+          <li>Containers get the bold edge and the shadow. Charts, maps and tables inside them keep thin rules and no shadow, so the numbers stay easy to read.</li>
+          <li>Notes have a thick left edge: blue explains a score, red is an error with a next step, yellow is a warning.</li>
+          <li>Headings are bold sans; labels and dates may use the mono face.</li>
+        </ul>
+      </section>
+
+      <section id="pixel-art" aria-labelledby="pixel-title">
+        <div class="section-head">
+          <p class="kicker">5 · Pixel art</p>
+          <h2 id="pixel-title">A small welcome, not a game</h2>
+        </div>
+        <div class="ds-pixel">
+          <img class="cover-art ds-cover" src="./cover.svg" width="480" height="200" alt="The pixel-art street on the home page cover">
+          <p class="ds-icons">
+            <img class="pixel-icon" src="./pixel/compare.svg" width="48" height="48" alt="Compare icon">
+            <img class="pixel-icon" src="./pixel/risk.svg" width="48" height="48" alt="Risk icon">
+            <img class="pixel-icon" src="./pixel/opportunity.svg" width="48" height="48" alt="Opportunity icon">
+          </p>
+        </div>
+        <ul class="ds-rules">
+          <li>Home page only: the cover street and the three start icons.</li>
+          <li>Draw on a 16-pixel grid, scale by whole numbers and keep the edges sharp.</li>
+          <li>Use the site colours, outlined in ink.</li>
+          <li>Never in charts, maps, tables or next to a score.</li>
+          <li>Give every picture a text description, or an empty one when it is only decoration.</li>
+        </ul>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p>NYC Restaurant Intelligence · Free public data</p>
+      <p><a href="./">All tools</a> · <a href="./about.html">About, method and disclaimer</a></p>
+    </footer>
+    <script type="module" src="./tools/restaurant/lib/i18n-boot.mjs"></script>
+    <script type="module" src="./tools/restaurant/lib/auth-boot.mjs"></script>
+  </body>
+</html>

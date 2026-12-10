@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#111a2e">
+    <meta name="theme-color" content="#121212">
     <meta
       name="description"
       content="Free tools for opening and running a restaurant in New York City, built on public data."
@@ -12,6 +12,7 @@
     <link rel="icon" href="./tools/restaurant/favicon.svg" type="image/svg+xml">
     <link rel="stylesheet" href="./portal.css">
     <link rel="stylesheet" href="./tools/restaurant/lib/site.css">
+    <link rel="stylesheet" href="./tools/restaurant/lib/theme.css">
   </head>
   <body>
     <a class="skip-link" href="#start">Skip to the tools</a>
@@ -21,15 +22,31 @@
         <span class="brand-mark" aria-hidden="true">RI</span>
         <span class="brand-name">Restaurant Intelligence <small>NYC</small></span>
       </a>
-      <nav class="tool-switch" aria-label="Main navigation">
-        <a class="tool-tab" href="./tools/restaurant/index.html?tool=comparison"><span class="tool-tab-index" aria-hidden="true">01</span> Restaurant comparison</a>
-        <a class="tool-tab" href="./tools/restaurant/index.html?tool=risk"><span class="tool-tab-index" aria-hidden="true">02</span> Inspection risk analyzer</a>
-        <a class="tool-tab" href="./tools/restaurant/index.html?tool=report"><span class="tool-tab-index" aria-hidden="true">03</span> Customer report generator</a>
-        <a class="tool-tab" href="./tools/market-trends/index.html"><span class="tool-tab-index" aria-hidden="true">04</span> Market trends</a>
-        <a class="tool-tab" href="./tools/restaurant/index.html?tool=outdoor"><span class="tool-tab-index" aria-hidden="true">05</span> Outdoor dining</a>
-        <a class="tool-tab" href="./tools/neighborhood/index.html"><span class="tool-tab-index" aria-hidden="true">06</span> Neighborhood opportunity</a>
-        <a class="tool-tab" href="./tools/changes/index.html"><span class="tool-tab-index" aria-hidden="true">07</span> What changed</a>
-        <a class="tool-tab" href="./tools/assistant/index.html"><span class="tool-tab-index" aria-hidden="true">AI</span> Analytics assistant</a>
+      <nav class="tool-switch subway-nav" aria-label="Main navigation">
+        <span class="nav-line" data-line="explore" role="group" aria-label="Explore restaurants">
+          <span class="line-badge" aria-hidden="true" title="Explore restaurants">R</span>
+          <a class="tool-tab" href="./tools/restaurant/index.html?tool=comparison"><span class="tool-tab-index" aria-hidden="true"></span> Compare restaurants</a>
+          <a class="tool-tab" href="./tools/restaurant/index.html?tool=report"><span class="tool-tab-index" aria-hidden="true"></span> Client report</a>
+          <a class="tool-tab" href="./tools/assistant/index.html"><span class="tool-tab-index" aria-hidden="true"></span> AI assistant</a>
+        </span>
+        <span class="nav-line" data-line="safety" role="group" aria-label="Food safety and inspections">
+          <span class="line-badge" aria-hidden="true" title="Food safety and inspections">I</span>
+          <a class="tool-tab" href="./tools/restaurant/index.html?tool=risk"><span class="tool-tab-index" aria-hidden="true"></span> Inspection risk</a>
+          <a class="tool-tab" href="./tools/changes/index.html"><span class="tool-tab-index" aria-hidden="true"></span> What changed</a>
+        </span>
+        <span class="nav-line" data-line="trends" role="group" aria-label="Market trends">
+          <span class="line-badge" aria-hidden="true" title="Market trends">T</span>
+          <a class="tool-tab" href="./tools/market-trends/index.html"><span class="tool-tab-index" aria-hidden="true"></span> Market trends</a>
+        </span>
+        <span class="nav-line" data-line="hoods" role="group" aria-label="Neighborhood analysis">
+          <span class="line-badge" aria-hidden="true" title="Neighborhood analysis">N</span>
+          <a class="tool-tab" href="./tools/neighborhood/index.html"><span class="tool-tab-index" aria-hidden="true"></span> Neighborhoods</a>
+          <a class="tool-tab" href="./tools/restaurant/index.html?tool=outdoor"><span class="tool-tab-index" aria-hidden="true"></span> Outdoor dining</a>
+        </span>
+        <span class="nav-line" data-line="about" role="group" aria-label="About and method">
+          <span class="line-badge" aria-hidden="true" title="About and method">A</span>
+          <a class="tool-tab" href="./about.html"><span class="tool-tab-index" aria-hidden="true"></span> About</a>
+        </span>
       </nav>
       <span class="lang-slot" data-lang-switch></span>
       <a class="appbar-link" href="./about.html">About · Method · Disclaimer</a>
@@ -38,25 +55,35 @@
     <p class="data-stamp" data-data-stamp="inspections news" hidden></p>
 
     <section class="cover" aria-labelledby="cover-heading">
-      <img
-        class="cover-art"
-        src="./cover.svg"
-        width="1920"
-        height="800"
-        alt="Pixel-art New York street at dusk: a brick restaurant with a striped awning, a yellow cab and a hot-dog cart"
-      >
       <div class="cover-copy">
-        <p class="cover-kicker">NYC Restaurant Intelligence</p>
-        <h1 id="cover-heading">Helps new NYC restaurant owners decide where to open, how they compare and what to fix before an inspection.</h1>
-        <p class="cover-lede">
-          Free, built on public NYC records. Every score shows why it is what it is, where the data
-          came from and how old it is.
+        <p class="cover-kicker">Public NYC data · free · updated daily</p>
+        <h1 id="cover-heading">NYC Restaurant Intelligence</h1>
+        <p class="cover-sign"><span>Explore the five boroughs.</span></p>
+        <ul class="borough-line" aria-label="Open the neighborhood ranking for one borough">
+          <li><a class="borough-stop" href="./tools/neighborhood/index.html?borough=Manhattan"><span class="borough-badge is-lg" data-borough="M" aria-hidden="true">M</span><span class="borough-stop-name">Manhattan</span></a></li>
+          <li><a class="borough-stop" href="./tools/neighborhood/index.html?borough=Brooklyn"><span class="borough-badge is-lg" data-borough="B" aria-hidden="true">B</span><span class="borough-stop-name">Brooklyn</span></a></li>
+          <li><a class="borough-stop" href="./tools/neighborhood/index.html?borough=Queens"><span class="borough-badge is-lg" data-borough="Q" aria-hidden="true">Q</span><span class="borough-stop-name">Queens</span></a></li>
+          <li><a class="borough-stop" href="./tools/neighborhood/index.html?borough=Bronx"><span class="borough-badge is-lg" data-borough="X" aria-hidden="true">X</span><span class="borough-stop-name">Bronx</span></a></li>
+          <li><a class="borough-stop" href="./tools/neighborhood/index.html?borough=Staten%20Island"><span class="borough-badge is-lg" data-borough="S" aria-hidden="true">S</span><span class="borough-stop-name">Staten Island</span></a></li>
+        </ul>
+        <p id="cover-purpose" class="cover-lede">
+          Helps new NYC restaurant owners decide where to open, how they compare and what to fix
+          before an inspection. Every score shows why, where the data came from and how old it is.
         </p>
         <div class="cover-actions">
           <a class="cover-button primary" href="#start">Start with a question</a>
           <a class="cover-button" href="./about.html">How it works</a>
         </div>
       </div>
+      <figure class="cover-frame">
+        <img
+          class="cover-art"
+          src="./cover.svg"
+          width="1920"
+          height="800"
+          alt="Pixel-art New York street at dusk: a brick restaurant with a striped awning, a yellow cab and a hot-dog cart"
+        >
+      </figure>
     </section>
 
     <main>
@@ -67,6 +94,7 @@
         </div>
         <ul class="start-grid">
           <li class="start-card">
+            <img class="pixel-icon" src="./pixel/compare.svg" width="32" height="32" alt="">
             <span class="start-tag">Compare</span>
             <h3><a href="./tools/restaurant/index.html?tool=comparison">How do I stack up against nearby restaurants?</a></h3>
             <p>Put 2 to 4 restaurants side by side: inspection scores, grades and the violations that keep coming back.</p>
@@ -74,6 +102,7 @@
             <a class="start-example" href="./tools/restaurant/index.html?tool=comparison&amp;camis=40732665,50009513">Example: Katz's vs Russ &amp; Daughters Cafe</a>
           </li>
           <li class="start-card">
+            <img class="pixel-icon" src="./pixel/risk.svg" width="32" height="32" alt="">
             <span class="start-tag">Risk</span>
             <h3><a href="./tools/restaurant/index.html?tool=risk">What should I fix before the next inspection?</a></h3>
             <p>A 0–100 triage score for one restaurant, with the points each part adds, or a ranked list for a neighborhood.</p>
@@ -81,6 +110,7 @@
             <a class="start-example" href="./tools/restaurant/index.html?tool=risk&amp;camis=50088759">Example: Bleecker Street Pizza</a>
           </li>
           <li class="start-card">
+            <img class="pixel-icon" src="./pixel/opportunity.svg" width="32" height="32" alt="">
             <span class="start-tag">Opportunity</span>
             <h3><a href="./tools/neighborhood/index.html">Which neighborhood has room for a new restaurant?</a></h3>
             <p>Rank 197 neighborhoods on residents, workers, subway riders and existing supply, and see which cuisines are missing.</p>
@@ -90,35 +120,48 @@
         </ul>
       </section>
 
-      <section id="tools" aria-labelledby="tools-title">
+      <section id="tools" class="route-map" aria-labelledby="tools-title">
         <div class="section-head">
-          <p class="kicker">More tools</p>
-          <h2 id="tools-title">When you need more detail</h2>
+          <p class="kicker">Route map</p>
+          <h2 id="tools-title">Every tool, by line</h2>
         </div>
-        <ul class="tool-grid tool-grid-compact">
-          <li class="tool-card">
-            <h3><a href="./tools/market-trends/index.html">Market trends</a></h3>
-            <p>New dishes and formats NYC food media are writing about, and which known concepts are rising or cooling.</p>
-            <span class="tool-badge">Updated daily</span>
+        <ol class="route-lines">
+          <li class="route-line" data-line="explore">
+            <div class="route-head"><span class="line-badge" aria-hidden="true">R</span><h3>Explore restaurants</h3><p>Look up one place or put a few side by side.</p></div>
+            <ol class="route-stops">
+              <li class="route-stop"><a href="./tools/restaurant/index.html?tool=comparison">Restaurant comparison</a><p>Inspection scores, grades and repeat violations, side by side.</p></li>
+              <li class="route-stop"><a href="./tools/restaurant/index.html?tool=report">Customer report generator</a><p>Turn a comparison into a client-ready report you can print or save as PDF.</p></li>
+              <li class="route-stop"><a href="./tools/assistant/index.html">Analytics assistant</a><p>Ask the data a question in plain words. Every answer cites its source.</p></li>
+            </ol>
           </li>
-          <li class="tool-card">
-            <h3><a href="./tools/restaurant/index.html?tool=report">Customer report generator</a></h3>
-            <p>Turn a comparison into a client-ready report you can print or save as PDF.</p>
+          <li class="route-line" data-line="safety">
+            <div class="route-head"><span class="line-badge" aria-hidden="true">I</span><h3>Food safety and inspections</h3><p>What inspectors found, and what to fix first.</p></div>
+            <ol class="route-stops">
+              <li class="route-stop"><a href="./tools/restaurant/index.html?tool=risk">Inspection risk analyzer</a><p>A 0–100 triage score with the points each part adds.</p></li>
+              <li class="route-stop"><a href="./tools/changes/index.html">What changed</a><p>New inspections, grade changes, closings and reopenings since the last data update.</p></li>
+            </ol>
           </li>
-          <li class="tool-card">
-            <h3><a href="./tools/restaurant/index.html?tool=outdoor">Outdoor dining</a></h3>
-            <p>Which restaurants have not applied for outdoor seating yet, with a checklist before you apply.</p>
+          <li class="route-line" data-line="trends">
+            <div class="route-head"><span class="line-badge" aria-hidden="true">T</span><h3>Market trends</h3><p>What NYC food media is writing about this week.</p></div>
+            <ol class="route-stops">
+              <li class="route-stop"><a href="./tools/market-trends/index.html">Market trends</a><p>New dishes and formats NYC food media are writing about, and which known concepts are rising or cooling.</p></li>
+            </ol>
           </li>
-          <li class="tool-card">
-            <h3><a href="./tools/changes/index.html">What changed</a></h3>
-            <p>New inspections, grade changes, closings and reopenings since the last data update.</p>
+          <li class="route-line" data-line="hoods">
+            <div class="route-head"><span class="line-badge" aria-hidden="true">N</span><h3>Neighborhood analysis</h3><p>Where there is room for one more restaurant.</p></div>
+            <ol class="route-stops">
+              <li class="route-stop"><a href="./tools/neighborhood/index.html">Neighborhood opportunity</a><p>Rank 197 neighborhoods on residents, workers, subway riders and existing supply.</p></li>
+              <li class="route-stop"><a href="./tools/restaurant/index.html?tool=outdoor">Outdoor dining</a><p>Which restaurants have not applied for outdoor seating yet, with a checklist before you apply.</p></li>
+            </ol>
           </li>
-          <li class="tool-card">
-            <h3><a href="./tools/assistant/index.html">Analytics assistant</a></h3>
-            <p>Ask the data a question in plain words. Every answer cites its source.</p>
-            <span class="tool-badge">Beta</span>
+          <li class="route-line" data-line="about">
+            <div class="route-head"><span class="line-badge" aria-hidden="true">A</span><h3>About and method</h3><p>How every number is made, and its limits.</p></div>
+            <ol class="route-stops">
+              <li class="route-stop"><a href="./about.html#method">Method</a><p>Formulas, back-tests and what each score can and cannot tell you.</p></li>
+              <li class="route-stop"><a href="./about.html#sources">Data sources</a><p>Every public dataset we use, and when it was last updated.</p></li>
+            </ol>
           </li>
-        </ul>
+        </ol>
       </section>
 
       <section id="account" class="home-account" aria-labelledby="account-title">
@@ -137,7 +180,7 @@
 
     <footer class="site-footer">
       <p>NYC Restaurant Intelligence · Free public data</p>
-      <p><a href="./about.html">About, method and disclaimer</a> · <a href="./about.html#sources">Data sources</a></p>
+      <p><a href="./about.html">About, method and disclaimer</a> · <a href="./about.html#sources">Data sources</a> · <a href="./design.html">Design system</a></p>
     </footer>
     <script type="module" src="./tools/restaurant/lib/i18n-boot.mjs"></script>
     <script type="module" src="./tools/restaurant/lib/auth-boot.mjs"></script>

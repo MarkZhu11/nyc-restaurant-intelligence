@@ -1,0 +1,968 @@
+/* NYC Restaurant Intelligence · visual identity
+   Loaded last on every page (after each page's own styles and lib/site.css), so it only
+   restyles: no layout of a tool depends on it. The design system page (/design.html)
+   shows every piece below.
+
+   1. Tokens        paper, ink, one accent per subway line, hard shadows
+   2. Type          bold sans headings, mono labels
+   3. App bar       black station-sign bar, subway-line navigation
+   4. Badges        borough bullets (M B Q X S) and line badges (R I T N A)
+   5. Components    cards, buttons, inputs, data panels, notes
+   6. Data          tables, charts and maps stay calm: thin rules, no shadows inside
+   7. Home          cover, borough line, start cards, route map
+   8. Pixel art     decoration only, home page only */
+
+/* ── 1. Tokens ──────────────────────────────────────────────── */
+:root {
+  /* Paper and ink */
+  --paper: #f5f0e6;
+  --paper-2: #ede6d8;
+  --card: #fffdf8;
+  --edge: #121212;
+  --ink-strong: #121212;
+
+  /* Accents: used for meaning (a line, a borough, a state), never as large fills */
+  --subway-blue: #1d4fb8;
+  --subway-blue-ink: #163d8f;
+  --taxi: #f6c90e;
+  --brick: #b23a2a;
+  --park: #3f7a4f;
+  --orange: #d9702a;
+  --steel: #6b6b6b;
+
+  --shadow-hard: 4px 4px 0 var(--edge);
+  --shadow-hard-sm: 2px 2px 0 var(--edge);
+  --shadow-hard-lg: 6px 6px 0 var(--edge);
+  --border-bold: 2px solid var(--edge);
+
+  /* Existing page tokens, remapped onto the palette */
+  --bg: var(--paper);
+  --surface: var(--card);
+  --surface-2: #faf6ee;
+  --surface-3: var(--paper-2);
+  --ink: #141414;
+  --ink-2: #33302b;
+  --muted: #5e5850;
+  --faint: #8c857a;
+  --line: #e2dacb;
+  --line-strong: #c4b9a6;
+  --appbar: #121212;
+  --accent: var(--subway-blue);
+  --accent-ink: var(--subway-blue-ink);
+  --accent-soft: #e4ebf8;
+  --accent-bright: var(--taxi);
+  --highlight: var(--orange);
+  --highlight-soft: #f8e6d6;
+  --radius: 6px;
+  --radius-lg: 8px;
+  --shadow: var(--shadow-hard-sm);
+}
+
+body {
+  background: var(--paper);
+}
+
+::selection {
+  background: var(--taxi);
+  color: var(--edge);
+}
+
+:focus-visible {
+  outline: 3px solid var(--subway-blue);
+  outline-offset: 2px;
+}
+
+/* ── 2. Type ────────────────────────────────────────────────── */
+h1,
+h2 {
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+h3 {
+  font-weight: 750;
+}
+
+.kicker,
+.tool-kicker,
+.step-label,
+.eyebrow {
+  color: var(--ink-2);
+  font-family: var(--mono);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+/* ── 3. App bar: black station-sign bar with subway-line navigation ── */
+.appbar {
+  background: var(--appbar);
+  border-top: 3px solid var(--appbar);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.22);
+}
+
+.brand-mark {
+  border: 2px solid var(--taxi);
+  border-radius: 4px;
+  background: var(--taxi);
+  color: var(--edge);
+  font: 800 11px/1 var(--sans);
+}
+
+.brand-name {
+  font-weight: 750;
+}
+
+.subway-nav {
+  gap: 2px;
+}
+
+.nav-line {
+  position: relative;
+  display: inline-flex;
+  flex: none;
+  align-items: stretch;
+  padding: 0 4px 0 10px;
+}
+
+.nav-line + .nav-line::before {
+  position: absolute;
+  top: 14px;
+  bottom: 14px;
+  left: 0;
+  width: 1px;
+  background: rgb(255 255 255 / 0.16);
+  content: "";
+}
+
+/* The route stripe: one line colour under its stops. */
+.nav-line::after {
+  position: absolute;
+  right: 8px;
+  bottom: 0;
+  left: 38px;
+  height: 3px;
+  border-radius: 2px 2px 0 0;
+  background: var(--line-color, var(--steel));
+  opacity: 0.85;
+  content: "";
+}
+
+.nav-line[data-line="explore"] { --line-color: var(--subway-blue); --line-text: #fff; }
+.nav-line[data-line="safety"] { --line-color: var(--brick); --line-text: #fff; }
+.nav-line[data-line="trends"] { --line-color: var(--taxi); --line-text: var(--edge); }
+.nav-line[data-line="hoods"] { --line-color: var(--park); --line-text: #fff; }
+.nav-line[data-line="about"] { --line-color: #9a9a9a; --line-text: var(--edge); }
+
+.nav-line > .line-badge {
+  align-self: center;
+  margin-right: 6px;
+}
+
+.subway-nav .tool-tab {
+  gap: 7px;
+  padding: 0 9px;
+  border-bottom: 0;
+  color: rgb(255 255 255 / 0.72);
+  font-size: 13px;
+}
+
+.subway-nav .tool-tab:hover {
+  color: #fff;
+}
+
+.subway-nav .tool-tab.is-active,
+.subway-nav .tool-tab[aria-current="page"] {
+  border-bottom-color: transparent;
+  color: #fff;
+  font-weight: 700;
+}
+
+.subway-nav .tool-tab-link::after {
+  content: none;
+}
+
+/* Stops: a hollow ring; the page you are on is a filled "you are here" stop. */
+.subway-nav .tool-tab-index {
+  flex: none;
+  width: 10px;
+  height: 10px;
+  border: 2px solid rgb(255 255 255 / 0.6);
+  border-radius: 50%;
+  background: transparent;
+  font-size: 0;
+}
+
+.subway-nav .tool-tab:hover .tool-tab-index {
+  border-color: #fff;
+}
+
+.subway-nav .tool-tab.is-active .tool-tab-index,
+.subway-nav .tool-tab[aria-current="page"] .tool-tab-index {
+  width: 12px;
+  height: 12px;
+  border: 3px solid var(--line-color);
+  background: #fff;
+  box-shadow: 0 0 0 2px #fff;
+}
+
+.appbar-link {
+  font-weight: 600;
+}
+
+/* ── 4. Badges ──────────────────────────────────────────────── */
+/* Borough bullets: round, bold white letter, like a subway bullet. Colours are the
+   site's own and avoid the MTA train that shares each letter (Q is not the Q train). */
+.borough-badge {
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  width: 1.55em;
+  height: 1.55em;
+  border-radius: 50%;
+  background: var(--borough-color, var(--steel));
+  color: var(--borough-text, #fff);
+  font: 800 0.85em/1 var(--sans);
+  letter-spacing: 0;
+  vertical-align: -0.35em;
+  user-select: none;
+}
+
+.borough-badge.is-lg {
+  width: 44px;
+  height: 44px;
+  font-size: 24px;
+}
+
+.borough-badge.is-sm {
+  width: 18px;
+  height: 18px;
+  font-size: 11px;
+  vertical-align: -0.25em;
+}
+
+.borough-badge[data-borough="M"] { --borough-color: var(--subway-blue); }
+.borough-badge[data-borough="B"] { --borough-color: var(--brick); }
+.borough-badge[data-borough="Q"] { --borough-color: var(--park); }
+.borough-badge[data-borough="X"] { --borough-color: var(--taxi); --borough-text: var(--edge); }
+.borough-badge[data-borough="S"] { --borough-color: var(--orange); --borough-text: var(--edge); }
+
+/* Line badges: square, so they never read as a borough. */
+.line-badge {
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border: 2px solid var(--edge);
+  border-radius: 3px;
+  background: var(--line-color, var(--steel));
+  color: var(--line-text, #fff);
+  font: 800 12px/1 var(--sans);
+}
+
+.appbar .line-badge {
+  border-color: #fff;
+}
+
+[data-line="explore"] { --line-color: var(--subway-blue); --line-text: #fff; }
+[data-line="safety"] { --line-color: var(--brick); --line-text: #fff; }
+[data-line="trends"] { --line-color: var(--taxi); --line-text: var(--edge); }
+[data-line="hoods"] { --line-color: var(--park); --line-text: #fff; }
+[data-line="about"] { --line-color: #9a9a9a; --line-text: var(--edge); }
+
+/* Name cells that carry a borough badge */
+.with-borough {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* ── 5. Components ──────────────────────────────────────────── */
+/* Cards and panels: bold black edge, small radius, hard shadow. */
+.start-card,
+.tool-card,
+.picker-panel,
+.panel,
+.discover-card,
+.ai-summary,
+.no-detail,
+.auth-card,
+.path-card,
+.aa-form,
+.aa-answer,
+.report-document,
+.design-card {
+  border: var(--border-bold);
+  border-radius: var(--radius);
+  background: var(--card);
+  box-shadow: var(--shadow-hard);
+}
+
+/* Smaller boxes inside a page: edge, lighter shadow */
+.restaurant-card,
+.pulse-stat,
+.violation-card,
+.how-to-read,
+.takeaways,
+.empty-canvas,
+.detail-chart,
+.aa-rail,
+.risk-context {
+  border: var(--border-bold);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-hard-sm);
+}
+
+.restaurant-card {
+  border-top: 6px solid var(--series, var(--edge));
+}
+
+.ai-summary {
+  border-left: 8px solid var(--taxi);
+}
+
+/* Clickable cards lift a little; nothing else moves. */
+.start-card,
+.tool-card,
+.route-stop,
+.discover-card:has(a) {
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+
+.start-card:hover,
+.start-card:focus-within,
+.tool-card:hover,
+.tool-card:focus-within {
+  border-color: var(--edge);
+  transform: translate(-2px, -2px);
+  box-shadow: var(--shadow-hard-lg);
+}
+
+/* Buttons: primary = subway blue on a black edge; secondary = paper on a black edge. */
+.primary-button,
+.news-download-button,
+.auth-submit,
+.cover-button {
+  border: var(--border-bold);
+  border-radius: var(--radius);
+  background: var(--subway-blue);
+  color: #fff;
+  font-weight: 700;
+  box-shadow: var(--shadow-hard-sm);
+  transition: transform 0.08s ease, box-shadow 0.08s ease;
+}
+
+.primary-button:hover:not(:disabled),
+.news-download-button:hover:not(:disabled),
+.auth-submit:hover:not(:disabled),
+.cover-button:hover {
+  background: var(--subway-blue-ink);
+  transform: translate(-1px, -1px);
+  box-shadow: 3px 3px 0 var(--edge);
+}
+
+.primary-button:active:not(:disabled),
+.news-download-button:active:not(:disabled),
+.auth-submit:active:not(:disabled),
+.cover-button:active {
+  transform: translate(2px, 2px);
+  box-shadow: 0 0 0 var(--edge);
+}
+
+.primary-button:disabled,
+.news-download-button:disabled,
+.auth-submit:disabled {
+  border-color: #8c857a;
+  background: #cfc7b8;
+  color: #4c463e;
+  box-shadow: none;
+}
+
+.secondary-button,
+.aa-secondary,
+.auth-secondary,
+.no-reset {
+  border: var(--border-bold);
+  border-radius: var(--radius);
+  background: var(--card);
+  color: var(--edge);
+  font-weight: 650;
+  box-shadow: var(--shadow-hard-sm);
+}
+
+.secondary-button:hover,
+.aa-secondary:hover,
+.auth-secondary:hover,
+.no-reset:hover {
+  border-color: var(--edge);
+  background: #fff;
+  transform: translate(-1px, -1px);
+  box-shadow: 3px 3px 0 var(--edge);
+}
+
+/* Segmented controls and chips: black edge, taxi yellow for the chosen one */
+.segmented,
+.seg-group {
+  border: var(--border-bold);
+  box-shadow: var(--shadow-hard-sm);
+}
+
+.seg.is-active,
+.seg[aria-pressed="true"],
+.seg[aria-selected="true"] {
+  background: var(--edge);
+  color: #fff;
+}
+
+.start-tag,
+.tool-badge,
+.ai-tag,
+.status-pill,
+.status-tag {
+  border: 1.5px solid var(--edge);
+  border-radius: 3px;
+}
+
+/* Inputs: dark edge, blue focus */
+.search-control,
+.no-field select,
+.news-download-form select,
+.auth-field input,
+.aa-form textarea,
+.report-field textarea,
+.outdoor-filters input,
+.triage-select,
+.lang-switch select {
+  border-color: var(--edge);
+}
+
+.search-control:focus-within,
+.aa-form textarea:focus,
+.report-field textarea:focus {
+  border-color: var(--subway-blue);
+  box-shadow: 0 0 0 3px rgb(29 79 184 / 0.22);
+}
+
+.appbar .lang-switch select {
+  border-color: rgb(255 255 255 / 0.5);
+}
+
+/* Notes: why-this-score, next step, sign-in, errors */
+.why-box {
+  border: var(--border-bold);
+  border-left: 8px solid var(--subway-blue);
+  border-radius: var(--radius);
+  background: #eef2fa;
+  box-shadow: var(--shadow-hard-sm);
+}
+
+.why-box a,
+.next-step a,
+.next-step-list a,
+.next-step button.linklike,
+.next-step-list button.linklike,
+.data-stamp-link {
+  color: var(--subway-blue);
+}
+
+.signin-note {
+  border: 2px dashed var(--edge);
+  background: var(--card);
+}
+
+.error-panel,
+.error-card {
+  border: var(--border-bold);
+  border-left: 8px solid var(--brick);
+  border-radius: var(--radius);
+  background: #faeae6;
+  box-shadow: var(--shadow-hard-sm);
+}
+
+/* Warnings and caveats: yellow edge, paper background, never the error red */
+.stale-banner,
+.no-warning,
+.aa-warning {
+  border: var(--border-bold);
+  border-left: 8px solid var(--taxi);
+  border-radius: var(--radius);
+  background: #fdf6dc;
+  color: var(--ink);
+  box-shadow: var(--shadow-hard-sm);
+}
+
+/* Data as of: a slim strip under the bar, like a platform information line */
+.data-stamp {
+  border-bottom: 2px solid var(--edge);
+  background: var(--card);
+  color: var(--muted);
+}
+
+.data-stamp-lead {
+  padding: 1px 6px;
+  border-radius: 2px;
+  background: var(--edge);
+  color: #fff;
+  font: 700 11px/1.6 var(--mono);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.data-stamp-value {
+  color: var(--ink-strong);
+  font-weight: 650;
+}
+
+.site-footer {
+  border-top: var(--border-bold);
+}
+
+/* ── 6. Data: tables, charts and maps stay calm and readable ── */
+.table-scroll,
+.table-wrap {
+  border: var(--border-bold);
+  border-radius: var(--radius);
+  background: var(--card);
+}
+
+.table-scroll thead th,
+.table-wrap thead th,
+.topic-table thead th {
+  border-bottom: 2px solid var(--edge);
+  color: var(--ink-2);
+}
+
+.leaflet-container {
+  border: var(--border-bold);
+  border-radius: var(--radius);
+}
+
+@media (max-width: 640px) {
+  .card-table tbody tr {
+    border: var(--border-bold);
+    border-radius: var(--radius);
+    background: var(--card);
+    box-shadow: var(--shadow-hard-sm);
+  }
+
+  .card-table tbody tr.is-selected {
+    border-color: var(--subway-blue);
+    box-shadow: 0 0 0 2px var(--subway-blue) inset, var(--shadow-hard-sm);
+  }
+
+  .table-scroll:has(> .card-table) {
+    background: transparent;
+  }
+}
+
+/* ── 7. Home ────────────────────────────────────────────────── */
+.cover {
+  grid-template-columns: minmax(0, 6fr) minmax(0, 6fr);
+  gap: 32px;
+  align-items: center;
+  min-height: 0;
+  padding: 40px max(32px, calc((100vw - 1180px) / 2 + 32px)) 44px;
+  border-bottom: 3px solid var(--edge);
+  background: var(--paper);
+}
+
+.cover-copy {
+  padding: 0;
+}
+
+.cover-kicker {
+  margin: 0 0 10px;
+  color: var(--ink-2);
+  font: 600 12px/1.6 var(--mono);
+  letter-spacing: 0.06em;
+}
+
+.cover-copy h1 {
+  max-width: none;
+  color: var(--edge);
+  font-size: clamp(34px, 4.6vw, 60px);
+  font-weight: 850;
+  line-height: 1.02;
+  letter-spacing: -0.03em;
+}
+
+/* Slogan as a station sign: black panel, white bold type, thin white rule on top */
+.cover-sign {
+  display: inline-block;
+  margin: 18px 0 0;
+  padding: 3px 0 0;
+  border-radius: 4px;
+  background: var(--edge);
+  box-shadow: var(--shadow-hard-sm);
+}
+
+.cover-sign span {
+  display: block;
+  padding: 7px 16px 8px;
+  border-top: 2px solid #fff;
+  color: #fff;
+  font-size: clamp(17px, 1.6vw, 21px);
+  font-weight: 750;
+  letter-spacing: -0.01em;
+}
+
+.borough-line {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 16px;
+  margin: 22px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.borough-stop {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--edge);
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.borough-stop .borough-badge.is-lg {
+  width: 34px;
+  height: 34px;
+  font-size: 18px;
+  box-shadow: var(--shadow-hard-sm);
+  transition: transform 0.1s ease, box-shadow 0.1s ease;
+}
+
+.borough-stop:hover .borough-badge,
+.borough-stop:focus-visible .borough-badge {
+  transform: translate(-1px, -1px);
+  box-shadow: 3px 3px 0 var(--edge);
+}
+
+.borough-stop:hover .borough-stop-name {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.cover-lede {
+  max-width: 54ch;
+  margin: 20px 0 0;
+  color: var(--ink-2);
+  font-size: 16px;
+}
+
+.cover-actions {
+  margin-top: 22px;
+}
+
+.cover-button {
+  padding: 10px 18px;
+  text-decoration: none;
+}
+
+.cover-button.primary {
+  border-color: var(--edge);
+  background: var(--taxi);
+  color: var(--edge);
+}
+
+.cover-button.primary:hover {
+  background: #ffd83a;
+}
+
+.cover-button:not(.primary) {
+  background: var(--card);
+  color: var(--edge);
+}
+
+.cover-button:not(.primary):hover {
+  background: #fff;
+}
+
+.cover-frame {
+  margin: 0;
+  overflow: hidden;
+  border: 3px solid var(--edge);
+  border-radius: var(--radius);
+  background: var(--appbar);
+  box-shadow: var(--shadow-hard-lg);
+  aspect-ratio: 12 / 7;
+}
+
+.cover-frame .cover-art {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.start-card {
+  grid-template-rows: auto auto auto 1fr auto auto;
+  border-top-width: 2px;
+}
+
+.start-card .pixel-icon {
+  width: 40px;
+  height: 40px;
+  image-rendering: pixelated;
+}
+
+.start-tag {
+  background: var(--taxi);
+  color: var(--edge);
+}
+
+.start-go {
+  color: var(--subway-blue);
+  font-weight: 750;
+}
+
+/* Route map: one row per line, stops along a thick line */
+.route-lines {
+  display: grid;
+  gap: 14px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.route-line {
+  display: grid;
+  grid-template-columns: minmax(200px, 260px) minmax(0, 1fr);
+  gap: 18px;
+  align-items: start;
+  padding: 16px 18px;
+  border: var(--border-bold);
+  border-radius: var(--radius);
+  background: var(--card);
+  box-shadow: var(--shadow-hard-sm);
+}
+
+.route-head {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 2px 10px;
+  align-items: center;
+}
+
+.route-head .line-badge {
+  grid-row: span 2;
+  width: 32px;
+  height: 32px;
+  font-size: 16px;
+}
+
+.route-head h3 {
+  font-size: 16px;
+}
+
+.route-head p {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.route-stops {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 10px 18px;
+  margin: 0;
+  padding: 0 0 0 0;
+  list-style: none;
+}
+
+.route-stop {
+  position: relative;
+  padding: 0 0 0 26px;
+}
+
+/* Stop marker and the line segment that joins the stops */
+.route-stop::before {
+  position: absolute;
+  top: 3px;
+  left: 0;
+  width: 10px;
+  height: 10px;
+  border: 3px solid var(--edge);
+  border-radius: 50%;
+  background: #fff;
+  content: "";
+}
+
+.route-stop::after {
+  position: absolute;
+  top: 10px;
+  bottom: -14px;
+  left: 6px;
+  width: 4px;
+  background: var(--line-color);
+  content: "";
+}
+
+.route-stop:last-child::after {
+  content: none;
+}
+
+.route-stop a {
+  color: var(--edge);
+  font-weight: 750;
+  text-decoration: none;
+}
+
+.route-stop a:hover {
+  color: var(--subway-blue);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.route-stop p {
+  margin: 2px 0 0;
+  color: var(--ink-2);
+  font-size: 13px;
+}
+
+@media (min-width: 761px) {
+  /* On wide screens the stops sit in a row along one horizontal line, names below. */
+  .route-stop {
+    padding: 24px 0 0;
+  }
+
+  .route-stop::before {
+    top: 0;
+  }
+
+  .route-stop::after {
+    top: 6px;
+    right: -18px;
+    bottom: auto;
+    left: 10px;
+    width: auto;
+    height: 4px;
+  }
+
+  .route-stop:last-child::after {
+    content: none;
+  }
+}
+
+@media (max-width: 1000px) {
+  .cover {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .cover-frame {
+    max-width: 720px;
+  }
+}
+
+@media (max-width: 760px) {
+  .cover {
+    gap: 22px;
+    padding: 24px 16px 28px;
+  }
+
+  .cover-frame {
+    order: -1;
+    aspect-ratio: 16 / 7;
+    border-width: 2px;
+    box-shadow: var(--shadow-hard);
+  }
+
+  .cover-copy {
+    padding: 0;
+  }
+
+  .borough-line {
+    gap: 10px 14px;
+  }
+
+  .route-line {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+
+  .route-stops {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* ── 8. Pixel art: decoration on the home page only ────────── */
+.pixel-icon,
+.cover-art {
+  image-rendering: pixelated;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .start-card,
+  .tool-card,
+  .route-stop,
+  .primary-button,
+  .secondary-button,
+  .cover-button,
+  .borough-stop .borough-badge {
+    transition: none;
+  }
+}
+
+@media print {
+  .start-card,
+  .tool-card,
+  .panel,
+  .picker-panel,
+  .report-document,
+  .why-box,
+  .route-line {
+    box-shadow: none !important;
+  }
+}
+
+@media (min-width: 761px) {
+  .no-rail {
+    top: 106px;
+  }
+}
+
+/* ── App bar layout: brand and account on top, the five lines in their own row ── */
+:root {
+  --appbar-height: 90px;
+}
+
+@media (min-width: 761px) {
+  .appbar:has(> .subway-nav) {
+    grid-template-columns: auto minmax(0, 1fr) auto auto;
+    grid-template-rows: 48px 42px;
+    gap: 0 20px;
+    height: auto;
+  }
+
+  .appbar:has(> .subway-nav) > .brand { grid-row: 1; grid-column: 1; }
+  .appbar:has(> .subway-nav) > .lang-slot { grid-row: 1; grid-column: 3; }
+  .appbar:has(> .subway-nav) > .appbar-link { grid-row: 1; grid-column: 4; }
+
+  .appbar > .subway-nav {
+    grid-row: 2;
+    grid-column: 1 / -1;
+    margin: 0 -24px;
+    padding: 0 14px;
+    border-top: 1px solid rgb(255 255 255 / 0.14);
+  }
+
+  html {
+    scroll-padding-top: 106px;
+  }
+}
+
+.block {
+  scroll-margin-top: 106px;
+}
+
+@media (min-width: 761px) and (max-width: 1360px) {
+  .subway-nav .tool-tab {
+    padding: 0 6px;
+    font-size: 12.5px;
+  }
+
+  .nav-line {
+    padding-left: 8px;
+  }
+}

@@ -373,7 +373,7 @@ test("surfaces a comparison error and succeeds on retry", async ({ page }) => {
 test("completes the explainable inspection risk workflow", async ({ page }) => {
   await installApiMock(page);
   await page.goto("/");
-  await page.getByRole("button", { name: "Inspection risk analyzer" }).click();
+  await page.getByRole("button", { name: "Inspection risk", exact: true }).click();
 
   const search = page.getByRole("searchbox", { name: /search by restaurant name/i });
   await search.fill("joe");
@@ -419,7 +419,7 @@ test("completes the explainable inspection risk workflow", async ({ page }) => {
 });
 
 async function openReportGenerator(page) {
-  await page.getByRole("button", { name: "Customer report generator" }).click();
+  await page.getByRole("button", { name: "Client report", exact: true }).click();
   return page.locator("#report-tool");
 }
 
@@ -541,7 +541,7 @@ test("reuses profile data for a neighborhood market report", async ({ page }) =>
 test("ranks one neighborhood and opens a restaurant from the list", async ({ page }) => {
   await installApiMock(page);
   await page.goto("/");
-  await page.getByRole("button", { name: "Inspection risk analyzer" }).click();
+  await page.getByRole("button", { name: "Inspection risk", exact: true }).click();
 
   const select = page.getByLabel(/Neighborhood \(ranked/);
   await expect(select).toBeEnabled();
@@ -580,7 +580,7 @@ test("switches language and remembers the choice", async ({ page }) => {
   await installApiMock(page);
   await page.goto("/?lang=zh");
   await expect(page.locator("html")).toHaveAttribute("lang", "zh-CN");
-  await expect(page.locator('[data-tool="risk"]')).toContainText("检查风险分析");
+  await expect(page.locator('[data-tool="risk"]')).toContainText("检查风险");
   const menu = page.getByRole("combobox", { name: /Language/ });
   // Only languages that cover the whole site are offered.
   await expect(menu.locator("option")).toHaveText(["English", "中文"]);
@@ -589,7 +589,7 @@ test("switches language and remembers the choice", async ({ page }) => {
   await page.goto("/");
   await expect(page.locator("html")).toHaveAttribute("lang", "zh-CN");
   await menu.selectOption("en");
-  await expect(page.locator('[data-tool="risk"]')).toContainText("Inspection risk analyzer");
+  await expect(page.locator('[data-tool="risk"]')).toContainText("Inspection risk");
   await page.goto("/?lang=es");
   await expect(page.locator("html")).toHaveAttribute("lang", "en");
 });
@@ -682,7 +682,7 @@ test("offers recently viewed restaurants across tools", async ({ page }) => {
   await search.fill("joe");
   await page.getByRole("option", { name: /JOE & JOHN'S PIZZERIA/i }).click();
 
-  await page.getByRole("button", { name: "Inspection risk analyzer" }).click();
+  await page.getByRole("button", { name: "Inspection risk", exact: true }).click();
   const riskSearch = page.locator("#risk-search");
   await page.locator("body").click({ position: { x: 5, y: 300 } });
   await riskSearch.focus();

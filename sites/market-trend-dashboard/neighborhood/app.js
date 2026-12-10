@@ -17,6 +17,7 @@ import {
   topDrivers,
 } from "./lib/opportunity.mjs";
 import { csvFilename, downloadCsv } from "./lib/csv.mjs";
+import { boroughBadge } from "../restaurant/lib/borough.mjs";
 
 const PAGE_SIZE = 40;
 
@@ -215,8 +216,11 @@ function renderTable(rows) {
         }
       });
       const name = element("td");
+      const badge = boroughBadge(row.borough, { size: "sm" });
+      const title = element("strong", null, row.nta_name);
+      if (badge) title.prepend(badge, " ");
       name.append(
-        element("strong", null, row.nta_name),
+        title,
         element("span", "no-code mono", `${row.nta_code} · ${row.borough}`),
       );
       const score = element("td", "score-col");

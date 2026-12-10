@@ -56,10 +56,13 @@ const PAGES = [
   "../../sites/market-trend-dashboard/neighborhood/index.html",
   "../../sites/market-trend-dashboard/changes/index.html",
   "../../sites/market-trend-dashboard/assistant/index.html",
+  "../../sites/market-trend-dashboard/portal/design.html",
 ];
 // Names, codes and dataset titles that stay as written in every language.
 const KEEP = new Set([
-  "Restaurant Intelligence", "RI", "NYC", "A", "B", "C", "S", "n", "AI", "AUC", "CAMIS", "DOHMH", "NTA", "ACS",
+  "Restaurant Intelligence", "RI", "NYC", "A", "B", "C", "S",
+  // Borough badges (M B Q X S) and subway-line badges (R I T N A) are symbols, not words.
+  "M", "Q", "X", "R", "I", "T", "N", "n", "AI", "AUC", "CAMIS", "DOHMH", "NTA", "ACS",
   "2020 NTA", "Rules v2", "JSON", "CSV (Excel)", "Dining Out NYC", "DOHMH Restaurant Inspection Results",
   "2020 Neighborhood Tabulation Areas", "2020 Census tract → NTA crosswalk", "ACS 2024 5-year estimates",
 ]);
