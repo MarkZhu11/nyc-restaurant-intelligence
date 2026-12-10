@@ -2033,6 +2033,13 @@ const SITE_PATTERNS = [
 
 // Visual identity: subway-line navigation, home cover, route map, design system page.
 Object.assign(MESSAGES, {
+  "Slate": { zh: "石板灰" },
+  "Mist blue-gray": { zh: "雾蓝灰" },
+  "Tags, the brand mark and soft highlights": { zh: "标签、品牌标志和柔和的强调" },
+  "Warnings, used sparingly": { zh: "提醒，少量使用" },
+  "Blue-gray paper, slate ink and muted city colours": { zh: "蓝灰底色、石板灰文字和低饱和的城市色" },
+  "Blue is the main action and the one next step on a screen. Paper buttons are secondary. A pressed button sinks into its shadow.": { zh: "蓝色是主要操作，也是每屏唯一的下一步；浅色按钮是次要操作；按下按钮时它会沉进阴影里。" },
+  "Notes have a thick left edge: blue explains a score, red is an error with a next step, orange is a warning.": { zh: "说明框左侧有粗边：蓝色解释分数，红色是错误并给出下一步，橙色是提醒。" },
   "1 · Colour": { zh: "1 · 颜色" },
   "2 · Borough badges": { zh: "2 · 行政区徽章" },
   "3 · Navigation": { zh: "3 · 导航" },

@@ -1329,14 +1329,14 @@ main {
   color: var(--muted);
 }
 
-.ds-swatch[data-swatch="paper"] { background: #f5f0e6; }
-.ds-swatch[data-swatch="card"] { background: #fffdf8; }
-.ds-swatch[data-swatch="ink"] { background: #121212; }
-.ds-swatch[data-swatch="blue"] { background: #1d4fb8; }
-.ds-swatch[data-swatch="taxi"] { background: #f6c90e; }
-.ds-swatch[data-swatch="brick"] { background: #b23a2a; }
-.ds-swatch[data-swatch="park"] { background: #3f7a4f; }
-.ds-swatch[data-swatch="orange"] { background: #d9702a; }
+.ds-swatch[data-swatch="paper"] { background: var(--paper); }
+.ds-swatch[data-swatch="card"] { background: var(--card); }
+.ds-swatch[data-swatch="ink"] { background: var(--edge); }
+.ds-swatch[data-swatch="blue"] { background: var(--subway-blue); }
+.ds-swatch[data-swatch="mist"] { background: var(--mist); }
+.ds-swatch[data-swatch="brick"] { background: var(--brick); }
+.ds-swatch[data-swatch="park"] { background: var(--park); }
+.ds-swatch[data-swatch="orange"] { background: var(--orange); }
 
 .ds-boroughs,
 .ds-lines {
