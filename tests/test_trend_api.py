@@ -7,6 +7,7 @@ import pytest
 
 from src.build_trend_dashboard import (
     build_dashboard_data,
+    build_data_status,
     build_discovery_dashboard_data,
     build_unified_site,
 )
@@ -150,3 +151,50 @@ def test_unified_site_links_about_page_from_every_tool(tmp_path: Path) -> None:
     for tool in ("restaurant", "market-trends", "neighborhood"):
         page = (destination / "tools" / tool / "index.html").read_text(encoding="utf-8")
         assert "../../about.html" in page, tool
+
+
+def test_data_status_copies_dates_for_the_freshness_line(tmp_path: Path) -> None:
+    board = tmp_path / "board.json"
+    board.write_text(
+        json.dumps(
+            {
+                "as_of": "2026-12-10",
+                "generated_at_utc": "2026-12-10T01:17:25+00:00",
+                "discovery": {
+                    "topics": [
+                        {"headlines": [{"published_at": "2026-12-09T22:41:30+00:00"}]},
+                        {"headlines": [{"published_at": "2026-11-27T12:48:17+00:00"}]},
+                    ]
+                },
+            }
+        ),
+        encoding="utf-8",
+    )
+    opportunity = tmp_path / "opportunity.json"
+    opportunity.write_text(
+        json.dumps(
+            {
+                "generated_at_utc": "2026-11-29T04:27:52+00:00",
+                "restaurant_snapshot_id": "20261104T160158Z",
+                "enrichment_id": "20261110T031004Z",
+                "acs_vintage": 2024,
+            }
+        ),
+        encoding="utf-8",
+    )
+    destination = tmp_path / "site" / "data-status.json"
+    build_data_status(
+        destination,
+        board_source=board,
+        opportunity_source=opportunity,
+        changes_source=tmp_path / "missing.json",
+    )
+    status = json.loads(destination.read_text(encoding="utf-8"))
+    assert status["news"] == {
+        "as_of": "2026-12-10",
+        "latest_headline": "2026-12-09",
+        "generated_at_utc": "2026-12-10T01:17:25+00:00",
+    }
+    assert status["opportunity"]["inspection_update"] == "2026-11-04"
+    assert status["opportunity"]["neighborhood_data"] == "2026-11-10"
+    assert "changes" not in status

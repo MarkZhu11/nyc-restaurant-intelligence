@@ -7,7 +7,7 @@
     <meta name="theme-color" content="#14201c">
     <meta
       http-equiv="Content-Security-Policy"
-      content="default-src 'self'; connect-src 'self' https://imxisobtuataudxfpuyf.supabase.co; img-src 'self' data: https://*.basemaps.cartocdn.com; style-src 'self'; script-src 'self'; font-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'"
+      content="default-src 'self'; connect-src 'self' https://imxisobtuataudxfpuyf.supabase.co; img-src 'self' data: https://tile.openstreetmap.org; style-src 'self'; script-src 'self'; font-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'"
     >
     <meta
       name="description"
@@ -18,6 +18,7 @@
     <link rel="stylesheet" href="./vendor/leaflet/leaflet.css" data-leaflet-css>
     <link rel="stylesheet" href="./styles.css">
     <link rel="stylesheet" href="./viz.css">
+    <link rel="stylesheet" href="./lib/site.css" />
   </head>
   <body>
     <a class="skip-link" href="#workspace">Skip to workspace</a>
@@ -56,6 +57,8 @@
       <span class="lang-slot" data-lang-switch></span>
       <a class="appbar-link" href="../../index.html">All tools</a>
     </header>
+
+    <p class="data-stamp" data-data-stamp="inspections" hidden></p>
 
     <main id="workspace">
       <!-- ───────────────────────────── 01 · Comparison ───────────────────────────── -->
@@ -283,6 +286,11 @@
             <section id="error-panel" class="error-panel" role="alert" hidden>
               <strong>We couldn't load this comparison.</strong>
               <p id="error-message"></p>
+              <ul class="next-step-list">
+                <li>Press <strong>Try again</strong>. The data service sometimes needs a few seconds to wake up.</li>
+                <li>If one restaurant keeps failing, remove it and compare the others; it may have left the current data.</li>
+                <li>Still stuck? Check the <a href="../../about.html#sources">data sources page</a> for the last update, or try the <a href="../neighborhood/index.html">neighborhood tool</a>, which does not need the data service.</li>
+              </ul>
               <button id="retry-button" class="secondary-button" type="button">Try again</button>
             </section>
           </div>
@@ -442,7 +450,7 @@
                 <div id="triage-map-legend" class="map-legend-row"></div>
               </div>
               <div class="table-scroll">
-                <table class="comparison-table triage-table">
+                <table class="comparison-table triage-table card-table">
                   <thead>
                     <tr>
                       <th scope="col">#</th>
@@ -510,6 +518,16 @@
                 </div>
 
                 <p id="risk-verdict" class="risk-verdict"></p>
+                <aside id="risk-why" class="why-box" aria-labelledby="risk-why-title" hidden>
+                  <p class="why-title" id="risk-why-title">Why this score, in short</p>
+                  <ul id="risk-why-drivers"></ul>
+                  <dl>
+                    <dt>Data source</dt><dd>NYC Health Department (DOHMH) restaurant inspections</dd>
+                    <dt>Data as of</dt><dd id="risk-why-date">—</dd>
+                    <dt>Method</dt><dd id="risk-why-method">—</dd>
+                  </dl>
+                  <p class="next-step"><a href="#risk-components-section">See how every point is counted</a></p>
+                </aside>
                 <p class="risk-disclaimer">
                   A back-tested triage score for prioritizing review. It does not predict a specific
                   inspection and is not a statement of food safety.
@@ -545,7 +563,7 @@
                 <div id="risk-map" class="map-frame map-frame-short"></div>
               </section>
 
-              <section class="result-section" aria-labelledby="risk-components-title">
+              <section id="risk-components-section" class="result-section" aria-labelledby="risk-components-title">
                 <div class="subsection-heading">
                   <h3 id="risk-components-title">Why this score</h3>
                   <p>Largest contributors first. Missing signals are left out of the denominator, never counted as zero risk.</p>
@@ -626,6 +644,11 @@
             <section id="risk-error-panel" class="error-panel" role="alert" hidden>
               <strong>We couldn't load this risk profile.</strong>
               <p id="risk-error-message"></p>
+              <ul class="next-step-list">
+                <li>Press <strong>Try again</strong>. The data service sometimes needs a few seconds to wake up.</li>
+                <li>Search for the restaurant again: a new owner gets a new CAMIS, and closed restaurants drop out of the data.</li>
+                <li>Or rank a whole neighborhood with <strong>Rank one neighborhood</strong> above.</li>
+              </ul>
               <button id="risk-retry-button" class="secondary-button" type="button">Try again</button>
             </section>
           </div>
@@ -811,6 +834,10 @@
             <section id="report-error-panel" class="error-panel" role="alert" hidden>
               <strong>We couldn't generate this report.</strong>
               <p id="report-error-message"></p>
+              <ul class="next-step-list">
+                <li>Press <strong>Try again</strong>. The data service sometimes needs a few seconds to wake up.</li>
+                <li>Check that at least two restaurants are selected; a report needs a comparison.</li>
+              </ul>
               <button id="report-retry-button" class="secondary-button" type="button">Try again</button>
             </section>
           </div>
@@ -924,7 +951,7 @@
                   <p id="outdoor-candidates-note">Ordered by adoption score.</p>
                 </div>
                 <div class="table-scroll">
-                  <table id="outdoor-candidates" class="comparison-table outdoor-table">
+                  <table id="outdoor-candidates" class="comparison-table outdoor-table card-table">
                     <thead>
                       <tr>
                         <th scope="col">Adoption score</th>
@@ -984,6 +1011,10 @@
             <section id="outdoor-error-panel" class="error-panel" role="alert" hidden>
               <strong>We couldn't load outdoor dining data.</strong>
               <p id="outdoor-error-message"></p>
+              <ul class="next-step-list">
+                <li>Press <strong>Try again</strong>. The data service sometimes needs a few seconds to wake up.</li>
+                <li>Pick another neighborhood; parks, airports and other non-residential areas have no candidates.</li>
+              </ul>
               <button id="outdoor-retry-button" class="secondary-button" type="button">Try again</button>
             </section>
           </div>
@@ -1002,5 +1033,6 @@
     <script type="module" src="./app.js"></script>
     <script type="module" src="./lib/i18n-boot.mjs"></script>
     <script type="module" src="./lib/auth-boot.mjs"></script>
+    <script type="module" src="./lib/data-stamp.mjs"></script>
   </body>
 </html>

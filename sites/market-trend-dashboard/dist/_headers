@@ -8,3 +8,7 @@
 # Data files change every morning; let browsers re-check them after five minutes.
 /tools/market-trends/data/*
   Cache-Control: public, max-age=300
+
+# The "Data as of" line reads this file; it is rebuilt with the daily data refresh.
+/data-status.json
+  Cache-Control: public, max-age=300

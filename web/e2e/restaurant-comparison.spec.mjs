@@ -387,6 +387,11 @@ test("completes the explainable inspection risk workflow", async ({ page }) => {
   await expect(page.getByRole("heading", { name: "Recent routine inspection average" })).toBeVisible();
   await expect(page.locator("#risk-verdict")).toContainText("of restaurants in this band scored 28 or more");
   await expect(page.getByText("Main driver", { exact: true }).first()).toBeVisible();
+  const why = page.locator("#risk-why");
+  await expect(why).toBeVisible();
+  await expect(why.locator("li").first()).toContainText("Recent routine inspection average");
+  await expect(why).toContainText("NYC Health Department (DOHMH) restaurant inspections");
+  await expect(why.locator("#risk-why-date")).toHaveText("Oct 30, 2026");
   await expect(page.locator(".risk-disclaimer")).toContainText("does not predict a specific inspection");
   const howToRead = page.locator("#how-to-read-risk");
   await expect(howToRead.locator("summary")).toHaveText("How to read this score");

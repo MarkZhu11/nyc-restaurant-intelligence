@@ -261,3 +261,10 @@ footer a { color: var(--muted); }
   .appbar, .view-bar, .topic-toolbar, .news-download { display: none; }
   .view[hidden] { display: block; }
 }
+
+.news-gate-note {
+  display: block;
+  margin-top: 4px;
+  color: var(--muted, #5b6679);
+  font-size: 12.5px;
+}

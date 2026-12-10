@@ -27,7 +27,7 @@ export const DEFAULT_LANGUAGE = "en";
 export const STORAGE_KEY = "ri-lang";
 const CODES = new Set(LANGUAGES.map((l) => l.code));
 const HTML_LANG = { en: "en", zh: "zh-CN", es: "es", ja: "ja", ko: "ko", it: "it", bn: "bn" };
-const ATTRIBUTES = ["placeholder", "title", "aria-label", "alt"];
+const ATTRIBUTES = ["placeholder", "title", "aria-label", "alt", "data-label"];
 const SKIP_TAGS = new Set(["SCRIPT", "STYLE", "CODE", "PRE", "TEXTAREA", "NOSCRIPT", "SVG"]);
 
 export function normalize(text) {
@@ -135,7 +135,10 @@ export function createLocalizer(doc, translate) {
     const stack = [start];
     while (stack.length) {
       const el = stack.pop();
-      if (SKIP_TAGS.has(el.tagName?.toUpperCase()) || el.hasAttribute("data-no-i18n")) continue;
+      if (el.hasAttribute("data-no-i18n")) continue;
+      // A text box keeps what the visitor typed, but its placeholder and label still translate.
+      if (el.tagName?.toUpperCase() === "TEXTAREA") translateAttributes(el);
+      if (SKIP_TAGS.has(el.tagName?.toUpperCase())) continue;
       translateAttributes(el);
       for (const child of el.childNodes) {
         if (child.nodeType === 3) translateTextNode(child);
@@ -162,7 +165,9 @@ export function createLocalizer(doc, translate) {
         textSource.set(node, node.nodeValue); // the page replaced the text: new source
         translateTextNode(node);
       } else if (record.type === "attributes") {
-        if (!skipped(record.target)) attributeChanged(record.target, record.attributeName);
+        const target = record.target;
+        const textBox = target.tagName?.toUpperCase() === "TEXTAREA" && !skipped(target.parentElement ?? target.ownerDocument.body);
+        if (textBox || !skipped(target)) attributeChanged(target, record.attributeName);
       } else {
         for (const node of record.addedNodes) walk(node);
       }

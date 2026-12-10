@@ -522,7 +522,11 @@ function showNewsGate(state, auth) {
   if (state === "signed-out") {
     const signIn = el("a", null, "Sign in");
     signIn.href = auth.signInUrl(location.pathname + location.search + location.hash);
-    gate.replaceChildren(signIn, document.createTextNode(" to download the news list."));
+    gate.replaceChildren(
+      signIn,
+      document.createTextNode(" to download the news list."),
+      el("span", "news-gate-note", "Everything else on this page works without an account."),
+    );
   } else if (state === "unavailable") {
     gate.textContent = "News download opens once sign-in is available on this site.";
   }

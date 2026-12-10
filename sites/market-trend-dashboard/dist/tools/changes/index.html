@@ -11,6 +11,7 @@
     <link rel="stylesheet" href="../../portal.css" />
     <link rel="stylesheet" href="../neighborhood/styles.css" />
     <link rel="stylesheet" href="./styles.css" />
+    <link rel="stylesheet" href="../restaurant/lib/site.css" />
   </head>
   <body>
     <a class="skip-link" href="#lists">Skip to the restaurant lists</a>
@@ -29,8 +30,11 @@
         <a class="tool-tab is-active" href="./index.html" aria-current="page"><span class="tool-tab-index" aria-hidden="true">07</span> What changed</a>
         <a class="tool-tab" href="../assistant/index.html"><span class="tool-tab-index" aria-hidden="true">AI</span> Analytics assistant</a>
       </nav>
+      <span class="lang-slot" data-lang-switch></span>
       <span class="ri-auth-end"><a class="appbar-link" href="../../about.html">About</a><span data-auth-slot></span></span>
     </header>
+
+    <p class="data-stamp" data-data-stamp="changes" hidden></p>
 
     <main class="no-shell">
       <section class="no-head" aria-labelledby="page-title">
@@ -109,7 +113,7 @@
         <div id="panel" role="tabpanel" aria-labelledby="tab-grades">
           <p class="no-sub" id="list-sub"></p>
           <div class="table-scroll">
-            <table class="no-table ch-static">
+            <table class="no-table ch-static card-table">
               <thead id="list-head"></thead>
               <tbody id="list-body"></tbody>
             </table>
@@ -126,6 +130,8 @@
       </section>
     </main>
     <script type="module" src="./app.js"></script>
+    <script type="module" src="../restaurant/lib/i18n-boot.mjs"></script>
     <script type="module" src="../restaurant/lib/auth-boot.mjs"></script>
+    <script type="module" src="../restaurant/lib/data-stamp.mjs"></script>
   </body>
 </html>

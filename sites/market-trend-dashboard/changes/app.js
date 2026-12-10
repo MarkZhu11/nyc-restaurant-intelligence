@@ -171,13 +171,30 @@ function renderList() {
     ...(rows.length
       ? rows.map((r) => {
           const tr = element("tr");
-          tr.append(...config.row(r));
+          const cells = config.row(r);
+          cells.forEach((td, i) => {
+            if (i === 0) td.classList.add("card-title");
+            else td.dataset.label = config.headers[i].replace(/^#/, "");
+          });
+          tr.append(...cells);
           return tr;
         })
       : [(() => {
           const tr = element("tr");
           const td = cell("Nothing matches these filters.", "no-muted");
           td.colSpan = config.headers.length;
+          const reset = element("button", "linklike", "Show every borough and direction");
+          reset.type = "button";
+          reset.addEventListener("click", () => {
+            STATE.borough = "";
+            STATE.direction = "";
+            $("#borough-filter").value = "";
+            $("#direction-filter").value = "";
+            renderList();
+          });
+          const hint = element("p", "next-step", "Try another list above, or ");
+          hint.append(reset, document.createTextNode("."));
+          td.append(hint);
           tr.append(td);
           return tr;
         })()]),
@@ -226,6 +243,18 @@ async function main() {
     STATE.report = await response.json();
   } catch (error) {
     $("#lede").textContent = `The comparison could not be loaded (${error.message}).`;
+    const next = element("ul", "next-step-list");
+    const retry = element("button", "linklike", "Reload this page");
+    retry.type = "button";
+    retry.addEventListener("click", () => window.location.reload());
+    const retryItem = element("li");
+    retryItem.append(retry, document.createTextNode(". The file is rebuilt with every data update, so a second try usually works."));
+    const risk = element("a", null, "Look up a single restaurant in the risk analyzer");
+    risk.href = "../restaurant/index.html?tool=risk";
+    const riskItem = element("li");
+    riskItem.append(risk, document.createTextNode(", which reads the live inspection data."));
+    next.append(retryItem, riskItem);
+    $("#lede").after(next);
     return;
   }
   bind();

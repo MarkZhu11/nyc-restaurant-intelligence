@@ -21,9 +21,11 @@ import {
   buildRiskVerdict,
   isMainDriver,
   rankRiskDrivers,
+  riskWhy,
 } from "./lib/insights.mjs";
 import { enhanceTerms } from "./lib/glossary.mjs";
 import { FRESHNESS_HINT, freshnessSummary } from "./lib/freshness.mjs";
+import { rememberInspectionVersion } from "./lib/data-stamp.mjs";
 import {
   driverWidth,
   formatModelValue,
@@ -95,6 +97,10 @@ const elements = {
   riskRestaurantName: document.querySelector("#risk-restaurant-name"),
   riskRestaurantDetail: document.querySelector("#risk-restaurant-detail"),
   riskVerdict: document.querySelector("#risk-verdict"),
+  riskWhy: document.querySelector("#risk-why"),
+  riskWhyDrivers: document.querySelector("#risk-why-drivers"),
+  riskWhyDate: document.querySelector("#risk-why-date"),
+  riskWhyMethod: document.querySelector("#risk-why-method"),
   riskComponents: document.querySelector("#risk-components"),
   riskComposition: document.querySelector("#risk-composition"),
   riskContext: document.querySelector("#risk-context"),
@@ -798,6 +804,7 @@ function renderDataVersion(version, target = elements.dataVersion) {
     target.textContent = "Data version unavailable";
     return;
   }
+  rememberInspectionVersion(version);
   const fresh = freshnessSummary(version);
   // [label, shown text, copy value (full ID) or null]
   const items = [
@@ -810,7 +817,7 @@ function renderDataVersion(version, target = elements.dataVersion) {
       const item = createElement("span", "prov-item");
       const valueElement = copyValue
         ? createElement("button", "prov-value prov-copy", value)
-        : createElement("code", `prov-value prov-age is-${fresh.level}`, value);
+        : createElement("span", `prov-value prov-age is-${fresh.level}`, value);
       if (copyValue) {
         valueElement.type = "button";
         valueElement.dataset.copyValue = String(copyValue);
@@ -1185,6 +1192,28 @@ function renderRiskModel(model) {
     : "Use it to order reviews, not as a finding about this restaurant.";
 }
 
+function renderRiskWhy(components, profile, version) {
+  if (!elements.riskWhy) return;
+  const why = riskWhy(components, profile);
+  elements.riskWhyDrivers.replaceChildren(
+    ...(why.drivers.length
+      ? why.drivers.map((driver) => {
+        const item = createElement("li");
+        item.append(
+          createElement("span", "", driver.label),
+          createElement("span", "why-points", `${formatNumber(driver.points)} of ${driver.maxPoints} points`),
+        );
+        return item;
+      })
+      : [createElement("li", "", "No part added points: the recent record is clean.")]),
+  );
+  const fresh = version ? freshnessSummary(version) : null;
+  elements.riskWhyDate.textContent = fresh ? fresh.dataAsOf : "—";
+  if (fresh) elements.riskWhyDate.title = FRESHNESS_HINT[fresh.level];
+  elements.riskWhyMethod.textContent = why.method;
+  elements.riskWhy.hidden = false;
+}
+
 function renderRiskProfile(body) {
   const profile = body.profile;
   const hasScore = profile.risk_score !== null
@@ -1215,6 +1244,7 @@ function renderRiskProfile(body) {
   elements.riskVerdict.replaceChildren(
     ...verdict.lines.map((line, index) => createElement(index === 0 ? "strong" : "span", "", line)),
   );
+  renderRiskWhy(body.components ?? [], profile, body.dataVersion);
   renderRiskComponents(body.components ?? [], profile);
   renderRiskMap(profile).catch(() => {});
   renderRiskContext(profile);

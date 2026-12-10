@@ -87,6 +87,22 @@ export function buildRiskVerdict(profile, components) {
   return { band, lines, drivers };
 }
 
+/**
+ * The short "why" box next to the score: the parts that added points, largest first, plus the
+ * method name. Zero-point and missing parts are left out; the full breakdown lists them.
+ */
+export function riskWhy(components, profile, limit = 3) {
+  const drivers = rankRiskDrivers(components)
+    .filter((driver) => driver.points > 0)
+    .slice(0, limit)
+    .map((driver) => ({ label: driver.label, points: driver.points, maxPoints: Number(driver.maxPoints) }));
+  const method = String(profile?.methodology_version ?? "");
+  return {
+    drivers,
+    method: method.startsWith("risk_rules_v2") ? "Rules v2, back-tested on 14,717 restaurants" : method || "—",
+  };
+}
+
 /** Index of the best value(s) in a row; empty when fewer than two values or all tied. */
 export function bestIndexes(values, direction = "min") {
   const numeric = values

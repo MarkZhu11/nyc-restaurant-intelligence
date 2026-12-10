@@ -9,6 +9,7 @@
     <title>Sign in · Restaurant Intelligence</title>
     <link rel="icon" href="./tools/restaurant/favicon.svg" type="image/svg+xml">
     <link rel="stylesheet" href="./portal.css">
+    <link rel="stylesheet" href="./tools/restaurant/lib/site.css" />
   </head>
   <body data-auth-page>
     <header class="appbar">
@@ -20,6 +21,8 @@
       <span class="lang-slot" data-lang-switch></span>
       <a class="appbar-link" href="./">All tools</a>
     </header>
+
+    <p class="data-stamp" data-data-stamp="inspections news" hidden></p>
 
     <main class="auth-page">
       <section class="auth-card" aria-labelledby="auth-title">
@@ -77,5 +80,6 @@
     <script type="module" src="./tools/restaurant/lib/i18n-boot.mjs"></script>
     <script type="module" src="./tools/restaurant/lib/auth-boot.mjs"></script>
     <script type="module" src="./login.js"></script>
+    <script type="module" src="./tools/restaurant/lib/data-stamp.mjs"></script>
   </body>
 </html>
