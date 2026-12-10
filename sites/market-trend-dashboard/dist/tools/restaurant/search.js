@@ -141,6 +141,7 @@ export function attachRestaurantSearch({
       empty.append(
         createElement("strong", "", `No restaurant matches “${query}” in the current snapshot.`),
         createElement("span", "", "Try part of the name, an 8-digit CAMIS, or a 5-digit ZIP code."),
+        createElement("span", "", "A restaurant that opened recently appears after its first inspection is published."),
       );
       results.append(empty);
     } else {

@@ -170,3 +170,12 @@ test("ranking export keeps rank, weights and data versions", () => {
   assert.ok(lines[1].includes(",Thai 0/4,Thai,"));
   assert.ok(lines[1].endsWith(`,population=50; restaurants_per_1000=50; ${CUISINE_FACTOR_ID}=40,20261104T160158Z,20261110T031004Z,2024`));
 });
+
+test("topDrivers lists the factors that added the most points", async () => {
+  const { topDrivers } = await import("../../sites/market-trend-dashboard/neighborhood/lib/opportunity.mjs");
+  assert.deepEqual(
+    topDrivers({ contributions: { population: 12.34, daytime_workers: 20, subway_riders_daily: 0 } }),
+    [{ id: "daytime_workers", points: 20 }, { id: "population", points: 12.3 }],
+  );
+  assert.deepEqual(topDrivers({ contributions: {} }), []);
+});

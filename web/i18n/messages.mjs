@@ -1314,7 +1314,7 @@ export const MESSAGES = {
   "Provided as is.": { zh: "按现状提供。" },
   "The tools are offered without warranty of any kind. Use them at your own judgment.": { zh: "这些工具不提供任何形式的保证。请自行判断使用。" },
   "What happens to what you type": { zh: "你输入的内容会怎样" },
-  "Accounts are optional: every tool works without one. If you create an account, Supabase Auth stores your email address and a hashed password, and your browser keeps a sign-in token in local storage; we do not use cookies for tracking or analytics scripts. Restaurant searches are sent to our data API so it can look up public records. The client name and analyst notes you type into the report generator stay in your browser and are not sent anywhere. Downloads and printed reports are created on your device. Map backgrounds are loaded from CARTO, a third-party map tile service, which receives the usual request details such as your IP address.": { zh: "账号是可选的：不登录也能使用所有工具。如果你注册账号，Supabase Auth 会保存你的邮箱地址和经过哈希处理的密码，你的浏览器会在本地存储里保存登录令牌；我们不使用跟踪用的 cookie 或分析脚本。餐厅搜索会发送到我们的数据接口，用来查询公开记录。你在报告生成器里输入的客户名称和分析师备注只留在你的浏览器里，不会发送到任何地方。下载和打印的报告都在你的设备上生成。地图底图从第三方地图服务 CARTO 加载，它会收到通常的请求信息，比如你的 IP 地址。" },
+  "Accounts are optional: every tool works without one. If you create an account, Supabase Auth stores your email address and a hashed password, and your browser keeps a sign-in token in local storage; we do not use cookies for tracking or analytics scripts. Restaurant searches are sent to our data API so it can look up public records. The client name and analyst notes you type into the report generator stay in your browser and are not sent anywhere. Downloads and printed reports are created on your device. Map backgrounds are loaded from OpenStreetMap, a third-party map tile service, which receives the usual request details such as your IP address.": { zh: "账号是可选的：不登录也能使用所有工具。如果你注册账号，Supabase Auth 会保存你的邮箱地址和经过哈希处理的密码，你的浏览器会在本地存储里保存登录令牌；我们不使用跟踪用的 cookie 或分析脚本。餐厅搜索会发送到我们的数据接口，用来查询公开记录。你在报告生成器里输入的客户名称和分析师备注只留在你的浏览器里，不会发送到任何地方。下载和打印的报告都在你的设备上生成。地图底图从第三方地图服务 OpenStreetMap 加载，它会收到通常的请求信息，比如你的 IP 地址。" },
   // ── Text the tools build from data ────────────────────────────────────
   "A dated, validated copy of the city data. Every number on a page comes from the same snapshot, so results can be traced and reproduced.": { zh: "一份带日期、经过验证的市政数据副本。页面上的每个数字都来自同一份快照，所以结果可以追溯和复现。" },
   "An unannounced cycle inspection, as opposed to a re-inspection, a complaint visit or a special program check. Grades come from routine inspections.": { zh: "不提前通知的周期性检查，区别于复查、投诉检查或专项检查。等级来自例行检查。" },
@@ -1903,6 +1903,134 @@ for (const type of [
   MESSAGES[type] = { ...MESSAGES[type], zh: MESSAGES[type]?.zh ?? iz(type) };
 }
 
+
+// ── Site-wide pass (Dec 2026): home decisions, data-as-of line, "why" boxes, next steps ──
+Object.assign(MESSAGES, {
+  // Home
+  "Helps new NYC restaurant owners decide where to open, how they compare and what to fix before an inspection.": { zh: "帮纽约的新餐厅老板做三个决定：在哪开店、和附近同行比怎么样、卫生检查前先改什么。" },
+  "Free, built on public NYC records. Every score shows why it is what it is, where the data came from and how old it is.": { zh: "免费，基于纽约市公开记录。每个分数都写明为什么是这个分数、数据从哪来、数据有多新。" },
+  "Start with a question": { zh: "从一个问题开始" },
+  "How it works": { zh: "工作原理" },
+  "Start here": { zh: "从这里开始" },
+  "Which decision are you making?": { zh: "你要做哪个决定？" },
+  "Compare": { zh: "比较" },
+  "Risk": { zh: "风险" },
+  "Opportunity": { zh: "机会" },
+  "How do I stack up against nearby restaurants?": { zh: "我和附近的餐厅比怎么样？" },
+  "Put 2 to 4 restaurants side by side: inspection scores, grades and the violations that keep coming back.": { zh: "把 2 到 4 家餐厅并排比较：检查分数、等级，以及反复出现的违规。" },
+  "Compare restaurants →": { zh: "比较餐厅 →" },
+  "What should I fix before the next inspection?": { zh: "下次卫生检查前先改什么？" },
+  "A 0–100 triage score for one restaurant, with the points each part adds, or a ranked list for a neighborhood.": { zh: "给一家餐厅打 0–100 的排查分，列出每一部分加了多少分；也可以给一个社区的餐厅排序。" },
+  "Check inspection risk →": { zh: "查看检查风险 →" },
+  "Example: Bleecker Street Pizza": { zh: "示例：Bleecker Street Pizza" },
+  "Which neighborhood has room for a new restaurant?": { zh: "哪个社区还有空间开新餐厅？" },
+  "Rank 197 neighborhoods on residents, workers, subway riders and existing supply, and see which cuisines are missing.": { zh: "按居民、上班人口、地铁客流和现有餐厅数给 197 个社区排名，并看看缺哪些菜系。" },
+  "Find a neighborhood →": { zh: "找一个社区 →" },
+  "More tools": { zh: "更多工具" },
+  "When you need more detail": { zh: "需要更多细节时" },
+  "Account": { zh: "账号" },
+  "Do I need to sign in?": { zh: "需要登录吗？" },
+  "No. Every tool and every score is open without an account.": { zh: "不需要。所有工具和分数不登录也能看。" },
+  "Signing in adds one thing today: downloading the full list of news headlines behind Market Trends (CSV or JSON, last 90 days).": { zh: "登录后目前只多一项功能：下载市场趋势背后的完整新闻标题列表（CSV 或 JSON，最近 90 天）。" },
+  "You are not signed in, so you see everything above; the download button asks you to sign in first.": { zh: "你还没登录：上面的内容都能看，只有下载按钮会先让你登录。" },
+  "You are signed in. The headline download is on the": { zh: "你已登录。新闻标题下载在" },
+  "page.": { zh: "页面。" },
+  // Data as of line
+  "News": { zh: "新闻" },
+  "Snapshots compared": { zh: "对比的两期数据" },
+  "Sources and update schedule": { zh: "数据来源与更新频率" },
+  // Why this score
+  "Why this score, in short": { zh: "为什么是这个分数（简要）" },
+  "Data source": { zh: "数据来源" },
+  "Method": { zh: "方法" },
+  "NYC Health Department (DOHMH) restaurant inspections": { zh: "纽约市卫生局（DOHMH）餐厅卫生检查记录" },
+  "See how every point is counted": { zh: "查看每一分是怎么算的" },
+  "No part added points: the recent record is clean.": { zh: "没有任何部分加分：近期记录很干净。" },
+  "Rules v2, back-tested on 14,717 restaurants": { zh: "规则 v2，在 14,717 家餐厅上回测过" },
+  "Mostly": { zh: "主要来自" },
+  "Data sources and dates": { zh: "数据来源和日期" },
+  "Residents and income": { zh: "居民与收入" },
+  "Ranking built": { zh: "排名生成于" },
+  // Next steps
+  "Press": { zh: "点" },
+  ". The data service sometimes needs a few seconds to wake up.": { zh: "。数据服务有时需要几秒钟才能启动。" },
+  "If one restaurant keeps failing, remove it and compare the others; it may have left the current data.": { zh: "如果总是同一家餐厅出错，先移除它再比较其余几家；它可能已经不在当前数据里了。" },
+  "Still stuck? Check the": { zh: "还是不行？看看" },
+  "data sources page": { zh: "数据来源页" },
+  "for the last update, or try the": { zh: "了解最近一次更新，或者先用" },
+  "neighborhood tool": { zh: "社区机会工具" },
+  ", which does not need the data service.": { zh: "，它不依赖数据服务。" },
+  "Search for the restaurant again: a new owner gets a new CAMIS, and closed restaurants drop out of the data.": { zh: "重新搜索这家餐厅：换老板会换新的 CAMIS 编号，停业的餐厅也会从数据中消失。" },
+  "Or rank a whole neighborhood with": { zh: "或者用上方的" },
+  "above.": { zh: "给整个社区排序。" },
+  "Check that at least two restaurants are selected; a report needs a comparison.": { zh: "确认至少选了两家餐厅；报告需要基于比较结果。" },
+  "Pick another neighborhood; parks, airports and other non-residential areas have no candidates.": { zh: "换一个社区试试；公园、机场等非居住区域没有候选餐厅。" },
+  "A restaurant that opened recently appears after its first inspection is published.": { zh: "新开的餐厅要等第一次检查结果公布后才会出现。" },
+  "Reload this page": { zh: "刷新本页" },
+  ". The ranking is a file published with the site, so this is usually a dropped connection.": { zh: "。排名是随网站发布的文件，出错通常只是网络断了一下。" },
+  "Rank one neighborhood by inspection risk": { zh: "按检查风险给一个社区排序" },
+  "instead, which uses the live data service.": { zh: "，它使用实时数据服务。" },
+  ". The file is rebuilt with every data update, so a second try usually works.": { zh: "。这个文件每次数据更新都会重建，再试一次通常就好。" },
+  "Look up a single restaurant in the risk analyzer": { zh: "在风险分析里查单家餐厅" },
+  ", which reads the live inspection data.": { zh: "，它读取实时检查数据。" },
+  "Try another list above, or": { zh: "换上面另一个列表，或者" },
+  "Show every borough and direction": { zh: "显示所有行政区和方向" },
+  ".": { zh: "。" },
+  "Closed on": { zh: "停业日期" },
+  "Status": { zh: "状态" },
+  "The board is rebuilt every morning (New York time). If it is early, the new file may still be publishing.": { zh: "趋势数据每天早上（纽约时间）重建。如果时间还早，新文件可能还在发布中。" },
+  "Meanwhile,": { zh: "这期间可以" },
+  "rank neighborhoods": { zh: "给社区排名" },
+  "or": { zh: "或者" },
+  "check a restaurant's inspection risk": { zh: "查看一家餐厅的检查风险" },
+  "Everything else on this page works without an account.": { zh: "本页其他内容不登录也能使用。" },
+  "Ask again in a minute, or shorten the question. The same data is in the": { zh: "过一分钟再问，或者把问题说短一点。同样的数据也可以在" },
+  "and": { zh: "和" },
+  "tools.": { zh: "工具里查到。" },
+  "The assistant service is not reachable right now. Try again in a minute, or use the tools in the menu above.": { zh: "助手服务暂时连不上。过一分钟再试，或者使用上方菜单里的工具。" },
+  "The assistant is deployed but its model key is not set yet. Until then, use the tools in the menu above.": { zh: "助手已部署，但还没有设置模型密钥。在那之前，请使用上方菜单里的工具。" },
+});
+
+const LOWER_DRIVER_ZH = {
+  "recent routine inspection average": "近期例行检查平均分",
+  "latest scored inspection": "最近一次有分数的检查",
+  "historical non-a grades": "历史非 A 等级",
+  "recently repeated violations": "近期重复违规",
+};
+// Neighborhood detail line: "69,909 residents · 218 restaurants · 3.12 per 1,000 · …".
+const NB_SEGMENTS = [
+  [/^([\d,]+) residents$/, (n) => `居民 ${n}`],
+  [/^([\d,]+) restaurants$/, (n) => `餐厅 ${n} 家`],
+  [/^([\d.,]+) per 1,000$/, (n) => `每千人 ${n} 家`],
+  [/^income ≈ (\S+)$/, (v) => `收入约 ${v}`],
+  [/^walk\/transit commuters (\S+)$/, (v) => `步行/公交通勤 ${v}`],
+  [/^([\d.,]+) openings per 1,000 in the last year$/, (n) => `近一年每千人新开 ${n} 家`],
+  [/^([\d,]+) daytime workers$/, (n) => `白天上班人口 ${n}`],
+  [/^([\d,]+) subway entries a day at (\d+) nearby stations?$/, (n, k) => `附近 ${k} 个地铁站日均进站 ${n} 人次`],
+  [/^no subway station within 400 m$/, () => "400 米内没有地铁站"],
+  [/^([\d.,]+) restaurants per 1,000 residents \+ workers$/, (n) => `每千名居民+上班人口 ${n} 家餐厅`],
+];
+function nbDetail(text) {
+  const parts = text.split(" · ");
+  const out = [];
+  for (const part of parts) {
+    const hit = NB_SEGMENTS.find(([re]) => re.test(part));
+    if (!hit) return null;
+    out.push(hit[1](...hit[0].exec(part).slice(1)));
+  }
+  return out.join(" · ");
+}
+const SITE_PATTERNS = [
+  { re: /^([\d,]+ residents · .+)$/, zh: (t) => nbDetail(t) },
+  { re: /^(\w{2}\d{4}) · (.+) · rank (\d+) of (\d+)$/, zh: (c, b, r, n) => `${c} · ${MESSAGES[b]?.zh ?? b} · 第 ${r} / ${n} 名` },
+  { re: rx("{DATE} → {DATE}"), zh: (a, b) => `${dz(a)} → ${dz(b)}` },
+  { re: /^([\d.,]+) of (\d+) points$/, zh: (a, b) => `${a}/${b} 分` },
+  { re: /^Main drivers: (.+) and (.+)\.$/, zh: (a, b) => (LOWER_DRIVER_ZH[a] && LOWER_DRIVER_ZH[b] ? `主要因素：${LOWER_DRIVER_ZH[a]}和${LOWER_DRIVER_ZH[b]}。` : null) },
+  { re: /^Census ACS (\d{4}) 5-year$/, zh: (y) => `人口普查 ACS ${y} 五年估计` },
+  { re: rx("MTA ridership, {DATE} – {DATE}"), zh: (a, b) => `MTA 地铁客流，${dz(a)} 至 ${dz(b)}` },
+  { re: rx("NYC DOHMH inspections, update {DATE}"), zh: (d) => `纽约市卫生局检查记录，${dz(d)} 更新` },
+];
+
 // Numbers in generated sentences: "12", "1,234", "12.5%", or "unavailable".
 const NUM = "([\\d.,]+%?|unavailable)";
 const nz = (v) => (v === "unavailable" ? "暂无" : v);
@@ -2181,6 +2309,7 @@ const DYNAMIC_PATTERNS = [
 export const PATTERNS = [
   // Report preview narratives (web/lib/report.mjs), risk text, triage and outdoor notes.
   ...REPORT_PATTERNS,
+  ...SITE_PATTERNS,
   // Market Trends page (04).
   { re: /^Written by AI \((.+)\) from (\d+) headlines, (.+) to (.+)\. The topics below link to the articles\.$/, zh: (m, n, a, b) => `由 AI（${m}）根据 ${a} 至 ${b} 的 ${n} 条新闻标题撰写。下方每个话题都链接到原文。` },
   { re: /^Built from the counts below: (\d+) headlines, (.+) to (.+)\.$/, zh: (n, a, b) => `根据下方数字生成：${a} 至 ${b} 的 ${n} 条新闻标题。` },

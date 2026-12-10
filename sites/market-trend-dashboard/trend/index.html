@@ -10,6 +10,7 @@
     <title>Market Trends · Restaurant Intelligence</title>
     <link rel="stylesheet" href="./styles.css" />
     <link rel="stylesheet" href="../restaurant/viz.css" />
+    <link rel="stylesheet" href="../restaurant/lib/site.css" />
   </head>
   <body>
     <a class="skip-link" href="#workspace">Skip to market trends</a>
@@ -30,6 +31,8 @@
       </nav>
       <span class="lang-slot" data-lang-switch></span>
     </header>
+
+    <p class="data-stamp" data-data-stamp="news" hidden></p>
 
     <section class="page-head" aria-labelledby="page-heading">
       <div class="page-inner">
@@ -142,10 +145,15 @@
       <section class="error-card" role="alert">
         <h2>Market trends could not be loaded</h2>
         <p>The data file did not load. Refresh the page, or try again later.</p>
+        <ul class="next-step-list">
+          <li>The board is rebuilt every morning (New York time). If it is early, the new file may still be publishing.</li>
+          <li>Meanwhile, <a href="../neighborhood/index.html">rank neighborhoods</a> or <a href="../restaurant/index.html?tool=risk">check a restaurant's inspection risk</a>.</li>
+        </ul>
       </section>
     </template>
     <script type="module" src="./app.js"></script>
     <script type="module" src="../restaurant/lib/i18n-boot.mjs"></script>
     <script type="module" src="../restaurant/lib/auth-boot.mjs"></script>
+    <script type="module" src="../restaurant/lib/data-stamp.mjs"></script>
   </body>
 </html>

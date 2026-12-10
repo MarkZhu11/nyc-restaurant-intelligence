@@ -1473,8 +1473,8 @@ main {
   grid-template-columns: minmax(0, 1fr) minmax(300px, 400px);
   grid-template-areas:
     "summary meter"
-    "verdict meter"
-    "disclaimer disclaimer"
+    "verdict why"
+    "disclaimer why"
     "howto howto";
   gap: 16px 32px;
   padding: 22px 0 4px;
@@ -2650,6 +2650,7 @@ main {
       "summary"
       "meter"
       "verdict"
+      "why"
       "disclaimer"
       "howto";
   }
@@ -3456,3 +3457,10 @@ main {
 .outdoor-checklist .check-ok .check-mark { color: var(--positive); background: var(--positive-soft); }
 .outdoor-checklist .check-warn .check-mark { color: var(--watch); background: var(--watch-soft); }
 .outdoor-checklist .check-check .check-mark { color: var(--muted); background: var(--surface-3); }
+
+/* "Why this score, in short" sits under the meter, next to the verdict. */
+.risk-hero > .why-box {
+  grid-area: why;
+  align-self: start;
+  margin: 0;
+}

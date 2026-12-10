@@ -138,6 +138,9 @@ test("lists above-rate neighborhoods and scored candidates", async ({ page }) =>
   await expect(page.locator("#outdoor-compliance li")).toHaveCount(1);
   await expect(page.locator("#outdoor-map-note")).toContainText("2 of 2 candidates mapped");
   await expect(page.locator("#outdoor-map-legend")).toContainText("Candidate pins: adoption band");
-  expect(requested).toEqual(["outdoor", "outdoor_candidates", "locations"]);
+  // The "Data as of" line asks for the data version once (action=neighborhoods); the tool itself
+  // requests only what it shows.
+  expect(requested.filter((action) => action !== "neighborhoods")).toEqual(["outdoor", "outdoor_candidates", "locations"]);
+  expect(requested.filter((action) => action === "neighborhoods").length).toBeLessThanOrEqual(1);
   await expect(page).toHaveURL(/nta=MN0702/);
 });

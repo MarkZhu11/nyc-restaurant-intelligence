@@ -12,6 +12,10 @@ const PAGES = [
   "sites/market-trend-dashboard/portal/login.html",
   "sites/market-trend-dashboard/neighborhood/index.html",
   "sites/market-trend-dashboard/trend/index.html",
+  "sites/market-trend-dashboard/trend/method.html",
+  "sites/market-trend-dashboard/portal/about.html",
+  "sites/market-trend-dashboard/changes/index.html",
+  "sites/market-trend-dashboard/assistant/index.html",
 ];
 const only = process.argv[2];
 const table = new Map(Object.entries(MESSAGES).map(([k, v]) => [normalize(k), v]));

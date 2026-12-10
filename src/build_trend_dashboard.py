@@ -173,6 +173,77 @@ def build_changes_dashboard_data(source: Path, destination: Path) -> dict[str, o
     }
 
 
+def _iso_day(value: object) -> str | None:
+    text = str(value or "")
+    if len(text) >= 10 and text[4] == "-" and text[7] == "-":
+        return text[:10]
+    if len(text) >= 9 and text[8] == "T" and text[:8].isdigit():  # 20261104T160158Z
+        return f"{text[:4]}-{text[4:6]}-{text[6:8]}"
+    return None
+
+
+def _latest_headline_day(board: object) -> str | None:
+    days: list[str] = []
+
+    def walk(node: object) -> None:
+        if isinstance(node, dict):
+            for key, value in node.items():
+                if key == "published_at" and (day := _iso_day(value)):
+                    days.append(day)
+                else:
+                    walk(value)
+        elif isinstance(node, list):
+            for item in node:
+                walk(item)
+
+    walk(board)
+    return max(days) if days else None
+
+
+def build_data_status(
+    destination: Path,
+    *,
+    board_source: Path = DEFAULT_BOARD_INPUT,
+    opportunity_source: Path = DEFAULT_OPPORTUNITY_INPUT,
+    changes_source: Path = DEFAULT_CHANGES_INPUT,
+) -> dict[str, object]:
+    """Write the small "data as of" file every page reads for its freshness line.
+
+    Pages must not download the large tool files just to print a date, so the dates are copied
+    here at build time. Inspection dates for the restaurant tools come live from Supabase instead.
+    """
+
+    status: dict[str, object] = {"status_version": 1}
+    if board_source.is_file():
+        board = json.loads(board_source.read_text(encoding="utf-8"))
+        status["news"] = {
+            "as_of": _iso_day(board.get("as_of")),
+            "latest_headline": _latest_headline_day(board.get("discovery")),
+            "generated_at_utc": board.get("generated_at_utc"),
+        }
+    if opportunity_source.is_file():
+        report = json.loads(opportunity_source.read_text(encoding="utf-8"))
+        status["opportunity"] = {
+            "built": _iso_day(report.get("generated_at_utc")),
+            "inspection_update": _iso_day(report.get("restaurant_snapshot_id")),
+            "neighborhood_data": _iso_day(report.get("enrichment_id")),
+            "acs_vintage": report.get("acs_vintage"),
+        }
+    if changes_source.is_file():
+        changes = json.loads(changes_source.read_text(encoding="utf-8"))
+        status["changes"] = {
+            "previous_through": _iso_day(changes["previous"].get("data_through")),
+            "current_through": _iso_day(changes["current"].get("data_through")),
+            "current_update": _iso_day(changes["current"].get("snapshot_id")),
+        }
+    destination.parent.mkdir(parents=True, exist_ok=True)
+    destination.write_text(json.dumps(status, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+    return {
+        "output": str(destination),
+        **{k: v for k, v in status.items() if k != "status_version"},
+    }
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--input", type=Path, default=DEFAULT_INPUT)
@@ -202,6 +273,12 @@ def main() -> None:
                 ),
                 "changes": build_changes_dashboard_data(args.changes_input, args.changes_output),
                 "market_board": build_board_dashboard_data(args.board_input, args.board_output),
+                "data_status": build_data_status(
+                    DEFAULT_STATIC_DIR / "data-status.json",
+                    board_source=args.board_input,
+                    opportunity_source=args.opportunity_input,
+                    changes_source=args.changes_input,
+                ),
             },
             indent=2,
         )

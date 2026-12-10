@@ -266,7 +266,14 @@ export function initOutdoorAnalyzer({ functionUrl, requestJson, createElement, l
         list.append(line);
       }
       compliance.append(list);
-      row.append(scoreCell(candidate), name, createElement("td", "", candidate.cuisine_description ?? "—"), why, compliance);
+      name.classList.add("card-title");
+      const score = scoreCell(candidate);
+      score.dataset.label = "Adoption score";
+      const cuisine = createElement("td", "", candidate.cuisine_description ?? "—");
+      cuisine.dataset.label = "Cuisine";
+      why.dataset.label = "Evidence and flags";
+      compliance.dataset.label = "Before you apply";
+      row.append(score, name, cuisine, why, compliance);
       elements.candidatesBody.append(row);
     }
     renderScoring(candidates[0]);

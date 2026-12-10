@@ -95,6 +95,15 @@ export function rankNeighborhoods(report, weights, options = {}) {
   return borough ? scored.filter((row) => row.borough === borough) : scored;
 }
 
+/** Factor ids that added the most points to a ranked row, largest first. */
+export function topDrivers(row, limit = 2) {
+  return Object.entries(row?.contributions ?? {})
+    .filter(([, points]) => Number(points) > 0)
+    .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
+    .slice(0, limit)
+    .map(([id, points]) => ({ id, points: Math.round(points * 10) / 10 }));
+}
+
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 
 // "2026-11-29" or an ISO timestamp -> "Nov 29, 2026" (no time-zone shift).

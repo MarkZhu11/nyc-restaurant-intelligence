@@ -166,7 +166,24 @@ function failTurn({ turn }, text) {
   const answer = turn.querySelector(".aa-answer");
   answer.classList.remove("is-loading");
   answer.classList.add("is-error");
-  turn.querySelector(".aa-answer-body").textContent = text;
+  const body = turn.querySelector(".aa-answer-body");
+  body.textContent = text;
+  const next = document.createElement("p");
+  next.className = "next-step";
+  const risk = document.createElement("a");
+  risk.href = "../restaurant/index.html?tool=risk";
+  risk.textContent = "Inspection risk analyzer";
+  const opportunity = document.createElement("a");
+  opportunity.href = "../neighborhood/index.html";
+  opportunity.textContent = "Neighborhood opportunity";
+  next.append(
+    document.createTextNode("Ask again in a minute, or shorten the question. The same data is in the "),
+    risk,
+    document.createTextNode(" and "),
+    opportunity,
+    document.createTextNode(" tools."),
+  );
+  body.after(next);
 }
 
 async function ask(question) {
@@ -243,14 +260,14 @@ async function checkStatus() {
     const payload = await response.json();
     if (!payload.configured) {
       elements.status.textContent = "Not switched on yet";
-      setMessage("The assistant is deployed but its model key is not set yet.", true);
+      setMessage("The assistant is deployed but its model key is not set yet. Until then, use the tools in the menu above.", true);
       return;
     }
     elements.status.textContent = "Online";
     elements.status.title = `Model: ${payload.model} via ${payload.provider}`;
   } catch {
     elements.status.textContent = "Offline";
-    setMessage("The assistant service is not reachable right now.", true);
+    setMessage("The assistant service is not reachable right now. Try again in a minute, or use the tools in the menu above.", true);
   }
 }
 

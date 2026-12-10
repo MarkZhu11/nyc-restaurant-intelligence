@@ -974,6 +974,149 @@ main {
   }
 }
 
+/* Home: three decisions first, other tools after */
+
+.cover-copy h1 {
+  max-width: 26ch;
+  font-size: clamp(24px, 2.4vw, 34px);
+  line-height: 1.22;
+}
+
+.cover {
+  min-height: clamp(320px, 30vw, 440px);
+}
+
+.start-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.start-card {
+  position: relative;
+  display: grid;
+  grid-template-rows: auto auto 1fr auto auto;
+  gap: 10px;
+  min-width: 0;
+  padding: 20px;
+  border: 1px solid var(--line);
+  border-top: 5px solid var(--highlight);
+  border-radius: 8px;
+  background: var(--surface);
+}
+
+.start-card:hover,
+.start-card:focus-within {
+  border-color: var(--line-strong);
+  border-top-color: var(--accent);
+  box-shadow: 0 8px 22px rgb(20 27 45 / 0.1);
+}
+
+.start-tag {
+  justify-self: start;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font: 600 12px/1.6 var(--mono);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.start-card h3 {
+  font-size: 19px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.start-card h3 a {
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.start-card h3 a::after {
+  position: absolute;
+  inset: 0;
+  content: "";
+}
+
+.start-card h3 a:focus-visible {
+  outline: none;
+}
+
+.start-card:has(h3 a:focus-visible) {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.start-card p {
+  margin: 0;
+  color: var(--ink-2);
+  font-size: 14.5px;
+}
+
+.start-go {
+  color: var(--accent);
+  font-weight: 650;
+}
+
+.start-example {
+  position: relative;
+  z-index: 1;
+  justify-self: start;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.tool-grid-compact {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+
+.tool-grid-compact .tool-card {
+  grid-template-rows: auto 1fr auto;
+  padding: 14px;
+  border-top-width: 3px;
+}
+
+.tool-grid-compact .tool-card h3 {
+  font-size: 15px;
+}
+
+.tool-grid-compact .tool-card p {
+  font-size: 13px;
+}
+
+.home-account .signin-note {
+  max-width: 760px;
+}
+
+.home-account .signin-note p {
+  margin: 0 0 6px;
+}
+
+@media (max-width: 1000px) {
+  .start-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .tool-grid-compact {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 760px) {
+  .cover-art {
+    height: 140px;
+  }
+
+  .tool-grid-compact {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
 /* Sign-in page (login.html, login.js) */
 
 .auth-page {

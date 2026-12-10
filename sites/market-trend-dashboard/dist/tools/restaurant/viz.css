@@ -819,3 +819,8 @@ dfn.term:focus .term-tip {
     display: none !important;
   }
 }
+
+/* OpenStreetMap's standard tiles are colourful; mute them so the NTA shading and pins lead. */
+.leaflet-tile-pane {
+  filter: grayscale(0.9) brightness(1.08) contrast(0.88);
+}
