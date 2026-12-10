@@ -33,8 +33,8 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
-      - uses: actions/checkout@v6
-      - uses: actions/setup-python@v6
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
           cache: pip
@@ -73,7 +73,7 @@ jobs:
           NEWS_KEEP_DAYS: ${{ vars.NEWS_KEEP_DAYS || '90' }}
         run: python -m src.trend_news_store --keep-days "$NEWS_KEEP_DAYS"
       - name: Keep the raw source bundle
-        uses: actions/upload-artifact@v6
+        uses: actions/upload-artifact@v7
         with:
           name: market-trend-board-${{ github.run_id }}
           path: |
