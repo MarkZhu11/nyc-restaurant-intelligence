@@ -40,6 +40,7 @@
 | 24 · Trend news store | 完成 | Market Trends 新闻存入 Supabase（`trend_news_articles`，仅登录用户可读），Discover 页登录后可下载 CSV/JSON；释放旧 enrichment、旧趋势表和重复索引的空间，见 [docs/trend_news_store.md](docs/trend_news_store.md) |
 | 25 · Site clarity pass | 完成 | 首页先讲用途和三个决定入口（比较 / 风险 / 机会）；风险分和机会分旁边的“为什么”（主要因素、来源、日期）；每页顶部“数据截至”一行（`dist/data-status.json` + 实时检查数据版本）；登录说明；手机端卡片式列表；全站中英文一致；空结果和报错给出下一步；地图底图改用无需密钥的 OpenStreetMap |
 | 26 · Snapshot replace mode | 完成 | 新快照替换旧快照（先校验、预估空间，再一次性清空旧快照及其衍生表并重新加载），免费版 0.5 GB 内可持续更新，见 [docs/replace_snapshot.md](docs/replace_snapshot.md) |
+| 27 · Members-only features | 完成 | 社区机会、AI 分析助手、报告打印 / 存为 PDF、XGBoost 第二风险模型需要登录（免费账号）；助手和风险模型在 Edge Function 端校验登录，见 [docs/auth.md](docs/auth.md) |
 
 前三阶段检查结果见 [reports/stages_01_03_completion_report.md](reports/stages_01_03_completion_report.md)。
 阶段 04 检查结果见 [reports/stage04_completion_report.md](reports/stage04_completion_report.md)。
