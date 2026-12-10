@@ -157,26 +157,43 @@ function render(container, items) {
   container.replaceChildren(...parts);
 }
 
-export async function mountDataStamps(root = document) {
+export async function mountDataStamps(root = document, { retryMs = 4000 } = {}) {
   const containers = [...root.querySelectorAll("[data-data-stamp]")];
   if (!containers.length) return;
   const kinds = new Set(containers.flatMap((c) => c.dataset.dataStamp.split(/\s+/).filter(Boolean)));
   const needsStatus = ["news", "opportunity", "changes"].some((k) => kinds.has(k));
-  const [version, status] = await Promise.all([
-    kinds.has("inspections") ? loadInspectionVersion().catch(() => null) : null,
-    needsStatus ? loadStatus().catch(() => null) : null,
-  ]);
-  const state = { version, status };
+  const state = { version: null, status: null };
   const draw = () => {
     for (const container of containers) {
       render(container, stampItems(container.dataset.dataStamp.split(/\s+/), state));
     }
   };
-  draw();
+  // A tool that loads its own data shares the version, which may arrive before ours does.
   document.addEventListener("ri:data-version", (event) => {
     state.version = event.detail?.version ?? state.version;
     draw();
   });
+  const loadVersion = async () => {
+    // The data service can answer a cold start with a 502; try once more before giving up.
+    let version = await loadInspectionVersion().catch(() => null);
+    if (!version && retryMs > 0) {
+      await new Promise((resolve) => setTimeout(resolve, retryMs));
+      version = await loadInspectionVersion().catch(() => null);
+    }
+    if (version && !state.version) {
+      state.version = version;
+      draw();
+    }
+  };
+  const loadAndDrawStatus = async () => {
+    state.status = await loadStatus().catch(() => null);
+    draw();
+  };
+  await Promise.all([
+    kinds.has("inspections") ? loadVersion() : null,
+    needsStatus ? loadAndDrawStatus() : null,
+  ]);
+  draw();
 }
 
 if (typeof document !== "undefined" && !globalThis.__RI_NO_AUTOMOUNT__) {
