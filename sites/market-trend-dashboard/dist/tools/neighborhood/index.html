@@ -11,6 +11,7 @@
     <link rel="stylesheet" href="../../portal.css" />
     <link rel="stylesheet" href="./styles.css" />
     <link rel="stylesheet" href="../restaurant/viz.css" />
+    <link rel="stylesheet" href="../restaurant/lib/site.css" />
   </head>
   <body>
     <a class="skip-link" href="#ranking">Skip to the ranking</a>
@@ -32,6 +33,8 @@
       <span class="lang-slot" data-lang-switch></span>
       <span class="appbar-link" id="data-source">Loading…</span>
     </header>
+
+    <p class="data-stamp" data-data-stamp="opportunity" hidden></p>
 
     <main class="no-shell">
       <section class="no-head" aria-labelledby="page-title">
@@ -118,7 +121,7 @@
             <div id="opportunity-legend" class="map-legend-row"></div>
           </section>
           <div class="table-scroll">
-            <table class="no-table" id="ranking">
+            <table class="no-table card-table" id="ranking">
               <thead>
                 <tr>
                   <th scope="col" class="num">#</th>
@@ -151,6 +154,7 @@
               <section>
                 <h3>Why it ranks here</h3>
                 <ul class="no-bars" id="detail-factors"></ul>
+                <dl class="why-sources" id="detail-sources"></dl>
               </section>
               <section>
                 <h3>Cuisines similar neighborhoods have more of</h3>
@@ -192,5 +196,6 @@
     <script type="module" src="./app.js"></script>
     <script type="module" src="../restaurant/lib/i18n-boot.mjs"></script>
     <script type="module" src="../restaurant/lib/auth-boot.mjs"></script>
+    <script type="module" src="../restaurant/lib/data-stamp.mjs"></script>
   </body>
 </html>

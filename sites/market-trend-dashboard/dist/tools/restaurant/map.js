@@ -1,4 +1,4 @@
-// Shared map layer for every tool: a Leaflet map on CARTO light tiles with the
+// Shared map layer for every tool: a Leaflet map on OpenStreetMap tiles (toned down in viz.css) with the
 // 2020 NTA outlines always drawn on top, so the map still reads as New York
 // when tiles are blocked or offline. Leaflet and the boundary file are bundled
 // with the site (no third-party script), and both load on first use.
@@ -18,10 +18,12 @@ const LEAFLET_JS = new URL("./vendor/leaflet/leaflet.js", import.meta.url);
 const LEAFLET_CSS = new URL("./vendor/leaflet/leaflet.css", import.meta.url);
 const NTA_GEOJSON = new URL("./data/nta2020.json", import.meta.url);
 
-export const TILE_URL = "https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png";
+// CARTO basemaps started asking for an API key in autumn 2026 and draw an "API key required"
+// watermark without one, so the site uses the standard OpenStreetMap tiles, which need no key
+// (light use with attribution, per https://operations.osmfoundation.org/policies/tiles/).
+export const TILE_URL = "https://tile.openstreetmap.org/{z}/{x}/{y}.png";
 const TILE_ATTRIBUTION =
-  '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors ' +
-  '&copy; <a href="https://carto.com/attributions">CARTO</a> · NTA 2020: NYC DCP';
+  '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors · NTA 2020: NYC DCP';
 
 let leafletPromise = null;
 let boundaryPromise = null;
@@ -190,7 +192,6 @@ export function createMap(container, { view = MANHATTAN_VIEW, ariaLabel = "Map" 
       map.attributionControl.setPrefix(false);
       L.tileLayer(TILE_URL, {
         attribution: TILE_ATTRIBUTION,
-        subdomains: "abcd",
         maxZoom: 19,
         detectRetina: false,
       }).addTo(map);

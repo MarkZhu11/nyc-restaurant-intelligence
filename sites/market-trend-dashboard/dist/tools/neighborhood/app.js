@@ -14,6 +14,7 @@ import {
   gapPhrase,
   rankNeighborhoods,
   rankingCsv,
+  topDrivers,
 } from "./lib/opportunity.mjs";
 import { csvFilename, downloadCsv } from "./lib/csv.mjs";
 
@@ -224,16 +225,34 @@ function renderTable(rows) {
       fill.style.width = `${row.score}%`;
       bar.append(fill);
       score.append(element("span", "mono", formatDecimal(row.score, 1)), bar);
+      const drivers = topDrivers(row);
+      if (drivers.length) {
+        const why = element("span", "why-inline");
+        why.append(element("span", null, "Mostly"), document.createTextNode(" "));
+        drivers.forEach((driver, i) => {
+          if (i) why.append(document.createTextNode(" · "));
+          why.append(element("span", null, factorLabel(driver.id)));
+        });
+        score.append(why);
+      }
       const gaps = element("td");
       gaps.append(gapChips(row));
+      const cell = (className, text, label) => {
+        const td = element("td", className, text);
+        td.dataset.label = label;
+        return td;
+      };
+      name.classList.add("card-title");
+      score.dataset.label = "Score";
+      gaps.dataset.label = $("#gap-col-head").textContent;
       tr.append(
-        element("td", "num mono", String(row.rank)),
+        element("td", "num mono card-corner", String(row.rank)),
         name,
         score,
-        element("td", "num mono", formatInteger(row.population)),
-        element("td", "num mono", formatMoney(row.median_income_approx)),
-        element("td", "num mono", formatInteger(row.daytime_workers)),
-        element("td", "num mono", formatDecimal(row.restaurants_per_1000_daytime, 2)),
+        cell("num mono", formatInteger(row.population), "Residents"),
+        cell("num mono", formatMoney(row.median_income_approx), "Income*"),
+        cell("num mono", formatInteger(row.daytime_workers), "Workers"),
+        cell("num mono", formatDecimal(row.restaurants_per_1000_daytime, 2), "Rest. / 1k*"),
         gaps,
       );
       return tr;
@@ -292,6 +311,8 @@ function renderDetail(rows) {
     }),
   );
 
+  renderDetailSources(row);
+
   const gaps = $("#detail-gaps");
   gaps.replaceChildren(
     ...row.top_gaps.map((gap) => {
@@ -315,6 +336,34 @@ function renderDetail(rows) {
       li.append(button);
       return li;
     }),
+  );
+}
+
+// Where each number behind the score comes from, and how old it is.
+function renderDetailSources(row) {
+  const { report } = STATE;
+  const demand = report.demand_sources ?? {};
+  const used = new Set(Object.keys(row.contributions ?? {}));
+  const items = [];
+  if (used.has("population") || used.has("median_income_approx")) {
+    items.push(["Residents and income", `Census ACS ${report.acs_vintage} 5-year`]);
+  }
+  if (used.has("daytime_workers") && demand.lodes_year) {
+    items.push(["Daytime workers", `LEHD LODES ${demand.lodes_year}`]);
+  }
+  if (used.has("subway_riders_daily") && demand.ridership_window_start) {
+    items.push([
+      "Subway riders",
+      `MTA ridership, ${readableIsoDate(demand.ridership_window_start)} – ${readableIsoDate(demand.ridership_window_end)}`,
+    ]);
+  }
+  items.push(["Restaurants", `NYC DOHMH inspections, update ${readableIdDate(report.restaurant_snapshot_id)}`]);
+  items.push(["Ranking built", readableIsoDate(report.generated_at_utc)]);
+  const list = $("#detail-sources");
+  list.replaceChildren(
+    element("dt", "why-sources-title", "Data sources and dates"),
+    element("dd", null, ""),
+    ...items.flatMap(([k, v]) => [element("dt", null, k), element("dd", null, v)]),
   );
 }
 
@@ -455,6 +504,18 @@ async function main() {
       .catch(() => {}); // terms stay plain underlined text if the module is unavailable
   } catch (error) {
     $("#ranking-sub").textContent = `Could not load the opportunity data (${error.message}).`;
+    const next = element("ul", "next-step-list");
+    const retry = element("button", "linklike", "Reload this page");
+    retry.type = "button";
+    retry.addEventListener("click", () => window.location.reload());
+    const retryItem = element("li");
+    retryItem.append(retry, document.createTextNode(". The ranking is a file published with the site, so this is usually a dropped connection."));
+    const risk = element("a", null, "Rank one neighborhood by inspection risk");
+    risk.href = "../restaurant/index.html?tool=risk";
+    const riskItem = element("li");
+    riskItem.append(risk, document.createTextNode(" instead, which uses the live data service."));
+    next.append(retryItem, riskItem);
+    $("#ranking-sub").after(next);
     $("#data-source").textContent = "Unavailable";
   }
 }

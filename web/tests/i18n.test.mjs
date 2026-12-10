@@ -46,20 +46,36 @@ test("every dictionary row uses known languages and non-empty text", () => {
   }
 });
 
-test("the portal home is fully translated into every offered language", () => {
-  const html = readFileSync(
-    new URL("../../sites/market-trend-dashboard/portal/index.html", import.meta.url),
-    "utf8",
-  );
-  const translate = createTranslator(MESSAGES);
-  const keep = new Set(["Restaurant Intelligence", "RI", "NYC", "A", "B", "AI", "DOHMH Restaurant Inspection Results", "2020 Neighborhood Tabulation Areas", "2020 Census tract → NTA crosswalk", "ACS 2024 5-year estimates", "Dining Out NYC"]);
-  const fragments = extractFragments(html).filter((text) => !keep.has(text));
-  for (const code of CODES) {
-    const missing = fragments.filter((text) => {
-      const sourceIsZh = /[一-鿿]/.test(text);
-      if ((code === "zh" && sourceIsZh) || (code === "en" && !sourceIsZh)) return false;
-      return translate(text, code) == null;
-    });
-    assert.deepEqual(missing, [], `${code} is missing translations`);
-  }
-});
+const PAGES = [
+  "../../sites/market-trend-dashboard/portal/index.html",
+  "../../sites/market-trend-dashboard/portal/about.html",
+  "../../sites/market-trend-dashboard/portal/login.html",
+  "../index.html",
+  "../../sites/market-trend-dashboard/trend/index.html",
+  "../../sites/market-trend-dashboard/trend/method.html",
+  "../../sites/market-trend-dashboard/neighborhood/index.html",
+  "../../sites/market-trend-dashboard/changes/index.html",
+  "../../sites/market-trend-dashboard/assistant/index.html",
+];
+// Names, codes and dataset titles that stay as written in every language.
+const KEEP = new Set([
+  "Restaurant Intelligence", "RI", "NYC", "A", "B", "C", "S", "n", "AI", "AUC", "CAMIS", "DOHMH", "NTA", "ACS",
+  "2020 NTA", "Rules v2", "JSON", "CSV (Excel)", "Dining Out NYC", "DOHMH Restaurant Inspection Results",
+  "2020 Neighborhood Tabulation Areas", "2020 Census tract → NTA crosswalk", "ACS 2024 5-year estimates",
+]);
+
+for (const page of PAGES) {
+  test(`${page.split("/").slice(-2).join("/")} is fully translated into every offered language`, () => {
+    const html = readFileSync(new URL(page, import.meta.url), "utf8");
+    const translate = createTranslator(MESSAGES);
+    const fragments = extractFragments(html).filter((text) => !KEEP.has(text));
+    for (const code of CODES) {
+      const missing = fragments.filter((text) => {
+        const sourceIsZh = /[一-鿿]/.test(text);
+        if ((code === "zh" && sourceIsZh) || (code === "en" && !sourceIsZh)) return false;
+        return translate(text, code) == null;
+      });
+      assert.deepEqual(missing, [], `${code} is missing translations`);
+    }
+  });
+}

@@ -478,3 +478,20 @@ main.no-shell {
   border-color: var(--accent);
   background: var(--accent-soft, var(--surface-2));
 }
+
+/* Sources and dates under "Why it ranks here" */
+.why-sources {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 2px 12px;
+  margin: 14px 0 0;
+  padding: 10px 12px;
+  border-left: 3px solid var(--accent, #4253c9);
+  background: #f6f7fd;
+  font-size: 12.5px;
+  color: #5b6679;
+}
+.why-sources dt { font-weight: 600; color: #344055; }
+.why-sources dd { margin: 0; }
+.why-sources .why-sources-title { grid-column: 1 / -1; color: #141b2d; font-size: 13px; }
+.why-sources .why-sources-title + dd { display: none; }

@@ -7,6 +7,7 @@ import {
   sortNeighborhoodsByName,
   summarizeComplaints,
   triageCsv,
+  triageTopDriver,
 } from "./lib/triage.mjs";
 import { csvFilename, downloadCsv } from "./lib/csv.mjs";
 import { RAMPS, TONE_COLORS, buildChoroplethScale } from "./lib/geo.mjs";
@@ -254,14 +255,26 @@ export function initNeighborhoodTriage({
         open.setAttribute("aria-label", `Open risk profile for ${restaurant.dba || restaurant.camis}`);
         open.addEventListener("click", () => onAnalyze(restaurant));
         action.append(open);
-        row.append(
-          createElement("td", "triage-rank", restaurant.nta_rank),
-          name,
-          createElement("td", "triage-score", restaurant.risk_score),
-          band,
-          complaints,
-          action,
-        );
+        const score = createElement("td", "triage-score", restaurant.risk_score);
+        const driver = triageTopDriver(restaurant);
+        if (driver) {
+          const why = createElement("span", "why-inline");
+          why.append(
+            createElement("span", "", "Mostly"),
+            document.createTextNode(" "),
+            createElement("span", "", driver.label),
+            document.createTextNode(" "),
+            createElement("span", "", `${driver.points} of ${driver.maxPoints} points`),
+          );
+          score.append(why);
+        }
+        const rank = createElement("td", "triage-rank card-corner", restaurant.nta_rank);
+        name.classList.add("card-title");
+        score.dataset.label = "Score";
+        band.dataset.label = "Band";
+        complaints.dataset.label = "311 · last 12 months";
+        action.classList.add("card-action");
+        row.append(rank, name, score, band, complaints, action);
         return row;
       }),
     );

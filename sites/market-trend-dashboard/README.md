@@ -30,7 +30,7 @@ JSON snapshots. Discovery Score remains a review ranking, not a trend or
 opportunity score; consumer demand remains unknown unless measured separately.
 
 Maps and charts: `web/map.js` (Leaflet 1.9.4, bundled under `web/vendor/leaflet/`,
-on CARTO light tiles) draws the simplified 2020 NTA outlines in
+on OpenStreetMap tiles, muted in viz.css) draws the simplified 2020 NTA outlines in
 `web/data/nta2020.json` (`make nta-boundaries`), and `web/charts.js` holds the
 small SVG/HTML charts. Market Trends loads both from `../restaurant/`, so the
 two tools must be deployed side by side as they are in `dist/`. Pins for lists

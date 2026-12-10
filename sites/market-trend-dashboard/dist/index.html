@@ -11,9 +11,10 @@
     <title>Restaurant Intelligence</title>
     <link rel="icon" href="./tools/restaurant/favicon.svg" type="image/svg+xml">
     <link rel="stylesheet" href="./portal.css">
+    <link rel="stylesheet" href="./tools/restaurant/lib/site.css">
   </head>
   <body>
-    <a class="skip-link" href="#tools">Skip to the tools</a>
+    <a class="skip-link" href="#start">Skip to the tools</a>
 
     <header class="appbar">
       <a class="brand" href="./" aria-label="Restaurant Intelligence home">
@@ -34,6 +35,8 @@
       <a class="appbar-link" href="./about.html">About · Method · Disclaimer</a>
     </header>
 
+    <p class="data-stamp" data-data-stamp="inspections news" hidden></p>
+
     <section class="cover" aria-labelledby="cover-heading">
       <img
         class="cover-art"
@@ -44,72 +47,91 @@
       >
       <div class="cover-copy">
         <p class="cover-kicker">NYC Restaurant Intelligence</p>
-        <h1 id="cover-heading">Open and run a restaurant in New York, with public data on your side.</h1>
+        <h1 id="cover-heading">Helps new NYC restaurant owners decide where to open, how they compare and what to fix before an inspection.</h1>
         <p class="cover-lede">
-          Free tools built on NYC inspection records, neighborhood statistics and food news.
-          Pick the question you need answered.
+          Free, built on public NYC records. Every score shows why it is what it is, where the data
+          came from and how old it is.
         </p>
         <div class="cover-actions">
-          <a class="cover-button primary" href="#tools">See all tools</a>
-          <a class="cover-button" href="./tools/market-trends/index.html">What is catching on now</a>
+          <a class="cover-button primary" href="#start">Start with a question</a>
+          <a class="cover-button" href="./about.html">How it works</a>
         </div>
       </div>
     </section>
 
     <main>
+      <section id="start" class="start" aria-labelledby="start-title">
+        <div class="section-head">
+          <p class="kicker">Start here</p>
+          <h2 id="start-title">Which decision are you making?</h2>
+        </div>
+        <ul class="start-grid">
+          <li class="start-card">
+            <span class="start-tag">Compare</span>
+            <h3><a href="./tools/restaurant/index.html?tool=comparison">How do I stack up against nearby restaurants?</a></h3>
+            <p>Put 2 to 4 restaurants side by side: inspection scores, grades and the violations that keep coming back.</p>
+            <span class="start-go" aria-hidden="true">Compare restaurants →</span>
+            <a class="start-example" href="./tools/restaurant/index.html?tool=comparison&amp;camis=40732665,50009513">Example: Katz's vs Russ &amp; Daughters Cafe</a>
+          </li>
+          <li class="start-card">
+            <span class="start-tag">Risk</span>
+            <h3><a href="./tools/restaurant/index.html?tool=risk">What should I fix before the next inspection?</a></h3>
+            <p>A 0–100 triage score for one restaurant, with the points each part adds, or a ranked list for a neighborhood.</p>
+            <span class="start-go" aria-hidden="true">Check inspection risk →</span>
+            <a class="start-example" href="./tools/restaurant/index.html?tool=risk&amp;camis=50088759">Example: Bleecker Street Pizza</a>
+          </li>
+          <li class="start-card">
+            <span class="start-tag">Opportunity</span>
+            <h3><a href="./tools/neighborhood/index.html">Which neighborhood has room for a new restaurant?</a></h3>
+            <p>Rank 197 neighborhoods on residents, workers, subway riders and existing supply, and see which cuisines are missing.</p>
+            <span class="start-go" aria-hidden="true">Find a neighborhood →</span>
+            <a class="start-example" href="./tools/neighborhood/index.html?cuisine=Thai&amp;borough=Queens">Example: Thai food in Queens</a>
+          </li>
+        </ul>
+      </section>
+
       <section id="tools" aria-labelledby="tools-title">
         <div class="section-head">
-          <p class="kicker">Tools</p>
-          <h2 id="tools-title">Pick a tool</h2>
+          <p class="kicker">More tools</p>
+          <h2 id="tools-title">When you need more detail</h2>
         </div>
-        <ul class="tool-grid">
+        <ul class="tool-grid tool-grid-compact">
           <li class="tool-card">
-            <span class="tool-number" aria-hidden="true">01</span>
-            <h3><a href="./tools/restaurant/index.html?tool=comparison">Restaurant comparison</a></h3>
-            <p>Compare 2 to 4 restaurants' inspection scores, grades and repeat violations side by side.</p>
-            <a class="tool-example" href="./tools/restaurant/index.html?tool=comparison&amp;camis=40732665,50009513">Example: Katz's vs Russ &amp; Daughters Cafe</a>
-          </li>
-          <li class="tool-card">
-            <span class="tool-number" aria-hidden="true">02</span>
-            <h3><a href="./tools/restaurant/index.html?tool=risk">Inspection risk analyzer</a></h3>
-            <p>See which restaurants in a neighborhood are most likely to have a poor next inspection, and why.</p>
-            <a class="tool-example" href="./tools/restaurant/index.html?tool=risk&amp;nta=MN0302">Example: Lower East Side</a>
-          </li>
-          <li class="tool-card">
-            <span class="tool-number" aria-hidden="true">03</span>
-            <h3><a href="./tools/restaurant/index.html?tool=report">Customer report generator</a></h3>
-            <p>Turn a comparison into a client-ready report you can print or save as PDF.</p>
-          </li>
-          <li class="tool-card">
-            <span class="tool-number" aria-hidden="true">04</span>
             <h3><a href="./tools/market-trends/index.html">Market trends</a></h3>
             <p>New dishes and formats NYC food media are writing about, and which known concepts are rising or cooling.</p>
             <span class="tool-badge">Updated daily</span>
           </li>
           <li class="tool-card">
-            <span class="tool-number" aria-hidden="true">05</span>
+            <h3><a href="./tools/restaurant/index.html?tool=report">Customer report generator</a></h3>
+            <p>Turn a comparison into a client-ready report you can print or save as PDF.</p>
+          </li>
+          <li class="tool-card">
             <h3><a href="./tools/restaurant/index.html?tool=outdoor">Outdoor dining</a></h3>
             <p>Which restaurants have not applied for outdoor seating yet, with a checklist before you apply.</p>
-            <a class="tool-example" href="./tools/restaurant/index.html?tool=outdoor&amp;nta=QN0103">Example: Astoria (Central)</a>
           </li>
           <li class="tool-card">
-            <span class="tool-number" aria-hidden="true">06</span>
-            <h3><a href="./tools/neighborhood/index.html">Neighborhood opportunity</a></h3>
-            <p>Rank 197 neighborhoods for a new restaurant and see which cuisines are missing there.</p>
-            <a class="tool-example" href="./tools/neighborhood/index.html?cuisine=Thai&amp;borough=Queens">Example: Thai food in Queens</a>
-          </li>
-          <li class="tool-card">
-            <span class="tool-number" aria-hidden="true">07</span>
             <h3><a href="./tools/changes/index.html">What changed</a></h3>
             <p>New inspections, grade changes, closings and reopenings since the last data update.</p>
           </li>
           <li class="tool-card">
-            <span class="tool-number" aria-hidden="true">AI</span>
             <h3><a href="./tools/assistant/index.html">Analytics assistant</a></h3>
             <p>Ask the data a question in plain words. Every answer cites its source.</p>
             <span class="tool-badge">Beta</span>
           </li>
         </ul>
+      </section>
+
+      <section id="account" class="home-account" aria-labelledby="account-title">
+        <div class="section-head">
+          <p class="kicker">Account</p>
+          <h2 id="account-title">Do I need to sign in?</h2>
+        </div>
+        <div class="signin-note">
+          <p><strong>No. Every tool and every score is open without an account.</strong></p>
+          <p>Signing in adds one thing today: downloading the full list of news headlines behind Market Trends (CSV or JSON, last 90 days).</p>
+          <p data-auth="signed-out">You are not signed in, so you see everything above; the download button asks you to sign in first. <a href="./login.html">Sign in</a></p>
+          <p data-auth="signed-in">You are signed in. The headline download is on the <a href="./tools/market-trends/index.html">Market trends</a> page.</p>
+        </div>
       </section>
     </main>
 
@@ -119,5 +141,6 @@
     </footer>
     <script type="module" src="./tools/restaurant/lib/i18n-boot.mjs"></script>
     <script type="module" src="./tools/restaurant/lib/auth-boot.mjs"></script>
+    <script type="module" src="./tools/restaurant/lib/data-stamp.mjs"></script>
   </body>
 </html>

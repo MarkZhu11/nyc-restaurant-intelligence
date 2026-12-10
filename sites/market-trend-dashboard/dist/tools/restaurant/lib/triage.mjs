@@ -128,3 +128,22 @@ export function triageCsv(restaurants, neighborhood, dataVersion) {
     { key: "data_as_of_date", value: () => dataVersion?.data_as_of_date },
   ]);
 }
+
+// The four scored parts of risk rules v2, as the triage list returns them.
+const TRIAGE_PARTS = [
+  ["routine_average_points", "Recent routine inspection average", 45],
+  ["latest_scored_points", "Latest scored inspection", 25],
+  ["non_a_share_points", "Historical non-A grades", 20],
+  ["recent_repeat_points", "Recently repeated violations", 10],
+];
+
+/** The part that added the most points to a ranked restaurant's score, or null. */
+export function triageTopDriver(row) {
+  let best = null;
+  for (const [field, label, maxPoints] of TRIAGE_PARTS) {
+    const points = Number(row?.[field]);
+    if (!Number.isFinite(points) || points <= 0) continue;
+    if (!best || points > best.points) best = { label, points: Math.round(points * 10) / 10, maxPoints };
+  }
+  return best;
+}

@@ -10,6 +10,7 @@
     >
     <title>About, method and disclaimer · Restaurant Intelligence</title>
     <link rel="stylesheet" href="./portal.css">
+    <link rel="stylesheet" href="./tools/restaurant/lib/site.css" />
   </head>
   <body>
     <a class="skip-link" href="#disclaimer">Skip to disclaimer</a>
@@ -29,6 +30,8 @@
       <span class="lang-slot" data-lang-switch></span>
       <a class="appbar-link" href="./">All tools</a>
     </header>
+
+    <p class="data-stamp" data-data-stamp="inspections news" hidden></p>
 
     <main class="about">
       <section class="intro" aria-labelledby="about-title">
@@ -180,7 +183,7 @@
           token in local storage; we do not use cookies for tracking or analytics scripts. Restaurant searches are
           sent to our data API so it can look up public records. The client name and analyst notes
           you type into the report generator stay in your browser and are not sent anywhere.
-          Downloads and printed reports are created on your device. Map backgrounds are loaded from CARTO, a third-party map tile service, which receives the usual request details such as your IP address.
+          Downloads and printed reports are created on your device. Map backgrounds are loaded from OpenStreetMap, a third-party map tile service, which receives the usual request details such as your IP address.
         </p>
       </section>
     </main>
@@ -191,5 +194,6 @@
     </footer>
     <script type="module" src="./tools/restaurant/lib/i18n-boot.mjs"></script>
     <script type="module" src="./tools/restaurant/lib/auth-boot.mjs"></script>
+    <script type="module" src="./tools/restaurant/lib/data-stamp.mjs"></script>
   </body>
 </html>

@@ -77,3 +77,12 @@ test("complaint summary distinguishes unavailable, none, and recent", () => {
   assert.equal(recent.headline, "311: 2 food complaints in the 12 months before 2026-11-25.");
   assert.equal(recent.recent.length, 1);
 });
+
+test("the triage list names the part that added the most points", async () => {
+  const { triageTopDriver } = await import("../lib/triage.mjs");
+  assert.deepEqual(
+    triageTopDriver({ routine_average_points: 30.04, latest_scored_points: 25, non_a_share_points: 8, recent_repeat_points: null }),
+    { label: "Recent routine inspection average", points: 30, maxPoints: 45 },
+  );
+  assert.equal(triageTopDriver({ routine_average_points: 0, latest_scored_points: null }), null);
+});
