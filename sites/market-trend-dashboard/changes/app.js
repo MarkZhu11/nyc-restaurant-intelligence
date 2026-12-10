@@ -11,6 +11,17 @@ import {
   snapshotDate,
   summaryStats,
 } from "./lib/changes.mjs";
+import { boroughBadge } from "../restaurant/lib/borough.mjs";
+
+function boroughHeader(name) {
+  const th = element("th", null, name === "Unknown" ? "Borough not recorded" : name);
+  const badge = boroughBadge(name, { size: "sm" });
+  if (badge) {
+    th.classList.add("with-borough-cell");
+    th.prepend(badge, " ");
+  }
+  return th;
+}
 
 const PAGE_SIZE = 50;
 const STATE = { report: null, list: "grade_changes", borough: "", direction: "", showAll: false };
@@ -103,7 +114,7 @@ function renderSummary(report) {
     ...Object.entries(report.by_borough).map(([name, row]) => {
       const tr = element("tr");
       tr.append(
-        element("th", null, name === "Unknown" ? "Borough not recorded" : name),
+        boroughHeader(name),
         cell(formatCount(row.added_inspections), "num mono"),
         cell(formatCount(row.grades_improved), "num mono"),
         cell(formatCount(row.grades_worsened), "num mono"),

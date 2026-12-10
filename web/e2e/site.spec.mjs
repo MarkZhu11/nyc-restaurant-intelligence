@@ -15,7 +15,12 @@ async function stubDataService(page) {
 test("home leads with three decisions and dates every data source", async ({ page }) => {
   await stubDataService(page);
   await page.goto(`${SITE}/index.html?lang=en`);
-  await expect(page.locator("#cover-heading")).toContainText("decide where to open");
+  await expect(page.locator("#cover-heading")).toHaveText("NYC Restaurant Intelligence");
+  await expect(page.locator(".cover-sign")).toHaveText("Explore the five boroughs.");
+  await expect(page.locator("#cover-purpose")).toContainText("decide where to open");
+  await expect(page.locator(".borough-line .borough-badge")).toHaveText(["M", "B", "Q", "X", "S"]);
+  await expect(page.locator(".borough-line a").last()).toHaveAttribute("href", /borough=Staten%20Island/);
+  await expect(page.locator(".route-line")).toHaveCount(5);
   const starts = page.locator(".start-card");
   await expect(starts).toHaveCount(3);
   await expect(starts.locator(".start-tag")).toHaveText(["Compare", "Risk", "Opportunity"]);
@@ -47,7 +52,7 @@ test("Chinese reaches the pages that used to stay in English", async ({ page }) 
   await stubDataService(page);
   for (const path of ["/tools/changes/index.html", "/tools/assistant/index.html"]) {
     await page.goto(`${SITE}${path}?lang=zh`);
-    await expect(page.locator(".tool-switch")).toContainText("餐厅比较");
+    await expect(page.locator(".tool-switch")).toContainText("比较餐厅");
     await expect(page.locator(".data-stamp")).toContainText("数据截至");
   }
 });
@@ -60,4 +65,32 @@ test("phones get ranked lists as cards", async ({ page, isMobile }) => {
   await expect(page.locator("#ranking thead")).toHaveCSS("position", "absolute");
   await expect(firstRow.locator("td[data-label='Residents']")).toBeVisible();
   await expect(firstRow.locator(".why-inline")).toContainText("Mostly");
+});
+
+test("every tool page shares the five-line navigation and marks where you are", async ({ page }) => {
+  await stubDataService(page);
+  const pages = [
+    ["/index.html", null],
+    ["/tools/restaurant/index.html?tool=comparison", "Compare restaurants"],
+    ["/tools/market-trends/index.html", "Market trends"],
+    ["/tools/neighborhood/index.html", "Neighborhoods"],
+    ["/tools/changes/index.html", "What changed"],
+    ["/tools/assistant/index.html", "AI assistant"],
+    ["/design.html", null],
+  ];
+  for (const [path, current] of pages) {
+    await page.goto(`${SITE}${path}${path.includes("?") ? "&" : "?"}lang=en`);
+    const nav = page.locator(".subway-nav");
+    await expect(nav.locator(".nav-line"), path).toHaveCount(5);
+    await expect(nav.locator(".line-badge"), path).toHaveText(["R", "I", "T", "N", "A"]);
+    await expect(nav.locator(".tool-tab"), path).toHaveCount(9);
+    if (current) await expect(nav.locator(".tool-tab.is-active"), path).toContainText(current);
+  }
+});
+
+test("borough badges appear next to borough names in the data", async ({ page }) => {
+  await page.goto(`${SITE}/tools/neighborhood/index.html?lang=en`);
+  const first = page.locator("#ranking-body tr").first();
+  await expect(first.locator(".borough-badge")).toHaveCount(1);
+  await expect(first.locator(".borough-badge")).toHaveAttribute("aria-hidden", "true");
 });

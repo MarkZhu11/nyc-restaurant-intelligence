@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="referrer" content="strict-origin-when-cross-origin">
-    <meta name="theme-color" content="#14201c">
+    <meta name="theme-color" content="#121212">
     <meta
       http-equiv="Content-Security-Policy"
       content="default-src 'self'; connect-src 'self' https://imxisobtuataudxfpuyf.supabase.co; img-src 'self' data: https://tile.openstreetmap.org; style-src 'self'; script-src 'self'; font-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'"
@@ -19,6 +19,7 @@
     <link rel="stylesheet" href="./styles.css">
     <link rel="stylesheet" href="./viz.css">
     <link rel="stylesheet" href="./lib/site.css" />
+    <link rel="stylesheet" href="./lib/theme.css" />
   </head>
   <body>
     <a class="skip-link" href="#workspace">Skip to workspace</a>
@@ -28,31 +29,31 @@
         <span class="brand-mark" aria-hidden="true">RI</span>
         <span class="brand-name">Restaurant Intelligence <small>NYC</small></span>
       </a>
-      <nav class="tool-switch" aria-label="Restaurant intelligence tools">
-        <button class="tool-tab is-active" type="button" data-tool="comparison" aria-pressed="true">
-          <span class="tool-tab-index" aria-hidden="true">01</span> Restaurant comparison
-        </button>
-        <button class="tool-tab" type="button" data-tool="risk" aria-pressed="false">
-          <span class="tool-tab-index" aria-hidden="true">02</span> Inspection risk analyzer
-        </button>
-        <button class="tool-tab" type="button" data-tool="report" aria-pressed="false">
-          <span class="tool-tab-index" aria-hidden="true">03</span> Customer report generator
-        </button>
-        <a class="tool-tab tool-tab-link" href="../market-trends/index.html">
-          <span class="tool-tab-index" aria-hidden="true">04</span> Market trends
-        </a>
-        <button class="tool-tab" type="button" data-tool="outdoor" aria-pressed="false">
-          <span class="tool-tab-index" aria-hidden="true">05</span> Outdoor dining
-        </button>
-        <a class="tool-tab tool-tab-link" href="../neighborhood/index.html">
-          <span class="tool-tab-index" aria-hidden="true">06</span> Neighborhood opportunity
-        </a>
-        <a class="tool-tab tool-tab-link" href="../changes/index.html">
-          <span class="tool-tab-index" aria-hidden="true">07</span> What changed
-        </a>
-        <a class="tool-tab tool-tab-link" href="../assistant/index.html">
-          <span class="tool-tab-index" aria-hidden="true">AI</span> Analytics assistant
-        </a>
+      <nav class="tool-switch subway-nav" aria-label="Main navigation">
+        <span class="nav-line" data-line="explore" role="group" aria-label="Explore restaurants">
+          <span class="line-badge" aria-hidden="true" title="Explore restaurants">R</span>
+          <button class="tool-tab is-active" type="button" data-tool="comparison" aria-pressed="true"><span class="tool-tab-index" aria-hidden="true"></span> Compare restaurants</button>
+          <button class="tool-tab" type="button" data-tool="report" aria-pressed="false"><span class="tool-tab-index" aria-hidden="true"></span> Client report</button>
+          <a class="tool-tab tool-tab-link" href="../assistant/index.html"><span class="tool-tab-index" aria-hidden="true"></span> AI assistant</a>
+        </span>
+        <span class="nav-line" data-line="safety" role="group" aria-label="Food safety and inspections">
+          <span class="line-badge" aria-hidden="true" title="Food safety and inspections">I</span>
+          <button class="tool-tab" type="button" data-tool="risk" aria-pressed="false"><span class="tool-tab-index" aria-hidden="true"></span> Inspection risk</button>
+          <a class="tool-tab tool-tab-link" href="../changes/index.html"><span class="tool-tab-index" aria-hidden="true"></span> What changed</a>
+        </span>
+        <span class="nav-line" data-line="trends" role="group" aria-label="Market trends">
+          <span class="line-badge" aria-hidden="true" title="Market trends">T</span>
+          <a class="tool-tab tool-tab-link" href="../market-trends/index.html"><span class="tool-tab-index" aria-hidden="true"></span> Market trends</a>
+        </span>
+        <span class="nav-line" data-line="hoods" role="group" aria-label="Neighborhood analysis">
+          <span class="line-badge" aria-hidden="true" title="Neighborhood analysis">N</span>
+          <a class="tool-tab tool-tab-link" href="../neighborhood/index.html"><span class="tool-tab-index" aria-hidden="true"></span> Neighborhoods</a>
+          <button class="tool-tab" type="button" data-tool="outdoor" aria-pressed="false"><span class="tool-tab-index" aria-hidden="true"></span> Outdoor dining</button>
+        </span>
+        <span class="nav-line" data-line="about" role="group" aria-label="About and method">
+          <span class="line-badge" aria-hidden="true" title="About and method">A</span>
+          <a class="tool-tab tool-tab-link" href="../../about.html"><span class="tool-tab-index" aria-hidden="true"></span> About</a>
+        </span>
       </nav>
       <span class="lang-slot" data-lang-switch></span>
       <a class="appbar-link" href="../../index.html">All tools</a>

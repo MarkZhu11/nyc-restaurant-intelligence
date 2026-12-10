@@ -1290,3 +1290,150 @@ main {
 .auth-card [hidden] {
   display: none !important;
 }
+
+/* Design system page (design.html); the pieces themselves live in lib/theme.css */
+.design section {
+  margin-top: 40px;
+}
+
+.ds-swatches {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin: 0 0 14px;
+  padding: 0;
+  list-style: none;
+}
+
+.ds-swatches li {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 0 10px;
+  align-items: center;
+  padding: 10px;
+  border: 2px solid var(--edge, #121212);
+  border-radius: 6px;
+  background: var(--card, #fff);
+  font-size: 13px;
+}
+
+.ds-swatches .ds-swatch {
+  grid-row: span 3;
+  width: 40px;
+  height: 40px;
+  border: 2px solid var(--edge, #121212);
+  border-radius: 4px;
+}
+
+.ds-swatches span:not(.ds-swatch) {
+  color: var(--muted);
+}
+
+.ds-swatch[data-swatch="paper"] { background: #f5f0e6; }
+.ds-swatch[data-swatch="card"] { background: #fffdf8; }
+.ds-swatch[data-swatch="ink"] { background: #121212; }
+.ds-swatch[data-swatch="blue"] { background: #1d4fb8; }
+.ds-swatch[data-swatch="taxi"] { background: #f6c90e; }
+.ds-swatch[data-swatch="brick"] { background: #b23a2a; }
+.ds-swatch[data-swatch="park"] { background: #3f7a4f; }
+.ds-swatch[data-swatch="orange"] { background: #d9702a; }
+
+.ds-boroughs,
+.ds-lines {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px 28px;
+  margin: 0 0 16px;
+  padding: 0;
+  list-style: none;
+  font-weight: 700;
+}
+
+.ds-boroughs li,
+.ds-lines li {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.ds-rules {
+  display: grid;
+  gap: 6px;
+  max-width: 80ch;
+  margin: 0;
+  padding-left: 20px;
+  color: var(--ink-2);
+  font-size: 14px;
+}
+
+.ds-components {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 18px;
+  margin: 0 0 18px;
+}
+
+.ds-sample {
+  display: grid;
+  align-content: start;
+  gap: 8px;
+  margin: 0;
+  padding: 16px;
+}
+
+.ds-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+}
+
+.ds-buttons .primary-button,
+.ds-buttons .secondary-button {
+  height: 38px;
+  padding: 0 14px;
+}
+
+.ds-table {
+  padding: 0;
+}
+
+.ds-table table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13.5px;
+}
+
+.ds-table th,
+.ds-table td {
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+}
+
+.ds-pixel {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+  align-items: center;
+  margin: 0 0 16px;
+}
+
+.ds-cover {
+  width: min(480px, 100%);
+  height: auto;
+  border: 3px solid var(--edge, #121212);
+  border-radius: 6px;
+  box-shadow: 4px 4px 0 var(--edge, #121212);
+}
+
+.ds-icons {
+  display: flex;
+  gap: 14px;
+}
+
+@media (max-width: 760px) {
+  .ds-swatches {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
