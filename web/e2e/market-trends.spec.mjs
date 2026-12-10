@@ -101,6 +101,9 @@ test("signed-in users download the news list as CSV with their token", async ({ 
 });
 
 test("news download says it is unavailable while sign-in has no key", async ({ page }) => {
+  await page.route("**/tools/restaurant/lib/auth-config.mjs", (route) =>
+    route.fulfill({ contentType: "text/javascript", body: 'export const SUPABASE_URL = "https://news.test";\nexport const SUPABASE_PUBLISHABLE_KEY = "";' }),
+  );
   await page.goto(`${SITE}/tools/market-trends/index.html`);
   await expect(page.locator("html")).toHaveAttribute("data-auth-state", "disabled");
   await expect(page.locator("#news-download-gate")).toHaveText("News download opens once sign-in is available on this site.");

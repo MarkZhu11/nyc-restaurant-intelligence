@@ -1,16 +1,16 @@
 import { expect, test } from "@playwright/test";
 
-// The published site, with Supabase Auth mocked. auth-config.mjs ships with an empty key, so
-// the "configured" tests swap in a test key the same way the real key will be filled in.
+// The published site, with Supabase Auth mocked: auth-config.mjs is swapped for a test key (or an
+// empty one), so no test ever calls the real project.
 const SITE = "http://127.0.0.1:4174";
 const KEY = "sb_publishable_e2e";
 const EMAIL = "owner@example.com";
 
-async function withKey(page) {
+async function withKey(page, key = KEY) {
   await page.route("**/lib/auth-config.mjs", (route) =>
     route.fulfill({
       contentType: "text/javascript",
-      body: `export const SUPABASE_URL = "https://imxisobtuataudxfpuyf.supabase.co";\nexport const SUPABASE_PUBLISHABLE_KEY = "${KEY}";\n`,
+      body: `export const SUPABASE_URL = "https://imxisobtuataudxfpuyf.supabase.co";\nexport const SUPABASE_PUBLISHABLE_KEY = "${key}";\n`,
     }),
   );
 }
@@ -50,6 +50,7 @@ async function mockAuth(page) {
 }
 
 test("without a key the site hides sign-in and the page says so", async ({ page }) => {
+  await withKey(page, "");
   await page.goto(`${SITE}/index.html`);
   await expect(page.locator("html")).toHaveAttribute("data-auth-state", "disabled");
   await expect(page.locator(".ri-auth")).toHaveCount(0);
